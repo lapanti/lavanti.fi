@@ -46,7 +46,7 @@
     - term: Kampanjabudjetti
     - definition: /\d+ \d+ €/
     - term: Kerätty
-    - definition: /3 \d+ € \+ \d+ \d+ € tilittämättä/
+    - definition: /\d+ \d+ € \+ 6 \d+ € tilittämättä/
     - term: Käytetty
     - definition: /\d+ € \+ \d+ \d+ € sitouduttu/
     - term: Vielä kerättävä
@@ -82,10 +82,10 @@
     - figure "Budjetin rahat lähteittäin sekä osuudet koko budjetista":
       - text: ""
       - list:
-        - listitem: /Omat varat 2 \d+ € \+ \d+ \d+ € tilittämättä \d+,\d+ %/
-        - listitem: /Lainat 0 € \d+,\d+ %/
+        - listitem: /Omat varat 0 € \+ 5 \d+ € tilittämättä \d+,\d+ %/
+        - listitem: /Lainat \d+ \d+ € \d+,\d+ %/
         - listitem: /Yksityishenkilöt 1 \d+ € \+ \d+ € tilittämättä \d+,\d+ %/
-        - listitem: /Yritykset 0 € \+ \d+ € tilittämättä \d+,\d+ %/
+        - listitem: /Yritykset 0 € \+ 1 \d+ € tilittämättä \d+,\d+ %/
         - listitem: /Puolue ja puolueyhdistykset 0 € \d+,\d+ %/
         - listitem: /Yhdistykset ja muut tahot 0 € \d+,\d+ %/
         - listitem: /Vielä kerättävä \d+ \d+ € \d+,\d+ %/
@@ -100,7 +100,7 @@
       - text: ""
       - list:
         - listitem: /Käytetty \d+ € \+ \d+ \d+ € sitouduttu/
-        - listitem: /Käyttämättä 5 \d+ €/
+        - listitem: /Käyttämättä 6 \d+ €/
     - 'figure "Menot luokittain: maksettu, sitouduttu ja budjetoitu"':
       - text: ""
       - list:
