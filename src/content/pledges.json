@@ -35,6 +35,14 @@
             {
                 "name": { "en": "Kone Foundation", "fi": "Koneen Säätiö", "sv": "Koneen Säätiö" },
                 "url": "https://www.koneensaatio.fi/"
+            },
+            {
+                "name": {
+                    "en": "John Nurminen Foundation",
+                    "fi": "John Nurmisen Säätiö",
+                    "sv": "John Nurminens Stiftelse"
+                },
+                "url": "https://johnnurmisensaatio.fi/"
             }
         ],
         "signedDate": "2026-10-19",
