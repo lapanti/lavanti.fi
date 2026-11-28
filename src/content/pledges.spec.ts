@@ -59,6 +59,14 @@ describe('pledges data', () => {
         }
     })
 
+    it('an answer, when present in one locale, should be present in all', () => {
+        for (const p of pledges) {
+            const withAnswer = LANGS.filter((lang) => p.locales[lang].answer)
+
+            expect([0, LANGS.length]).toContain(withAnswer.length)
+        }
+    })
+
     it('every entry should name at least one organizer in all locales', () => {
         for (const p of pledges) {
             expect(p.organizers.length).toBeGreaterThan(0)

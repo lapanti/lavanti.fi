@@ -17,6 +17,12 @@ export const PLEDGE_KINDS = ['petition', 'pledge'] as const
 export type PledgeKind = (typeof PLEDGE_KINDS)[number]
 
 interface PledgeLocale {
+    /**
+     * Optional: the candidate's full answer to the organizer's form (fi verbatim, sv/en
+     * translated), for pledges that ask for one. Shown on the pledges pages, not the teaser.
+     * Present in every locale or in none.
+     */
+    answer?: string
     /** Optional: why the candidate signed, in the candidate's own voice. One or two sentences. */
     note?: string
     /** What the petition or pledge asks, one or two factual sentences. */
