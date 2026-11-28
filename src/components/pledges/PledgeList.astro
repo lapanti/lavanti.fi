@@ -12,9 +12,13 @@ import { colors, typographics } from '../../lib/styles'
 interface Props {
     lang: Lang
     pledges: Pledge[]
+    /** The pledges pages show each full answer; the election-page teaser leaves it out. */
+    showAnswers?: boolean
 }
 
-const { lang, pledges } = Astro.props
+const { lang, pledges, showAnswers = false } = Astro.props
+
+const answerLabels: Record<Lang, string> = { en: 'My answer', fi: 'Vastaukseni', sv: 'Mitt svar' }
 
 const kindLabels: Record<Lang, Record<PledgeKind, string>> = {
     en: { petition: 'Petition', pledge: 'Pledge' },
@@ -96,6 +100,35 @@ const readLabels: Record<Lang, Record<PledgeKind, string>> = {
         padding: 0 0 0 1rem;
     }
 
+    .pledge-answer {
+        margin-top: 0.875rem;
+    }
+
+    .pledge-answer-label {
+        color: var(--colorsDarkGreen);
+        font-family: var(--textSmallFontFamily);
+        font-size: var(--textSmallFontSize);
+        font-weight: 700;
+        line-height: var(--textSmallLineHeight);
+        margin: 0;
+    }
+
+    .pledge-answer blockquote {
+        background: var(--colorsLightSand);
+        border-left: 3px solid var(--colorsForestGreen);
+        margin: 0.375rem 0 0;
+        padding: 0.75rem 1rem;
+    }
+
+    .pledge-answer blockquote p {
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: var(--textFontWeight);
+        line-height: var(--textLineHeight);
+        margin: 0;
+    }
+
     .pledge-organizers,
     .pledge-link {
         color: var(--colorsTextSecondary);
@@ -151,6 +184,14 @@ const readLabels: Record<Lang, Record<PledgeKind, string>> = {
                     <h3>{locale.title}</h3>
                     <p class="pledge-summary">{locale.summary}</p>
                     {locale.note && <p class="pledge-note">{locale.note}</p>}
+                    {showAnswers && locale.answer && (
+                        <div class="pledge-answer">
+                            <p class="pledge-answer-label">{answerLabels[lang]}</p>
+                            <blockquote>
+                                <p>{locale.answer}</p>
+                            </blockquote>
+                        </div>
+                    )}
                     <div class="pledge-organizers">
                         <span>{organizerLabels[lang]}:</span>
                         <ul>

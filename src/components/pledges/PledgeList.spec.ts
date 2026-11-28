@@ -87,6 +87,29 @@ describe('<PledgeList />', () => {
         expect(notes[0]).toHaveTextContent('Miksi')
     })
 
+    it('should render the full answer only when asked to and when there is one', async () => {
+        const answered = pledge('one', {
+            kind: 'pledge',
+            locales: {
+                en: { ...locale('a'), answer: 'Answer en' },
+                fi: { ...locale('a'), answer: 'Vastaus fi' },
+                sv: { ...locale('a'), answer: 'Svar sv' },
+            },
+        })
+        const page = await renderAstroComponent(PledgeList, {
+            props: { lang: 'sv', pledges: [answered, pledge('two')], showAnswers: true },
+        })
+        const answers = page.querySelectorAll('.pledge-answer')
+
+        expect(answers).toHaveLength(1)
+        expect(answers[0]?.querySelector('.pledge-answer-label')).toHaveTextContent('Mitt svar')
+        expect(answers[0]?.querySelector('blockquote')).toHaveTextContent('Svar sv')
+
+        const teaser = await renderAstroComponent(PledgeList, { props: { lang: 'sv', pledges: [answered] } })
+
+        expect(teaser.querySelectorAll('.pledge-answer')).toHaveLength(0)
+    })
+
     it('should use the id as the item anchor', async () => {
         const result = await renderAstroComponent(PledgeList, {
             props: { lang: 'fi', pledges: [pledge('one')] },

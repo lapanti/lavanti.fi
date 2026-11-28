@@ -7,7 +7,7 @@ emphasis: 'pledges'
 intro: 'Organisations ask parliamentary candidates to sign petitions and commit to their goals. This page lists every one I have signed, so you can check what I promise to work for in parliament.'
 description: 'Petitions and candidate pledges Lauri Lavanti has signed for the 2027 Finnish parliamentary election: what they demand, who organises them and why I signed.'
 slug: 'en/elections/pledges'
-updatedDate: '2026-11-27'
+updatedDate: '2026-11-28'
 type: 'WebPage'
 breadcrumbParent: 'elections'
 breadcrumbName: 'Pledges'
@@ -45,7 +45,7 @@ import { sortedPledges } from '../../../../content/pledges'
 </Plate>
 
 <Plate eyebrow="List" ground="offWhite" heading="Which petitions and pledges have I signed?" id="list">
-    <PledgeList lang="en" pledges={sortedPledges()} />
+    <PledgeList lang="en" pledges={sortedPledges()} showAnswers />
 </Plate>
 
 <Faq eyebrow="Q & A" faq={frontmatter.faq} heading="Frequently asked questions about pledges" />

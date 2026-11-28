@@ -7,7 +7,7 @@ emphasis: 'sitoumukset'
 intro: 'Järjestöt pyytävät eduskuntavaaliehdokkaita allekirjoittamaan vetoomuksia ja sitoutumaan tavoitteisiinsa. Listaan tälle sivulle jokaisen, jonka olen allekirjoittanut. Näin voit tarkistaa, mitä lupaan ajaa eduskunnassa.'
 description: 'Lauri Lavannin allekirjoittamat vetoomukset ja ehdokassitoumukset eduskuntavaaleissa 2027: mitä ne vaativat, kuka ne järjestää ja miksi allekirjoitin.'
 slug: 'fi/eduskuntavaalit/sitoumukset'
-updatedDate: '2026-11-27'
+updatedDate: '2026-11-28'
 type: 'WebPage'
 breadcrumbParent: 'elections'
 breadcrumbName: 'Sitoumukset'
@@ -45,7 +45,7 @@ import { sortedPledges } from '../../../../content/pledges'
 </Plate>
 
 <Plate eyebrow="Lista" ground="offWhite" heading="Mitä vetoomuksia ja sitoumuksia olen allekirjoittanut?" id="lista">
-    <PledgeList lang="fi" pledges={sortedPledges()} />
+    <PledgeList lang="fi" pledges={sortedPledges()} showAnswers />
 </Plate>
 
 <Faq eyebrow="Q & A" faq={frontmatter.faq} heading="Usein kysyttyä sitoumuksista" />

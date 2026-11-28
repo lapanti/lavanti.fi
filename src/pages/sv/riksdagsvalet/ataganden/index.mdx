@@ -7,7 +7,7 @@ emphasis: 'åtaganden'
 intro: 'Organisationer ber riksdagsvalskandidater att underteckna upprop och förbinda sig till deras mål. På den här sidan listar jag alla som jag har undertecknat. Så kan du kontrollera vad jag lovar att driva i riksdagen.'
 description: 'Upprop och kandidatåtaganden som Lauri Lavanti har undertecknat inför riksdagsvalet 2027: vad de kräver, vem som står bakom dem och varför jag skrev under.'
 slug: 'sv/riksdagsvalet/ataganden'
-updatedDate: '2026-11-27'
+updatedDate: '2026-11-28'
 type: 'WebPage'
 breadcrumbParent: 'elections'
 breadcrumbName: 'Åtaganden'
@@ -45,7 +45,7 @@ import { sortedPledges } from '../../../../content/pledges'
 </Plate>
 
 <Plate eyebrow="Lista" ground="offWhite" heading="Vilka upprop och åtaganden har jag undertecknat?" id="lista">
-    <PledgeList lang="sv" pledges={sortedPledges()} />
+    <PledgeList lang="sv" pledges={sortedPledges()} showAnswers />
 </Plate>
 
 <Faq eyebrow="Q & A" faq={frontmatter.faq} heading="Vanliga frågor om åtagandena" />
