@@ -147,12 +147,41 @@
       - link "kirjoituksia":
         - /url: /fi/blog/
       - text: ja tilata uutiskirje alta.
+    - text: Sitoumukset
+    - heading "Mihin olen sitoutunut?" [level=2]
+    - list:
+      - listitem:
+        - text: Vetoomus · allekirjoitettu
+        - time: /\d+\.\d+\.\d+/
+        - heading "Luontoaarteet turvaan" [level=3]
+        - paragraph: Vetoomus vahvan luontolain, valtion maiden vanhojen metsien hakkuiden lopettamisen ja ilmastolain säilyttämisen puolesta. Allekirjoittanut ehdokas sitoutuu edistämään tavoitteita eduskunnassa.
+        - paragraph: Luonto ei voi odottaa seuraavaa vaalikautta, sillä kaadettu vanha metsä ei kasva takaisin vuosikymmeniin. Siksi sitoudun edistämään eduskunnassa vahvaa luontolakia ja vanhojen metsien suojelua.
+        - text: "Järjestäjät:"
+        - list:
+          - listitem:
+            - link "Suomen luonnonsuojeluliitto":
+              - /url: https://www.sll.fi/
+          - listitem:
+            - text: ","
+            - link "Greenpeace":
+              - /url: https://www.greenpeace.org/finland/
+          - listitem:
+            - text: ","
+            - link "Koneen Säätiö":
+              - /url: https://www.koneensaatio.fi/
+        - paragraph:
+          - 'link "Lue vetoomus: Luontoaarteet turvaan"':
+            - /url: https://luontoaarteet.fi/
+            - text: ""
+    - paragraph:
+      - link "Kaikki vetoomukset ja sitoumukset":
+        - /url: /fi/eduskuntavaalit/sitoumukset/
     - text: Avoimuus
     - heading "Kuka rahoittaa tämän kampanjan?" [level=2]
     - term: Kampanjabudjetti
     - definition: /\d+ \d+ €/
     - term: Kerätty
-    - definition: /3 \d+ € \+ \d+ \d+ € tilittämättä/
+    - definition: /\d+ \d+ € \+ 6 \d+ € tilittämättä/
     - term: Käytetty
     - definition: /\d+ € \+ \d+ \d+ € sitouduttu/
     - term: Vielä kerättävä
@@ -187,6 +216,11 @@
           - 'link "Tapahtuma Facebookissa: Mitä kuuluu Kirkkonummi? Keskusmetsän kehitys"':
             - /url: https://fb.me/e/4WfF0fkf3
             - text: ""
+      - listitem:
+        - time: /lauantaina 5\. joulukuuta \d+ klo \d+–\d+/
+        - heading "Veikkolan joulumarkkinat" [level=3]
+        - paragraph: Koskentori, Veikkolan keskusta, Kirkkonummi
+        - paragraph: "/Tule juttelemaan Veikkolan joulumarkkinoille! Olen paikalla Koskentorilla kello \\d+–\\d+\\. Kysy kaikesta mikä Kirkkonummella mietityttää, kuten Veikkolan kirjastorakennuksesta! Markkinat järjestää Veikkolan kyläyhdistys, ja ne jatkuvat kello \\d+ asti\\. Tori on esteetön\\. Yhteyshenkilö: Lauri Lavanti\\./"
     - text: Q & A
     - heading "Usein kysyttyä eduskuntavaaleista" [level=2]
     - heading /Missä vaalipiirissä Lauri Lavanti on ehdolla eduskuntavaaleissa \d+\?/ [level=3]

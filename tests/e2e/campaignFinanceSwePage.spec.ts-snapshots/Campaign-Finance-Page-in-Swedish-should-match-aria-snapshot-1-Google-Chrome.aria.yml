@@ -46,7 +46,7 @@
     - term: Kampanjbudget
     - definition: /\d+ \d+ €/
     - term: Insamlat hittills
-    - definition: /3 \d+ € \+ \d+ \d+ € ej inbetalt/
+    - definition: /\d+ \d+ € \+ 6 \d+ € ej inbetalt/
     - term: Använt hittills
     - definition: /\d+ € \+ \d+ \d+ € bundet/
     - term: Kvar att samla in
@@ -82,10 +82,10 @@
     - figure "Budgetens pengar per källa samt andelar av hela budgeten":
       - text: ""
       - list:
-        - listitem: /Egna medel 2 \d+ € \+ \d+ \d+ € ej inbetalt \d+,\d+ %/
-        - listitem: /Lån 0 € \d+,\d+ %/
+        - listitem: /Egna medel 0 € \+ 5 \d+ € ej inbetalt \d+,\d+ %/
+        - listitem: /Lån \d+ \d+ € \d+,\d+ %/
         - listitem: /Privatpersoner 1 \d+ € \+ \d+ € ej inbetalt \d+,\d+ %/
-        - listitem: /Företag 0 € \+ \d+ € ej inbetalt \d+,\d+ %/
+        - listitem: /Företag 0 € \+ 1 \d+ € ej inbetalt \d+,\d+ %/
         - listitem: /Partiet och partiföreningar 0 € \d+,\d+ %/
         - listitem: /Föreningar och andra aktörer 0 € \d+,\d+ %/
         - listitem: /Kvar att samla in \d+ \d+ € \d+,\d+ %/
@@ -100,7 +100,7 @@
       - text: ""
       - list:
         - listitem: /Använt hittills \d+ € \+ \d+ \d+ € bundet/
-        - listitem: /Oanvänt 5 \d+ €/
+        - listitem: /Oanvänt 6 \d+ €/
     - 'figure "Utgifter per kategori: betalt, bundet och budgeterat"':
       - text: ""
       - list:

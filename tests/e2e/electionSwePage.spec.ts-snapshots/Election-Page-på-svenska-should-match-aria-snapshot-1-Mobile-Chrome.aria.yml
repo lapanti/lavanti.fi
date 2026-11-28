@@ -147,12 +147,41 @@
       - link "inläggen":
         - /url: /sv/blog/
       - text: och prenumerera på nyhetsbrevet nedan.
+    - text: Åtaganden
+    - heading "Vad har jag förbundit mig till?" [level=2]
+    - list:
+      - listitem:
+        - text: Upprop · undertecknat
+        - time: /\d+\.\d+\.\d+/
+        - heading "Luontoaarteet turvaan (Skydda våra naturskatter)" [level=3]
+        - paragraph: Ett upprop för en stark naturlag, ett stopp för avverkningen av gamla skogar på statens mark och för att klimatlagen ska bestå. Kandidater som undertecknar förbinder sig att driva målen i riksdagen.
+        - paragraph: Naturen kan inte vänta till nästa valperiod, för en avverkad gammal skog växer inte tillbaka på årtionden. Därför förbinder jag mig att i riksdagen driva en stark naturlag och skyddet av gamla skogar.
+        - text: "Arrangörer:"
+        - list:
+          - listitem:
+            - link "Finlands naturskyddsförbund":
+              - /url: https://www.sll.fi/
+          - listitem:
+            - text: ","
+            - link "Greenpeace":
+              - /url: https://www.greenpeace.org/finland/
+          - listitem:
+            - text: ","
+            - link "Koneen Säätiö":
+              - /url: https://www.koneensaatio.fi/
+        - paragraph:
+          - 'link "Läs uppropet: Luontoaarteet turvaan (Skydda våra naturskatter)"':
+            - /url: https://luontoaarteet.fi/
+            - text: ""
+    - paragraph:
+      - link "Alla upprop och åtaganden":
+        - /url: /sv/riksdagsvalet/ataganden/
     - text: Öppenhet
     - heading "Vem finansierar den här kampanjen?" [level=2]
     - term: Kampanjbudget
     - definition: /\d+ \d+ €/
     - term: Insamlat hittills
-    - definition: /3 \d+ € \+ \d+ \d+ € ej inbetalt/
+    - definition: /\d+ \d+ € \+ 6 \d+ € ej inbetalt/
     - term: Använt hittills
     - definition: /\d+ € \+ \d+ \d+ € bundet/
     - term: Kvar att samla in
@@ -187,6 +216,11 @@
           - 'link "Evenemanget på Facebook: Hur mår Kyrkslätt? Utvecklingen av Centralskogen"':
             - /url: https://fb.me/e/4WfF0fkf3
             - text: ""
+      - listitem:
+        - time: /lördag 5 december \d+ kl\. \d+–\d+/
+        - heading "Julmarknaden i Veikkola" [level=3]
+        - paragraph: Koskentori, Veikkola centrum, Kyrkslätt
+        - paragraph: "/Kom och prata på julmarknaden i Veikkola! Jag är på plats på Koskentori kl\\. \\d+–\\d+\\. Fråga om allt som du funderar på i Kyrkslätt, till exempel om bibliotekshuset i Veikkola! Marknaden ordnas av Veikkolan kyläyhdistys och pågår till kl\\. \\d+\\. Torget är tillgängligt\\. Kontaktperson: Lauri Lavanti\\./"
     - text: Q & A
     - heading "Vanliga frågor om riksdagsvalet" [level=2]
     - heading /I vilken valkrets kandiderar Lauri Lavanti i riksdagsvalet \d+\?/ [level=3]

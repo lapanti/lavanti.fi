@@ -82,10 +82,10 @@
     - figure "The budget by source and shares of the whole budget":
       - text: ""
       - list:
-        - listitem: /My own funds €\d+,\d+ \+ €\d+,\d+ pending \d+\.\d+%/
-        - listitem: Loans €0 0.0%
+        - listitem: /My own funds €0 \+ €\d+,\d+ pending \d+\.\d+%/
+        - listitem: /Loans €\d+,\d+ \d+\.\d+%/
         - listitem: /Private individuals €\d+,\d+ \+ €\d+ pending 2\.5%/
-        - listitem: /Companies €0 \+ €\d+ pending 1\.1%/
+        - listitem: /Companies €0 \+ €\d+,\d+ pending 3\.3%/
         - listitem: The party and party associations €0 0.0%
         - listitem: Associations and other bodies €0 0.0%
         - listitem: /Still to raise €\d+,\d+ \d+\.\d+%/
