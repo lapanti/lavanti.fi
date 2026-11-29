@@ -316,6 +316,18 @@ describe('budgetSegments', () => {
         expect(loans?.label).toBe('Lainat')
     })
 
+    it('should show a loan the candidate took out as its own source, counted towards the budget', () => {
+        const withLoan = finance({ raised: raisedWith({ loans: income(10000), own: income(0, 5000) }) })
+        const { segments } = budgetSegments(withLoan, 'fi')
+        const byId = Object.fromEntries(segments.map((segment) => [segment.id, segment]))
+
+        expect(byId.loans?.value).toBe(10000)
+        expect(byId.own?.value).toBe(0)
+        expect(byId.own?.pending).toBe(5000)
+        expect(byId.needed?.value).toBe(15000)
+        expect(gapToBudget(withLoan)).toBe(15000)
+    })
+
     const size = (segments: { pending?: number; value: number }[]): number =>
         segments.reduce((sum, segment) => sum + segment.value + (segment.pending ?? 0), 0)
 
