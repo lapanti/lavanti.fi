@@ -1,5 +1,39 @@
 [
     {
+        "id": "talven-puolustajat",
+        "kind": "pledge",
+        "locales": {
+            "en": {
+                "answer": "I will push to multiply the mining tax in the first budget of the parliamentary term. Today Finland's minerals leave the country almost for free, while the damage to nature and the cost of site restoration are left for society to pay. When using nature carries a real price, unprofitable projects will no longer threaten the fells, waterways and winter hiking grounds.",
+                "summary": "A candidate pledge to keep the 2035 carbon-neutrality target, end climate-harmful subsidies, provide affordable public transport, limit land use that consumes nature and snow, and ban fossil fuel advertising. Candidates who sign commit to advancing these goals in parliament and name their own concrete decision.",
+                "title": "Talven puolustajat (Defenders of winter)"
+            },
+            "fi": {
+                "answer": "Edistän kaivosveron moninkertaistamista vaalikauden ensimmäisessä budjetissa. Nyt Suomen mineraalit lähtevät maasta lähes ilmaiseksi, ja luontohaitat sekä jälkihoidon kulut jäävät yhteiskunnan maksettaviksi. Kun luonnon käytöllä on oikea hinta, kannattamattomat hankkeet eivät enää uhkaa tuntureita, vesistöjä ja talvisia retkimaastoja.",
+                "summary": "Ehdokassitoumus hiilineutraaliustavoitteen 2035 pitämisen, ilmastolle haitallisten tukien poistamisen, kohtuuhintaisen joukkoliikenteen, luontoa ja lunta kuluttavan maankäytön rajoittamisen sekä fossiilimainonnan kieltämisen puolesta. Allekirjoittanut ehdokas sitoutuu edistämään tavoitteita eduskunnassa ja nimeää oman konkreettisen päätöksensä.",
+                "title": "Talven puolustajat"
+            },
+            "sv": {
+                "answer": "Jag driver på för att gruvskatten mångdubblas i den första budgeten under valperioden. I dag lämnar Finlands mineraler landet nästan gratis, och naturskadorna och efterbehandlingskostnaderna blir samhällets att betala. När användningen av naturen får ett riktigt pris hotar olönsamma projekt inte längre fjällen, vattendragen och vinterns strövområden.",
+                "summary": "Ett kandidatlöfte för att behålla målet om koldioxidneutralitet 2035, avveckla klimatskadliga subventioner, satsa på prisvärd kollektivtrafik, begränsa markanvändning som förbrukar natur och snö samt förbjuda fossilreklam. Kandidater som undertecknar förbinder sig att driva målen i riksdagen och anger ett eget konkret beslut.",
+                "title": "Talven puolustajat (Vinterns försvarare)"
+            }
+        },
+        "organizers": [
+            {
+                "name": {
+                    "en": "Protect Our Winters Finland",
+                    "fi": "Protect Our Winters Finland",
+                    "sv": "Protect Our Winters Finland"
+                },
+                "url": "https://protectourwinters.fi/"
+            }
+        ],
+        "signedDate": "2026-11-27",
+        "tags": ["nature", "transportation"],
+        "url": "https://protectourwinters.fi/talvenpuolustajat/"
+    },
+    {
         "id": "luontoaarteet-turvaan",
         "kind": "petition",
         "locales": {
