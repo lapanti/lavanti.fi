@@ -3,5 +3,19 @@
     "publishDate": "2026-12-06",
     "updatedDate": "2026-12-06",
     "tags": ["digital-independence", "security", "parliamentary-elections-2027"],
-    "heroImage": "Lauri-Lavanti-Suomi-leijona-paidassa-vaaka"
+    "heroImage": "Lauri-Lavanti-Suomi-leijona-paidassa-vaaka",
+    "externalPublications": [
+        {
+            "date": "2026-11-30",
+            "lang": "fi",
+            "name": "Kirkkonummen Sanomat",
+            "url": "https://www.kirkkonummensanomat.fi/suomi-pysykoon-itsenaisena-digitaalisestikin-6.175.88188.7cfb57a68a"
+        },
+        {
+            "date": "2026-12-01",
+            "lang": "fi",
+            "name": "Kirkkonummen Vihreät",
+            "url": "https://kirkkonummenvihreat.fi/2026/12/01/suomi-pysykoon-itsenaisena-digitaalisestikin/"
+        }
+    ]
 }
