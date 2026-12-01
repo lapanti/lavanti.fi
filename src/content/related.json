@@ -3678,48 +3678,48 @@
       "ranked": [
         {
           "key": "post:82",
-          "p": 0.35
+          "p": 0.39
         },
         {
           "key": "post:88",
-          "p": 0.15
+          "p": 0.14
+        },
+        {
+          "key": "post:51",
+          "p": 0.14
         },
         {
           "key": "post:85",
           "p": 0.12
         },
         {
-          "key": "post:51",
-          "p": 0.11
+          "key": "post:79",
+          "p": 0.09
         },
         {
           "key": "post:66",
-          "p": 0.1
-        },
-        {
-          "key": "post:79",
-          "p": 0.1
+          "p": 0.07
         },
         {
           "key": "post:67",
-          "p": 0.03
+          "p": 0.02
         },
         {
           "key": "post:71",
           "p": 0.01
         },
         {
-          "key": "post:59",
+          "key": "post:53",
           "p": 0.01
         },
         {
-          "key": "post:53",
+          "key": "post:43",
           "p": 0.01
         }
       ],
-      "sourceHash": "010918e3513340148fec7e8ce48de924e491e362f39c69bd80b018415b51c3fc"
+      "sourceHash": "7a2cb16ebbee95d7c58d671a443d1933a27ef2c120455db990f5ac7a4b8703a9"
     }
   },
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-01",
   "model": "typesafe/jev-1.13-20260917"
 }
