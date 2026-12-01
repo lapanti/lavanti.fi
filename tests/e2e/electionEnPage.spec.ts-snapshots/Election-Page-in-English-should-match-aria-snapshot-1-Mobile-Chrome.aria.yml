@@ -147,6 +147,53 @@
       - link "posts":
         - /url: /en/blog/
       - text: and subscribe to the newsletter below.
+    - text: Pledges
+    - heading "What have I committed to?" [level=2]
+    - list:
+      - listitem:
+        - text: Pledge · signed
+        - time: /\d+ November \d+/
+        - heading "Talven puolustajat (Defenders of winter)" [level=3]
+        - paragraph: /A candidate pledge to keep the \d+ carbon-neutrality target, end climate-harmful subsidies, provide affordable public transport, limit land use that consumes nature and snow, and ban fossil fuel advertising\. Candidates who sign commit to advancing these goals in parliament and name their own concrete decision\./
+        - text: "Organised by:"
+        - list:
+          - listitem:
+            - link "Protect Our Winters Finland":
+              - /url: https://protectourwinters.fi/
+        - paragraph:
+          - 'link "Read the pledge: Talven puolustajat (Defenders of winter)"':
+            - /url: https://protectourwinters.fi/talvenpuolustajat/
+            - text: ""
+      - listitem:
+        - text: Petition · signed
+        - time: /\d+ October \d+/
+        - heading "Luontoaarteet turvaan (Protect our natural treasures)" [level=3]
+        - paragraph: A petition for a strong nature law, an end to logging old-growth forests on state land and keeping the Climate Act. Candidates who sign commit to advancing these goals in parliament.
+        - paragraph: "Nature cannot wait for the next parliamentary term: a felled old-growth forest does not grow back for decades. That is why I commit to advancing a strong nature law and the protection of old-growth forests in parliament."
+        - text: "Organised by:"
+        - list:
+          - listitem:
+            - link "Finnish Association for Nature Conservation":
+              - /url: https://www.sll.fi/
+          - listitem:
+            - text: ","
+            - link "Greenpeace":
+              - /url: https://www.greenpeace.org/finland/
+          - listitem:
+            - text: ","
+            - link "Kone Foundation":
+              - /url: https://www.koneensaatio.fi/
+          - listitem:
+            - text: ","
+            - link "John Nurminen Foundation":
+              - /url: https://johnnurmisensaatio.fi/
+        - paragraph:
+          - 'link "Read the petition: Luontoaarteet turvaan (Protect our natural treasures)"':
+            - /url: https://luontoaarteet.fi/
+            - text: ""
+    - paragraph:
+      - link "All petitions and pledges":
+        - /url: /en/elections/pledges/
     - text: Transparency
     - heading "Who funds this campaign?" [level=2]
     - term: Campaign budget
@@ -179,14 +226,10 @@
     - heading "Campaign event calendar" [level=2]
     - list:
       - listitem:
-        - time: /Monday, \d+ November \d+ \d+:\d+–\d+:\d+/
-        - heading "How are you, Kirkkonummi? The development of the central forest" [level=3]
-        - paragraph: Fyyri library, Mörne hall, Kirkkonummi
-        - paragraph: What should happen to Keskusmetsä (the central forest) in Kirkkonummi? The "How are you, Kirkkonummi?" discussion series from Kirkkonummen Vihreät continues with a panel discussion on the development of the central forest. The panellists are local landowner Anders Engberg; local resident Petteri Tolvanen, who works as programme director for Finnish nature at WWF Finland; and Tuulia Väkeväinen, vice principal of Laajakallio school. The discussion will be moderated by Lauri Lavanti, chair of the Green group on Kirkkonummi municipal council and parliamentary candidate. Come to listen, to ask questions and to share your own views. The event is open to all and free of charge.
-        - paragraph:
-          - 'link "Event on Facebook: How are you, Kirkkonummi? The development of the central forest"':
-            - /url: https://fb.me/e/4WfF0fkf3
-            - text: ""
+        - time: /Saturday, 5 December \d+ \d+:\d+–\d+:\d+/
+        - heading "Veikkola Christmas Market" [level=3]
+        - paragraph: Koskentori, Veikkola centre, Kirkkonummi
+        - paragraph: "/Come and chat at the Veikkola Christmas Market! I will be at Koskentori from \\d+ to \\d+ a[\\d,.]+[bkmBKM]+\\. Ask me anything about what is on your mind in Kirkkonummi, such as the Veikkola library building! The market is organised by the Veikkola village association \\(Veikkolan kyläyhdistys\\) and continues until 2 p[\\d,.]+[bkmBKM]+\\. The square is accessible\\. Contact person: Lauri Lavanti\\./"
     - text: Q & A
     - heading "Frequently asked questions about the election" [level=2]
     - heading /In which electoral district is Lauri Lavanti running in the \d+ parliamentary election\?/ [level=3]

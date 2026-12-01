@@ -151,6 +151,20 @@
     - heading "Vad har jag förbundit mig till?" [level=2]
     - list:
       - listitem:
+        - text: Åtagande · undertecknat
+        - time: /\d+\.\d+\.\d+/
+        - heading "Talven puolustajat (Vinterns försvarare)" [level=3]
+        - paragraph: /Ett kandidatlöfte för att behålla målet om koldioxidneutralitet \d+, avveckla klimatskadliga subventioner, satsa på prisvärd kollektivtrafik, begränsa markanvändning som förbrukar natur och snö samt förbjuda fossilreklam\. Kandidater som undertecknar förbinder sig att driva målen i riksdagen och anger ett eget konkret beslut\./
+        - text: "Arrangörer:"
+        - list:
+          - listitem:
+            - link "Protect Our Winters Finland":
+              - /url: https://protectourwinters.fi/
+        - paragraph:
+          - 'link "Läs åtagandet: Talven puolustajat (Vinterns försvarare)"':
+            - /url: https://protectourwinters.fi/talvenpuolustajat/
+            - text: ""
+      - listitem:
         - text: Upprop · undertecknat
         - time: /\d+\.\d+\.\d+/
         - heading "Luontoaarteet turvaan (Skydda våra naturskatter)" [level=3]
@@ -169,6 +183,10 @@
             - text: ","
             - link "Koneen Säätiö":
               - /url: https://www.koneensaatio.fi/
+          - listitem:
+            - text: ","
+            - link "John Nurminens Stiftelse":
+              - /url: https://johnnurmisensaatio.fi/
         - paragraph:
           - 'link "Läs uppropet: Luontoaarteet turvaan (Skydda våra naturskatter)"':
             - /url: https://luontoaarteet.fi/
@@ -207,15 +225,6 @@
     - text: Evenemang
     - heading "Kampanjens evenemangskalender" [level=2]
     - list:
-      - listitem:
-        - time: /måndag \d+ november \d+ kl\. \d+–\d+\.\d+/
-        - heading "Hur mår Kyrkslätt? Utvecklingen av Centralskogen" [level=3]
-        - paragraph: Bibliotekshuset Fyyri, Mörnesalen, Kyrkslätt
-        - paragraph: Vad borde hända med Centralskogen i Kyrkslätt? Diskussionsserien Hur mår Kyrkslätt? som De Gröna i Kyrkslätt ordnar fortsätter med ett panelsamtal om utvecklingen av Centralskogen. Som panelister medverkar den lokala markägaren Anders Engberg, den lokala invånaren Petteri Tolvanen, som arbetar som programchef för finsk natur vid WWF, samt Tuulia Väkeväinen, biträdande rektor vid Laajakallion koulu. Samtalet modereras av Lauri Lavanti, ordförande för De Grönas fullmäktigegrupp i Kyrkslätt och riksdagskandidat. Kom och lyssna, ställ frågor och berätta din egen syn. Evenemanget är öppet för alla och avgiftsfritt.
-        - paragraph:
-          - 'link "Evenemanget på Facebook: Hur mår Kyrkslätt? Utvecklingen av Centralskogen"':
-            - /url: https://fb.me/e/4WfF0fkf3
-            - text: ""
       - listitem:
         - time: /lördag 5 december \d+ kl\. \d+–\d+/
         - heading "Julmarknaden i Veikkola" [level=3]

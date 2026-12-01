@@ -151,6 +151,20 @@
     - heading "Mihin olen sitoutunut?" [level=2]
     - list:
       - listitem:
+        - text: Sitoumus · allekirjoitettu
+        - time: /\d+\.\d+\.\d+/
+        - heading "Talven puolustajat" [level=3]
+        - paragraph: /Ehdokassitoumus hiilineutraaliustavoitteen \d+ pitämisen, ilmastolle haitallisten tukien poistamisen, kohtuuhintaisen joukkoliikenteen, luontoa ja lunta kuluttavan maankäytön rajoittamisen sekä fossiilimainonnan kieltämisen puolesta\. Allekirjoittanut ehdokas sitoutuu edistämään tavoitteita eduskunnassa ja nimeää oman konkreettisen päätöksensä\./
+        - text: "Järjestäjät:"
+        - list:
+          - listitem:
+            - link "Protect Our Winters Finland":
+              - /url: https://protectourwinters.fi/
+        - paragraph:
+          - 'link "Lue sitoumus: Talven puolustajat"':
+            - /url: https://protectourwinters.fi/talvenpuolustajat/
+            - text: ""
+      - listitem:
         - text: Vetoomus · allekirjoitettu
         - time: /\d+\.\d+\.\d+/
         - heading "Luontoaarteet turvaan" [level=3]
@@ -169,6 +183,10 @@
             - text: ","
             - link "Koneen Säätiö":
               - /url: https://www.koneensaatio.fi/
+          - listitem:
+            - text: ","
+            - link "John Nurmisen Säätiö":
+              - /url: https://johnnurmisensaatio.fi/
         - paragraph:
           - 'link "Lue vetoomus: Luontoaarteet turvaan"':
             - /url: https://luontoaarteet.fi/
@@ -207,15 +225,6 @@
     - text: Tapahtumat
     - heading "Kampanjan tapahtumakalenteri" [level=2]
     - list:
-      - listitem:
-        - time: /maanantaina \d+\. marraskuuta \d+ klo \d+–\d+\.\d+/
-        - heading "Mitä kuuluu Kirkkonummi? Keskusmetsän kehitys" [level=3]
-        - paragraph: Kirjastotalo Fyyri, Mörne-sali, Kirkkonummi
-        - paragraph: Mitä Kirkkonummen Keskusmetsälle pitäisi tapahtua? Kirkkonummen Vihreiden Mitä kuuluu Kirkkonummi? -keskustelusarja jatkuu paneelikeskustelulla Keskusmetsän kehityksestä. Panelisteina ovat paikallinen maanomistaja Anders Engberg, paikallinen asukas Petteri Tolvanen, joka toimii WWF:n suomalaisen luonnon ohjelmajohtajana, sekä Laajakallion koulun apulaisrehtori Tuulia Väkeväinen. Keskustelun moderoi Lauri Lavanti, Kirkkonummen Vihreän valtuustoryhmän puheenjohtaja ja eduskuntavaaliehdokas. Tule kuuntelemaan, kysymään ja kertomaan oma näkemyksesi. Tilaisuus on avoin kaikille ja maksuton.
-        - paragraph:
-          - 'link "Tapahtuma Facebookissa: Mitä kuuluu Kirkkonummi? Keskusmetsän kehitys"':
-            - /url: https://fb.me/e/4WfF0fkf3
-            - text: ""
       - listitem:
         - time: /lauantaina 5\. joulukuuta \d+ klo \d+–\d+/
         - heading "Veikkolan joulumarkkinat" [level=3]
