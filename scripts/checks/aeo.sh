@@ -50,11 +50,13 @@ fi
 # Vague quantifiers reduce AI citation likelihood. Check body only.
 # Kept narrow: only words that are almost always replaceable with specific data.
 # Common words like "some", "many", "several" are excluded — too many legitimate uses.
+# <details> blocks are exempt: they hold quoted source text (e.g. questionnaire answers)
+# that must stay verbatim. Lines inside them are blanked, so line numbers stay correct.
 vague_en="affordable|quickly|recently|a lot of|various kinds|very quickly|quite quickly"
 vague_fi="nopeasti|edullinen|edulliset|edullista|äskettäin|viime aikoina"
 vague_sv="snabbt|prisvärd|prisvärda|prisvärt|nyligen"
 
-hits="$(fm_body "$file" | grep -niwE "(${vague_en}|${vague_fi}|${vague_sv})" || true)"
+hits="$(fm_body "$file" | awk '/<details>/{d=1} d{print ""} /<\/details>/{d=0; next} !d{print}' | grep -niwE "(${vague_en}|${vague_fi}|${vague_sv})" || true)"
 if [[ -n "$hits" ]]; then
     error "$file" "vague quantifier(s) found — replace with specific data or figures:"
     echo "$hits" | while IFS= read -r line; do
