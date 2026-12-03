@@ -183,10 +183,6 @@ export const spending = spendingSegments(campaignFinance, 'fi')
     <details>
         <summary>Näytä väittämät</summary>
         <Prose>
-            <p>
-                Väittämäparit 1–15 sanatarkasti vastauslomakkeen luvusta 2. A ja B ovat jokaisen kysymyksen kaksi
-                väittämää.
-            </p>
             <ol>
                 <li>
                     <p>
@@ -419,7 +415,6 @@ export const spending = spendingSegments(campaignFinance, 'fi')
         </Prose>
     </details>
 </Plate>
-
 
 <Plate eyebrow="Kulut" ground="offWhite" heading="Mihin rahaa on käytetty?" id="kulut">
     {spending && <FinanceStack caption="Maksetut menot ja menot, joihin on sitouduttu, suhteessa kerättyyn rahaan" lang="fi" segments={spending.segments} showShares={false} total={spending.total} />}
