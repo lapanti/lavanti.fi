@@ -18,8 +18,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "digital-independence": {
-      "checkedAt": "2026-11-27",
-      "contentHash": "69f55263550270b236835928db4c0ae18b5060bd138e5008666dc3ef4dc56bdc",
+      "checkedAt": "2026-12-04",
+      "contentHash": "223b55eefc7fddc57f61fb1c3a68d31f1a6e69c5139183083b86b97942ad0514",
       "model": "typesafe/jev-1.13-20260917"
     },
     "digitalisation": {
@@ -43,8 +43,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "freedom": {
-      "checkedAt": "2026-11-10",
-      "contentHash": "db8ac79ad440a3d47387c5082191b0218d7d5906c5402689700ce4a767c52fcb",
+      "checkedAt": "2026-12-04",
+      "contentHash": "097c76d94a80de280c6dce8d6a0099fb91b276498bb8cd56500727c0884c1087",
       "model": "typesafe/jev-1.13-20260917"
     },
     "kirkkonummi": {
@@ -63,8 +63,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "parliamentary-elections-2027": {
-      "checkedAt": "2026-11-27",
-      "contentHash": "b498cb57a5b3146aaf2bbc7130674c6639642c73a9ebeea101193b4df851b78e",
+      "checkedAt": "2026-12-04",
+      "contentHash": "ea0ed6e7edbd30f70c929d1c7cca45c3d71cd2eb9faf14c59828fadd5d31335f",
       "model": "typesafe/jev-1.13-20260917"
     }
   },
@@ -107,6 +107,11 @@
     "post:104": {
       "checkedAt": "2026-11-27",
       "contentHash": "ccb12f5eedad3df0e24d65b07381ef6b8464ee83574a2de6644029c94b92d184",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:105": {
+      "checkedAt": "2026-12-04",
+      "contentHash": "8fb36d75fbf06f4df499b1a928dde2ab8e552617bdeb0fc1dec70ee3435cae69",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:11": {
