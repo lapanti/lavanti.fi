@@ -128,6 +128,24 @@
       - /url: /sv/blog/all/
     - list:
       - listitem:
+        - 'article "Teknik på våra egna villkor: Finland bestämmer själv"':
+          - 'link "Gråa nätverkskablar i en kopplingspanel, teknik på våra egna villkor Teknik på våra egna villkor: Finland bestämmer själv"':
+            - /url: /sv/blog/105/teknik-pa-vara-egna-villkor/
+            - img "Gråa nätverkskablar i en kopplingspanel, teknik på våra egna villkor"
+            - 'heading "Teknik på våra egna villkor: Finland bestämmer själv" [level=3]'
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Teknik på våra egna villkor betyder att Finland själv bestämmer på vilka villkor finländarnas uppgifter lagras, system upphandlas och datacenter byggs.
+        - list:
+          - listitem:
+            - link "Digital självständighet":
+              - /url: /sv/kategori/digital-sjalvstandighet/
+          - listitem:
+            - link "Teknologi":
+              - /url: /sv/kategori/teknologi/
+          - listitem:
+            - link "Frihet":
+              - /url: /sv/kategori/frihet/
+      - listitem:
         - article "Ett spelinstitut skulle styra finansieringen till växande studior":
           - link "Scrabblebrickor av trä på ett träbord, i mitten ordet innovation format av brickorna. Ett spelinstitut skulle styra finansieringen till växande studior":
             - /url: /sv/blog/83/nationellt-spelinstitut/
@@ -268,21 +286,6 @@
           - listitem:
             - link "Grundläggande":
               - /url: /sv/kategori/grundtrygghet/
-      - listitem:
-        - 'article "AI i skolan: redan vardag, ännu inte i läroplanen"':
-          - 'link "Tomt klassrum i en skola i Vanda med datorer vid fönsterväggen: AI i skolan är redan vardag AI i skolan: redan vardag, ännu inte i läroplanen"':
-            - /url: /sv/blog/94/ai-i-skolan-far-barnet-anvanda-det/
-            - 'img "Tomt klassrum i en skola i Vanda med datorer vid fönsterväggen: AI i skolan är redan vardag"'
-            - 'heading "AI i skolan: redan vardag, ännu inte i läroplanen" [level=3]'
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: AI i skolan är tillåtet enligt skolans anvisningar. Vad rekommendationerna och AI-förordningen kräver och vad som händer med barnets personuppgifter.
-        - list:
-          - listitem:
-            - link "AI":
-              - /url: /sv/kategori/artificiell-intelligens/
-          - listitem:
-            - link "Utbildning":
-              - /url: /sv/kategori/utbildning/
     - link "Alla inlägg":
       - /url: /sv/blog/all/
     - text: Nyhetsbrev
