@@ -5,6 +5,24 @@
     - heading "Olisiko se joku seuraavista?" [level=2]
     - list:
       - listitem:
+        - 'article "Teknologiaa omilla ehdoillamme: Suomi päättää itse"':
+          - 'link "Harmaita verkkokaapeleita kytkentäpaneelissa, teknologiaa omilla ehdoillamme Teknologiaa omilla ehdoillamme: Suomi päättää itse"':
+            - /url: /fi/blog/105/teknologiaa-omilla-ehdoillamme/
+            - img "Harmaita verkkokaapeleita kytkentäpaneelissa, teknologiaa omilla ehdoillamme"
+            - 'heading "Teknologiaa omilla ehdoillamme: Suomi päättää itse" [level=3]'
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Teknologiaa omilla ehdoillamme tarkoittaa, että Suomi päättää itse, millä ehdoilla tietomme säilytetään, järjestelmät ostetaan ja datakeskukset rakennetaan.
+        - list:
+          - listitem:
+            - link "Digitaalinen itsenäisyys":
+              - /url: /fi/kategoria/digitaalinen-itsenaisyys/
+          - listitem:
+            - link "Teknologia":
+              - /url: /fi/kategoria/teknologia/
+          - listitem:
+            - link "Vapaus":
+              - /url: /fi/kategoria/vapaus/
+      - listitem:
         - article "Peli-instituutti ohjaisi rahoituksen kasvaville studioille":
           - link "Scrabble-pelin puupalikoita puupöydällä, keskellä palikoista muodostettu sana innovation. Peli-instituutti ohjaisi rahoituksen kasvaville studioille":
             - /url: /fi/blog/83/kansallinen-peli-instituutti/
@@ -127,21 +145,3 @@
           - listitem:
             - link "Digitalisaatio":
               - /url: /fi/kategoria/digitalisaatio/
-      - listitem:
-        - article "Muutetaan ruoan alv perustuloksi":
-          - 'link "Markkinavihreä ehdotus: Muutetaan ruoan alv perustuloksi Muutetaan ruoan alv perustuloksi"':
-            - /url: /fi/blog/98/ruuan-alv-perustuloksi/
-            - 'img "Markkinavihreä ehdotus: Muutetaan ruoan alv perustuloksi"'
-            - heading "Muutetaan ruoan alv perustuloksi" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: "/Markkinavihreiden avaus: ruoka yleiseen \\d+,\\d+ prosentin alv-kantaan ja koko tuotto takaisin ihmisille kuukausittaisena perustulona, noin \\d+ euroa henkeä kohden\\./"
-        - list:
-          - listitem:
-            - link "Talous":
-              - /url: /fi/kategoria/talous/
-          - listitem:
-            - link "Markkinavihreä":
-              - /url: /fi/kategoria/markkinavihrea/
-          - listitem:
-            - link "Perusturva":
-              - /url: /fi/kategoria/perusturva/

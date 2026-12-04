@@ -128,6 +128,24 @@
       - /url: /en/blog/all/
     - list:
       - listitem:
+        - 'article "Technology on our own terms: Finland decides for itself"':
+          - 'link "Grey network cables in a patch panel, technology on our own terms Technology on our own terms: Finland decides for itself"':
+            - /url: /en/blog/105/technology-on-our-own-terms/
+            - img "Grey network cables in a patch panel, technology on our own terms"
+            - 'heading "Technology on our own terms: Finland decides for itself" [level=3]'
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Technology on our own terms means Finland decides for itself the terms on which our data is stored, systems are bought and data centres are built.
+        - list:
+          - listitem:
+            - link "Digital independence":
+              - /url: /en/category/digital-independence/
+          - listitem:
+            - link "Technology":
+              - /url: /en/category/technology/
+          - listitem:
+            - link "Freedom":
+              - /url: /en/category/freedom/
+      - listitem:
         - article "A Games Institute Would Steer Funding to Growing Studios":
           - link "Wooden Scrabble tiles on a wooden table, spelling the word innovation in the middle. A Games Institute Would Steer Funding to Growing Studios":
             - /url: /en/blog/83/national-games-institute/
@@ -268,21 +286,6 @@
           - listitem:
             - link "Basic welfare":
               - /url: /en/category/basic-welfare/
-      - listitem:
-        - 'article "AI in school: already routine, not yet in the curriculum"':
-          - 'link "Empty classroom in a school in Vantaa with computers along the window wall: AI in school is already routine AI in school: already routine, not yet in the curriculum"':
-            - /url: /en/blog/94/ai-in-school-can-children-use-it/
-            - 'img "Empty classroom in a school in Vantaa with computers along the window wall: AI in school is already routine"'
-            - 'heading "AI in school: already routine, not yet in the curriculum" [level=3]'
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: AI in school is allowed within school guidelines. What the Finnish recommendations and the AI Act require, what happens to a child's data, and what to ask?
-        - list:
-          - listitem:
-            - link "AI":
-              - /url: /en/category/artificial-intelligence/
-          - listitem:
-            - link "Education":
-              - /url: /en/category/education/
     - link "All posts":
       - /url: /en/blog/all/
     - text: Newsletter
