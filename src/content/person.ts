@@ -36,7 +36,7 @@ export const personSameAs = [
     'https://fi.wikipedia.org/wiki/Lauri_Lavanti',
     'https://www.wikidata.org/wiki/Q139711658',
     'https://markkinavihreat.fi/ketka/lauri-lavanti/',
-    'https://kirkkonummenvihreat.fi/jasenet/lauri-lavanti/',
+    'https://kirkkonummenvihreat.fi/henkilot/lauri-lavanti/',
 ]
 
 export const personJobTitle: Record<Lang, string> = {
