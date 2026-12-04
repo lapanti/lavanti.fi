@@ -144,7 +144,7 @@ Manual steps:
 3. **First commit** — after the first commit on the branch:
    - Commit with conventional format: `type(scope): description` — the pre-commit hook runs lint, content validation, and related unit tests automatically
    - Push — `git push -u origin HEAD`
-   - Open a **draft PR** — `gh pr create --draft` referencing the issue (`Closes #N`)
+   - Open a **draft PR** — `gh pr create --draft` with `Closes #N` on its own line in the body. Always `Closes`, never `Refs`/`Part of`, even when the issue lists post-merge follow-ups; those go to a new issue. Verify with `gh pr view <n> --json closingIssuesReferences`.
 4. **Subsequent commits** — for every further commit:
    - Commit with conventional format: `type(scope): description`
    - Push — `git push`
