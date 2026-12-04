@@ -8,7 +8,7 @@ import Head from './Head.astro'
 /** Wikipedia, Wikidata and the Markkinavihreät and Kirkkonummen Vihreät person pages: sameAs entries that are not social profiles. */
 const REFERENCE_SAME_AS = 4
 const MARKKINAVIHREAT_PERSON_URL = 'https://markkinavihreat.fi/ketka/lauri-lavanti/'
-const KIRKKONUMMEN_VIHREAT_PERSON_URL = 'https://kirkkonummenvihreat.fi/jasenet/lauri-lavanti/'
+const KIRKKONUMMEN_VIHREAT_PERSON_URL = 'https://kirkkonummenvihreat.fi/henkilot/lauri-lavanti/'
 
 describe('<Head />', () => {
     it('should render with required props', async () => {
