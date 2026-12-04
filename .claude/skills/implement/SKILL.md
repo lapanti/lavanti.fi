@@ -53,7 +53,10 @@ git push
 After first commit — show suggested draft PR title and body for confirmation, then:
 ```bash
 gh pr create --draft --title "type(scope): description" --body "..."
+gh pr view --json closingIssuesReferences --jq '.closingIssuesReferences[].number'  # must print $ARGUMENTS
 ```
+
+The body must contain `Closes #$ARGUMENTS` on its own line. Never `Refs` or `Part of`, even when the issue has post-merge follow-ups; propose a new issue for those instead.
 
 ## Verification gate (before declaring done)
 
