@@ -128,6 +128,24 @@
       - /url: /sv/blog/all/
     - list:
       - listitem:
+        - article "Jag är teknikoptimist, men blomstringen sker inte av sig själv":
+          - link "En arbetare med skyddshjälm ser soluppgången bredvid en rad solpaneler i ett solkraftverk. Bild till texten om att vara teknikoptimist. Jag är teknikoptimist, men blomstringen sker inte av sig själv":
+            - /url: /sv/blog/106/teknikoptimist-vad-betyder-det/
+            - img "En arbetare med skyddshjälm ser soluppgången bredvid en rad solpaneler i ett solkraftverk. Bild till texten om att vara teknikoptimist."
+            - heading "Jag är teknikoptimist, men blomstringen sker inte av sig själv" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: En teknikoptimist tror att mänskligheten kan blomstra med hjälp av tekniken. Det sker inte av sig självt. Vad krävs, och varför är jag själv teknikoptimist?
+        - list:
+          - listitem:
+            - link "Teknologi":
+              - /url: /sv/kategori/teknologi/
+          - listitem:
+            - link "AI":
+              - /url: /sv/kategori/artificiell-intelligens/
+          - listitem:
+            - link "De Gröna":
+              - /url: /sv/kategori/de-grona/
+      - listitem:
         - 'article "Teknik på våra egna villkor: Finland bestämmer själv"':
           - 'link "Gråa nätverkskablar i en kopplingspanel, teknik på våra egna villkor Teknik på våra egna villkor: Finland bestämmer själv"':
             - /url: /sv/blog/105/teknik-pa-vara-egna-villkor/
@@ -268,24 +286,6 @@
           - listitem:
             - link "Digitalisering":
               - /url: /sv/kategori/digitalisering/
-      - listitem:
-        - article "Matinköpsstödet ska tillhöra folket, inte kvittona":
-          - 'link "Marknadsgrönt initiativ: Matinköpsstödet ska tillhöra folket, inte kvittona Matinköpsstödet ska tillhöra folket, inte kvittona"':
-            - /url: /sv/blog/98/matinkopsstodet-ska-tillhora-folket/
-            - 'img "Marknadsgrönt initiativ: Matinköpsstödet ska tillhöra folket, inte kvittona"'
-            - heading "Matinköpsstödet ska tillhöra folket, inte kvittona" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: "/De marknadsgrönas initiativ: mat till allmänna momssatsen \\d+,\\d+ procent och hela intäkten tillbaka som en månatlig basinkomst, cirka \\d+ euro per person\\./"
-        - list:
-          - listitem:
-            - link "Ekonomi":
-              - /url: /sv/kategori/ekonomi/
-          - listitem:
-            - link "Marknadsgrön":
-              - /url: /sv/kategori/marknadsgron/
-          - listitem:
-            - link "Grundläggande":
-              - /url: /sv/kategori/grundtrygghet/
     - link "Alla inlägg":
       - /url: /sv/blog/all/
     - text: Nyhetsbrev
