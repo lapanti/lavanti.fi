@@ -5,6 +5,24 @@
     - heading "Olisiko se joku seuraavista?" [level=2]
     - list:
       - listitem:
+        - article "Olen tekno-optimisti, mutta kukoistaminen ei tapahdu itsestään":
+          - link "Kypäräpäinen työntekijä katsoo auringonnousua aurinkovoimalan paneelirivin vieressä. Kuva tekno-optimisti-kirjoitukseen. Olen tekno-optimisti, mutta kukoistaminen ei tapahdu itsestään":
+            - /url: /fi/blog/106/tekno-optimisti-mita-se-tarkoittaa/
+            - img "Kypäräpäinen työntekijä katsoo auringonnousua aurinkovoimalan paneelirivin vieressä. Kuva tekno-optimisti-kirjoitukseen."
+            - heading "Olen tekno-optimisti, mutta kukoistaminen ei tapahdu itsestään" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Tekno-optimisti uskoo, että teknologian avulla ihmiskunta voi kukoistaa. Se ei tapahdu itsestään. Mitä se vaatii ja miksi olen itse tekno-optimisti?
+        - list:
+          - listitem:
+            - link "Teknologia":
+              - /url: /fi/kategoria/teknologia/
+          - listitem:
+            - link "Tekoäly":
+              - /url: /fi/kategoria/tekoaly/
+          - listitem:
+            - link "Vihreät":
+              - /url: /fi/kategoria/vihreat/
+      - listitem:
         - 'article "Teknologiaa omilla ehdoillamme: Suomi päättää itse"':
           - 'link "Harmaita verkkokaapeleita kytkentäpaneelissa, teknologiaa omilla ehdoillamme Teknologiaa omilla ehdoillamme: Suomi päättää itse"':
             - /url: /fi/blog/105/teknologiaa-omilla-ehdoillamme/
@@ -127,21 +145,3 @@
           - listitem:
             - link "Digitaalinen itsenäisyys":
               - /url: /fi/kategoria/digitaalinen-itsenaisyys/
-      - listitem:
-        - article "Suomen huoltovarmuus ei ulotu pilveen":
-          - link "Lähikuva datakeskuksen palvelimista, joissa palaa vihreitä merkkivaloja. Suomen huoltovarmuus ei ulotu pilveen":
-            - /url: /fi/blog/82/huoltovarmuus-ei-ulotu-pilveen/
-            - img "Lähikuva datakeskuksen palvelimista, joissa palaa vihreitä merkkivaloja."
-            - heading "Suomen huoltovarmuus ei ulotu pilveen" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: Suomi varautuu kriiseihin viljalla ja lääkkeillä, mutta ei kriittisellä pilvellä. Digitaalinen huoltovarmuus on varautumista, joka ei vaadi eristäytymistä.
-        - list:
-          - listitem:
-            - link "Digitaalinen itsenäisyys":
-              - /url: /fi/kategoria/digitaalinen-itsenaisyys/
-          - listitem:
-            - link "Turvallisuus":
-              - /url: /fi/kategoria/turvallisuus/
-          - listitem:
-            - link "Digitalisaatio":
-              - /url: /fi/kategoria/digitalisaatio/
