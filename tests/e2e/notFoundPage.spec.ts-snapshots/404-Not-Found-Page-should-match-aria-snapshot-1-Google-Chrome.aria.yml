@@ -5,6 +5,24 @@
     - heading "Olisiko se joku seuraavista?" [level=2]
     - list:
       - listitem:
+        - article "Suomi pysyköön itsenäisenä, digitaalisestikin":
+          - link "Lauri Lavanti Suomi-leijona-paidassa, digitaalinen itsenäisyys Suomi pysyköön itsenäisenä, digitaalisestikin":
+            - /url: /fi/blog/104/suomi-pysykoon-itsenaisena-digitaalisestikin/
+            - img "Lauri Lavanti Suomi-leijona-paidassa, digitaalinen itsenäisyys"
+            - heading "Suomi pysyköön itsenäisenä, digitaalisestikin" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Itsenäisyyspäivänä on hyvä miettiä, mitä itsenäisyys tarkoittaa. Toivon, että Suomi on jatkossa itsenäinen myös digitaalisesti.
+        - list:
+          - listitem:
+            - link "Digitaalinen itsenäisyys":
+              - /url: /fi/kategoria/digitaalinen-itsenaisyys/
+          - listitem:
+            - link "Turvallisuus":
+              - /url: /fi/kategoria/turvallisuus/
+          - listitem:
+            - link /Eduskuntavaalit \d+/:
+              - /url: /fi/kategoria/eduskuntavaalit-2027/
+      - listitem:
         - article "Olen tekno-optimisti, mutta kukoistaminen ei tapahdu itsestään":
           - link "Kypäräpäinen työntekijä katsoo auringonnousua aurinkovoimalan paneelirivin vieressä. Kuva tekno-optimisti-kirjoitukseen. Olen tekno-optimisti, mutta kukoistaminen ei tapahdu itsestään":
             - /url: /fi/blog/106/tekno-optimisti-mita-se-tarkoittaa/
@@ -127,21 +145,3 @@
           - listitem:
             - link "Sivistys":
               - /url: /fi/kategoria/kulttuuri/
-      - listitem:
-        - article "Onko Metan Muse tekoälyn demokratisointia vai susi lampaan vaatteissa?":
-          - link "Valvontakameran linssi lähikuvassa, kuvituskuva Meta Muse -tekoälyagentin tietojen keruusta Onko Metan Muse tekoälyn demokratisointia vai susi lampaan vaatteissa?":
-            - /url: /fi/blog/99/meta-muse-tekoalyagentti-yksityisyys/
-            - img "Valvontakameran linssi lähikuvassa, kuvituskuva Meta Muse -tekoälyagentin tietojen keruusta"
-            - heading "Onko Metan Muse tekoälyn demokratisointia vai susi lampaan vaatteissa?" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: Meta Muse on tekoälyagentti, joka voi lukea sähköpostisi ja pitää kirjaa tuttavistasi. Mitä se kerää, tuleeko se Suomeen ja mitä EU-sääntely siltä edellyttää?
-        - list:
-          - listitem:
-            - link "Yksityisyydensuoja":
-              - /url: /fi/kategoria/yksityisyydensuoja/
-          - listitem:
-            - link "Tekoäly":
-              - /url: /fi/kategoria/tekoaly/
-          - listitem:
-            - link "Digitaalinen itsenäisyys":
-              - /url: /fi/kategoria/digitaalinen-itsenaisyys/
