@@ -126,6 +126,24 @@
     - heading "Inlägg" [level=2]
     - list:
       - listitem:
+        - article "Må Finland förbli självständigt, även digitalt":
+          - link "Lauri Lavanti i Finlands lejon-tröja, digital självständighet Må Finland förbli självständigt, även digitalt":
+            - /url: /sv/blog/104/ma-finland-forbli-sjalvstandigt-aven-digitalt/
+            - img "Lauri Lavanti i Finlands lejon-tröja, digital självständighet"
+            - heading "Må Finland förbli självständigt, även digitalt" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: På självständighetsdagen är det värt att fundera på vad självständighet betyder. Jag hoppas att Finland blir självständigt även digitalt.
+        - list:
+          - listitem:
+            - link "Digital självständighet":
+              - /url: /sv/kategori/digital-sjalvstandighet/
+          - listitem:
+            - link "Säkerhet":
+              - /url: /sv/kategori/sakerhet/
+          - listitem:
+            - link /Riksdagsvalet \d+/:
+              - /url: /sv/kategori/riksdagsvalet-2027/
+      - listitem:
         - article "Jag är teknikoptimist, men blomstringen sker inte av sig själv":
           - link "En arbetare med skyddshjälm ser soluppgången bredvid en rad solpaneler i ett solkraftverk. Bild till texten om att vara teknikoptimist. Jag är teknikoptimist, men blomstringen sker inte av sig själv":
             - /url: /sv/blog/106/teknikoptimist-vad-betyder-det/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Digital självständighet":
               - /url: /sv/kategori/digital-sjalvstandighet/
-      - listitem:
-        - article "Finlands försörjningsberedskap når inte molnet":
-          - link "Närbild av servrar i ett datacenter med gröna statuslampor. Finlands försörjningsberedskap når inte molnet":
-            - /url: /sv/blog/82/forsorjningsberedskapen-nar-inte-molnet/
-            - img "Närbild av servrar i ett datacenter med gröna statuslampor."
-            - heading "Finlands försörjningsberedskap når inte molnet" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: Finland lagrar spannmål och läkemedel inför kriser, men inte kritiska molntjänster. Digital försörjningsberedskap är beredskap som inte kräver isolering.
-        - list:
-          - listitem:
-            - link "Digital självständighet":
-              - /url: /sv/kategori/digital-sjalvstandighet/
-          - listitem:
-            - link "Säkerhet":
-              - /url: /sv/kategori/sakerhet/
-          - listitem:
-            - link "Digitalisering":
-              - /url: /sv/kategori/digitalisering/
     - link "Alla inlägg":
       - /url: /sv/blog/all/
     - text: Nyhetsbrev

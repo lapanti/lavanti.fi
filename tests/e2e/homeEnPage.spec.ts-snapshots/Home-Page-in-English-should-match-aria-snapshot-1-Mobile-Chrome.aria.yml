@@ -126,6 +126,24 @@
     - heading "Writing" [level=2]
     - list:
       - listitem:
+        - article "May Finland stay independent, digitally too":
+          - link "Lauri Lavanti in a Finnish lion T-shirt, digital independence May Finland stay independent, digitally too":
+            - /url: /en/blog/104/may-finland-stay-independent-digitally-too/
+            - img "Lauri Lavanti in a Finnish lion T-shirt, digital independence"
+            - heading "May Finland stay independent, digitally too" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Independence Day is a good moment to ask what independence means. I hope Finland will be independent in the digital world as well.
+        - list:
+          - listitem:
+            - link "Digital independence":
+              - /url: /en/category/digital-independence/
+          - listitem:
+            - link "Security":
+              - /url: /en/category/security/
+          - listitem:
+            - link /Parliamentary elections \d+/:
+              - /url: /en/category/parliamentary-elections-2027/
+      - listitem:
         - article "I am a techno-optimist, but flourishing does not happen by itself":
           - link "A worker in a hard hat watches the sunrise beside a row of solar panels at a solar power station. Image for the post on being a techno-optimist. I am a techno-optimist, but flourishing does not happen by itself":
             - /url: /en/blog/106/techno-optimist-what-does-it-mean/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Digital independence":
               - /url: /en/category/digital-independence/
-      - listitem:
-        - article "Finland's Security of Supply Stops Short of the Cloud":
-          - link "Close-up of data centre servers with rows of green status lights. Finland's Security of Supply Stops Short of the Cloud":
-            - /url: /en/blog/82/security-of-supply-ends-at-the-cloud/
-            - img "Close-up of data centre servers with rows of green status lights."
-            - heading "Finland's Security of Supply Stops Short of the Cloud" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: Finland stockpiles grain and medicines for a crisis, but not critical cloud services. Digital security of supply is preparedness that needs no isolation.
-        - list:
-          - listitem:
-            - link "Digital independence":
-              - /url: /en/category/digital-independence/
-          - listitem:
-            - link "Security":
-              - /url: /en/category/security/
-          - listitem:
-            - link "Digitalisation":
-              - /url: /en/category/digitalisation/
     - link "All posts":
       - /url: /en/blog/all/
     - text: Newsletter
