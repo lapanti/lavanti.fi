@@ -98,6 +98,9 @@ jobs:
       contents: read
       deployments: write # wrangler preview deploy records
       actions: write # fallback dispatch of main.yml
+    outputs:
+      branch: ${{ steps.branch.outputs.name }}
+      pr-opened: ${{ steps.regen.outputs.changed }}
     steps:
       # No stored credential: the checkout would otherwise leave the PAT in
       # .git/config through npm ci, the build and Playwright in the regen step.
@@ -151,3 +154,58 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run main.yml --ref main
+
+  # Auto-merge waits silently when a required check fails or the branch falls
+  # behind main (strict up-to-date), and this workflow had already succeeded,
+  # so nothing alerted (#1757). Failing here makes GitHub send the
+  # workflow-failure notification during the night.
+  # Not covered: the fallback dispatch above (no baseline changes), which
+  # deploys from main.yml and fails there on its own.
+  await-merge:
+    runs-on: ubuntu-latest
+    name: Fail unless the publish PR merges
+    needs: publish
+    if: needs.publish.outputs.pr-opened == 'true'
+    # The PR pipeline takes about 10 minutes; the rest is queueing headroom.
+    timeout-minutes: 60
+    permissions:
+      checks: read
+      statuses: read
+      pull-requests: read
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+      BRANCH: ${{ needs.publish.outputs.branch }}
+    steps:
+      - name: Wait for required checks to register
+        run: |
+          # gh pr checks --watch exits at once when no check exists yet.
+          for _ in $(seq 1 40); do
+            count=$(gh pr view "$BRANCH" --json statusCheckRollup --jq '.statusCheckRollup | length' || echo 0)
+            [ "$count" -gt 0 ] && exit 0
+            sleep 15
+          done
+          echo "::error::No checks registered on $BRANCH within 10 minutes"
+          exit 1
+
+      - name: Wait for required checks to pass
+        run: |
+          if ! gh pr checks "$BRANCH" --required --watch --fail-fast --interval 30; then
+            echo "::error::A required check failed on $BRANCH; the scheduled post is not live. Fix main, then rerun the failed jobs or merge by hand."
+            exit 1
+          fi
+
+      # Also the backstop for required checks that had not registered yet when
+      # the step above returned (jobs behind `needs:` appear late).
+      - name: Wait for auto-merge
+        run: |
+          state=UNKNOWN
+          for _ in $(seq 1 40); do
+            state=$(gh pr view "$BRANCH" --json state --jq .state || echo UNKNOWN)
+            [ "$state" = MERGED ] && exit 0
+            [ "$state" = CLOSED ] && break
+            sleep 30
+          done
+          merge_state=$(gh pr view "$BRANCH" --json mergeStateStatus --jq .mergeStateStatus)
+          echo "::error::$BRANCH is not merged (state $state, merge state $merge_state). BEHIND means main moved: rebase the branch."
+          exit 1
