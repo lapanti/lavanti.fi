@@ -3,6 +3,7 @@ import type { Locator, Page } from '@playwright/test'
 import { expect } from '@playwright/test'
 
 import { AnyPage } from './anyPage'
+import { expectEventCalendar } from './eventCalendar'
 
 export class ElectionSwePage extends AnyPage {
     readonly electionTitle: Locator
@@ -28,6 +29,6 @@ export class ElectionSwePage extends AnyPage {
     async checkContent() {
         await expect(this.briefPlate).toBeVisible()
         await expect(this.financeTeaser).toBeVisible()
-        await expect(this.eventCalendar).toBeVisible()
+        await expectEventCalendar(this.eventCalendar)
     }
 }
