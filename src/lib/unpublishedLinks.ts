@@ -4,7 +4,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { helsinkiDateOf, isPublishedBy } from './publishing'
+import { isPublishedBy } from './publishing'
+import { siteToday } from './siteToday'
 
 /*
  * Links to scheduled posts. A published post may link to one whose publishDate is
@@ -70,7 +71,7 @@ export function unpublishedLinks(postsDir: string): AstroIntegration {
     return {
         hooks: {
             'astro:build:done': ({ dir, logger }) => {
-                const unpublished = unpublishedPostIds(postsDir, helsinkiDateOf(new Date()))
+                const unpublished = unpublishedPostIds(postsDir, siteToday())
                 const changed = unwrapLinksInDir(fileURLToPath(dir), unpublished)
                 if (changed > 0) logger.info(`unlinked scheduled posts on ${changed} page(s)`)
             },

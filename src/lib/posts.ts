@@ -4,7 +4,8 @@ import remarkParse from 'remark-parse'
 import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 
-import { helsinkiDateOf, isPublishedBy } from './publishing'
+import { isPublishedBy } from './publishing'
+import { siteToday } from './siteToday'
 
 export const stripImportsExports = (raw: string): string =>
     raw.replace(/^(import\s+.+|export\s+const\s+components\s*=.+)$/gm, '')
@@ -53,7 +54,7 @@ let cache: Promise<Post[]> | undefined
  */
 async function loadAllPosts(): Promise<Post[]> {
     const entries = await getCollection('posts')
-    const today = helsinkiDateOf(new Date())
+    const today = siteToday()
 
     return (
         entries

@@ -12,7 +12,7 @@ import type { CampaignEvent } from '../content/events'
 
 import { campaignEvents } from '../content/events'
 import { filterUpcoming } from './events'
-import { helsinkiDateOf } from './publishing'
+import { siteToday } from './siteToday'
 
 export const visibleCampaignEvents = (): CampaignEvent[] =>
-    import.meta.env.DEV ? campaignEvents : filterUpcoming(campaignEvents, helsinkiDateOf(new Date()))
+    import.meta.env.DEV ? campaignEvents : filterUpcoming(campaignEvents, siteToday())

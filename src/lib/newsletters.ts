@@ -2,7 +2,8 @@ import { type CollectionEntry, getCollection } from 'astro:content'
 
 import { newsletterPath } from './newsletterRoutes'
 import { bodyStats, buildAlternatesMap, byPublishDateThenId, byRankedIds } from './posts'
-import { helsinkiDateOf, isPublishedBy } from './publishing'
+import { isPublishedBy } from './publishing'
+import { siteToday } from './siteToday'
 
 /**
  * One newsletter issue in one language, decorated the same way a Post is:
@@ -33,7 +34,7 @@ let cache: Promise<Newsletter[]> | undefined
  */
 async function loadAllNewsletters(): Promise<Newsletter[]> {
     const entries = await getCollection('newsletters')
-    const today = helsinkiDateOf(new Date())
+    const today = siteToday()
 
     return (
         entries
