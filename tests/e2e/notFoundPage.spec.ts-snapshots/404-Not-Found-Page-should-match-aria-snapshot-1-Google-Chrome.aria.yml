@@ -47,7 +47,7 @@
             - img "Harmaita verkkokaapeleita kytkentäpaneelissa, teknologiaa omilla ehdoillamme"
             - 'heading "Teknologiaa omilla ehdoillamme: Suomi päättää itse" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Teknologiaa omilla ehdoillamme tarkoittaa, että Suomi päättää itse, millä ehdoilla tietomme säilytetään, järjestelmät ostetaan ja datakeskukset rakennetaan.
+          - paragraph: Teknologiaa omilla ehdoillamme tarkoittaa, että Suomi päättää, millä ehdoilla tietomme talletetaan pilveen, järjestelmät ostetaan ja datakeskukset rakennetaan.
         - list:
           - listitem:
             - link "Digitaalinen itsenäisyys":

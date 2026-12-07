@@ -170,7 +170,7 @@
             - img "Gråa nätverkskablar i en kopplingspanel, teknik på våra egna villkor"
             - 'heading "Teknik på våra egna villkor: Finland bestämmer själv" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Teknik på våra egna villkor betyder att Finland själv bestämmer på vilka villkor finländarnas uppgifter lagras, system upphandlas och datacenter byggs.
+          - paragraph: Teknik på våra egna villkor betyder att Finland själv bestämmer på vilka villkor finländarnas uppgifter lagras i molnet, system upphandlas och datacenter byggs.
         - list:
           - listitem:
             - link "Digital självständighet":

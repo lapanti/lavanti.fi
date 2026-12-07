@@ -168,7 +168,7 @@
             - img "Grey network cables in a patch panel, technology on our own terms"
             - 'heading "Technology on our own terms: Finland decides for itself" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Technology on our own terms means Finland decides for itself the terms on which our data is stored, systems are bought and data centres are built.
+          - paragraph: Technology on our own terms means Finland decides for itself the terms on which our data is stored in the cloud, systems are bought and data centres are built.
         - list:
           - listitem:
             - link "Digital independence":
