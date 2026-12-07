@@ -3,6 +3,7 @@ import type { Locator, Page } from '@playwright/test'
 import { expect } from '@playwright/test'
 
 import { AnyPage } from './anyPage'
+import { expectEventCalendar } from './eventCalendar'
 
 export class ElectionPage extends AnyPage {
     readonly electionTitle: Locator
@@ -32,7 +33,7 @@ export class ElectionPage extends AnyPage {
     async checkContent() {
         await expect(this.briefPlate).toBeVisible()
         await expect(this.financeTeaser).toBeVisible()
-        await expect(this.eventCalendar).toBeVisible()
+        await expectEventCalendar(this.eventCalendar)
 
         // The aria golden matches partially, so the below-fold photos need an explicit check.
         await expect(this.whyFigure).toHaveCount(1)
