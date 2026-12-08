@@ -13,6 +13,7 @@ import {
     type SignDrawing,
     SKEW,
     STRIPE_RUN,
+    WORDMARK,
     wrapText,
 } from './adoptionShareImage'
 import { STICKER } from './signSticker'
@@ -201,12 +202,10 @@ describe('drawSign', () => {
 describe('drawShareImage', () => {
     it('draws the chrome, headline, sign, call to action and one stripe run', () => {
         const { calls, ctx } = recorder()
-        const logo = { height: 410, width: 1316 } as unknown as SignDrawing['photo']
-        const layout = drawShareImage(ctx, {
+        drawShareImage(ctx, {
             ...sign,
             cta: 'Adoptoi sinäkin: lavanti.fi/adoptoi',
             headline: 'Adoptoin Lauri Lavannin vaalikyltin',
-            logo,
         })
         expect(calls[0]).toMatchObject({ args: [0, 0, 1080, 1440], fill: '#163E35', op: 'fillRect' })
         const all = texts(calls).map((c) => c.args[0])
@@ -215,8 +214,24 @@ describe('drawShareImage', () => {
         const stripes = calls.slice(-STRIPE_RUN.length)
         expect(stripes.map((c) => c.fill)).toEqual(STRIPE_RUN)
         expect(stripes.at(-1)?.fill).toBe(colors.darkGreen)
-        const logoCall = calls.find((c) => c.op === 'drawImage')
-        expect(logoCall?.args[3]).toBeCloseTo((1316 / 410) * layout.logo.height)
+        // The only party logo is the one on the sign.
+        expect(calls.some((c) => c.op === 'drawImage')).toBe(false)
+    })
+
+    it('draws the name mark as NameLogo sets it: rotated, skewed, LAURI over LAVANTI', () => {
+        const { calls, ctx } = recorder()
+        const layout = drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y' })
+        const [first, last] = texts(calls).slice(0, 2)
+        expect([first.args[0], last.args[0]]).toEqual(['LAURI', 'LAVANTI'])
+        const size = (c: Call) => Number(/(\d+(?:\.\d+)?)px/.exec(c.font ?? '')?.[1])
+        expect(size(first) / size(last)).toBeCloseTo(WORDMARK.firstRatio)
+        expect(size(first) + size(last)).toBeCloseTo(layout.logo.height)
+        expect(first.font).toMatch(/^900 /)
+        // Second line below the first by the first line's height.
+        expect(Number(last.args[2]) - Number(first.args[2])).toBeGreaterThan(size(first))
+        expect(calls.find((c) => c.op === 'rotate')?.args[0]).toBeCloseTo((-10 * Math.PI) / 180)
+        const skew = calls.find((c) => c.op === 'transform' && c.args[2] !== 0)
+        expect(skew?.args[2]).toBeCloseTo(Math.tan((-10 * Math.PI) / 180))
     })
 
     it('draws the sign texts on their baselines after the top-aligned headline', () => {
@@ -227,13 +242,13 @@ describe('drawShareImage', () => {
             if (text === 'Sjoerd' || text === sign.payer) baselines.push(ctx.textBaseline)
             fillText(text, x, y, maxWidth)
         }
-        drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y', logo: null })
+        drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y' })
         expect(baselines).toEqual(['alphabetic', 'alphabetic'])
     })
 
     it('never draws dark green text', () => {
         const { calls, ctx } = recorder()
-        drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y', logo: null })
+        drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y' })
         for (const c of texts(calls)) expect(c.fill).not.toBe(colors.darkGreen)
     })
 })

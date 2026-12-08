@@ -13,7 +13,6 @@ export interface AdoptionThanksData {
     ghost: string
     headline: Record<number, string>
     imageAlt: Record<number, string>
-    logo: string
     photo: string
     shareText: Record<number, string>
     sign: { firstName: string; lastName: string; payer: string; sticker: string }
@@ -93,7 +92,7 @@ const initAdoptionThanks = (): void => {
 
     let blob: Blob | null = null
     const objectUrls: string[] = []
-    const draw = async (photo: LoadedImage | null, logo: LoadedImage | null, signLogo: LoadedImage | null) => {
+    const draw = async (photo: LoadedImage | null, signLogo: LoadedImage | null) => {
         const canvas = document.createElement('canvas')
         canvas.width = SHARE_SIZE.width
         canvas.height = SHARE_SIZE.height
@@ -103,7 +102,6 @@ const initAdoptionThanks = (): void => {
             cta: data.cta,
             ghost: data.ghost,
             headline,
-            logo,
             name: unnamed ? null : name,
             payer: data.sign.payer,
             photo,
@@ -129,12 +127,8 @@ const initAdoptionThanks = (): void => {
                 document.fonts.load(`400 40px "${DISPLAY_FONT}"`, `${name} ${data.ghost}`),
                 document.fonts.load(`400 20px "${BODY_FONT}"`, `${data.sign.payer} ${data.sign.sticker}`),
             ]).catch(() => undefined)
-            const [photo, logo, signLogo] = await Promise.all([
-                loadImage(data.photo, true),
-                loadImage(data.logo, false),
-                loadImage(data.signLogo, false),
-            ])
-            const drawn = (await draw(photo, logo, signLogo)) ?? (await draw(null, logo, signLogo))
+            const [photo, signLogo] = await Promise.all([loadImage(data.photo, true), loadImage(data.signLogo, false)])
+            const drawn = (await draw(photo, signLogo)) ?? (await draw(null, signLogo))
             if (!drawn) return
             blob = drawn
             objectUrls.splice(0).forEach((url) => URL.revokeObjectURL(url))
