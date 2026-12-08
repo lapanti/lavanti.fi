@@ -22,18 +22,12 @@ interface Props {
 const { lang } = Astro.props
 const content = adoptionContent[lang]
 const t = content.thanks
-const LOGOS: Record<Lang, string> = {
-    en: '/logos/Vihreat_Logo_HOR_NEG_FIN_SWE_ENG.png',
-    fi: '/logos/Vihreat_Logo_HOR_NEG_FIN.png',
-    sv: '/logos/Vihreat_Logo_HOR_NEG_FIN_SWE.png',
-}
 const scriptData: AdoptionThanksData = {
     copied: content.mobilePay.copied,
     cta: t.share.cta,
     ghost: content.sign.ghostName,
     headline: byPackage((p) => t.share.headline(p.signs)),
     imageAlt: byPackage((p) => t.share.imageAlt('%s', p.signs)),
-    logo: LOGOS[lang],
     photo: getImage(SIGN_PHOTO_ID, '1x1').src,
     shareText: byPackage((p) => t.share.text(p.signs)),
     sign: SIGN_TEXT[lang],
