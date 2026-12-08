@@ -295,7 +295,51 @@ export const drawSign = (ctx: CanvasLike, x: number, y: number, scale: number, s
 export interface ShareDrawing extends SignDrawing {
     cta: string
     headline: string
-    logo: LoadedImage | null
+}
+
+/** NameLogo.astro's first name over surname: 22 px over 48 px (h1), weight 900, line-height 1. */
+export const WORDMARK = { firstRatio: 22 / 48, weight: 900 } as const
+
+/**
+ * The site's name mark, as NameLogo.astro sets it: LAURI over LAVANTI on two line-height-1
+ * lines, then rotate(-10deg) skew(-10deg) about the centre of that box. The box's top-left is
+ * (x, y) and its height `height`, before the transform.
+ */
+const drawWordmark = (
+    ctx: CanvasLike,
+    x: number,
+    y: number,
+    height: number,
+    text: { firstName: string; lastName: string }
+) => {
+    const last = height / (1 + WORDMARK.firstRatio)
+    const first = last * WORDMARK.firstRatio
+    const font = display(WORDMARK.weight)
+    const firstName = text.firstName.toUpperCase()
+    const lastName = text.lastName.toUpperCase()
+    ctx.font = font(last)
+    const lastMetrics = ctx.measureText(lastName)
+    ctx.font = font(first)
+    const firstMetrics = ctx.measureText(firstName)
+    const width = Math.max(lastMetrics.width, firstMetrics.width)
+    /** Baseline within a line-height-1 line box: half the leading, then the ascent (CSS inline layout). */
+    const baseline = (m: TextMetrics, size: number) => {
+        const ascent = m.fontBoundingBoxAscent ?? 0.8 * size
+        const descent = m.fontBoundingBoxDescent ?? 0.2 * size
+
+        return (size - ascent - descent) / 2 + ascent
+    }
+    ctx.save()
+    ctx.translate(x + width / 2, y + height / 2)
+    ctx.rotate((-10 * Math.PI) / 180)
+    ctx.transform(1, 0, Math.tan((-10 * Math.PI) / 180), 1, 0, 0)
+    ctx.textAlign = 'left'
+    ctx.textBaseline = 'alphabetic'
+    ctx.fillStyle = colors.white
+    ctx.fillText(firstName, -width / 2, -height / 2 + baseline(firstMetrics, first))
+    ctx.font = font(last)
+    ctx.fillText(lastName, -width / 2, -height / 2 + first + baseline(lastMetrics, last))
+    ctx.restore()
 }
 
 /** One share PNG: chrome, headline, the adopter's sign and the call to action. */
@@ -305,27 +349,11 @@ export const drawShareImage = (ctx: CanvasLike, drawing: ShareDrawing): ShareLay
     ctx.fillStyle = DEEP_FOREST
     ctx.fillRect(0, 0, width, height)
 
-    // Top row: the wordmark (as NameLogo draws it: tilted, small first name over the surname)…
     const { headline: headlineSize } = SIZES
     ctx.font = display(800)(headlineSize)
     const lines = wrapText(ctx, drawing.headline, inner)
     const layout = shareLayout(lines.length)
-    ctx.save()
-    ctx.translate(SHARE_PAD, layout.logo.y + layout.logo.height)
-    ctx.rotate((-10 * Math.PI) / 180)
-    ctx.textAlign = 'left'
-    ctx.textBaseline = 'alphabetic'
-    ctx.fillStyle = colors.white
-    ctx.font = display(800)(Math.round(layout.logo.height * 0.32))
-    ctx.fillText(drawing.text.firstName.toUpperCase(), 0, -layout.logo.height * 0.62)
-    ctx.font = display(800)(Math.round(layout.logo.height * 0.78))
-    ctx.fillText(drawing.text.lastName.toUpperCase(), 0, 0)
-    ctx.restore()
-    // …and the party logo on the right.
-    if (drawing.logo) {
-        const logoWidth = (drawing.logo.width / drawing.logo.height) * layout.logo.height
-        ctx.drawImage(drawing.logo, width - SHARE_PAD - logoWidth, layout.logo.y, logoWidth, layout.logo.height)
-    }
+    drawWordmark(ctx, SHARE_PAD, layout.logo.y, layout.logo.height, drawing.text)
 
     ctx.fillStyle = colors.white
     ctx.textAlign = 'left'
