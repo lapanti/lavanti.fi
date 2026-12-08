@@ -16,6 +16,7 @@ const PILLAR_LINKS = [
     { label: 'Riksdagskandidaten från Kyrkslätt i Nyland', url: '/sv/riksdagsvalet/kyrkslatt/' },
     { label: 'Parliamentary candidate from Kirkkonummi', url: '/en/elections/kirkkonummi/' },
     { label: 'Teknologiaa omilla ehdoillamme', url: '/fi/blog/105/teknologiaa-omilla-ehdoillamme/' },
+    { label: 'Miksi insinööri eduskuntaan?', url: '/fi/blog/107/insinoori-eduskuntaan/' },
     { label: 'Aiheet', url: '/fi/blog/' },
     { label: 'Laurista', url: '/fi/laurista/' },
     { label: 'Suositukset', url: '/fi/suositukset/' },
