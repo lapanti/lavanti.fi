@@ -33,7 +33,10 @@
       - text: Lauri berättade mer om sin kandidatur i dess
       - link "offentliggörande":
         - /url: /sv/blog/67/min-kandidatur-i-riksdagsvalet/
-      - text: . Lauri har också en
+      - text: ", och i texten"
+      - link "Varför en ingenjör till riksdagen?":
+        - /url: /sv/blog/107/en-ingenjor-till-riksdagen/
+      - text: berättar han vad en ingenjör tillför lagstiftningen. Lauri har också en
       - link "Wikipedia-artikel":
         - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
       - text: (på finska).
