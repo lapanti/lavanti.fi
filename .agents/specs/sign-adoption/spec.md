@@ -9,7 +9,7 @@
 ## Intent
 
 A visitor donates 30 euros per campaign sign to the support association's election fundraiser
-(vaalikeräys). As thanks, their name goes on a round white sticker on a roadside sign ("Tämän
+(vaalikeräys). As thanks, their name goes on a round green sticker on a roadside sign ("Tämän
 kyltin adoptoi" over the name), visibly separate from the campaign text. The page turns a small donation into something the donor
 can picture, share and point at in spring.
 
@@ -229,13 +229,19 @@ punctuation and no "ei ole X, vaan Y" constructions.
 H1 "Adoptoi kyltti." + emphasis "Nimesi nousee tienvarteen." · intro (the direct ask) · CTA
 "Kirjoita nimesi kylttiin" → `#adoptoi`.
 
-**Sign graphic:** Lauri's photo over the deep forest name block, the "Mainoksen maksaja" line at
-the foot, and a round white sticker where the photo meets the text, right of Lauri (geometry:
-`STICKER` in `src/lib/signSticker.ts`, shared by the SVG, the share PNGs and the live preview).
-The sticker reads "Tämän kyltin" / "adoptoi" (sv "Den här skylten" / "adopterades av", en
-"This sign was" / "adopted by") over the name in Big Shoulders Display bold. A name stays on one
-line while it fits large enough, otherwise wraps at a space or after a hyphen (or halfway) onto
-two, and shrinks until every line fits the circle; a 24-character name never overflows.
+**Sign graphic** (2:3, after the print draft; geometry: `SIGN` in `src/lib/adoptionShareImage.ts`
+and `STICKER` in `src/lib/signSticker.ts`, shared by the SVG, the share PNG and the live preview):
+Lauri's square close-up (`…-lahikuva-nelio`) from the top edge down to one stripe run (signal
+blue against the photo to dark green), then deep forest with LAURI LAVANTI in Big Shoulders
+Display 900. The stripes and the name are skewed 10°; LAURI sits one band below the stripes. The
+foot row holds the "Mainoksen maksaja" line and the three-language Vihreät logo. A large
+dark-green sticker sits over the photo's right side and the stripes, where the candidate number
+circle of the print draft goes (the number itself is left out until it is assigned on
+18.3.2027). Its label runs along the top of the circle: "Tämän kyltin adoptoi" (sv "Den här
+skylten adopterades av", en "This sign was adopted by"), shrunk to fit the arc. The name sits
+in the middle in white Big Shoulders Display 400; it stays on one line while it fits large
+enough, otherwise wraps at a space or after a hyphen (or halfway) onto two, and shrinks until
+every line fits the circle; a 24-character name never overflows.
 
 **Form plate, in order:** sign graphic
 with ghost text "Sinun nimesi" in the sticker; fine print
@@ -494,3 +500,4 @@ interface AdoptionPage {
 | 2026-11-21 | Dropped the "Suosituin" badge: the featured package keeps only its heavier frame |
 | 2026-11-23 | Payment moved to its own step (`lahjoita`, `donera`, `donate`); the thanks page holds only the thanks, a copyable share text and one 3:4 share image (copy or download), with count-aware copy. The message form, story image and link-sticker hint are gone |
 | 2026-11-23 | "Miksi adoptoin?" moved to the payment step (owner) |
+| 2026-12-08 | Sign redrawn after the print draft (owner): 2:3, photo to the top edge, one skewed stripe run, skewed LAURI LAVANTI, green sticker with a curved label in the number circle's place, three-language logo; no number until 18.3.2027 |
