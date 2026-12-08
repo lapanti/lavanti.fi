@@ -4,6 +4,8 @@ import {
     estimateWidth,
     fitStickerLabel,
     fitStickerName,
+    LABEL_ARC,
+    labelArcPath,
     labelFont,
     type Measure,
     nameFont,
@@ -19,6 +21,12 @@ const MEASURED: Record<string, number> = {
     WWWWWWWWWWWWWWWWWWWWWWWW: 15.97,
 }
 
+/** IBM Plex Sans regular widths (em) measured in Chrome for the sticker labels. */
+const LABELS: Record<string, number> = {
+    'Den här skylten adopterades av': 14.12,
+    'Tämän kyltin adoptoi': 9.35,
+}
+
 const size = (font: string) => Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1])
 
 /** Half a unit per character at the font size, like the share image recorder. */
@@ -28,18 +36,40 @@ const halfEm: Measure = (text, font) => text.length * 0.5 * size(font)
 const halfChord = (dy: number) => Math.sqrt(STICKER.r ** 2 - dy ** 2)
 
 describe('STICKER', () => {
-    it('keeps every line width inside the circle at the line’s outermost edge', () => {
-        // Cap height about 0.75 em above the baseline, descenders 0.25 em below.
-        const extent = (y: number, s: number) => Math.max(Math.abs(y - 0.75 * s), Math.abs(y + 0.25 * s))
-        const { label, nameOne, nameTwo } = STICKER
+    it('keeps every name line inside the circle at the line’s outermost edge', () => {
+        // Cap height about 0.81 em above the baseline, descenders 0.25 em below.
+        const extent = (y: number, s: number) => Math.max(Math.abs(y - 0.81 * s), Math.abs(y + 0.25 * s))
+        const { nameOne, nameTwo } = STICKER
         expect(nameOne.width).toBeLessThan(2 * halfChord(extent(nameOne.y, nameOne.max)))
         for (const y of nameTwo.ys) expect(nameTwo.width).toBeLessThan(2 * halfChord(extent(y, nameTwo.max)))
-        for (const y of label.ys) expect(label.width).toBeLessThan(2 * halfChord(extent(y, label.size)))
     })
 
     it('stays on the sign', () => {
         expect(STICKER.cx + STICKER.r).toBeLessThanOrEqual(600)
-        expect(STICKER.cy + STICKER.r).toBeLessThan(860)
+        expect(STICKER.cy - STICKER.r).toBeGreaterThanOrEqual(0)
+    })
+
+    it('puts the label arc inside the circle, clear of the name', () => {
+        const { label, nameOne, nameTwo, r } = STICKER
+        expect(label.r + label.size * 0.81).toBeLessThan(r)
+        // The arc's ends (its lowest points) fall outside each name line's box: beside it or above it.
+        const half = ((label.maxAngle / 2) * Math.PI) / 180
+        const end = { x: label.r * Math.sin(half), y: -label.r * Math.cos(half) }
+        const boxes = [
+            { halfWidth: nameOne.width / 2, top: nameOne.y - 0.81 * nameOne.max },
+            { halfWidth: nameTwo.width / 2, top: nameTwo.ys[0] - 0.81 * nameTwo.max },
+        ]
+        for (const box of boxes) expect(end.x > box.halfWidth + 3 || end.y < box.top).toBe(true)
+    })
+})
+
+describe('labelArcPath', () => {
+    it('runs clockwise over the top, symmetric about the centre', () => {
+        const [, x1, y1, , , , , , , x2, y2] = labelArcPath().split(' ')
+        expect(Number(x1) + Number(x2)).toBeCloseTo(2 * STICKER.cx, 1)
+        expect(Number(y1)).toBeCloseTo(Number(y2))
+        expect(Number(y1)).toBeLessThan(STICKER.cy)
+        expect(labelArcPath()).toContain(`A ${STICKER.label.r} ${STICKER.label.r} 0 0 1`)
     })
 })
 
@@ -47,6 +77,10 @@ describe('estimateWidth', () => {
     it.each(Object.entries(MEASURED))('never under-estimates %s', (text, em) => {
         expect(estimateWidth(text, nameFont(40))).toBeGreaterThanOrEqual(em * 40)
         expect(estimateWidth(text, nameFont(40))).toBeLessThan(em * 40 * 1.25)
+    })
+
+    it.each(Object.entries(LABELS))('never under-estimates the label %s', (text, em) => {
+        expect(estimateWidth(text, labelFont(20))).toBeGreaterThanOrEqual(em * 20)
     })
 
     it('reads body text wider than display text', () => {
@@ -99,30 +133,37 @@ describe('fitStickerName', () => {
         for (const measure of [real, estimateWidth]) {
             const fit = fitStickerName('W'.repeat(24), measure)
             expect(fit.lines).toHaveLength(2)
-            const width = fit.lines.length === 1 ? STICKER.nameOne.width : STICKER.nameTwo.width
-            for (const line of fit.lines) expect(measure(line, nameFont(fit.size))).toBeLessThanOrEqual(width)
+            for (const line of fit.lines) {
+                expect(measure(line, nameFont(fit.size))).toBeLessThanOrEqual(STICKER.nameTwo.width)
+            }
         }
     })
 
     it('shrinks a slightly long name on one line before wrapping it', () => {
         const fit = fitStickerName('Ab', (text, font) => 4 * size(font))
-        // 4 em at 44 is 176 units against 168: 44 × 168 / 176 = 42.
-        expect(fit).toEqual({ lines: ['Ab'], size: 42, ys: [STICKER.nameOne.y] })
+        // 4 em at 76 is 304 units against 255: 76 × 255 / 304 = 63.75, rounded down to a half.
+        expect(fit).toEqual({ lines: ['Ab'], size: 63.5, ys: [STICKER.nameOne.y] })
     })
 
     it('stays on one line when wrapping would not make it larger', () => {
         const fit = fitStickerName('Ab', (text, font) => (text === 'Ab' ? 6 : 100) * size(font))
-        // 28 is under the one-line minimum, but one letter per line is far smaller still.
-        expect(fit).toEqual({ lines: ['Ab'], size: 28, ys: [STICKER.nameOne.y] })
+        // 42.5 is under the one-line minimum, but one letter per line is far smaller still.
+        expect(fit).toEqual({ lines: ['Ab'], size: 42.5, ys: [STICKER.nameOne.y] })
     })
 })
 
 describe('fitStickerLabel', () => {
-    it('uses the label size when both lines fit and one shared smaller size when not', () => {
-        expect(fitStickerLabel(['Tämän kyltin', 'adoptoi'], halfEm).size).toBe(STICKER.label.size)
-        const long = fitStickerLabel(['Den här skylten adopterades', 'av'], halfEm)
-        expect(long.size).toBeLessThan(STICKER.label.size)
-        expect(halfEm('Den här skylten adopterades', labelFont(long.size))).toBeLessThanOrEqual(STICKER.label.width)
-        expect(long.ys).toEqual([...STICKER.label.ys])
+    const real: Measure = (text, font) => (LABELS[text] ?? 0) * size(font)
+
+    it('sets the Finnish label at full size within the arc', () => {
+        expect(fitStickerLabel('Tämän kyltin adoptoi', real)).toBe(STICKER.label.size)
+        expect(real('Tämän kyltin adoptoi', labelFont(STICKER.label.size))).toBeLessThanOrEqual(LABEL_ARC)
+    })
+
+    it('shrinks the longer Swedish label to fit the arc', () => {
+        const fit = fitStickerLabel('Den här skylten adopterades av', estimateWidth)
+        expect(fit).toBeLessThanOrEqual(STICKER.label.size)
+        expect(estimateWidth('Den här skylten adopterades av', labelFont(fit))).toBeLessThanOrEqual(LABEL_ARC)
+        expect(fit).toBeGreaterThan(STICKER.label.size / 2)
     })
 })
