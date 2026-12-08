@@ -1,41 +1,43 @@
 /**
  * The round name sticker on the Adoptoi kyltti sign (spec: .agents/specs/sign-adoption/spec.md).
  *
- * The sticker is a white circle with a small two-line label ("Tämän kyltin" / "adoptoi") over the
- * adopter's name. The name takes one line when it fits large enough and otherwise wraps onto two,
- * and the font shrinks until every line fits the circle's chord at its height, so a 24-character
- * name never spills out. The layout is pure: the SVG sign (server and browser) and the canvas
- * share image all call `fitStickerName` with their own `measure`. No imports, so the form script
- * can bundle it without the share image code.
+ * The sticker is a large green circle over the right side of the photo, overlapping the stripe
+ * run. Its label ("Tämän kyltin adoptoi") runs along the top of the circle, and the adopter's
+ * name sits in the middle: one line when it fits large enough, otherwise two, and the font
+ * shrinks until every line fits the circle's chord at its height, so a 24-character name never
+ * spills out. The layout is pure: the SVG sign (server and browser) and the canvas share image
+ * all call `fitStickerName` with their own `measure`. No imports, so the form script can bundle
+ * it without the share image code.
  */
 
 export const DISPLAY_FONT = 'Big Shoulders Display'
 export const BODY_FONT = 'IBM Plex Sans'
 
-/** Sticker geometry in sign units. Line positions are baselines relative to the centre. */
+/** Sticker geometry in sign units. Name baselines are relative to the centre. */
 export const STICKER = {
-    cx: 488,
-    cy: 516,
-    label: { size: 16, width: 145, ys: [-50, -30] },
+    cx: 445,
+    cy: 353,
+    /** The label's baseline arc: radius, and the widest angle (degrees) it may span over the top. */
+    label: { maxAngle: 150, r: 126, size: 25.5 },
     /** One name line, at most `max` units tall; below `min` it wraps instead. */
-    nameOne: { max: 44, min: 30, width: 168, y: 32 },
+    nameOne: { max: 76, min: 48, width: 255, y: 32 },
     /** Two name lines: the lower one sits low in the circle, so both get its narrower chord. */
-    nameTwo: { max: 33, width: 152, ys: [13, 50] },
-    r: 104,
+    nameTwo: { max: 57, width: 236, ys: [0, 61] },
+    r: 153,
 } as const
 
-/** Width of `text` set in a CSS `font` such as `700 40px "Big Shoulders Display"`. */
+/** Width of `text` set in a CSS `font` such as `400 20px "Big Shoulders Display"`. */
 export type Measure = (text: string, font: string) => number
 
-export const nameFont = (size: number): string => `700 ${size}px "${DISPLAY_FONT}"`
-export const labelFont = (size: number): string => `600 ${size}px "${BODY_FONT}"`
+export const nameFont = (size: number): string => `400 ${size}px "${DISPLAY_FONT}"`
+export const labelFont = (size: number): string => `400 ${size}px "${BODY_FONT}"`
 
 const NARROW = new Set([..." -.,'’iIjlftr"])
 const WIDE = new Set([...'mwMWÆØŒ@'])
 
 /**
  * A server-side stand-in for measureText, from per-character widths of Big Shoulders Display
- * (bold) and IBM Plex Sans, rounded up. Over-estimating only makes a name a little smaller.
+ * and IBM Plex Sans, rounded up. Over-estimating only makes a name a little smaller.
  */
 export const estimateWidth: Measure = (text, font) => {
     const size = Number(/(\d+(?:\.\d+)?)px/.exec(font)?.[1] ?? 16)
@@ -95,10 +97,23 @@ export const fitStickerName = (name: string, measure: Measure): StickerText => {
     return best && best.size > oneSize ? best : { lines: [name], size: oneSize, ys: [one.y] }
 }
 
-/** The two label lines at one shared size that fits both. */
-export const fitStickerLabel = (label: readonly string[], measure: Measure): StickerText => {
-    const { label: l } = STICKER
-    const size = Math.min(...label.map((line) => sizeToFit(line, measure, labelFont, l.width, l.size)))
+/** Length of the label arc at its widest. */
+export const LABEL_ARC = (STICKER.label.r * STICKER.label.maxAngle * Math.PI) / 180
 
-    return { lines: [...label], size, ys: [...l.ys] }
+/** The label's size: the largest up to `label.size` at which it fits the arc. */
+export const fitStickerLabel = (label: string, measure: Measure): number =>
+    sizeToFit(label, measure, labelFont, LABEL_ARC, STICKER.label.size)
+
+/**
+ * The SVG path the label runs along: an arc over the top of the sticker, clockwise, as wide as
+ * `maxAngle` allows. The text is centred on it, so a short label simply uses less of it.
+ */
+export const labelArcPath = (): string => {
+    const { cx, cy, label } = STICKER
+    const half = ((label.maxAngle / 2) * Math.PI) / 180
+    const dx = label.r * Math.sin(half)
+    const y = cy - label.r * Math.cos(half)
+    const f = (n: number) => Number(n.toFixed(2))
+
+    return `M ${f(cx - dx)} ${f(y)} A ${label.r} ${label.r} 0 0 1 ${f(cx + dx)} ${f(y)}`
 }

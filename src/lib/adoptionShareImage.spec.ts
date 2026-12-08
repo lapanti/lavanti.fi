@@ -11,6 +11,7 @@ import {
     SIGN,
     SIGN_COLORS,
     type SignDrawing,
+    SKEW,
     STRIPE_RUN,
     wrapText,
 } from './adoptionShareImage'
@@ -40,11 +41,13 @@ const recorder = () => {
     Object.assign(ctx, {
         arc: record('arc'),
         beginPath: record('beginPath'),
+        clip: record('clip'),
         drawImage: record('drawImage'),
         fill: record('fill'),
         fillRect: record('fillRect'),
         fillText: record('fillText'),
         measureText: (text: string) => ({ width: text.length * 0.5 * Number(/(\d+)px/.exec(ctx.font)?.[1] ?? 10) }),
+        rect: record('rect'),
         restore: record('restore'),
         rotate: record('rotate'),
         save: record('save'),
@@ -60,13 +63,14 @@ const sign: SignDrawing = {
     name: 'Sjoerd',
     payer: 'Mainoksen maksaja: Digitaalisen itsenäisyyden puolesta ry',
     photo: null,
-    text: {
-        firstName: 'Lauri',
-        lastName: 'Lavanti',
-        sticker: ['Tämän kyltin', 'adoptoi'],
-        tagline: 'Eduskuntavaalit 2027 · Uusimaa',
-    },
+    signLogo: null,
+    text: { firstName: 'Lauri', lastName: 'Lavanti', sticker: 'Tämän kyltin adoptoi' },
 }
+
+const texts = (calls: Call[]) => calls.filter((c) => c.op === 'fillText')
+
+/** The sticker label is drawn one glyph at a time; this is every other text call, in order. */
+const words = (calls: Call[]) => texts(calls).filter((c) => String(c.args[0]).length > 1)
 
 describe('wrapText', () => {
     it('wraps greedily and keeps a long word on its own line', () => {
@@ -102,68 +106,95 @@ describe('shareLayout', () => {
     })
 })
 
+describe('SIGN', () => {
+    const runBottom = SIGN.stripes.top + SIGN.stripes.band * STRIPE_RUN.length
+    const capTop = (t: { size: number; y: number }) => t.y - 0.81 * t.size
+
+    it('leaves one band of ground between the stripe run and LAURI', () => {
+        expect(capTop(SIGN.firstName) - runBottom).toBeCloseTo(SIGN.stripes.band, 0)
+    })
+
+    it('keeps the sticker on the photo and stripes, clear of LAURI', () => {
+        // In level units LAURI's cap line sits SKEW·x higher at the sticker's centre.
+        expect(STICKER.cy + STICKER.r).toBeLessThan(capTop(SIGN.firstName) - SKEW * STICKER.cx)
+    })
+
+    it('covers the whole photo area with the photo', () => {
+        const { size, x, y } = SIGN.photo
+        expect(x).toBeLessThanOrEqual(0)
+        expect(y).toBeLessThanOrEqual(0)
+        expect(x + size).toBeGreaterThanOrEqual(SIGN.width)
+        expect(y + size).toBeGreaterThanOrEqual(SIGN.stripes.top)
+    })
+
+    it('keeps the foot row on the sign', () => {
+        expect(SIGN.payer.y).toBeLessThan(SIGN.height)
+        expect(SIGN.logo.x + SIGN.logo.width).toBeLessThanOrEqual(SIGN.width)
+        expect(SIGN.logo.y + SIGN.logo.height).toBeLessThan(SIGN.height)
+        // LAVANTI's lowest point (its left foot) stays above the foot row.
+        expect(SIGN.lastName.y).toBeLessThan(SIGN.logo.y)
+    })
+})
+
 describe('drawSign', () => {
-    it('draws the name in the sticker, or the ghost text when the name is empty', () => {
+    it('draws the name, the curved label and the name in the sticker, then the payer', () => {
         const { calls, ctx } = recorder()
         drawSign(ctx, 10, 20, 0.5, sign)
-        const texts = calls.filter((c) => c.op === 'fillText').map((c) => c.args[0])
-        expect(texts).toEqual(['LAURI', 'LAVANTI', sign.text.tagline, 'Tämän kyltin', 'adoptoi', 'Sjoerd', sign.payer])
+        expect(words(calls).map((c) => c.args[0])).toEqual(['LAURI', 'LAVANTI', 'Sjoerd', sign.payer])
+        const glyphs = texts(calls).filter((c) => String(c.args[0]).length === 1)
+        expect(glyphs.map((c) => c.args[0]).join('')).toBe(sign.text.sticker)
+        for (const g of glyphs) expect(g.args.slice(1)).toEqual([0, -STICKER.label.r])
         expect(calls[0].op).toBe('save')
         expect(calls.at(-1)?.op).toBe('restore')
+        expect(calls.some((c) => c.op === 'clip')).toBe(true)
         const arc = calls.find((c) => c.op === 'arc')
         expect(arc?.args.slice(0, 3)).toEqual([STICKER.cx, STICKER.cy, STICKER.r])
         expect(arc?.fill).toBe(SIGN_COLORS.sticker)
-        const name = calls.filter((c) => c.op === 'fillText')[5]
+        const name = words(calls)[2]
         expect(name.args.slice(1)).toEqual([STICKER.cx, STICKER.cy + STICKER.nameOne.y])
         expect(name.fill).toBe(SIGN_COLORS.name)
-
-        const ghost = recorder()
-        drawSign(ghost.ctx, 0, 0, 1, { ...sign, name: '  ' })
-        // At the recorder's wide half-em letters the ghost text takes two lines.
-        const nameCalls = ghost.calls.filter((c) => c.op === 'fillText').slice(5, -1)
-        expect(nameCalls.map((c) => c.args[0]).join(' ')).toBe('Sinun nimesi')
-        for (const c of nameCalls) expect(c.fill).toBe('rgba(22, 62, 53, 0.55)')
     })
 
-    it('wraps a 24-character name onto two lines inside the sticker', () => {
+    it('draws the ghost text when the name is empty', () => {
         const { calls, ctx } = recorder()
-        drawSign(ctx, 0, 0, 1, { ...sign, name: 'Anna-Liisa Väisänen-Ødeg' })
-        const lines = calls.filter((c) => c.op === 'fillText').slice(5, 7)
-        expect(lines.map((c) => c.args[0])).toEqual(['Anna-Liisa', 'Väisänen-Ødeg'])
-        for (const line of lines) {
-            expect(line.font).toMatch(/^700 [\d.]+px/)
-            const size = Number(/(\d+(?:\.\d+)?)px/.exec(line.font ?? '')?.[1])
-            expect(String(line.args[0]).length * 0.5 * size).toBeLessThanOrEqual(STICKER.nameTwo.width)
-        }
-        expect(lines.map((c) => c.args[2])).toEqual(STICKER.nameTwo.ys.map((y) => STICKER.cy + y))
+        drawSign(ctx, 0, 0, 1, { ...sign, name: '  ' })
+        const ghost = words(calls).slice(2, -1)
+        expect(ghost.map((c) => c.args[0]).join(' ')).toBe('Sinun nimesi')
+        for (const c of ghost) expect(c.fill).toBe(SIGN_COLORS.ghost)
+    })
+
+    it('sets LAVANTI at its print width', () => {
+        const { calls, ctx } = recorder()
+        drawSign(ctx, 0, 0, 1, sign)
+        const lastName = words(calls)[1]
+        expect(lastName.args).toEqual(['LAVANTI', SIGN.lastName.x, SIGN.lastName.y, SIGN.lastName.width])
+    })
+
+    it('draws the stripe run blue against the photo, green at the edge', () => {
+        const { calls, ctx } = recorder()
+        drawSign(ctx, 0, 0, 1, sign)
+        const { band, top } = SIGN.stripes
+        const stripes = calls.filter((c) => c.op === 'fillRect' && c.args[3] === band)
+        expect(stripes.map((c) => c.fill)).toEqual(STRIPE_RUN)
+        expect(stripes.map((c) => c.args[1])).toEqual(STRIPE_RUN.map((_, i) => top + i * band))
     })
 
     it('draws no sticker for a donation without a name', () => {
         const { calls, ctx } = recorder()
         drawSign(ctx, 0, 0, 1, { ...sign, name: null })
         expect(calls.some((c) => c.op === 'arc')).toBe(false)
-        expect(calls.filter((c) => c.op === 'fillText').map((c) => c.args[0])).toEqual([
-            sign.text.firstName.toUpperCase(),
-            sign.text.lastName.toUpperCase(),
-            sign.text.tagline,
-            sign.payer,
-        ])
+        expect(texts(calls).map((c) => c.args[0])).toEqual(['LAURI', 'LAVANTI', sign.payer])
     })
 
-    it('crops the photo to cover its box', () => {
+    it('draws the photo and the logo at their places', () => {
         const { calls, ctx } = recorder()
-        const photo = { height: 480, width: 800 } as unknown as SignDrawing['photo']
-        drawSign(ctx, 0, 0, 1, { ...sign, photo })
-        const draw = calls.find((c) => c.op === 'drawImage')
-        // 800 × 480 into 600 × 520: scale by height (520/480), crop the sides evenly.
-        const sw = 600 / (520 / 480)
-        const expected = [(800 - sw) / 2, 0, sw, 480, 0, 0, 600, 520]
-        draw?.args.slice(1).forEach((v, i) => expect(v).toBeCloseTo(expected[i]))
-    })
-
-    it('keeps the payer line inside the sign, below the tagline', () => {
-        expect(SIGN.payer.y).toBeLessThan(SIGN.height)
-        expect(SIGN.payer.y - SIGN.payer.size).toBeGreaterThan(SIGN.tagline.y)
+        const photo = { height: 1680, width: 1680 } as unknown as SignDrawing['photo']
+        const signLogo = { height: 410, width: 1312 } as unknown as SignDrawing['signLogo']
+        drawSign(ctx, 0, 0, 1, { ...sign, photo, signLogo })
+        const [p, l] = calls.filter((c) => c.op === 'drawImage')
+        const { size, x, y } = SIGN.photo
+        expect(p.args.slice(1)).toEqual([x, y, size, size])
+        expect(l.args.slice(1)).toEqual([SIGN.logo.x, SIGN.logo.y, SIGN.logo.width, SIGN.logo.height])
     })
 })
 
@@ -178,9 +209,9 @@ describe('drawShareImage', () => {
             logo,
         })
         expect(calls[0]).toMatchObject({ args: [0, 0, 1080, 1440], fill: '#163E35', op: 'fillRect' })
-        const texts = calls.filter((c) => c.op === 'fillText').map((c) => c.args[0])
-        expect(texts).toContain('Adoptoi sinäkin: lavanti.fi/adoptoi')
-        expect(texts.join(' ')).toContain('Adoptoin Lauri')
+        const all = texts(calls).map((c) => c.args[0])
+        expect(all).toContain('Adoptoi sinäkin: lavanti.fi/adoptoi')
+        expect(all.join(' ')).toContain('Adoptoin Lauri')
         const stripes = calls.slice(-STRIPE_RUN.length)
         expect(stripes.map((c) => c.fill)).toEqual(STRIPE_RUN)
         expect(stripes.at(-1)?.fill).toBe(colors.darkGreen)
@@ -188,9 +219,21 @@ describe('drawShareImage', () => {
         expect(logoCall?.args[3]).toBeCloseTo((1316 / 410) * layout.logo.height)
     })
 
+    it('draws the sign texts on their baselines after the top-aligned headline', () => {
+        const { ctx } = recorder()
+        const baselines: string[] = []
+        const fillText = ctx.fillText.bind(ctx)
+        ctx.fillText = (text: string, x: number, y: number, maxWidth?: number) => {
+            if (text === 'Sjoerd' || text === sign.payer) baselines.push(ctx.textBaseline)
+            fillText(text, x, y, maxWidth)
+        }
+        drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y', logo: null })
+        expect(baselines).toEqual(['alphabetic', 'alphabetic'])
+    })
+
     it('never draws dark green text', () => {
         const { calls, ctx } = recorder()
         drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y', logo: null })
-        for (const c of calls.filter((x) => x.op === 'fillText')) expect(c.fill).not.toBe(colors.darkGreen)
+        for (const c of texts(calls)) expect(c.fill).not.toBe(colors.darkGreen)
     })
 })

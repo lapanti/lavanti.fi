@@ -2,9 +2,14 @@
  * The Adoptoi kyltti sign and share images (spec: .agents/specs/sign-adoption/spec.md).
  *
  * `SIGN` is the one geometry for the sign: `SignGraphic.astro` draws it as SVG, and `drawSign`
- * draws the same shapes on a canvas for the share PNGs. The layout maths is pure so it can be
+ * draws the same shapes on a canvas for the share PNG. The layout maths is pure so it can be
  * unit-tested with a fake context; the page script only loads fonts and images and calls
  * `drawShareImage`.
+ *
+ * The sign follows the print design: the photo from the top edge down to a stripe run, the round
+ * name sticker over the photo's right side, the name below on deep forest and a foot row with the
+ * payer line and the party logo. The stripes and the name are skewed 10° (vertical lines stay
+ * vertical, horizontals rise to the right); the sticker and the foot row are level.
  *
  * Share PNG chrome: deep forest ground, wordmark and Vihreät logo on a top row, 76 px side padding,
  * `lavanti.fi` in the call to action and one stripe run at the foot. Never dark green text or rules
@@ -27,37 +32,53 @@ export { BODY_FONT, DISPLAY_FONT } from './signSticker'
 
 const DEEP_FOREST = '#163E35'
 
+/** The sign's skew: tan(10°). In skewed units a point (x, y) is drawn at (x, y − SKEW·x). */
+export const SKEW = Math.tan((10 * Math.PI) / 180)
+
 /**
- * Sign geometry in SVG user units (also the canvas units at scale 1). The adopter's name sits in
- * the round sticker (`STICKER` in signSticker.ts) where the photo meets the text, right of Lauri.
+ * Sign geometry in SVG user units (also the canvas units at scale 1), 2:3 like the print file.
+ * `stripes`, `firstName` and `lastName` are in skewed units, so their y is where they cross the
+ * left edge; everything else is level.
  */
 export const SIGN = {
-    firstName: { size: 46, y: 592 },
-    height: 860,
-    lastName: { size: 136, y: 708 },
-    padX: 40,
-    payer: { size: 20, y: 834 },
-    photo: { h: 520, y: 0 },
-    tagline: { size: 26, y: 756 },
+    firstName: { size: 79, x: 54, y: 664.5 },
+    height: 900,
+    /** LAVANTI is set a little narrower than the font draws it, as in the print file. */
+    lastName: { size: 175, width: 494, x: 54, y: 822.6 },
+    /** The three-language Vihreät logo at the right of the foot row. */
+    logo: { height: 40.5, width: 129.6, x: 421.4, y: 830 },
+    payer: { size: 8.9, x: 49.5, y: 862 },
+    /**
+     * The photo, square, from the top edge down to the stripe run: hair 12 units from the top and
+     * the whole shirt collar above the stripes, the face left of the sticker.
+     */
+    photo: { size: 1008, x: -381, y: -280.8 },
+    /** Top of the five-band stripe run at the left edge, one band clear of LAURI. */
+    stripes: { band: 14.4, top: 514.1 },
     width: 600,
 } as const
 
-/** The photo on the sign, shared by the SVG and the share PNG. */
-export const SIGN_PHOTO_ID = 'Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-vaaka'
+/** The photo on the sign, shared by the SVG and the share PNG: the square close-up, uncropped. */
+export const SIGN_PHOTO_ID = 'Lauri-Lavanti-kerrostalopihalla-lahikuva-nelio'
+/** The logo on the sign itself: the three-language one, in every language. */
+export const SIGN_LOGO = '/logos/Vihreat_Logo_HOR_NEG_FIN_SWE_ENG.png'
 
 export const SIGN_COLORS = {
     background: DEEP_FOREST,
-    firstName: colors.aquaBlue,
-    ghost: 'rgba(22, 62, 53, 0.55)',
-    label: 'rgba(22, 62, 53, 0.8)',
-    lastName: colors.white,
-    name: DEEP_FOREST,
-    payer: 'rgba(255, 255, 255, 0.85)',
-    sticker: colors.white,
-    tagline: colors.oat,
+    /** LAURI LAVANTI. */
+    candidate: colors.white,
+    ghost: 'rgba(255, 255, 255, 0.6)',
+    label: colors.white,
+    /** The adopter's name in the sticker. */
+    name: colors.white,
+    payer: colors.white,
+    sticker: colors.darkGreen,
 } as const
 
-/** Top to bottom: blue against the ground, dark green at the image edge. */
+/**
+ * Top to bottom: blue against the photo or ground, dark green at the edge. The share PNG's foot
+ * and the sign's stripe run under the photo both use it.
+ */
 export const STRIPE_RUN = [colors.signalBlue, colors.brightSky, colors.aquaBlue, colors.brightGreen, colors.darkGreen]
 
 /** The one share image: 3:4, the tallest the Instagram app keeps uncropped in feed and grid. */
@@ -76,11 +97,13 @@ export type CanvasLike = Pick<
     CanvasRenderingContext2D,
     | 'arc'
     | 'beginPath'
+    | 'clip'
     | 'drawImage'
     | 'fill'
     | 'fillRect'
     | 'fillText'
     | 'measureText'
+    | 'rect'
     | 'restore'
     | 'rotate'
     | 'save'
@@ -161,32 +184,37 @@ export const shareLayout = (headlineLines: number): ShareLayout => {
 
 const display = (weight: number) => (size: number) => `${weight} ${size}px "${DISPLAY_FONT}"`
 
-/** Draws `image` to cover the box, cropping the overflow evenly (CSS object-fit: cover). */
-const drawCover = (
-    ctx: CanvasLike,
-    image: CanvasImageSource & { height: number; width: number },
-    x: number,
-    y: number,
-    w: number,
-    h: number
-) => {
-    const scale = Math.max(w / image.width, h / image.height)
-    const sw = w / scale
-    const sh = h / scale
-    ctx.drawImage(image, (image.width - sw) / 2, (image.height - sh) / 2, sw, sh, x, y, w, h)
-}
+type LoadedImage = CanvasImageSource & { height: number; width: number }
 
 export interface SignDrawing {
     ghost: string
     /** The name in the sticker ('' shows the ghost text); null draws no sticker (no name on the sign). */
     name: null | string
     payer: string
-    photo: (CanvasImageSource & { height: number; width: number }) | null
-    /** `sticker` is the label over the name, two lines ("Tämän kyltin", "adoptoi"). */
-    text: { firstName: string; lastName: string; sticker: readonly string[]; tagline: string }
+    photo: LoadedImage | null
+    /** The party logo in the sign's foot row (`SIGN_LOGO`); null leaves the spot empty. */
+    signLogo: LoadedImage | null
+    text: { firstName: string; lastName: string; sticker: string }
 }
 
-/** Draws the white sticker with its label and the name (or ghost text) fitted inside. */
+/** Draws `text` centred on the sticker's label arc, one glyph at a time. */
+const drawArcText = (ctx: CanvasLike, text: string, size: number) => {
+    const { cx, cy, label } = STICKER
+    ctx.font = labelFont(size)
+    const widths = [...text].map((ch) => ctx.measureText(ch).width)
+    let along = -widths.reduce((a, b) => a + b, 0) / 2
+    ;[...text].forEach((ch, i) => {
+        const angle = (along + widths[i] / 2) / label.r
+        along += widths[i]
+        ctx.save()
+        ctx.translate(cx, cy)
+        ctx.rotate(angle)
+        ctx.fillText(ch, 0, -label.r)
+        ctx.restore()
+    })
+}
+
+/** Draws the green sticker with its curved label and the name (or ghost text) fitted inside. */
 const drawSticker = (ctx: CanvasLike, sign: SignDrawing & { name: string }) => {
     const { cx, cy, r } = STICKER
     const measure: Measure = (text, font) => {
@@ -199,10 +227,8 @@ const drawSticker = (ctx: CanvasLike, sign: SignDrawing & { name: string }) => {
     ctx.fill()
 
     ctx.textAlign = 'center'
-    const label = fitStickerLabel(sign.text.sticker, measure)
     ctx.fillStyle = SIGN_COLORS.label
-    ctx.font = labelFont(label.size)
-    label.lines.forEach((line, i) => ctx.fillText(line, cx, cy + label.ys[i]))
+    drawArcText(ctx, sign.text.sticker, fitStickerLabel(sign.text.sticker, measure))
 
     const name = sign.name.trim()
     const fit = fitStickerName(name || sign.ghost, measure)
@@ -211,40 +237,65 @@ const drawSticker = (ctx: CanvasLike, sign: SignDrawing & { name: string }) => {
     fit.lines.forEach((line, i) => ctx.fillText(line, cx, cy + fit.ys[i]))
 }
 
+/** The stripe run, the ground below the photo and the skewed name, in skewed units. */
+const drawSkewed = (ctx: CanvasLike, sign: SignDrawing) => {
+    const { band, top } = SIGN.stripes
+    ctx.save()
+    ctx.transform(1, -SKEW, 0, 1, 0, 0)
+    // Ground over the photo below the stripes; tall enough to cover the bottom corners once skewed.
+    ctx.fillStyle = SIGN_COLORS.background
+    ctx.fillRect(0, top + band * STRIPE_RUN.length, SIGN.width, SIGN.height)
+    STRIPE_RUN.forEach((color, i) => {
+        ctx.fillStyle = color
+        ctx.fillRect(0, top + i * band, SIGN.width, band)
+    })
+
+    ctx.textBaseline = 'alphabetic'
+    ctx.textAlign = 'left'
+    ctx.fillStyle = SIGN_COLORS.candidate
+    ctx.font = display(900)(SIGN.firstName.size)
+    ctx.fillText(sign.text.firstName.toUpperCase(), SIGN.firstName.x, SIGN.firstName.y)
+    ctx.font = display(900)(SIGN.lastName.size)
+    ctx.fillText(sign.text.lastName.toUpperCase(), SIGN.lastName.x, SIGN.lastName.y, SIGN.lastName.width)
+    ctx.restore()
+}
+
 /** The sign at (x, y), `scale` times its SVG size. */
 export const drawSign = (ctx: CanvasLike, x: number, y: number, scale: number, sign: SignDrawing): void => {
     ctx.save()
     ctx.translate(x, y)
     ctx.transform(scale, 0, 0, scale, 0, 0)
+    // The skewed ground and type reach past the sign's edges; the SVG viewBox clips them itself.
+    ctx.beginPath()
+    ctx.rect(0, 0, SIGN.width, SIGN.height)
+    ctx.clip()
+    // Every sign text sits on its baseline, whatever the caller left set (the share headline: top).
+    ctx.textBaseline = 'alphabetic'
     ctx.fillStyle = SIGN_COLORS.background
     ctx.fillRect(0, 0, SIGN.width, SIGN.height)
-    if (sign.photo) drawCover(ctx, sign.photo, 0, SIGN.photo.y, SIGN.width, SIGN.photo.h)
-
-    ctx.textBaseline = 'alphabetic'
-    ctx.textAlign = 'left'
-    ctx.fillStyle = SIGN_COLORS.firstName
-    ctx.font = display(800)(SIGN.firstName.size)
-    ctx.fillText(sign.text.firstName.toUpperCase(), SIGN.padX, SIGN.firstName.y)
-    ctx.fillStyle = SIGN_COLORS.lastName
-    ctx.font = display(800)(SIGN.lastName.size)
-    ctx.fillText(sign.text.lastName.toUpperCase(), SIGN.padX - 4, SIGN.lastName.y)
-    ctx.fillStyle = SIGN_COLORS.tagline
-    ctx.font = `600 ${SIGN.tagline.size}px "${BODY_FONT}"`
-    ctx.fillText(sign.text.tagline, SIGN.padX, SIGN.tagline.y)
+    if (sign.photo) {
+        const { size, x: px, y: py } = SIGN.photo
+        ctx.drawImage(sign.photo, px, py, size, (size * sign.photo.height) / sign.photo.width)
+    }
+    drawSkewed(ctx, sign)
 
     if (sign.name !== null) drawSticker(ctx, { ...sign, name: sign.name })
 
-    ctx.textAlign = 'center'
+    ctx.textAlign = 'left'
     ctx.fillStyle = SIGN_COLORS.payer
     ctx.font = `400 ${SIGN.payer.size}px "${BODY_FONT}"`
-    ctx.fillText(sign.payer, SIGN.width / 2, SIGN.payer.y)
+    ctx.fillText(sign.payer, SIGN.payer.x, SIGN.payer.y)
+    if (sign.signLogo) {
+        const { height, width, x: lx, y: ly } = SIGN.logo
+        ctx.drawImage(sign.signLogo, lx, ly, width, height)
+    }
     ctx.restore()
 }
 
 export interface ShareDrawing extends SignDrawing {
     cta: string
     headline: string
-    logo: (CanvasImageSource & { height: number; width: number }) | null
+    logo: LoadedImage | null
 }
 
 /** One share PNG: chrome, headline, the adopter's sign and the call to action. */
