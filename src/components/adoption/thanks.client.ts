@@ -16,7 +16,8 @@ export interface AdoptionThanksData {
     logo: string
     photo: string
     shareText: Record<number, string>
-    sign: { firstName: string; lastName: string; payer: string; sticker: readonly string[]; tagline: string }
+    sign: { firstName: string; lastName: string; payer: string; sticker: string }
+    signLogo: string
     /** Share copy for a donation without a name on the sign (`u=1`). */
     unnamed: { headline: string; imageAlt: string; text: string }
 }
@@ -92,7 +93,7 @@ const initAdoptionThanks = (): void => {
 
     let blob: Blob | null = null
     const objectUrls: string[] = []
-    const draw = async (photo: LoadedImage | null, logo: LoadedImage | null) => {
+    const draw = async (photo: LoadedImage | null, logo: LoadedImage | null, signLogo: LoadedImage | null) => {
         const canvas = document.createElement('canvas')
         canvas.width = SHARE_SIZE.width
         canvas.height = SHARE_SIZE.height
@@ -106,6 +107,7 @@ const initAdoptionThanks = (): void => {
             name: unnamed ? null : name,
             payer: data.sign.payer,
             photo,
+            signLogo,
             text: data.sign,
         })
 
@@ -119,12 +121,20 @@ const initAdoptionThanks = (): void => {
             const sample = `${headline} ${data.cta} ${name} ${data.ghost} ${data.sign.lastName}`
             await Promise.all([
                 document.fonts.load(`800 100px "${DISPLAY_FONT}"`, sample),
+                document.fonts.load(
+                    `900 100px "${DISPLAY_FONT}"`,
+                    `${data.sign.firstName} ${data.sign.lastName}`.toUpperCase()
+                ),
                 document.fonts.load(`700 40px "${DISPLAY_FONT}"`, sample),
-                document.fonts.load(`600 26px "${BODY_FONT}"`, `${data.sign.tagline} ${data.sign.sticker.join(' ')}`),
-                document.fonts.load(`400 20px "${BODY_FONT}"`, data.sign.payer),
+                document.fonts.load(`400 40px "${DISPLAY_FONT}"`, `${name} ${data.ghost}`),
+                document.fonts.load(`400 20px "${BODY_FONT}"`, `${data.sign.payer} ${data.sign.sticker}`),
             ]).catch(() => undefined)
-            const [photo, logo] = await Promise.all([loadImage(data.photo, true), loadImage(data.logo, false)])
-            const drawn = (await draw(photo, logo)) ?? (await draw(null, logo))
+            const [photo, logo, signLogo] = await Promise.all([
+                loadImage(data.photo, true),
+                loadImage(data.logo, false),
+                loadImage(data.signLogo, false),
+            ])
+            const drawn = (await draw(photo, logo, signLogo)) ?? (await draw(null, logo, signLogo))
             if (!drawn) return
             blob = drawn
             objectUrls.splice(0).forEach((url) => URL.revokeObjectURL(url))
