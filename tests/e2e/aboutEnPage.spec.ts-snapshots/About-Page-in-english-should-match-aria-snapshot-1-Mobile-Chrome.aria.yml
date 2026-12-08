@@ -33,7 +33,10 @@
       - text: Lauri wrote more about his candidacy in its
       - link "announcement":
         - /url: /en/blog/67/my-candidacy-for-parliament/
-      - text: . Lauri also has a
+      - text: ", and in"
+      - link "Why an engineer in Parliament?":
+        - /url: /en/blog/107/why-an-engineer-in-parliament/
+      - text: he explains what an engineer brings to lawmaking. Lauri also has a
       - link "Wikipedia article":
         - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
       - text: (in Finnish).

@@ -128,6 +128,24 @@
       - /url: /en/blog/all/
     - list:
       - listitem:
+        - article "An engineer in Parliament who does not forget the human":
+          - link "Pedestrians on the Kruunuvuorensilta bridge path in Helsinki, cover image for a post on an engineer in Parliament An engineer in Parliament who does not forget the human":
+            - /url: /en/blog/107/why-an-engineer-in-parliament/
+            - img "Pedestrians on the Kruunuvuorensilta bridge path in Helsinki, cover image for a post on an engineer in Parliament"
+            - heading "An engineer in Parliament who does not forget the human" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: "What does an engineer in Parliament bring? Systems thinking, technology expertise and logical reasoning: here is how they shape laws in the age of AI."
+        - list:
+          - listitem:
+            - link /Parliamentary elections \d+/:
+              - /url: /en/category/parliamentary-elections-2027/
+          - listitem:
+            - link "Technology":
+              - /url: /en/category/technology/
+          - listitem:
+            - link "AI":
+              - /url: /en/category/artificial-intelligence/
+      - listitem:
         - article "May Finland stay independent, digitally too":
           - link "Lauri Lavanti in a Finnish lion T-shirt, digital independence May Finland stay independent, digitally too":
             - /url: /en/blog/104/may-finland-stay-independent-digitally-too/
@@ -268,24 +286,6 @@
           - listitem:
             - link "Culture & education":
               - /url: /en/category/culture-and-education/
-      - listitem:
-        - article "Is Meta's Muse the Democratisation of AI or a Wolf in Sheep's Clothing?":
-          - link "Close-up of a surveillance camera lens, illustrating data collection by the Meta Muse AI agent Is Meta's Muse the Democratisation of AI or a Wolf in Sheep's Clothing?":
-            - /url: /en/blog/99/meta-muse-ai-agent-privacy/
-            - img "Close-up of a surveillance camera lens, illustrating data collection by the Meta Muse AI agent"
-            - heading "Is Meta's Muse the Democratisation of AI or a Wolf in Sheep's Clothing?" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: Meta Muse is an AI agent that reads your email and keeps files on your contacts. What does it collect, is it coming to Finland, and what do EU rules require?
-        - list:
-          - listitem:
-            - link "Privacy":
-              - /url: /en/category/privacy/
-          - listitem:
-            - link "AI":
-              - /url: /en/category/artificial-intelligence/
-          - listitem:
-            - link "Digital independence":
-              - /url: /en/category/digital-independence/
     - link "All posts":
       - /url: /en/blog/all/
     - text: Newsletter

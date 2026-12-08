@@ -33,7 +33,10 @@
       - text: Lauri kertoi ehdokkuudestaan tarkemmin sen
       - link "julkistuksessa":
         - /url: /fi/blog/67/ehdokkuuteni-eduskuntavaaleihin/
-      - text: . Laurista on myös
+      - text: ", ja kirjoituksessa"
+      - link "Miksi insinööri eduskuntaan?":
+        - /url: /fi/blog/107/insinoori-eduskuntaan/
+      - text: hän kertoo, mitä insinööri tuo lainsäädäntöön. Laurista on myös
       - link "Wikipedia-artikkeli":
         - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
       - text: .

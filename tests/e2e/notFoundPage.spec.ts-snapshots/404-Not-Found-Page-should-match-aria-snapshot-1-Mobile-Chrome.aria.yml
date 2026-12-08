@@ -5,6 +5,24 @@
     - heading "Olisiko se joku seuraavista?" [level=2]
     - list:
       - listitem:
+        - article "Insinööri eduskuntaan, joka ei unohda ihmistä":
+          - link "Jalankulkijoita Kruunuvuorensillan kevyen liikenteen väylällä Helsingissä, insinööri eduskuntaan -kirjoituksen kansikuva Insinööri eduskuntaan, joka ei unohda ihmistä":
+            - /url: /fi/blog/107/insinoori-eduskuntaan/
+            - img "Jalankulkijoita Kruunuvuorensillan kevyen liikenteen väylällä Helsingissä, insinööri eduskuntaan -kirjoituksen kansikuva"
+            - heading "Insinööri eduskuntaan, joka ei unohda ihmistä" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Mitä insinööri eduskuntaan tuo? Systeemiajattelua, teknologiaosaamista ja loogista päättelykykyä. Näin ne näkyvät tekoälyn aikakauden laeissa.
+        - list:
+          - listitem:
+            - link /Eduskuntavaalit \d+/:
+              - /url: /fi/kategoria/eduskuntavaalit-2027/
+          - listitem:
+            - link "Teknologia":
+              - /url: /fi/kategoria/teknologia/
+          - listitem:
+            - link "Tekoäly":
+              - /url: /fi/kategoria/tekoaly/
+      - listitem:
         - article "Suomi pysyköön itsenäisenä, digitaalisestikin":
           - link "Lauri Lavanti Suomi-leijona-paidassa, digitaalinen itsenäisyys Suomi pysyköön itsenäisenä, digitaalisestikin":
             - /url: /fi/blog/104/suomi-pysykoon-itsenaisena-digitaalisestikin/
@@ -127,21 +145,3 @@
           - listitem:
             - link "Talous":
               - /url: /fi/kategoria/talous/
-      - listitem:
-        - article /Onnea \d+-vuotias Porkkalan lukio! Olemmeko valmiita panostamaan sivistykseen jatkossakin\?/:
-          - link /Johanna Fleming ja Lauri Lavanti Sivistyksen talo Lyyran edessä Kirkkonummella talvisessa auringonpaisteessa Onnea \d+-vuotias Porkkalan lukio! Olemmeko valmiita panostamaan sivistykseen jatkossakin\?/:
-            - /url: /fi/blog/100/onnea-60-vuotias-porkkalan-lukio-olemmeko-valmiita-panostamaan-sivistykseen-jatkossakin/
-            - img "Johanna Fleming ja Lauri Lavanti Sivistyksen talo Lyyran edessä Kirkkonummella talvisessa auringonpaisteessa"
-            - heading /Onnea \d+-vuotias Porkkalan lukio! Olemmeko valmiita panostamaan sivistykseen jatkossakin\?/ [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Porkkalan lukio täyttää \d+ vuotta\. Tiukassakin taloudessa Kirkkonummen on huolehdittava sivistyksen rahoituksesta, kirjoittavat Fleming ja Lavanti\./
-        - list:
-          - listitem:
-            - link "Opetus":
-              - /url: /fi/kategoria/opetus/
-          - listitem:
-            - link "Sivistys":
-              - /url: /fi/kategoria/sivistys/
-          - listitem:
-            - link "Sivistys":
-              - /url: /fi/kategoria/kulttuuri/

@@ -126,6 +126,24 @@
     - heading "Inlägg" [level=2]
     - list:
       - listitem:
+        - article "En ingenjör till riksdagen som inte glömmer människan":
+          - link "Fotgängare på Kronbergsbrons gång- och cykelbana i Helsingfors, omslagsbild till texten om en ingenjör till riksdagen En ingenjör till riksdagen som inte glömmer människan":
+            - /url: /sv/blog/107/en-ingenjor-till-riksdagen/
+            - img "Fotgängare på Kronbergsbrons gång- och cykelbana i Helsingfors, omslagsbild till texten om en ingenjör till riksdagen"
+            - heading "En ingenjör till riksdagen som inte glömmer människan" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Vad ger en ingenjör till riksdagen? Systemtänkande, teknikkunnande och logisk slutledningsförmåga. Så syns de i lagarna under AI-eran.
+        - list:
+          - listitem:
+            - link /Riksdagsvalet \d+/:
+              - /url: /sv/kategori/riksdagsvalet-2027/
+          - listitem:
+            - link "Teknologi":
+              - /url: /sv/kategori/teknologi/
+          - listitem:
+            - link "AI":
+              - /url: /sv/kategori/artificiell-intelligens/
+      - listitem:
         - article "Må Finland förbli självständigt, även digitalt":
           - link "Lauri Lavanti i Finlands lejon-tröja, digital självständighet Må Finland förbli självständigt, även digitalt":
             - /url: /sv/blog/104/ma-finland-forbli-sjalvstandigt-aven-digitalt/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Bildning":
               - /url: /sv/kategori/kultur/
-      - listitem:
-        - article "Är Metas Muse en demokratisering av AI eller en ulv i fårakläder?":
-          - link "Närbild på en övervakningskameras lins, illustration till AI-agenten Meta Muse och dess datainsamling Är Metas Muse en demokratisering av AI eller en ulv i fårakläder?":
-            - /url: /sv/blog/99/meta-muse-ai-agent-integritet/
-            - img "Närbild på en övervakningskameras lins, illustration till AI-agenten Meta Muse och dess datainsamling"
-            - heading "Är Metas Muse en demokratisering av AI eller en ulv i fårakläder?" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: Meta Muse är en AI-agent som kan läsa din e-post och föra register över dina bekanta. Vad samlar den in, kommer den till Finland och vad kräver EU-reglerna?
-        - list:
-          - listitem:
-            - link "Integritetsskydd":
-              - /url: /sv/kategori/integritetsskydd/
-          - listitem:
-            - link "AI":
-              - /url: /sv/kategori/artificiell-intelligens/
-          - listitem:
-            - link "Digital självständighet":
-              - /url: /sv/kategori/digital-sjalvstandighet/
     - link "Alla inlägg":
       - /url: /sv/blog/all/
     - text: Nyhetsbrev
