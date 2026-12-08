@@ -8,8 +8,8 @@
   },
   "intro": {
     "artificial-intelligence": {
-      "checkedAt": "2026-12-04",
-      "contentHash": "6f367588a5b20d498b7e1d3557831530309ea5cbc74b26a7b315a97e2c41b6c6",
+      "checkedAt": "2026-12-08",
+      "contentHash": "7c6225f401c2ba28a44a28021ef5b058d94b3490e32b52b6444332dafd86dccb",
       "model": "typesafe/jev-1.13-20260917"
     },
     "culture-and-education": {
@@ -58,13 +58,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "national-politics": {
-      "checkedAt": "2026-12-04",
-      "contentHash": "da29982e8421566c8992385d456b93fc76226afd10bce10e9899d601bcbccdf8",
+      "checkedAt": "2026-12-08",
+      "contentHash": "ebe270f8e3faec880d613e1f293b68e6ac0e6592c35e46c62698a6b2ef29592a",
       "model": "typesafe/jev-1.13-20260917"
     },
     "parliamentary-elections-2027": {
-      "checkedAt": "2026-12-04",
-      "contentHash": "3b2036a0071771527d9f2704dc667ad9973cff11bf5fa647eb2d1647022f2bc3",
+      "checkedAt": "2026-12-08",
+      "contentHash": "bd5e88de70f629d4bfe587908ec76597f5ab91ddff1437ad3c874e16028d7c00",
       "model": "typesafe/jev-1.13-20260917"
     }
   },
@@ -117,6 +117,11 @@
     "post:106": {
       "checkedAt": "2026-12-07",
       "contentHash": "c71c62b9f64f9bb4392b41d48cc9800e63aa12eda20570bd865a6a48e767b8cf",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:107": {
+      "checkedAt": "2026-12-08",
+      "contentHash": "c3d6ec92478a7031172749eb43a48961571ba674b895c1abd2ff7b0d837f5032",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:11": {
