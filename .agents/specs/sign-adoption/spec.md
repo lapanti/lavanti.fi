@@ -78,7 +78,7 @@ local  npm run adoptions -- list | approve | reject | approve-message | reject-m
   entries. Strings the scripts need reach them as JSON in `<script type="application/json">`.
 - **Layout:** every adoption page uses `PageLayout` `variant: 'split'`, the same hero as the rest of
   the site. Landing: eyebrow "Lauri Lavanti, Vihreiden eduskuntavaaliehdokas Uudellamaalla", H1
-  "Adoptoi kyltti." + emphasis "Nimesi nousee tienvarteen.", the direct-ask paragraph as `intro`,
+  "Adoptoi kyltti." + emphasis "Anna nimesi digitaaliselle itsenäisyydelle.", the direct-ask paragraph as `intro`,
   and a CTA "Kirjoita nimesi kylttiin" (`#adoptoi`) that scrolls to the form plate. The headline is
   there to make the visitor scroll; the form is one tap or one swipe away. The landing pages set
   `heroSign: true`: the hero shows the sign with the ghost name (decorative, `aria-hidden`, not
@@ -148,7 +148,7 @@ Owner request 2026-11-16: people can donate for signs without their name on them
   both set when `named = 1`). An unnamed row has `named = 0`, both NULL, `public = 0`, no page.
 - **Thanks:** the payment and thanks URLs get `&u=1`. The name prompt is hidden, and the share PNG
   has no sticker, with "Tuin Lauri Lavannin vaalikylttejä" as the headline and share text "Tuin
-  Lauri Lavannin vaalikylttejä, ja keväällä ne nousevat tienvarsille. …".
+  Lauri Lavannin vaalikylttejä, koska Suomen tärkeimpien digipalvelujen ei pidä olla yhden ulkomaisen päätöksen varassa. …".
 - **Wall:** unnamed rows count in `signs` and `municipalities`, never in `names` or `messages`
   (`named = 1` in those queries).
 - **Giver identity (legal):** the 6 000 € cap and 2 000 € disclosure still need the giver. An
@@ -226,7 +226,7 @@ sponsori, mainospaikka, näkyvyys; en never buy or sponsor; sv never köp or spo
 punctuation and no "ei ole X, vaan Y" constructions.
 
 **Landing hero (split):** eyebrow "Lauri Lavanti, Vihreiden eduskuntavaaliehdokas Uudellamaalla" ·
-H1 "Adoptoi kyltti." + emphasis "Nimesi nousee tienvarteen." · intro (the direct ask) · CTA
+H1 "Adoptoi kyltti." + emphasis "Anna nimesi digitaaliselle itsenäisyydelle." · intro (the direct ask) · CTA
 "Kirjoita nimesi kylttiin" → `#adoptoi`.
 
 **Sign graphic** (2:3, after the print draft; geometry: `SIGN` in `src/lib/adoptionShareImage.ts`
@@ -245,7 +245,7 @@ every line fits the circle; a 24-character name never overflows.
 
 **Form plate, in order:** sign graphic
 with ghost text "Sinun nimesi" in the sticker; fine print
-"Havainnekuva. Lopullinen kyltti voi poiketa kuvasta." · "30 € = yksi kyltti tienvarteen" ·
+"Havainnekuva. Lopullinen kyltti voi poiketa kuvasta." · "30 € = yksi kyltti, jossa on nimesi" ·
 "Nimi kylttiin" (maxlength 24, counter; the sign renders the typed value directly, no animation) ·
 package cards "1 kyltti · 30 €" (preselected), "2 kylttiä · 55 €" + "27,50 €/kyltti", "3 kylttiä · 80 €"
 + "26,67 €/kyltti", "5 kylttiä · 100 €" + "20 €/kyltti", "10 kylttiä · 190 €" + "19 €/kyltti" → "Lahjoituksesi: 30 €" · always visible "Digitaalisen itsenäisyyden puolesta ry on
@@ -258,11 +258,14 @@ only at ≥ 3).
 list (with the visitor's own pending tile "Nimi (odottaa vahvistusta)" from sessionStorage) →
 "Näin lahjoitus toimii" → fallback + QR + Liity. Never seeded names.
 
-- pageTitle "Adoptoi vaalikyltti, nimesi tienvarteen"
-- description "Adoptoi vaalikyltti Uudellamaalla lahjoittamalla 30 euroa Lauri Lavannin kampanjalle.
-  Kiitokseksi nimesi tulee pyöreään tarraan tienvarren kylttiin."
-- Intro "Adoptoi kyltti ja tue kampanjaani 30 eurolla. Se merkitsee minulle paljon. Kiitokseksi
-  nimesi tulee kylttiin pyöreään tarraan, ja kyltti nousee keväällä tienvarteen Uudellamaalla."
+- pageTitle "Adoptoi kyltti digitaalisen Suomen puolesta"
+- description "Lahjoita 30 euroa Lauri Lavannin kampanjalle, niin nimesi tulee tienvarsikylttiin
+  Uudellamaalla. Kyltti kertoo, että haluat digitaalisesti itsenäisen Suomen."
+- Intro "Lahjoita 30 euroa, niin nimesi tulee tienvarsikylttiini Uudellamaalla. Kyltti kertoo
+  naapureillesi, että Suomen kriittisten digipalvelujen ei pidä olla yhden ulkomaisen päätöksen
+  varassa. Vien tämän tavoitteen eduskuntaan."
+- Every reader-facing message carries the value proposition (why back Lauri): the intro, the share
+  text and the confirmation email name digital independence, not only what the donor gets.
 - Why (verbatim):
   > Suomi on aina varautunut. Meillä on viljaa, lääkkeitä ja polttoainetta varastossa pahan päivän
   > varalle, ja jäänmurtajat pitävät meret auki kovimpanakin talvena. Ennen kriisi katkaisi
@@ -308,7 +311,7 @@ list (with the visitor's own pending tile "Nimi (odottaa vahvistusta)" from sess
 **Step 2** "Vielä yhteystieto ja lupa nimen käyttöön." · pinned "Kylttisi: {nimi} · 30 €" (n > 1:
 "Kylttisi: {nimi} · 2 kylttiä · 55 €") · "Missä kunnassa toivot kylttisi seisovan?" (hint "Otamme toiveen
 huomioon, mutta paikkaa emme voi luvata.") · Sähköposti (hint "Lähetämme vahvistuksen, otamme
-yhteyttä, jos nimessä on kysyttävää, ja kerromme, kun kyltit nousevat tienvarsille.") ·
+yhteyttä, jos nimessä on kysyttävää, ja kerromme, kun kyltit ovat paikoillaan.") ·
 `<details>` "Lahjoitan yrityksenä": yrityksen nimi, Y-tunnus, laskutusosoite, required "Yritys on
 suomalainen, eikä se ole julkisyhteisö tai valtion, kunnan tai hyvinvointialueen määräysvallassa." ·
 required "Annan luvan kirjoittaa nimeni Lauri Lavannin vaalikylttiin. Tiedän, että nimeni kyltissä
@@ -347,9 +350,9 @@ kavereillesi?", and nothing else but:
 1. When sessionStorage holds no name for this ref (and `u` is not set), the "Nimi kylttiin" field,
    so the image carries the name.
 2. The share text in a box + "Kopioi teksti" (`clipboard.writeText`, label turns "Kopioitu"). The
-   text follows the count: "Adoptoin Lauri Lavannin vaalikyltin, ja keväällä se nousee tienvarteen
-   minun nimelläni." or "Adoptoin 5 Lauri Lavannin vaalikylttiä, ja keväällä ne nousevat
-   tienvarsille minun nimelläni.", then "Lauri on Vihreiden eduskuntavaaliehdokas Uudellamaalla.
+   text follows the count: "Adoptoin Lauri Lavannin vaalikyltin, ja keväällä se seisoo tienvarressa
+   nimeni kanssa." or "Adoptoin 5 Lauri Lavannin vaalikylttiä, ja keväällä ne seisovat
+   tienvarsilla nimeni kanssa.", then "Tuen Lauria, koska Suomen tärkeimpien digipalvelujen ei pidä olla yhden ulkomaisen päätöksen varassa. Lauri on johtava ohjelmistokehittäjä ja Vihreiden eduskuntavaaliehdokas Uudellamaalla.
    Adoptoi sinäkin: lavanti.fi/adoptoi".
 3. One share PNG, 3:4 at 1080×1440 (the tallest the Instagram app keeps uncropped; the profile grid
    crops to 3:4), drawn on canvas after `FontFace` loads Big Shoulders (latin + latin-ext). Chrome:
@@ -501,3 +504,4 @@ interface AdoptionPage {
 | 2026-11-23 | Payment moved to its own step (`lahjoita`, `donera`, `donate`); the thanks page holds only the thanks, a copyable share text and one 3:4 share image (copy or download), with count-aware copy. The message form, story image and link-sticker hint are gone |
 | 2026-11-23 | "Miksi adoptoin?" moved to the payment step (owner) |
 | 2026-12-08 | Sign redrawn after the print draft (owner): 2:3, photo to the top edge, one skewed stripe run, skewed LAURI LAVANTI, green sticker with a curved label in the number circle's place, three-language logo; no number until 18.3.2027 |
+| 2026-12-09 | Copy pass (owner): "nousta tienvarteen" dropped everywhere; hero, intro, share text and confirmation email carry the value proposition (digital independence); share text names Lauri a lead developer |
