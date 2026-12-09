@@ -269,7 +269,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             cta: (n) => (n > 1 ? `Adopt ${n} signs` : 'Adopt a sign'),
             email: 'Email',
             emailHint:
-                'We send you a confirmation, get in touch if we have a question about the name, and tell you when the signs go up.',
+                'We send you a confirmation, get in touch if we have a question about the name, and tell you when the signs are in place.',
             errors: {
                 billing_address: 'Check the billing address.',
                 business_id: 'Check the business ID.',
@@ -294,13 +294,13 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             nameCounter: (used, max) => `${used}/${max}`,
             nameLabel: 'Name for the sign',
             nextStep: (euros) =>
-                `Next, you donate €${euros} with MobilePay and get a reference code to write as the message.`,
+                `Next, you get a reference code. Donate €${euros} with MobilePay and write the code as the message.`,
             nextStepCompany: (euros) => `Next, we send an invoice for €${euros} to the billing address you gave.`,
             pinned: (name, n, euros) =>
                 n > 1 ? `Your sign: ${name} · ${n} signs · €${euros}` : `Your sign: ${name} · €30`,
             pinnedUnnamed: (n, euros) =>
                 n > 1 ? `Your signs without a name · ${n} signs · €${euros}` : 'Your sign without a name · €30',
-            price: '€30 = one sign by the roadside',
+            price: '€30 = one sign with your name',
             privacyHref: '/en/privacy-policy/',
             privacyLink: 'Read the privacy policy.',
             requiredNote: 'Fields marked with an asterisk (*) are required.',
@@ -309,7 +309,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             sending: 'Sending…',
             step2Heading: 'Just your contact details and permission to use your name.',
             step2HeadingUnnamed: 'Just your contact details.',
-            submitHint: 'Fill in the name, municipality and email and tick the two required boxes to send.',
+            submitHint: 'Choose a municipality, fill in your email and tick the two required boxes to send.',
             submitHintUnnamed: 'Choose a municipality and fill in your email to send.',
             total: (euros) => `Your donation: €${euros}`,
             unnamed: {
@@ -323,11 +323,11 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 'Hello,',
                 '',
                 name === null
-                    ? `thank you for supporting ${quantity > 1 ? `${quantity} election signs` : 'an election sign'}! We have received your donation (${ref}). As you wished, your name does not go on ${quantity > 1 ? 'the signs' : 'the sign'}.`
+                    ? `thank you for supporting ${quantity > 1 ? `${quantity} election signs` : 'an election sign'}! We have received your donation (${ref}). As you wished, your name will not go on ${quantity > 1 ? 'the signs' : 'the sign'}.`
                     : `thank you for adopting ${quantity > 1 ? `${quantity} election signs` : 'an election sign'}! We have received your donation (${ref}), and the name "${name}" will go on ${quantity > 1 ? 'a round sticker on each sign' : 'a round sticker on the sign'}.`,
                 '',
                 company ? 'The invoice is on its way to the billing address you gave.' : '',
-                'The signs go up by the roadsides of Uusimaa in spring. We will let you know when yours is out.',
+                'You are now helping take digital independence to Parliament. The signs go up in Uusimaa in spring before the election, and we will let you know when they are in place.',
                 '',
                 name === null
                     ? ''
@@ -356,7 +356,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
         },
         personal: {
             cta: 'Adopt a sign too',
-            description: (name) => `${name} adopted an election sign for Lauri Lavanti's campaign in Uusimaa.`,
+            description: (name) =>
+                `${name} adopted one of Lauri Lavanti's election signs. Lauri wants to bring to Parliament the expertise to keep Finland's most important digital services from hinging on a single decision made abroad.`,
             ogEmphasis: 'adopted a sign',
             pageTitle: (name) => `${name} adopted a sign`,
             title: (name) => `${name} adopted a sign`,
@@ -403,18 +404,18 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 headline: (n) =>
                     n > 1
                         ? `I adopted ${n} of Lauri Lavanti's election signs`
-                        : "I adopted Lauri Lavanti's election sign",
+                        : "I adopted one of Lauri Lavanti's election signs",
                 imageAlt: (name, n) =>
                     n > 1
                         ? `Share image: ${name} adopted ${n} of Lauri Lavanti's election signs`
-                        : `Share image: ${name} adopted Lauri Lavanti's election sign`,
+                        : `Share image: ${name} adopted one of Lauri Lavanti's election signs`,
                 inApp: 'Open the page in your browser to save the image.',
                 text: (n) =>
-                    `${n > 1 ? `I adopted ${n} of Lauri Lavanti's election signs, and in spring they go up by the roadside with my name on them.` : "I adopted Lauri Lavanti's election sign, and in spring it goes up by the roadside with my name on it."} Lauri is the Greens' parliamentary candidate in Uusimaa. Adopt one too: lavanti.fi/en/adopt`,
+                    `${n > 1 ? `I adopted ${n} of Lauri Lavanti's election signs, and this spring they will stand by the roadside with my name on them.` : "I adopted one of Lauri Lavanti's election signs, and this spring it will stand by the roadside with my name on it."} I back Lauri because Finland's most important digital services must not hinge on a single decision made abroad. Lauri is a lead developer and the Greens' parliamentary candidate in Uusimaa. Adopt one too: lavanti.fi/en/adopt`,
                 unnamed: {
                     headline: "I supported Lauri Lavanti's election signs",
                     imageAlt: "Share image: I supported Lauri Lavanti's election signs",
-                    text: "I supported Lauri Lavanti's election signs, and in spring they go up by the roadside. Lauri is the Greens' parliamentary candidate in Uusimaa. Adopt one too: lavanti.fi/en/adopt",
+                    text: "I supported Lauri Lavanti's election signs because Finland's most important digital services must not hinge on a single decision made abroad. Lauri is a lead developer and the Greens' parliamentary candidate in Uusimaa. Adopt one too: lavanti.fi/en/adopt",
                 },
             },
         },
@@ -458,14 +459,14 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             cta: (n) => (n > 1 ? `Adoptoi ${n} kylttiä` : 'Adoptoi kyltti'),
             email: 'Sähköposti',
             emailHint:
-                'Lähetämme vahvistuksen, otamme yhteyttä, jos nimessä on kysyttävää, ja kerromme, kun kyltit nousevat tienvarsille.',
+                'Lähetämme vahvistuksen, otamme yhteyttä, jos nimessä on kysyttävää, ja kerromme, kun kyltit ovat paikoillaan.',
             errors: {
                 billing_address: 'Tarkista laskutusosoite.',
                 business_id: 'Tarkista Y-tunnus.',
                 company_name: 'Tarkista yrityksen nimi.',
                 consent_company: 'Vahvista yritystä koskeva vakuutus.',
                 consent_person: 'Vahvista, että nimi on oma nimesi ja että olet täysi-ikäinen.',
-                consent_print: 'Nimen kirjoittaminen kylttiin tarvitsee lupasi.',
+                consent_print: 'Anna lupa nimen kirjoittamiseen kylttiin.',
                 email: 'Tarkista sähköpostiosoite.',
                 lomake: 'Lomakkeen lähetys epäonnistui. Yritä uudelleen.',
                 municipality: 'Valitse kunta tai "Ei toivetta".',
@@ -477,20 +478,20 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 varmistus: 'Varmistus epäonnistui. Yritä uudelleen.',
             },
             liveCount: (n) => `Jo ${n} ${n === 1 ? 'kyltti' : 'kylttiä'} on adoptoitu.`,
-            liveNames: (names) => `Viimeksi adoptoivat: ${names}.`,
+            liveNames: (names) => `Viimeisimmät adoptoijat: ${names}.`,
             municipality: 'Missä kunnassa toivot kylttisi seisovan?',
             municipalityHint: 'Otamme toiveen huomioon, mutta paikkaa emme voi luvata.',
             municipalityOptions: fiMunicipalities,
             nameCounter: (used, max) => `${used}/${max}`,
             nameLabel: 'Nimi kylttiin',
             nextStep: (euros) =>
-                `Seuraavaksi lahjoitat ${euros} € MobilePayllä ja saat viitekoodin, jonka kirjoitat viestiksi.`,
+                `Seuraavaksi saat tunnisteen. Lahjoita ${euros} € MobilePayllä ja kirjoita tunniste viestiksi.`,
             nextStepCompany: (euros) => `Seuraavaksi lähetämme ${euros} euron laskun antamaasi laskutusosoitteeseen.`,
             pinned: (name, n, euros) =>
                 n > 1 ? `Kylttisi: ${name} · ${n} kylttiä · ${euros} €` : `Kylttisi: ${name} · 30 €`,
             pinnedUnnamed: (n, euros) =>
                 n > 1 ? `Kylttisi ilman nimeä · ${n} kylttiä · ${euros} €` : 'Kylttisi ilman nimeä · 30 €',
-            price: '30 € = yksi kyltti tienvarteen',
+            price: '30 € = yksi kyltti, jossa on nimesi',
             privacyHref: '/fi/tietosuoja/',
             privacyLink: 'Lue tietosuojaseloste.',
             requiredNote: 'Tähdellä (*) merkityt kohdat ovat pakollisia.',
@@ -514,10 +515,10 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 '',
                 name === null
                     ? `kiitos, että tuet ${quantity > 1 ? `${quantity} vaalikylttiä` : 'vaalikylttiä'}! Lahjoituksesi (${ref}) on vastaanotettu. Toiveesi mukaan nimesi ei tule ${quantity > 1 ? 'kyltteihin' : 'kylttiin'}.`
-                    : `kiitos, että adoptoit ${quantity > 1 ? `${quantity} vaalikylttiä` : 'vaalikyltin'}! Lahjoituksesi (${ref}) on vastaanotettu, ja nimi "${name}" tulee ${quantity > 1 ? 'jokaiseen kylttiin' : 'kylttiin'} pyöreään tarraan.`,
+                    : `kiitos, että adoptoit ${quantity > 1 ? `${quantity} vaalikylttiä` : 'vaalikyltin'}! Lahjoituksesi (${ref}) on vastaanotettu, ja nimi "${name}" tulee ${quantity > 1 ? 'jokaisen kyltin' : 'kyltin'} pyöreään tarraan.`,
                 '',
                 company ? 'Lasku on tulossa antamaasi laskutusosoitteeseen.' : '',
-                'Kyltit nousevat Uudenmaan tienvarsille keväällä. Kerromme, kun omasi on paikallaan.',
+                'Olet nyt mukana viemässä digitaalista itsenäisyyttä eduskuntaan. Kyltit pystytetään Uudellamaalla keväällä ennen vaaleja, ja kerromme, kun kyltit ovat paikoillaan.',
                 '',
                 name === null
                     ? ''
@@ -534,7 +535,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
         mobilePay: {
             copied: 'Kopioitu',
             copyNumber: 'Kopioi numero',
-            copyRef: 'Kopioi viesti',
+            copyRef: 'Kopioi tunniste',
             donate: (euros) => `Lahjoita ${euros} euroa MobilePayllä numerolla 46492.`,
             open: 'Avaa MobilePay',
             qrAlt: 'MobilePay-QR-koodi numeroon 46492',
@@ -542,7 +543,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
         },
         personal: {
             cta: 'Adoptoi sinäkin kyltti',
-            description: (name) => `${name} adoptoi vaalikyltin Lauri Lavannin kampanjalle Uudellamaalla.`,
+            description: (name) =>
+                `${name} adoptoi Lauri Lavannin vaalikyltin. Lauri haluaa viedä eduskuntaan osaamista, jotta Suomen tärkeimmät digipalvelut eivät olisi yhden ulkomaisen päätöksen varassa.`,
             ogEmphasis: 'adoptoi kyltin',
             pageTitle: (name) => `${name} adoptoi kyltin`,
             title: (name) => `${name} adoptoi kyltin`,
@@ -560,7 +562,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             donated: 'Lahjoitin',
             fallback: {
                 lead: 'Eikö sinulla ole MobilePayta? Tee tilisiirto:',
-                message: 'Viesti: viitekoodisi, niin yhdistämme lahjoituksen kylttiisi.',
+                message: 'Viesti: tunnisteesi, niin yhdistämme lahjoituksen kylttiisi.',
                 recipient: 'Saaja',
             },
             invalid: 'Linkistä puuttuu tietoja.',
@@ -569,7 +571,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 hint: 'Enintään 140 merkkiä. Viesti näkyy sivulla vasta, kun olemme tarkistaneet sen, ja vain jos annoit luvan nimesi näyttämiseen.',
                 label: 'Miksi adoptoin? (vapaaehtoinen)',
                 save: 'Tallenna viesti',
-                saved: 'Kiitos! Tarkistamme viestin ennen kuin se näkyy.',
+                saved: 'Kiitos! Tarkistamme viestin, ennen kuin se näkyy.',
                 unavailable: 'Viestin tallennus ei juuri nyt onnistu. Lähetä viesti osoitteeseen lauri@lavanti.fi.',
             },
             missingName: 'Kirjoita nimi uudelleen, niin näet kylttisi.',
@@ -594,11 +596,11 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                         : `Jakokuva: ${name} adoptoi Lauri Lavannin vaalikyltin`,
                 inApp: 'Avaa sivu selaimessa, niin voit tallentaa kuvan.',
                 text: (n) =>
-                    `${n > 1 ? `Adoptoin ${n} Lauri Lavannin vaalikylttiä, ja keväällä ne nousevat tienvarsille minun nimelläni.` : 'Adoptoin Lauri Lavannin vaalikyltin, ja keväällä se nousee tienvarteen minun nimelläni.'} Lauri on Vihreiden eduskuntavaaliehdokas Uudellamaalla. Adoptoi sinäkin: lavanti.fi/adoptoi`,
+                    `${n > 1 ? `Adoptoin ${n} Lauri Lavannin vaalikylttiä, ja keväällä ne seisovat tienvarsilla nimeni kanssa.` : 'Adoptoin Lauri Lavannin vaalikyltin, ja keväällä se seisoo tienvarressa nimeni kanssa.'} Tuen Lauria, koska Suomen tärkeimpien digipalvelujen ei pidä olla yhden ulkomaisen päätöksen varassa. Lauri on johtava ohjelmistokehittäjä ja Vihreiden eduskuntavaaliehdokas Uudellamaalla. Adoptoi sinäkin: lavanti.fi/adoptoi`,
                 unnamed: {
                     headline: 'Tuin Lauri Lavannin vaalikylttejä',
                     imageAlt: 'Jakokuva: Tuin Lauri Lavannin vaalikylttejä',
-                    text: 'Tuin Lauri Lavannin vaalikylttejä, ja keväällä ne nousevat tienvarsille. Lauri on Vihreiden eduskuntavaaliehdokas Uudellamaalla. Adoptoi sinäkin: lavanti.fi/adoptoi',
+                    text: 'Tuin Lauri Lavannin vaalikylttejä, koska Suomen tärkeimpien digipalvelujen ei pidä olla yhden ulkomaisen päätöksen varassa. Lauri on johtava ohjelmistokehittäjä ja Vihreiden eduskuntavaaliehdokas Uudellamaalla. Adoptoi sinäkin: lavanti.fi/adoptoi',
                 },
             },
         },
@@ -643,7 +645,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             cta: (n) => (n > 1 ? `Adoptera ${n} skyltar` : 'Adoptera en skylt'),
             email: 'E-post',
             emailHint:
-                'Vi skickar en bekräftelse, hör av oss om vi har frågor om namnet och berättar när skyltarna kommer upp vid vägkanterna.',
+                'Vi skickar en bekräftelse, hör av oss om vi har frågor om namnet och berättar när skyltarna står på plats.',
             errors: {
                 billing_address: 'Kontrollera faktureringsadressen.',
                 business_id: 'Kontrollera FO-numret.',
@@ -669,14 +671,14 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             nameCounter: (used, max) => `${used}/${max}`,
             nameLabel: 'Namn på skylten',
             nextStep: (euros) =>
-                `Härnäst ger du ${euros} € med MobilePay och får en referenskod som du skriver som meddelande.`,
+                `Härnäst får du en referenskod. Ge ${euros} € med MobilePay och skriv koden som meddelande.`,
             nextStepCompany: (euros) =>
                 `Härnäst skickar vi en faktura på ${euros} € till den faktureringsadress du angav.`,
             pinned: (name, n, euros) =>
                 n > 1 ? `Din skylt: ${name} · ${n} skyltar · ${euros} €` : `Din skylt: ${name} · 30 €`,
             pinnedUnnamed: (n, euros) =>
                 n > 1 ? `Dina skyltar utan namn · ${n} skyltar · ${euros} €` : 'Din skylt utan namn · 30 €',
-            price: '30 € = en skylt vid vägkanten',
+            price: '30 € = en skylt med ditt namn',
             privacyHref: '/sv/dataskydd/',
             privacyLink: 'Läs integritetspolicyn.',
             requiredNote: 'Fält märkta med asterisk (*) är obligatoriska.',
@@ -703,7 +705,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                     : `tack för att du adopterade ${quantity > 1 ? `${quantity} valskyltar` : 'en valskylt'}! Vi har tagit emot din gåva (${ref}), och namnet "${name}" hamnar på en rund dekal på ${quantity > 1 ? 'varje skylt' : 'skylten'}.`,
                 '',
                 company ? 'Fakturan kommer till den faktureringsadress du angav.' : '',
-                'Skyltarna kommer upp vid vägkanterna i Nyland i vår. Vi hör av oss när din står på plats.',
+                'Nu hjälper du till att föra digital självständighet till riksdagen. Skyltarna sätts upp i Nyland i vår före valet, och vi hör av oss när de står på plats.',
                 '',
                 name === null
                     ? ''
@@ -732,7 +734,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
         },
         personal: {
             cta: 'Adoptera du också en skylt',
-            description: (name) => `${name} adopterade en valskylt för Lauri Lavantis kampanj i Nyland.`,
+            description: (name) =>
+                `${name} adopterade en av Lauri Lavantis valskyltar. Lauri vill föra kunnande till riksdagen så att Finlands viktigaste digitala tjänster inte ska hänga på ett enda beslut utomlands.`,
             ogEmphasis: 'adopterade en skylt',
             pageTitle: (name) => `${name} adopterade en skylt`,
             title: (name) => `${name} adopterade en skylt`,
@@ -779,18 +782,18 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 headline: (n) =>
                     n > 1
                         ? `Jag adopterade ${n} av Lauri Lavantis valskyltar`
-                        : 'Jag adopterade Lauri Lavantis valskylt',
+                        : 'Jag adopterade en av Lauri Lavantis valskyltar',
                 imageAlt: (name, n) =>
                     n > 1
                         ? `Delningsbild: ${name} adopterade ${n} av Lauri Lavantis valskyltar`
-                        : `Delningsbild: ${name} adopterade Lauri Lavantis valskylt`,
+                        : `Delningsbild: ${name} adopterade en av Lauri Lavantis valskyltar`,
                 inApp: 'Öppna sidan i webbläsaren, så kan du spara bilden.',
                 text: (n) =>
-                    `${n > 1 ? `Jag adopterade ${n} av Lauri Lavantis valskyltar, och i vår kommer de upp vid vägkanterna med mitt namn.` : 'Jag adopterade Lauri Lavantis valskylt, och i vår kommer den upp vid vägkanten med mitt namn.'} Lauri är De Grönas riksdagskandidat i Nyland. Adoptera du också: lavanti.fi/sv/adoptera`,
+                    `${n > 1 ? `Jag adopterade ${n} av Lauri Lavantis valskyltar, och i vår står de vid vägkanterna med mitt namn på.` : 'Jag adopterade en av Lauri Lavantis valskyltar, och i vår står den vid vägkanten med mitt namn på.'} Jag stöder Lauri eftersom Finlands viktigaste digitala tjänster inte får hänga på ett enda beslut utomlands. Lauri är ledande programutvecklare och De Grönas riksdagskandidat i Nyland. Adoptera du också: lavanti.fi/sv/adoptera`,
                 unnamed: {
                     headline: 'Jag stödde Lauri Lavantis valskyltar',
                     imageAlt: 'Delningsbild: Jag stödde Lauri Lavantis valskyltar',
-                    text: 'Jag stödde Lauri Lavantis valskyltar, och i vår kommer de upp vid vägkanterna. Lauri är De Grönas riksdagskandidat i Nyland. Adoptera du också: lavanti.fi/sv/adoptera',
+                    text: 'Jag stödde Lauri Lavantis valskyltar eftersom Finlands viktigaste digitala tjänster inte får hänga på ett enda beslut utomlands. Lauri är ledande programutvecklare och De Grönas riksdagskandidat i Nyland. Adoptera du också: lavanti.fi/sv/adoptera',
                 },
             },
         },
