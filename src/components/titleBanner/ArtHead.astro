@@ -22,7 +22,7 @@ const [dateOnly] = (createdAt ?? '').split('T')
 const [year, month, day] = dateOnly ? dateOnly.split('-') : []
 const dateToDisplay = dateOnly ? `${day}.${month}.${year}` : ''
 
-const showUpdated = Boolean(updatedDate) && updatedDate !== dateOnly
+const showUpdated = !!updatedDate && updatedDate > dateOnly
 const [updYear, updMonth, updDay] = showUpdated && updatedDate ? updatedDate.split('-') : []
 const updatedDateToDisplay = showUpdated ? `${updDay}.${updMonth}.${updYear}` : ''
 

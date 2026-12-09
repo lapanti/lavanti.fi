@@ -26,7 +26,7 @@ const dateToDisplay = `${day}.${month}.${year}`
 const readingTimeLabel: Record<Lang, string> = { en: 'min read', fi: 'min lukuaika', sv: 'min' }
 const updatedLabel: Record<Lang, string> = { en: 'Updated', fi: 'Päivitetty', sv: 'Uppdaterad' }
 
-const showUpdated = updatedDate && updatedDate !== dateOnly
+const showUpdated = updatedDate && updatedDate > dateOnly
 const [updYear, updMonth, updDay] = showUpdated ? updatedDate.split('-') : []
 const updatedDateToDisplay = showUpdated ? `${updDay}.${updMonth}.${updYear}` : ''
 
