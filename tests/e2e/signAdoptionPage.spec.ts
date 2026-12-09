@@ -30,9 +30,9 @@ test.describe('Sign adoption page', () => {
 
         await test
             .expect(page.getByRole('heading', { level: 1 }))
-            .toHaveText(/^\s*Adoptoi kyltti\.\s*Nimesi nousee tienvarteen\.\s*$/)
+            .toHaveText(/^\s*Adoptoi kyltti\.\s*Anna nimesi digitaaliselle itsenäisyydelle\.\s*$/)
         await test.expect(page.locator('#lomake')).toMatchAriaSnapshot(`
-            - paragraph: 30 € = yksi kyltti tienvarteen
+            - paragraph: 30 € = yksi kyltti, jossa on nimesi
             - text: Nimi kylttiin
             - textbox "Nimi kylttiin"
             - paragraph: 0/24
@@ -114,7 +114,7 @@ test.describe('Sign adoption page', () => {
         await test.expect(page.locator('[data-pinned]')).toHaveText('Kylttisi: Sjoerd · 2 kylttiä · 55 €')
         await test
             .expect(page.locator('[data-next-step]'))
-            .toHaveText('Seuraavaksi lahjoitat 55 € MobilePayllä ja saat viitekoodin, jonka kirjoitat viestiksi.')
+            .toHaveText('Seuraavaksi saat tunnisteen. Lahjoita 55 € MobilePayllä ja kirjoita tunniste viestiksi.')
         await test.expect(page.locator('[data-consent-print]')).toContainText('vaalikyltteihin')
         // The engaging question comes before the email field.
         const order = await page.locator('[data-step="2"] label').allTextContents()
@@ -172,7 +172,7 @@ test.describe('Sign adoption page', () => {
 
         await test
             .expect(page.locator('[data-live]'))
-            .toHaveText('Jo 14 kylttiä on adoptoitu. Viimeksi adoptoivat: Sjoerd, Anna ja Mikko.')
+            .toHaveText('Jo 14 kylttiä on adoptoitu. Viimeisimmät adoptoijat: Sjoerd, Anna ja Mikko.')
         await test.expect(page.locator('[data-wall-count]')).toHaveText('Jo 14 kylttiä on adoptoitu.')
         await test.expect(page.locator('[data-wall-municipalities]')).toContainText('Kirkkonummi 12 · Espoo 4')
         await test.expect(page.locator('[data-wall-adopters] li')).toHaveText(['Sjoerd', 'Anna', 'Mikko', 'Liisa'])
@@ -327,7 +327,7 @@ test.describe('Sign adoption payment step', () => {
         await page.getByRole('button', { name: 'Tallenna viesti' }).click()
         await test
             .expect(page.locator('[data-message-form] [data-status]'))
-            .toHaveText('Kiitos! Tarkistamme viestin ennen kuin se näkyy.')
+            .toHaveText('Kiitos! Tarkistamme viestin, ennen kuin se näkyy.')
         await page.getByLabel(/^Maksajan nimi/).fill('Anna Virtanen')
         await page.getByRole('button', { exact: true, name: 'Tallenna' }).click()
         await test.expect(page.locator('[data-payer-form] [data-status]')).toHaveText('Tallennettu.')
@@ -428,7 +428,7 @@ test.describe('Sign adoption thanks page', () => {
         await copyText.click()
         await test.expect(page.locator('[data-copy-text]')).toHaveText('Kopioitu')
         test.expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-            /^Adoptoin Lauri Lavannin vaalikyltin, ja keväällä se nousee tienvarteen/
+            /^Adoptoin Lauri Lavannin vaalikyltin, ja keväällä se seisoo tienvarressa/
         )
 
         await test.expect(page.locator('[data-share-image]')).toHaveAttribute('src', /^blob:/)

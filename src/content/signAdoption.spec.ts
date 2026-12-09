@@ -77,7 +77,7 @@ describe('adoptionContent', () => {
         // A no-break space keeps the amount and the euro sign on one line.
         expect(fi.pinned('Sjoerd', 1, 30)).toBe('Kylttisi: Sjoerd · 30 €')
         expect(fi.pinned('Sjoerd', 2, 55)).toBe('Kylttisi: Sjoerd · 2 kylttiä · 55 €')
-        expect(fi.nextStep(60)).toContain('lahjoitat 60 € MobilePayllä')
+        expect(fi.nextStep(60)).toContain('Lahjoita 60 € MobilePayllä')
         expect(adoptionContent.fi.thanks.almost(60)).toBe('Melkein valmis: lahjoita 60 € MobilePayllä')
         expect(fi.nextStepCompany(60)).toContain('60 euron laskun')
         expect(fi.consentPrint(2)).toContain('vaalikyltteihin')

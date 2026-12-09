@@ -71,7 +71,7 @@ describe('donations without a name', () => {
         expect(body).toContain('nimesi ei tule kyltteihin')
         expect(body).not.toContain('perua luvan')
         expect(decodeURIComponent(mailtoUrl(unnamed({ lang: 'sv' })))).toContain('inte på skylten')
-        expect(decodeURIComponent(mailtoUrl(unnamed({ lang: 'en' })))).toContain('does not go on the sign')
+        expect(decodeURIComponent(mailtoUrl(unnamed({ lang: 'en' })))).toContain('will not go on the sign')
     })
 })
 
