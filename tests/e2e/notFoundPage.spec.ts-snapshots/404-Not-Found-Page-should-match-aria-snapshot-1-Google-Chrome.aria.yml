@@ -5,6 +5,24 @@
     - heading "Olisiko se joku seuraavista?" [level=2]
     - list:
       - listitem:
+        - 'article "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
+          - 'link "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan. Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
+            - /url: /fi/blog/95/sahkon-hinta-pidempi-kiintea-sopimus/
+            - img "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan."
+            - 'heading "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?" [level=3]'
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Sähkön hinta vaihtelee talvella rajusti, mutta kotitaloudelle ei tarjota kiinteää hintaa kahta vuotta pidemmäksi. Pidempi sopimus pitää sallia.
+        - list:
+          - listitem:
+            - link "Talous":
+              - /url: /fi/kategoria/talous/
+          - listitem:
+            - link "Infra":
+              - /url: /fi/kategoria/infra/
+          - listitem:
+            - link "Markkinavihreä":
+              - /url: /fi/kategoria/markkinavihrea/
+      - listitem:
         - article "Insinööri eduskuntaan, joka ei unohda ihmistä":
           - link "Jalankulkijoita Kruunuvuorensillan kevyen liikenteen väylällä Helsingissä, insinööri eduskuntaan -kirjoituksen kansikuva Insinööri eduskuntaan, joka ei unohda ihmistä":
             - /url: /fi/blog/107/insinoori-eduskuntaan/
@@ -127,21 +145,3 @@
           - listitem:
             - link "Teknologia":
               - /url: /fi/kategoria/teknologia/
-      - listitem:
-        - article /Kirkkonummen talousarvio \d+ leikkaa varhaiskasvatuksesta/:
-          - link /Lauri Lavanti pitää Vihreän valtuustoryhmän ryhmäpuheenvuoron Kirkkonummen talousarviosta \d+ valtuustosalin puhujanpöntössä\. Kirkkonummen talousarvio \d+ leikkaa varhaiskasvatuksesta/:
-            - /url: /fi/blog/103/kirkkonummen-talousarvio-vihreiden-ryhmapuheenvuoro/
-            - img /Lauri Lavanti pitää Vihreän valtuustoryhmän ryhmäpuheenvuoron Kirkkonummen talousarviosta \d+ valtuustosalin puhujanpöntössä\./
-            - heading /Kirkkonummen talousarvio \d+ leikkaa varhaiskasvatuksesta/ [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Kirkkonummen talousarvio \d+ leikkaa varhaiskasvatuksesta noin \d+ \d+ euroa ilman lapsivaikutusten arviointia\. Vihreiden ryhmäpuheenvuoro ja video\./
-        - list:
-          - listitem:
-            - link "Kirkkonummi":
-              - /url: /fi/kategoria/kirkkonummi/
-          - listitem:
-            - link "Varhaiskasvatus":
-              - /url: /fi/kategoria/varhaiskasvatus/
-          - listitem:
-            - link "Talous":
-              - /url: /fi/kategoria/talous/

@@ -126,6 +126,24 @@
     - heading "Inlägg" [level=2]
     - list:
       - listitem:
+        - 'article "Elpriset: hur skulle elmarknaden fungera även framöver?"':
+          - 'link "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst. Elpriset: hur skulle elmarknaden fungera även framöver?"':
+            - /url: /sv/blog/95/elpriset-langre-fast-avtal/
+            - img "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst."
+            - 'heading "Elpriset: hur skulle elmarknaden fungera även framöver?" [level=3]'
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Elpriset varierar kraftigt på vintern, men hushållen erbjuds inte fast pris för längre än två år. Ett längre avtal måste tillåtas.
+        - list:
+          - listitem:
+            - link "Ekonomi":
+              - /url: /sv/kategori/ekonomi/
+          - listitem:
+            - link "Infrastruktur":
+              - /url: /sv/kategori/infrastruktur/
+          - listitem:
+            - link "Marknadsgrön":
+              - /url: /sv/kategori/marknadsgron/
+      - listitem:
         - article "En ingenjör till riksdagen som inte glömmer människan":
           - link "Fotgängare på Kronbergsbrons gång- och cykelbana i Helsingfors, omslagsbild till texten om en ingenjör till riksdagen En ingenjör till riksdagen som inte glömmer människan":
             - /url: /sv/blog/107/en-ingenjor-till-riksdagen/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Ekonomi":
               - /url: /sv/kategori/ekonomi/
-      - listitem:
-        - article /Grattis \d+-åriga Porkkalan lukio! Är vi beredda att satsa på bildning också i fortsättningen\?/:
-          - link /Johanna Fleming och Lauri Lavanti framför Bildningshuset Lyyra i Kyrkslätt i vintersol Grattis \d+-åriga Porkkalan lukio! Är vi beredda att satsa på bildning också i fortsättningen\?/:
-            - /url: /sv/blog/100/grattis-60-ariga-porkkalan-lukio-ar-vi-beredda-att-satsa-pa-bildning-ocksa-i-fortsattningen/
-            - img "Johanna Fleming och Lauri Lavanti framför Bildningshuset Lyyra i Kyrkslätt i vintersol"
-            - heading /Grattis \d+-åriga Porkkalan lukio! Är vi beredda att satsa på bildning också i fortsättningen\?/ [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Porkkalan lukio fyller \d+ år\. Också i ett stramt ekonomiskt läge måste Kyrkslätt trygga finansieringen av bildningen, skriver Fleming och Lavanti\./
-        - list:
-          - listitem:
-            - link "Utbildning":
-              - /url: /sv/kategori/utbildning/
-          - listitem:
-            - link "Lärande":
-              - /url: /sv/kategori/bildning/
-          - listitem:
-            - link "Bildning":
-              - /url: /sv/kategori/kultur/
     - link "Alla inlägg":
       - /url: /sv/blog/all/
     - text: Nyhetsbrev

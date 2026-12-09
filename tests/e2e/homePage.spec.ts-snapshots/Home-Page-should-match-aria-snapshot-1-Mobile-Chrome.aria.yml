@@ -126,6 +126,24 @@
     - heading "Writing" [level=2]
     - list:
       - listitem:
+        - 'article "Electricity price: how would the electricity market work going forward?"':
+          - 'link "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks. Electricity price: how would the electricity market work going forward?"':
+            - /url: /en/blog/95/electricity-price-longer-fixed-price-contract/
+            - img "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks."
+            - 'heading "Electricity price: how would the electricity market work going forward?" [level=3]'
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Electricity price swings sharply in winter, but households are not offered a fixed price beyond two years. Longer contracts should be allowed.
+        - list:
+          - listitem:
+            - link "Economy":
+              - /url: /en/category/economy/
+          - listitem:
+            - link "Infrastructure":
+              - /url: /en/category/infrastructure/
+          - listitem:
+            - link "Marketgreen":
+              - /url: /en/category/marketgreen/
+      - listitem:
         - article "An engineer in Parliament who does not forget the human":
           - link "Pedestrians on the Kruunuvuorensilta bridge path in Helsinki, cover image for a post on an engineer in Parliament An engineer in Parliament who does not forget the human":
             - /url: /en/blog/107/why-an-engineer-in-parliament/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Economy":
               - /url: /en/category/economy/
-      - listitem:
-        - article "Happy 60th, Porkkala Upper Secondary School! Are we ready to keep investing in education and culture?":
-          - link "Johanna Fleming and Lauri Lavanti in front of Lyyra, the House of Culture and Education, in Kirkkonummi in wintry sunshine Happy 60th, Porkkala Upper Secondary School! Are we ready to keep investing in education and culture?":
-            - /url: /en/blog/100/happy-60th-porkkala-upper-secondary-school-are-we-ready-to-keep-investing-in-education-and-culture/
-            - img "Johanna Fleming and Lauri Lavanti in front of Lyyra, the House of Culture and Education, in Kirkkonummi in wintry sunshine"
-            - heading "Happy 60th, Porkkala Upper Secondary School! Are we ready to keep investing in education and culture?" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Porkkala Upper Secondary School turns \d+\. Even in a tighter economy, Kirkkonummi must keep funding education and culture, write Fleming and Lavanti\./
-        - list:
-          - listitem:
-            - link "Education":
-              - /url: /en/category/education/
-          - listitem:
-            - link "Enlightenment":
-              - /url: /en/category/enlightenment/
-          - listitem:
-            - link "Culture & education":
-              - /url: /en/category/culture-and-education/
     - link "All posts":
       - /url: /en/blog/all/
     - text: Newsletter

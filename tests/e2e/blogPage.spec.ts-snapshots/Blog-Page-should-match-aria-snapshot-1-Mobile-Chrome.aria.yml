@@ -135,20 +135,23 @@
               - link "Talous":
                 - /url: /fi/kategoria/talous/
         - listitem:
-          - article "Kannustinloukut puretaan perustulolla, ei lisäehdoilla":
-            - link /Kelan Helsingin toimiston virkailijat työssään vuonna \d+\. Kannustinloukku syntyy tukien rakenteesta, joka pienentää tukea tulojen kasvaessa\. Kannustinloukut puretaan perustulolla, ei lisäehdoilla/:
-              - /url: /fi/blog/102/kannustinloukku-puretaan-perustulolla/
-              - img /Kelan Helsingin toimiston virkailijat työssään vuonna \d+\. Kannustinloukku syntyy tukien rakenteesta, joka pienentää tukea tulojen kasvaessa\./
-              - heading "Kannustinloukut puretaan perustulolla, ei lisäehdoilla" [level=3]
+          - 'article "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
+            - 'link "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan. Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
+              - /url: /fi/blog/95/sahkon-hinta-pidempi-kiintea-sopimus/
+              - img "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan."
+              - 'heading "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?" [level=3]'
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Kannustinloukku syntyy, kun tuki pienenee tulojen kasvaessa. Miksi ehtojen tiukentaminen ei pura sitä ja miten perustulo tekee työstä aina kannattavaa?
+            - paragraph: Sähkön hinta vaihtelee talvella rajusti, mutta kotitaloudelle ei tarjota kiinteää hintaa kahta vuotta pidemmäksi. Pidempi sopimus pitää sallia.
           - list:
-            - listitem:
-              - link "Perusturva":
-                - /url: /fi/kategoria/perusturva/
             - listitem:
               - link "Talous":
                 - /url: /fi/kategoria/talous/
+            - listitem:
+              - link "Infra":
+                - /url: /fi/kategoria/infra/
+            - listitem:
+              - link "Markkinavihreä":
+                - /url: /fi/kategoria/markkinavihrea/
       - paragraph:
         - link "Kaikki kirjoitukset aiheesta Talous":
           - /url: /fi/kategoria/talous/

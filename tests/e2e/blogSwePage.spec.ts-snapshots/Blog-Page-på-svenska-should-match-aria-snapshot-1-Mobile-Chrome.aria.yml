@@ -135,20 +135,23 @@
               - link "Ekonomi":
                 - /url: /sv/kategori/ekonomi/
         - listitem:
-          - article "Incitamentsfällorna rivs med basinkomst, inte med fler villkor":
-            - link /Tjänstemän på FPA:s kontor i Helsingfors i arbete år \d+\. En incitamentsfälla uppstår ur ett stödsystem som minskar stödet när inkomsterna växer\. Incitamentsfällorna rivs med basinkomst, inte med fler villkor/:
-              - /url: /sv/blog/102/incitamentsfallorna-rivs-med-basinkomst/
-              - img /Tjänstemän på FPA:s kontor i Helsingfors i arbete år \d+\. En incitamentsfälla uppstår ur ett stödsystem som minskar stödet när inkomsterna växer\./
-              - heading "Incitamentsfällorna rivs med basinkomst, inte med fler villkor" [level=3]
+          - 'article "Elpriset: hur skulle elmarknaden fungera även framöver?"':
+            - 'link "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst. Elpriset: hur skulle elmarknaden fungera även framöver?"':
+              - /url: /sv/blog/95/elpriset-langre-fast-avtal/
+              - img "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst."
+              - 'heading "Elpriset: hur skulle elmarknaden fungera även framöver?" [level=3]'
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Incitamentsfällan uppstår när stödet minskar då inkomsterna stiger. Varför strängare villkor inte river den och hur basinkomsten gör arbete alltid lönsamt?
+            - paragraph: Elpriset varierar kraftigt på vintern, men hushållen erbjuds inte fast pris för längre än två år. Ett längre avtal måste tillåtas.
           - list:
-            - listitem:
-              - link "Grundläggande":
-                - /url: /sv/kategori/grundtrygghet/
             - listitem:
               - link "Ekonomi":
                 - /url: /sv/kategori/ekonomi/
+            - listitem:
+              - link "Infrastruktur":
+                - /url: /sv/kategori/infrastruktur/
+            - listitem:
+              - link "Marknadsgrön":
+                - /url: /sv/kategori/marknadsgron/
       - paragraph:
         - link "Alla inlägg om Ekonomi":
           - /url: /sv/kategori/ekonomi/
