@@ -58,12 +58,12 @@
       - /url: /fi/uutiskirje/arkisto/
     - list:
       - listitem:
-        - article "Miten IKEA vältti lomautukset ja tienasi miljardin":
-          - link "Miten IKEA vältti lomautukset ja tienasi miljardin":
+        - article "Miten IKEA vältti irtisanomiset ja tienasi miljardin":
+          - link "Miten IKEA vältti irtisanomiset ja tienasi miljardin":
             - /url: /fi/uutiskirje/5/miten-ikea-valtti-lomautukset-ja-tienasi-miljardin/
-            - heading "Miten IKEA vältti lomautukset ja tienasi miljardin" [level=3]
+            - heading "Miten IKEA vältti irtisanomiset ja tienasi miljardin" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /IKEA:n tekoälybotti hoitaa \d+ % asiakaskeskusteluista\. Lomautusten sijaan se koulutti henkilöstön sisustuskonsulteiksi ja sai lähes miljardin lisäliikevaihtoa\./
+          - paragraph: /IKEA:n tekoälybotti hoitaa \d+ % asiakaskeskusteluista\. Irtisanomisten sijaan se koulutti henkilöstön sisustuskonsulteiksi ja sai lähes miljardin lisämyyntiä\./
       - listitem:
         - article "Kun tekoälyn kehitys on väistämätöntä, miten toimimme?":
           - link "Kun tekoälyn kehitys on väistämätöntä, miten toimimme?":

@@ -1,6 +1,6 @@
 - main:
   - 'img "Lauri Lavanti stands in front of a glass wall, wearing a dark blazer and a patterned shirt. Photo: Markus Isomeri."'
-  - text: /Lauri Lavanti Lead developer, MSc, Aalto · Kirkkonummi municipal councillor The Greens' parliamentary candidate · Uusimaa electoral district · \d+/
+  - text: /Lauri Lavanti Lead developer with an MSc from Aalto · Kirkkonummi municipal councillor The Greens' parliamentary candidate · Uusimaa electoral district · \d+/
   - heading "Because the economy shall serve the people" [level=1]:
     - text: ""
     - emphasis: the people
