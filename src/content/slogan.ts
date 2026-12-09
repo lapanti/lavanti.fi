@@ -19,7 +19,7 @@ export const heroCtaLabel: Record<Lang, string> = {
 export const sloganContent: Record<Lang, Slogan> = {
     en: {
         candidacy: [
-            'Lead developer, MSc, Aalto · Kirkkonummi municipal councillor',
+            'Lead developer with an MSc from Aalto · Kirkkonummi municipal councillor',
             "The Greens' parliamentary candidate · Uusimaa electoral district · 2027",
         ],
         prefix: 'Because the economy shall serve',
@@ -27,7 +27,7 @@ export const sloganContent: Record<Lang, Slogan> = {
     },
     fi: {
         candidacy: [
-            'Johtava ohjelmistokehittäjä, DI (Aalto) · Kirkkonummen kunnanvaltuutettu',
+            'Johtava ohjelmistokehittäjä ja diplomi-insinööri Aallosta · Kirkkonummen kunnanvaltuutettu',
             'Vihreiden eduskuntavaaliehdokas · Uudenmaan vaalipiiri · 2027',
         ],
         prefix: 'Koska talouden tulee palvella',
@@ -35,7 +35,7 @@ export const sloganContent: Record<Lang, Slogan> = {
     },
     sv: {
         candidacy: [
-            'Ledande programutvecklare, DI (Aalto) · Kommunfullmäktigeledamot i Kyrkslätt',
+            'Ledande programutvecklare och diplomingenjör från Aalto-universitetet · Kommunfullmäktigeledamot i Kyrkslätt',
             'De Grönas riksdagskandidat · Nylands valkrets · 2027',
         ],
         prefix: 'Eftersom ekonomin ska tjäna',
