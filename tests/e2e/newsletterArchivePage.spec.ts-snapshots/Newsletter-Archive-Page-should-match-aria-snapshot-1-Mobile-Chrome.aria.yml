@@ -7,6 +7,20 @@
     - heading "Mitä uutiskirjeissä on käsitelty?" [level=2]
     - list:
       - listitem:
+        - article "Digieuro vaatii yksityisyyden jo rakenteeseen":
+          - link "Digieuro vaatii yksityisyyden jo rakenteeseen":
+            - /url: /fi/uutiskirje/10/digieuro-vaatii-yksityisyyden-jo-rakenteeseen/
+            - heading "Digieuro vaatii yksityisyyden jo rakenteeseen" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Digieuro voi vähentää riippuvuutta Visasta ja Mastercardista, jos offline-maksu, yksityisyys ja maksuton peruskäyttö kirjataan lakiin.
+      - listitem:
+        - article "Digiministeri ilman ministeriötä jää vaille valtaa":
+          - link "Digiministeri ilman ministeriötä jää vaille valtaa":
+            - /url: /fi/uutiskirje/9/digiministeri-ilman-ministeriota-jaa-vaille-valtaa/
+            - heading "Digiministeri ilman ministeriötä jää vaille valtaa" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: /Elinkeinoelämä vaati digiministeriä jo vuonna \d+, eikä sitä ole vieläkään\. Esitän digiministeriötä, joka syntyy jakamalla liikenne- ja viestintäministeriö\./
+      - listitem:
         - article "Kun toimittajaa ei voi vaihtaa, hankintalaki on jo epäonnistunut":
           - link "Kun toimittajaa ei voi vaihtaa, hankintalaki on jo epäonnistunut":
             - /url: /fi/uutiskirje/8/kun-toimittajaa-ei-voi-vaihtaa/
@@ -28,12 +42,12 @@
           - time: /\d+\.\d+\.\d+/
           - paragraph: /EU käyttää vuosittain noin \d+ miljardia euroa suljettuihin ohjelmistoihin\. Toimittajalukko tappaa hintasignaalin, jonka avoin koodi palauttaa\./
       - listitem:
-        - article "Miten IKEA vältti lomautukset ja tienasi miljardin":
-          - link "Miten IKEA vältti lomautukset ja tienasi miljardin":
+        - article "Miten IKEA vältti irtisanomiset ja tienasi miljardin":
+          - link "Miten IKEA vältti irtisanomiset ja tienasi miljardin":
             - /url: /fi/uutiskirje/5/miten-ikea-valtti-lomautukset-ja-tienasi-miljardin/
-            - heading "Miten IKEA vältti lomautukset ja tienasi miljardin" [level=3]
+            - heading "Miten IKEA vältti irtisanomiset ja tienasi miljardin" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /IKEA:n tekoälybotti hoitaa \d+ % asiakaskeskusteluista\. Lomautusten sijaan se koulutti henkilöstön sisustuskonsulteiksi ja sai lähes miljardin lisäliikevaihtoa\./
+          - paragraph: /IKEA:n tekoälybotti hoitaa \d+ % asiakaskeskusteluista\. Irtisanomisten sijaan se koulutti henkilöstön sisustuskonsulteiksi ja sai lähes miljardin lisämyyntiä\./
       - listitem:
         - article "Kun tekoälyn kehitys on väistämätöntä, miten toimimme?":
           - link "Kun tekoälyn kehitys on väistämätöntä, miten toimimme?":

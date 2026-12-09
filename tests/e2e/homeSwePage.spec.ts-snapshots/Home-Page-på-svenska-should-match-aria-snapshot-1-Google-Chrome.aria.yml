@@ -1,6 +1,6 @@
 - main:
   - 'img "Lauri Lavanti står framför en glasvägg, iklädd en mörk kavaj och en mönstrad skjorta. Foto: Markus Isomeri."'
-  - text: /Lauri Lavanti Ledande programutvecklare, DI \(Aalto\) · Kommunfullmäktigeledamot i Kyrkslätt De Grönas riksdagskandidat · Nylands valkrets · \d+/
+  - text: /Lauri Lavanti Ledande programutvecklare och diplomingenjör från Aalto-universitetet · Kommunfullmäktigeledamot i Kyrkslätt De Grönas riksdagskandidat · Nylands valkrets · \d+/
   - heading "Eftersom ekonomin ska tjäna människan" [level=1]:
     - text: ""
     - emphasis: människan
