@@ -135,20 +135,23 @@
               - link "Economy":
                 - /url: /en/category/economy/
         - listitem:
-          - article "Basic income removes incentive traps, not extra conditions":
-            - link /Clerks at the Helsinki office of Kela, the Social Insurance Institution of Finland, at work in \d+\. An incentive trap arises from a benefit structure that cuts support as income grows\. Basic income removes incentive traps, not extra conditions/:
-              - /url: /en/blog/102/basic-income-removes-incentive-traps/
-              - img /Clerks at the Helsinki office of Kela, the Social Insurance Institution of Finland, at work in \d+\. An incentive trap arises from a benefit structure that cuts support as income grows\./
-              - heading "Basic income removes incentive traps, not extra conditions" [level=3]
+          - 'article "Electricity price: how would the electricity market work going forward?"':
+            - 'link "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks. Electricity price: how would the electricity market work going forward?"':
+              - /url: /en/blog/95/electricity-price-longer-fixed-price-contract/
+              - img "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks."
+              - 'heading "Electricity price: how would the electricity market work going forward?" [level=3]'
             - time: /\d+\.\d+\.\d+/
-            - paragraph: An incentive trap arises when support shrinks as income grows. Why tighter conditions do not remove it, and how basic income makes work always pay.
+            - paragraph: Electricity price swings sharply in winter, but households are not offered a fixed price beyond two years. Longer contracts should be allowed.
           - list:
-            - listitem:
-              - link "Basic welfare":
-                - /url: /en/category/basic-welfare/
             - listitem:
               - link "Economy":
                 - /url: /en/category/economy/
+            - listitem:
+              - link "Infrastructure":
+                - /url: /en/category/infrastructure/
+            - listitem:
+              - link "Marketgreen":
+                - /url: /en/category/marketgreen/
       - paragraph:
         - link "All posts about Economy":
           - /url: /en/category/economy/
