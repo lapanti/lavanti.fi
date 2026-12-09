@@ -18,7 +18,7 @@ export const parliamentaryElections2027Tag: LocalTag = {
     faq: {
         en: [
             {
-                a: "Because Finland must secure its digital independence in the age of AI. I am a Kirkkonummi municipal councillor and the Greens' candidate in the Uusimaa electoral district. I am one of the founders of the Digital Independence citizens' initiative, which will be submitted to parliament after the spring 2027 election so that the new parliament has time to consider it in full. I want to build a Finland that uses AI and technology on its own terms, where no one gets left behind.",
+                a: "Because Finland must secure its digital independence in the age of AI. I am a Kirkkonummi municipal councillor and the Greens' candidate in the Uusimaa electoral district. I am the initiator and driving force of the Digital Independence citizens' initiative, which will be submitted to parliament after the spring 2027 election so that the new parliament has time to consider it in full. I want to build a Finland that uses AI and technology on its own terms, where no one gets left behind.",
                 q: 'Why is Lauri Lavanti running in the 2027 parliamentary election?',
             },
             {
@@ -32,7 +32,7 @@ export const parliamentaryElections2027Tag: LocalTag = {
         ],
         fi: [
             {
-                a: 'Koska Suomen on varmistettava digitaalinen itsenäisyytensä tekoälyn aikakaudella. Olen Kirkkonummen kunnanvaltuutettu ja Vihreiden ehdokas Uudenmaan vaalipiirissä. Olen mukana perustamassa Digitaalinen itsenäisyys -kansalaisaloitetta, joka viedään eduskuntaan kevään 2027 vaalien jälkeen, jotta uusi eduskunta ehtii käsitellä sen kokonaan. Haluan rakentaa Suomen, joka käyttää tekoälyä ja teknologiaa omilla ehdoillaan ja jossa kukaan ei jää kehityksen jalkoihin.',
+                a: 'Koska Suomen on varmistettava digitaalinen itsenäisyytensä tekoälyn aikakaudella. Olen Kirkkonummen kunnanvaltuutettu ja Vihreiden ehdokas Uudenmaan vaalipiirissä. Olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä. Aloite viedään eduskuntaan kevään 2027 vaalien jälkeen, jotta uusi eduskunta ehtii käsitellä sen kokonaan. Haluan rakentaa Suomen, joka käyttää tekoälyä ja teknologiaa omilla ehdoillaan ja jossa kukaan ei jää kehityksen jalkoihin.',
                 q: 'Miksi Lauri Lavanti on ehdolla eduskuntavaaleissa 2027?',
             },
             {
@@ -46,7 +46,7 @@ export const parliamentaryElections2027Tag: LocalTag = {
         ],
         sv: [
             {
-                a: 'Eftersom Finland måste trygga sin digitala självständighet i AI-tidsåldern. Jag är fullmäktigeledamot i Kyrkslätt och De Grönas kandidat i Nylands valkrets. Jag är en av initiativtagarna till medborgarinitiativet Digital självständighet, som lämnas till riksdagen efter valet våren 2027 så att den nya riksdagen hinner behandla det i sin helhet. Jag vill bygga ett Finland som använder AI och teknik på sina egna villkor, där ingen lämnas efter.',
+                a: 'Eftersom Finland måste trygga sin digitala självständighet i AI-tidsåldern. Jag är fullmäktigeledamot i Kyrkslätt och De Grönas kandidat i Nylands valkrets. Jag är initiativtagare och drivande kraft bakom medborgarinitiativet Digital självständighet, som lämnas till riksdagen efter valet våren 2027 så att den nya riksdagen hinner behandla det i sin helhet. Jag vill bygga ett Finland som använder AI och teknik på sina egna villkor, där ingen lämnas efter.',
                 q: 'Varför kandiderar Lauri Lavanti i riksdagsvalet 2027?',
             },
             {
@@ -73,5 +73,5 @@ export const parliamentaryElections2027Tag: LocalTag = {
         sv: 'Riksdagsvalet 2027 – kandidat i Nyland',
     },
     slugs: { en: 'parliamentary-elections-2027', fi: 'eduskuntavaalit-2027', sv: 'riksdagsvalet-2027' },
-    updatedDate: '2026-10-02',
+    updatedDate: '2026-12-09',
 }
