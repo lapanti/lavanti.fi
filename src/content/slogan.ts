@@ -22,23 +22,23 @@ export const sloganContent: Record<Lang, Slogan> = {
             'Lead developer with an MSc from Aalto · Kirkkonummi municipal councillor',
             "The Greens' parliamentary candidate · Uusimaa electoral district · 2027",
         ],
-        prefix: 'Because the economy shall serve',
-        restingWord: 'the people',
+        prefix: 'Technology',
+        restingWord: 'on our own terms',
     },
     fi: {
         candidacy: [
             'Johtava ohjelmistokehittäjä ja diplomi-insinööri Aallosta · Kirkkonummen kunnanvaltuutettu',
             'Vihreiden eduskuntavaaliehdokas · Uudenmaan vaalipiiri · 2027',
         ],
-        prefix: 'Koska talouden tulee palvella',
-        restingWord: 'ihmistä',
+        prefix: 'Teknologiaa',
+        restingWord: 'omilla ehdoillamme',
     },
     sv: {
         candidacy: [
             'Ledande programutvecklare och diplomingenjör från Aalto-universitetet · Kommunfullmäktigeledamot i Kyrkslätt',
             'De Grönas riksdagskandidat · Nylands valkrets · 2027',
         ],
-        prefix: 'Eftersom ekonomin ska tjäna',
-        restingWord: 'människan',
+        prefix: 'Teknik',
+        restingWord: 'på våra egna villkor',
     },
 }
