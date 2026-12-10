@@ -125,6 +125,9 @@ export const parseSubmission = async (form: FormData, now: Date): Promise<ParseR
 
 const photoKey = (id: string) => `submissions/${id}`
 
+const isMultipart = (request: Request) =>
+    (request.headers.get('content-type') ?? '').toLowerCase().startsWith('multipart/form-data')
+
 /** POST /api/suosittele — form post in, 303 to the thank-you page or back to the form. */
 export const handleSubmit = async (
     request: Request,
@@ -140,6 +143,16 @@ export const handleSubmit = async (
         form = await request.formData()
     } catch {
         return back('lomake')
+    }
+
+    /*
+     * A multipart file field that arrives as a string means the runtime's FormData parser predates
+     * file support: Pages needs compatibility flag `formdata_parser_supports_files` (or a date from
+     * 2021-11-03 on). The visitor still sees `photo`, which the CI smoke check keys on.
+     */
+    const photoField = form.get('photo')
+    if (typeof photoField === 'string' && photoField !== '' && isMultipart(request)) {
+        console.error('suosittele: photo arrived as a string; enable formdata_parser_supports_files')
     }
 
     const parsed = await parseSubmission(form, now)
