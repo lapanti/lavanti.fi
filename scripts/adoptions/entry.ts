@@ -138,7 +138,10 @@ export const mailtoUrl = (row: Adoption): string => {
         ref: row.ref_code,
     })
 
-    return `mailto:${row.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    // The address check allows `?`, `&` and `#`; encode them so a submitted address cannot add fields.
+    const to = row.email.replace(/[%?&#]/g, encodeURIComponent)
+
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
 const csvCell = (value: unknown): string => {
