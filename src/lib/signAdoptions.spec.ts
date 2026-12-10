@@ -16,6 +16,7 @@ import {
     isValidSignName,
     newEditToken,
     newRefCode,
+    NO_PREFERENCE,
     normaliseName,
     parseAdoption,
 } from './signAdoptions'
@@ -29,7 +30,6 @@ const form = (fields: Record<string, string>) => {
 
 const valid = {
     'cf-turnstile-response': 'tok',
-    consent_person: 'yes',
     consent_print: 'yes',
     email: 'Testi@Example.fi',
     lang: 'fi',
@@ -49,7 +49,7 @@ const company = {
     sign_name: '3D-Paja Oy',
 }
 
-/** "En halua nimeäni kylttiin": the name and the two name consents are left out. */
+/** "En halua nimeäni kylttiin": the name and the name consent are left out. */
 const unnamed = {
     'cf-turnstile-response': 'tok',
     email: 'testi@example.fi',
@@ -168,6 +168,19 @@ describe('parseAdoption', () => {
         }
     })
 
+    it('reads a missing or empty municipality as no preference', () => {
+        const empty = parseAdoption(form({ ...valid, municipality: '' }), NOW)
+        expect(empty.ok && empty.row.municipality).toBe(NO_PREFERENCE)
+        const withoutField = Object.fromEntries(Object.entries(valid).filter(([k]) => k !== 'municipality'))
+        const missing = parseAdoption(form(withoutField), NOW)
+        expect(missing.ok && missing.row.municipality).toBe(NO_PREFERENCE)
+    })
+
+    it('needs only the one print consent, which covers the person statement too', () => {
+        const r = parseAdoption(form(valid), NOW)
+        expect(r.ok && r.row.consent_print_at).toBe(NOW.toISOString())
+    })
+
     it('treats the page opt-in as a list opt-in', () => {
         const r = parseAdoption(form({ ...valid, page: 'yes' }), NOW)
         expect(r.ok && r.row.public).toBe(1)
@@ -198,7 +211,6 @@ describe('parseAdoption', () => {
         [{ municipality: 'helsinki' }, 'municipality'],
         [{ email: 'nope' }, 'email'],
         [{ consent_print: '' }, 'consent_print'],
-        [{ consent_person: '' }, 'consent_person'],
     ])('rejects %o as %s', (patch, code) => {
         expect(parseAdoption(form({ ...valid, ...patch }), NOW)).toEqual({ error: code, ok: false })
     })

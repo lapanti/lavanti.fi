@@ -55,7 +55,11 @@ test.describe('Sign adoption page', () => {
             - button "Adoptoi kyltti"
         `)
         await test.expect(page.getByRole('img', { name: /Havainnekuva vaalikyltistä/ })).toBeVisible()
-        await test.expect(page.locator('[data-step="2"]')).toBeHidden()
+        await test.expect(page.getByRole('textbox', { name: 'Sähköposti' })).toBeVisible()
+        // The company toggle says what it opens.
+        await test
+            .expect(page.locator('[data-company] summary'))
+            .toHaveText(/Lahjoitan yrityksenä\s*Avaa kentät: yrityksen nimi, Y-tunnus ja laskutusosoite/)
         // The hero shows the sign instead of a photo, and no unused hero photo is preloaded.
         await test.expect(page.locator('.hero-sign svg')).toBeVisible()
         await test.expect(page.locator('.hero picture')).toHaveCount(0)
@@ -91,15 +95,15 @@ test.describe('Sign adoption page', () => {
         await page.getByText('2 kylttiä · 55 €').click()
 
         await test.expect(page.locator('[data-total]')).toHaveText('Lahjoituksesi: 55 €')
-        await test.expect(page.locator('[data-next]')).toHaveText('Adoptoi 2 kylttiä')
+        await test.expect(page.locator('button[type="submit"]')).toHaveText('Adoptoi 2 kylttiä')
 
         await page.getByText('5 kylttiä · 100 €').click()
-        await test.expect(page.locator('[data-next]')).toHaveText('Adoptoi 5 kylttiä')
+        await test.expect(page.locator('button[type="submit"]')).toHaveText('Adoptoi 5 kylttiä')
         await test.expect(page.locator('[data-total]')).toHaveText('Lahjoituksesi: 100 €')
         await test.expect(page.getByText('Muu määrä kylttejä')).toHaveCount(0)
     })
 
-    test('should move to step 2 on the same page and post with fetch', async ({ page }) => {
+    test('should show every field on one page and post with fetch', async ({ page }) => {
         let posted: null | string = null
         await page.route('**/api/adoptoi', async (route) => {
             posted = route.request().postData()
@@ -108,24 +112,21 @@ test.describe('Sign adoption page', () => {
         await page.goto('/fi/adoptoi/')
         await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
         await page.getByText('2 kylttiä · 55 €').click()
-        await page.locator('[data-next]').click()
 
-        await test.expect(page.locator('[data-step="1"]')).toBeHidden()
-        await test.expect(page.locator('[data-pinned]')).toHaveText('Kylttisi: Sjoerd · 2 kylttiä · 55 €')
         await test
             .expect(page.locator('[data-next-step]'))
             .toHaveText('Seuraavaksi saat tunnisteen. Lahjoita 55 € MobilePayllä ja kirjoita tunniste viestiksi.')
+        // One box carries both the print permission and the person statement.
         await test.expect(page.locator('[data-consent-print]')).toContainText('vaalikyltteihin')
-        // The engaging question comes before the email field.
-        const order = await page.locator('[data-step="2"] label').allTextContents()
-        test.expect(order.findIndex((t) => t.startsWith('Missä kunnassa'))).toBeLessThan(
-            order.findIndex((t) => t.startsWith('Sähköposti'))
-        )
+        await test.expect(page.locator('[data-consent-person]')).toHaveText('Nimi on oma nimeni. Olen täysi-ikäinen.')
+        await test.expect(page.locator('input[name="consent_person"]')).toHaveCount(0)
+        // The municipality is optional and starts at no preference.
+        const municipality = page.getByLabel('Missä kunnassa toivot kylttisi seisovan?')
+        await test.expect(municipality).toHaveValue('ei-toivetta')
+        await test.expect(municipality).not.toHaveAttribute('required')
 
-        await page.getByLabel('Missä kunnassa toivot kylttisi seisovan?').selectOption('kirkkonummi')
         await page.getByRole('textbox', { name: 'Sähköposti' }).fill('sjoerd@example.fi')
         await page.locator('input[name="consent_print"]').check()
-        await page.locator('input[name="consent_person"]').check()
         await page.locator('button[type="submit"]').click()
 
         await page.waitForURL('**/fi/adoptoi/lahjoita/?ref=K-12345&n=2&y=0')
@@ -148,13 +149,10 @@ test.describe('Sign adoption page', () => {
         await test.expect(page.getByLabel('Nimi kylttiin')).toBeHidden()
         await test.expect(page.locator('[data-sign] [data-sticker]')).toBeHidden()
         await test.expect(page.locator('.hero-sign [data-sticker]')).toBeVisible()
-        await test.expect(page.locator('[data-next]')).toHaveText('Adoptoi kyltti')
+        await test.expect(page.locator('button[type="submit"]')).toHaveText('Adoptoi kyltti')
         await test.expect(page.locator('[data-total]')).toHaveText('Lahjoituksesi: 30 €')
-        await page.locator('[data-next]').click()
 
-        await test.expect(page.getByRole('heading', { level: 2, name: 'Vielä yhteystietosi.' })).toBeVisible()
-        await test.expect(page.locator('[data-pinned]')).toHaveText('Kylttisi ilman nimeä · 30 €')
-        for (const name of ['consent_print', 'consent_person', 'public', 'page']) {
+        for (const name of ['consent_print', 'public', 'page']) {
             await test.expect(page.locator(`input[name="${name}"]`)).toBeHidden()
         }
         await page.getByLabel('Missä kunnassa toivot kylttisi seisovan?').selectOption('espoo')
