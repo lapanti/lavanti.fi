@@ -19,6 +19,7 @@ describe('adoptionPages', () => {
         [{}, 'not an array'],
         [[{ ...page, slug: 'Sjoerd' }], 'bad slug'],
         [[{ ...page, slug: 'kiitos' }], 'reserved'],
+        [[{ ...page, slug: 'lahjoita' }], 'reserved'],
         [[page, page], 'duplicate'],
         [[{ ...page, name: 'S' }], 'bad name'],
         [[{ ...page, lang: 'de' }], 'bad lang'],

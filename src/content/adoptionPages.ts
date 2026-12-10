@@ -15,8 +15,8 @@ export interface AdoptionPage {
     slug: string
 }
 
-/** Thanks-page segments under the same bases; a personal page must never shadow them. */
-const RESERVED_SLUGS = ['kiitos', 'tack', 'thanks']
+/** Payment and thanks segments under the same bases; a personal page must never shadow them. */
+const RESERVED_SLUGS = ['donate', 'donera', 'kiitos', 'lahjoita', 'tack', 'thanks']
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
