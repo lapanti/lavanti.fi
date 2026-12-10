@@ -245,5 +245,24 @@
         },
         "name": "Roni Öberg",
         "recommendation": "En valitse ehdokastani ensisijaisesti puolueen perusteella, vaan arvostan päätöksenteossa osaamista, pragmaattisuutta ja kykyä ymmärtää myös vaikeiden päätösten käytännön seurauksia. Laurissa arvostan erityisesti kykyä yhdistää teknologian, talouden ja yhteiskunnan kysymyksiä ilman turhaa ideologista jargonia. Kaikesta meidän ei tarvitse olla samaa mieltä (eikä pidäkään) mutta Laurin kanssa voi luottaa siihen, että näkemyksen taustalla on ajattelua, perehtymistä ja halua löytää toimivia ratkaisuja sekä kyky diplomatiaan. Siksi voin hyvillä mielin suositella Lauria."
+    },
+    {
+        "image": "Katariina-Kari",
+        "locales": {
+            "en": {
+                "alt": "Portrait of Katariina Kari",
+                "title": "Human-led Artificial Intelligence Expert"
+            },
+            "fi": {
+                "alt": "Katariina Kari, muotokuva",
+                "title": "Vastuullisen tekoälyn asiantuntija, ExClaM! Digital Oy"
+            },
+            "sv": {
+                "alt": "Katariina Kari, porträtt",
+                "title": "Expert på ansvarsfull AI, ExClaM! Digital Oy"
+            }
+        },
+        "name": "Katariina Kari",
+        "recommendation": "Työskentelin pari vuotta Laurin kanssa samassa tiimissä. Lauri on pidetty, määrätietoinen ja vastuullinen kolleega. Häneen voi luottaa: Lauri hoitaa oman tonttinsa. Laurin kaltaisia faktoissa pysyviä ihmisiä tarvitaan eduskuntaan. Laurilla on myös teknologiaosaajana erinomainen kyky hahmottaa tekoälyn tuomat haasteet ja mahdollisuudet sekä keinot saada Suomen talous nousuun luontoa vahingoittamatta."
     }
 ]
