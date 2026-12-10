@@ -374,7 +374,7 @@ describe('handleMessage', () => {
     it('refuses control characters and bidi overrides, keeping emoji joiners', async () => {
         for (const [body, code] of [
             [{ message: 'Hei \u001b[2K' }, 'message'],
-            [{ message: 'Hei ‮abc' }, 'message'],
+            [{ message: 'Hei \u202Eabc' }, 'message'],
             [{ payer_name: 'Åsa\u0007' }, 'payer_name'],
         ] as const) {
             const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
@@ -383,7 +383,11 @@ describe('handleMessage', () => {
             expect(calls).toHaveLength(0)
         }
         const { db } = fakeDb({ 'WHERE ref_code': [await target()] })
-        const family = await handleMessage(msg({ message: 'Hei 👨‍👩‍👧', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
+        const family = await handleMessage(
+            msg({ message: 'Hei 👨\u200D👩\u200D👧', ref: 'K-12345', token: 'tok' }),
+            { DB: db },
+            NOW
+        )
         expect(await family.json()).toEqual({ saved: true })
     })
 
