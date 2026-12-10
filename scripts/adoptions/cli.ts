@@ -101,7 +101,8 @@ const list = async () => {
     console.log(adoptions.length === 0 ? 'No pending adoptions.' : 'Pending adoptions:\n')
     for (const r of adoptions) console.log(`${describe(r)}\n`)
     if (messages.length > 0) console.log('Messages awaiting moderation:\n')
-    for (const r of messages) console.log(`${r.id}  ${r.ref_code}  ${signLabel(r)}: ${r.message}\n`)
+    // Quoted with JSON escapes, so stray control characters show instead of acting on the terminal.
+    for (const r of messages) console.log(`${r.id}  ${r.ref_code}  ${signLabel(r)}: ${JSON.stringify(r.message)}\n`)
 }
 
 /** Ids from the arguments, resolved against `rows`; unknown ones stop the command. */
@@ -176,6 +177,16 @@ const simple = (action: string, done: string) => async (args: string[]) => {
     for (const id of idsFrom(args, rows)) {
         await act(id, action)
         console.log(`${done} ${rows.find((r) => r.id === id)?.ref_code ?? id}.`)
+    }
+}
+
+/** Approves the text printed here; the server refuses if the adopter has edited it since. */
+const approveMessage = async (args: string[]) => {
+    const { messages } = await inbox()
+    for (const id of idsFrom(args, messages)) {
+        const r = messages.find((x) => x.id === id)!
+        await act(id, 'approve-message', { message: r.message ?? '' })
+        console.log(`Approved the message of ${r.ref_code}: ${JSON.stringify(r.message)}`)
     }
 }
 
@@ -290,7 +301,7 @@ const page = async ([sub, arg]: string[]) => {
 const [command, ...args] = process.argv.slice(2)
 const commands: Record<string, (args: string[]) => Promise<void>> = {
     approve,
-    'approve-message': simple('approve-message', 'Approved the message of'),
+    'approve-message': approveMessage,
     list,
     page,
     print,

@@ -371,6 +371,22 @@ describe('handleMessage', () => {
         expect(calls[0].args).toEqual([NOW.toISOString(), 'Siksi, että', 7])
     })
 
+    it('refuses control characters and bidi overrides, keeping emoji joiners', async () => {
+        for (const [body, code] of [
+            [{ message: 'Hei \u001b[2K' }, 'message'],
+            [{ message: 'Hei ‮abc' }, 'message'],
+            [{ payer_name: 'Åsa\u0007' }, 'payer_name'],
+        ] as const) {
+            const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
+            const res = await handleMessage(msg({ ...body, ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
+            expect(await res.json()).toEqual({ error: code })
+            expect(calls).toHaveLength(0)
+        }
+        const { db } = fakeDb({ 'WHERE ref_code': [await target()] })
+        const family = await handleMessage(msg({ message: 'Hei 👨‍👩‍👧', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
+        expect(await family.json()).toEqual({ saved: true })
+    })
+
     it('stores the payer name while pending and clears it with an empty value', async () => {
         const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
         await handleMessage(msg({ payer_name: '', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
@@ -559,8 +575,19 @@ describe('handleAction', () => {
         ['printed', 'approved', 'printed_at = ?'],
     ])('%s updates a %s row', async (action, status, sql) => {
         const { calls, env: x } = e({ id: 7, message: 'Hei', status })
-        expect((await handleAction(act({ action }), x, '7', NOW)).status).toBe(200)
+        expect((await handleAction(act({ action, message: 'Hei' }), x, '7', NOW)).status).toBe(200)
         expect(calls[0].sql).toContain(sql)
+    })
+
+    it('approves only the message text the owner was shown', async () => {
+        const { calls, env: x } = e({ id: 7, message: 'Uusi teksti', status: 'approved' })
+        const stale = await handleAction(act({ action: 'approve-message', message: 'Hei' }), x, '7', NOW)
+        expect(stale.status).toBe(409)
+        expect(await handleAction(act({ action: 'approve-message' }), x, '7', NOW).then((r) => r.status)).toBe(409)
+        expect(calls).toHaveLength(0)
+        await handleAction(act({ action: 'approve-message', message: 'Uusi teksti' }), x, '7', NOW)
+        expect(calls[0].sql).toContain('AND message = ?')
+        expect(calls[0].args).toEqual([NOW.toISOString(), 7, 'Uusi teksti'])
     })
 
     it('refuses impossible transitions, unknown rows and bad input', async () => {
