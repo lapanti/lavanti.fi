@@ -102,6 +102,12 @@ const PERSON_NAME = /^\p{L}[\p{L} .'’-]*$/u
 const COMPANY_NAME = /^[\p{L}\p{N}][\p{L}\p{N} .'’&-]*$/u
 
 /** NFC, whitespace runs collapsed to one space, trimmed: the form the length rule measures. */
+/**
+ * Control characters and bidi overrides left after whitespace is collapsed. Terminal escapes in a
+ * message could show the owner other text than the one stored. Zero-width joiners stay (emoji).
+ */
+const CONTROL = /[\p{Cc}‪-‮⁦-⁩]/u
+
 export const normaliseName = (value: string): string => value.normalize('NFC').replace(/\s+/g, ' ').trim()
 
 /**
@@ -392,6 +398,8 @@ export const handleMessage = async (request: Request, env: AdoptionEnv, now = ne
     const message = str('message') === null ? null : normaliseName(str('message') ?? '')
     const payer = str('payer_name') === null ? null : normaliseName(str('payer_name') ?? '')
     if (message === null && payer === null) return json({ error: 'lomake' }, 400)
+    if (message !== null && CONTROL.test(message)) return json({ error: 'message' }, 400)
+    if (payer !== null && CONTROL.test(payer)) return json({ error: 'payer_name' }, 400)
     if (message !== null && [...message].length > MAX_MESSAGE_LENGTH) return json({ error: 'message' }, 400)
     if (payer !== null && payer !== '' && (payer.length < 2 || payer.length > 100)) {
         return json({ error: 'payer_name' }, 400)
@@ -546,7 +554,7 @@ export const handleAction = async (
     const db = inbox(request, env)
     if (db instanceof Response) return db
     if (!ID.test(id)) return json({ error: 'not found' }, 404)
-    let body: { action?: unknown; paid_via?: unknown; payer_name?: unknown }
+    let body: { action?: unknown; message?: unknown; paid_via?: unknown; payer_name?: unknown }
     try {
         body = (await request.json()) as typeof body
     } catch {
@@ -584,7 +592,13 @@ export const handleAction = async (
         await update("status = 'rejected'")
     } else if (action === 'approve-message') {
         if (row.message === null) return json({ error: 'no message' }, 409)
-        await update('message_approved_at = ?', iso)
+        // Approve only the text the owner was shown: the adopter can edit it until approval.
+        if (body.message !== row.message) return json({ error: 'message changed' }, 409)
+        const result = (await db
+            .prepare('UPDATE sign_adoptions SET message_approved_at = ? WHERE id = ? AND message = ?')
+            .bind(iso, row.id, row.message)
+            .run()) as undefined | { meta?: { changes?: number } }
+        if (result?.meta?.changes === 0) return json({ error: 'message changed' }, 409)
     } else if (action === 'reject-message') {
         await update('message = NULL, message_approved_at = NULL')
     } else {
