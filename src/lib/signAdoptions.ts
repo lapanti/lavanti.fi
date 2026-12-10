@@ -106,7 +106,7 @@ const COMPANY_NAME = /^[\p{L}\p{N}][\p{L}\p{N} .'’&-]*$/u
  * Control characters and bidi overrides left after whitespace is collapsed. Terminal escapes in a
  * message could show the owner other text than the one stored. Zero-width joiners stay (emoji).
  */
-const CONTROL = /[\p{Cc}‪-‮⁦-⁩]/u
+const CONTROL = /[\p{Cc}\u202A-\u202E\u2066-\u2069]/u
 
 export const normaliseName = (value: string): string => value.normalize('NFC').replace(/\s+/g, ' ').trim()
 
