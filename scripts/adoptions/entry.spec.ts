@@ -156,6 +156,11 @@ describe('mailtoUrl', () => {
         expect(decodeURIComponent(url)).toContain('Dina skyltar är adopterade')
         expect(decodeURIComponent(url)).toContain('K-12345')
     })
+
+    it('keeps a submitted address from adding fields to the link', () => {
+        const url = mailtoUrl(row({ email: 'a?cc=x@example.fi' }))
+        expect(url.startsWith('mailto:a%3Fcc=x@example.fi?subject=')).toBe(true)
+    })
 })
 
 describe('printCsv', () => {
