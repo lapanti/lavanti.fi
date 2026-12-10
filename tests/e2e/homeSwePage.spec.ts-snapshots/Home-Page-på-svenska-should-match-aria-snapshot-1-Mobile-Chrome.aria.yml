@@ -1,9 +1,9 @@
 - main:
   - 'img "Lauri Lavanti står framför en glasvägg, iklädd en mörk kavaj och en mönstrad skjorta. Foto: Markus Isomeri."'
   - text: /Ledande programutvecklare och diplomingenjör från Aalto-universitetet · Kommunfullmäktigeledamot i Kyrkslätt De Grönas riksdagskandidat · Nylands valkrets · \d+/
-  - heading "Eftersom ekonomin ska tjäna människan" [level=1]:
+  - heading "Teknik på våra egna villkor" [level=1]:
     - text: ""
-    - emphasis: människan
+    - emphasis: på våra egna villkor
   - paragraph: Mitt mål är ett digitalt självständigt Finland, där ekonomi, bildning och frihet alla fungerar tillsammans i AI-tidsåldern.
   - link "Stöd kampanjen":
     - /url: /sv/riksdagsvalet/#stod
