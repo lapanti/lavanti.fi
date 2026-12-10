@@ -81,7 +81,7 @@ const MAX_WALL_NAMES = 50
 const MAX_WALL_MESSAGES = 20
 
 /** Bump when the consent wording on the form or in the privacy notice changes. */
-const CONSENT_VERSION = '2026-11-16'
+const CONSENT_VERSION = '2026-12-09'
 
 export const FORM_PATH: Record<Lang, string> = { en: '/en/adopt/', fi: '/fi/adoptoi/', sv: '/sv/adoptera/' }
 export const THANKS_PATH: Record<Lang, string> = {
@@ -171,7 +171,8 @@ export const parseAdoption = (form: FormData, now: Date): ParseResult => {
     const quantity = /^\d{1,2}$/.test(quantityText) ? Number(quantityText) : 0
     if (!isPackage(quantity)) return { error: 'quantity', ok: false }
 
-    const municipality = text(form, 'municipality') as AdoptionMunicipality
+    // Optional: no choice means no preference.
+    const municipality = (text(form, 'municipality') || NO_PREFERENCE) as AdoptionMunicipality
     if (!ADOPTION_MUNICIPALITIES.includes(municipality)) return { error: 'municipality', ok: false }
 
     const email = text(form, 'email').toLowerCase()
@@ -188,8 +189,8 @@ export const parseAdoption = (form: FormData, now: Date): ParseResult => {
         if (text(form, 'consent_company') !== 'yes') return { error: 'consent_company', ok: false }
     }
 
+    // One box covers both the print permission and "the name is my own, I am 18 or older".
     if (named && text(form, 'consent_print') !== 'yes') return { error: 'consent_print', ok: false }
-    if (named && text(form, 'consent_person') !== 'yes') return { error: 'consent_person', ok: false }
 
     const iso = now.toISOString()
     // Opt-ins posted with the toggle on (ticked before it was switched) are ignored.

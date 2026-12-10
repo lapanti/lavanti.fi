@@ -65,7 +65,6 @@ interface AdoptionLocale {
     form: {
         /** Always visible under the total: who receives the donation, with a finance page link. */
         association: { href: string; link: string; text: string }
-        back: string
         billingAddress: string
         businessId: string
         chip: (n: number, euros: number) => string
@@ -73,8 +72,10 @@ interface AdoptionLocale {
         chipPerSign: (euros: number) => string
         chipsLegend: string
         companyDeclaration: string
-        companyName: string
         companySummary: string
+        companyName: string
+        /** Under the company toggle: says that it opens the company fields. */
+        companyHint: string
         consentPage: (path: string) => string
         consentPerson: string
         consentPersonCompany: string
@@ -95,16 +96,12 @@ interface AdoptionLocale {
         /** Above the submit button: what happens after sending. */
         nextStep: (euros: number) => string
         nextStepCompany: (euros: number) => string
-        pinned: (name: string, n: number, euros: number) => string
-        pinnedUnnamed: (n: number, euros: number) => string
         price: string
         privacyHref: string
         privacyLink: string
         requiredNote: string
         revokeNote: string
         sending: string
-        step2Heading: string
-        step2HeadingUnnamed: string
         submitHint: string
         submitHintUnnamed: string
         total: (euros: number) => string
@@ -247,7 +244,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 link: 'Read how my campaign is funded.',
                 text: 'Digitaalisen itsenäisyyden puolesta ry is my support association, which runs the fundraiser and pays for the signs.',
             },
-            back: 'Change the name or number',
             billingAddress: 'Billing address (email or e-invoice address)',
             businessId: 'Business ID (Y-tunnus)',
             chip: (n, euros) => `${n} ${n === 1 ? 'sign' : 'signs'} · €${euros}`,
@@ -255,6 +251,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             chipsLegend: 'How many signs will you adopt?',
             companyDeclaration:
                 'The company is Finnish and is not a public body or controlled by the state, a municipality or a wellbeing services county.',
+            companyHint: 'Opens fields for the company name, business ID and billing address',
             companyName: 'Company name',
             companySummary: 'I am donating as a company',
             consentPage: (path) =>
@@ -276,7 +273,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 company_name: 'Check the company name.',
                 consent_company: 'Confirm the statement about the company.',
                 consent_person: 'Confirm that the name is your own and that you are 18 or older.',
-                consent_print: 'Writing your name on the sign needs your permission.',
+                consent_print: 'Give permission to write the name on the sign and confirm that it is your own name.',
                 email: 'Check the email address.',
                 lomake: 'Sending the form failed. Please try again.',
                 municipality: 'Choose a municipality or "No preference".',
@@ -296,10 +293,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             nextStep: (euros) =>
                 `Next, you get a reference code. Donate €${euros} with MobilePay and write the code as the message.`,
             nextStepCompany: (euros) => `Next, we send an invoice for €${euros} to the billing address you gave.`,
-            pinned: (name, n, euros) =>
-                n > 1 ? `Your sign: ${name} · ${n} signs · €${euros}` : `Your sign: ${name} · €30`,
-            pinnedUnnamed: (n, euros) =>
-                n > 1 ? `Your signs without a name · ${n} signs · €${euros}` : 'Your sign without a name · €30',
             price: '€30 = one sign with your name',
             privacyHref: '/en/privacy-policy/',
             privacyLink: 'Read the privacy policy.',
@@ -307,10 +300,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             revokeNote:
                 'You can withdraw your permission at any time by replying to our confirmation email or writing to lauri@lavanti.fi. If you withdraw permission to use your name, we cover the name on the sign and remove it from the website.',
             sending: 'Sending…',
-            step2Heading: 'Just your contact details and permission to use your name.',
-            step2HeadingUnnamed: 'Just your contact details.',
-            submitHint: 'Choose a municipality, fill in your email and tick the two required boxes to send.',
-            submitHintUnnamed: 'Choose a municipality and fill in your email to send.',
+            submitHint: 'Fill in the name and email and tick the permission box to send.',
+            submitHintUnnamed: 'Fill in your email to send.',
             total: (euros) => `Your donation: €${euros}`,
             unnamed: {
                 hint: 'You can also support signs without your name on them.',
@@ -437,7 +428,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 link: 'Lue, miten kampanjani rahoitetaan.',
                 text: 'Digitaalisen itsenäisyyden puolesta ry on tukiyhdistykseni, joka järjestää vaalikeräyksen ja maksaa kyltit.',
             },
-            back: 'Muuta nimeä tai määrää',
             billingAddress: 'Laskutusosoite (sähköposti tai verkkolaskuosoite)',
             businessId: 'Y-tunnus',
             chip: (n, euros) => `${n} ${n === 1 ? 'kyltti' : 'kylttiä'} · ${euros} €`,
@@ -445,6 +435,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             chipsLegend: 'Montako kylttiä adoptoit?',
             companyDeclaration:
                 'Yritys on suomalainen, eikä se ole julkisyhteisö tai valtion, kunnan tai hyvinvointialueen määräysvallassa.',
+            companyHint: 'Avaa kentät: yrityksen nimi, Y-tunnus ja laskutusosoite',
             companyName: 'Yrityksen nimi',
             companySummary: 'Lahjoitan yrityksenä',
             consentPage: (path) =>
@@ -466,7 +457,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 company_name: 'Tarkista yrityksen nimi.',
                 consent_company: 'Vahvista yritystä koskeva vakuutus.',
                 consent_person: 'Vahvista, että nimi on oma nimesi ja että olet täysi-ikäinen.',
-                consent_print: 'Anna lupa nimen kirjoittamiseen kylttiin.',
+                consent_print: 'Anna lupa nimen kirjoittamiseen kylttiin ja vahvista, että nimi on oma nimesi.',
                 email: 'Tarkista sähköpostiosoite.',
                 lomake: 'Lomakkeen lähetys epäonnistui. Yritä uudelleen.',
                 municipality: 'Valitse kunta tai "Ei toivetta".',
@@ -487,10 +478,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             nextStep: (euros) =>
                 `Seuraavaksi saat tunnisteen. Lahjoita ${euros} € MobilePayllä ja kirjoita tunniste viestiksi.`,
             nextStepCompany: (euros) => `Seuraavaksi lähetämme ${euros} euron laskun antamaasi laskutusosoitteeseen.`,
-            pinned: (name, n, euros) =>
-                n > 1 ? `Kylttisi: ${name} · ${n} kylttiä · ${euros} €` : `Kylttisi: ${name} · 30 €`,
-            pinnedUnnamed: (n, euros) =>
-                n > 1 ? `Kylttisi ilman nimeä · ${n} kylttiä · ${euros} €` : 'Kylttisi ilman nimeä · 30 €',
             price: '30 € = yksi kyltti, jossa on nimesi',
             privacyHref: '/fi/tietosuoja/',
             privacyLink: 'Lue tietosuojaseloste.',
@@ -498,10 +485,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             revokeNote:
                 'Voit perua luvan milloin tahansa vastaamalla vahvistusviestiimme tai kirjoittamalla osoitteeseen lauri@lavanti.fi. Jos perut luvan nimen käyttöön, peitämme nimen kyltistä ja poistamme sen sivustolta.',
             sending: 'Lähetetään…',
-            step2Heading: 'Vielä yhteystieto ja lupa nimen käyttöön.',
-            step2HeadingUnnamed: 'Vielä yhteystietosi.',
-            submitHint: 'Valitse kunta, täytä sähköposti ja rastita kaksi pakollista kohtaa, niin voit lähettää.',
-            submitHintUnnamed: 'Valitse kunta ja täytä sähköposti, niin voit lähettää.',
+            submitHint: 'Täytä nimi ja sähköposti ja rastita lupa, niin voit lähettää.',
+            submitHintUnnamed: 'Täytä sähköposti, niin voit lähettää.',
             total: (euros) => `Lahjoituksesi: ${euros} €`,
             unnamed: {
                 hint: 'Voit tukea kylttejä myös ilman, että nimesi tulee niihin.',
@@ -622,7 +607,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 link: 'Läs hur min kampanj finansieras.',
                 text: 'Digitaalisen itsenäisyyden puolesta ry är min stödförening, som ordnar valinsamlingen och betalar skyltarna.',
             },
-            back: 'Ändra namnet eller antalet',
             billingAddress: 'Faktureringsadress (e-post eller e-fakturaadress)',
             businessId: 'FO-nummer',
             chip: (n, euros) => `${n} ${n === 1 ? 'skylt' : 'skyltar'} · ${euros} €`,
@@ -630,6 +614,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             chipsLegend: 'Hur många skyltar adopterar du?',
             companyDeclaration:
                 'Företaget är finländskt och är inte ett offentligt samfund eller under bestämmande inflytande av staten, en kommun eller ett välfärdsområde.',
+            companyHint: 'Öppnar fält för företagets namn, FO-nummer och faktureringsadress',
             companyName: 'Företagets namn',
             companySummary: 'Jag ger gåvan som företag',
             consentPage: (path) =>
@@ -652,7 +637,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 company_name: 'Kontrollera företagets namn.',
                 consent_company: 'Bekräfta försäkran om företaget.',
                 consent_person: 'Bekräfta att namnet är ditt eget och att du är myndig.',
-                consent_print: 'Ditt namn kan skrivas på skylten först när du gett ditt tillstånd.',
+                consent_print: 'Ge tillstånd att skriva namnet på skylten och bekräfta att det är ditt eget namn.',
                 email: 'Kontrollera e-postadressen.',
                 lomake: 'Det gick inte att skicka formuläret. Försök igen.',
                 municipality: 'Välj en kommun eller "Ingen önskan".',
@@ -674,10 +659,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 `Härnäst får du en referenskod. Ge ${euros} € med MobilePay och skriv koden som meddelande.`,
             nextStepCompany: (euros) =>
                 `Härnäst skickar vi en faktura på ${euros} € till den faktureringsadress du angav.`,
-            pinned: (name, n, euros) =>
-                n > 1 ? `Din skylt: ${name} · ${n} skyltar · ${euros} €` : `Din skylt: ${name} · 30 €`,
-            pinnedUnnamed: (n, euros) =>
-                n > 1 ? `Dina skyltar utan namn · ${n} skyltar · ${euros} €` : 'Din skylt utan namn · 30 €',
             price: '30 € = en skylt med ditt namn',
             privacyHref: '/sv/dataskydd/',
             privacyLink: 'Läs integritetspolicyn.',
@@ -685,10 +666,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             revokeNote:
                 'Du kan när som helst återkalla ditt tillstånd genom att svara på vårt bekräftelsemejl eller skriva till lauri@lavanti.fi. Om du återkallar tillståndet att använda ditt namn täcker vi namnet på skylten och tar bort det från webbplatsen.',
             sending: 'Skickar…',
-            step2Heading: 'Bara kontaktuppgifter och tillstånd att använda ditt namn.',
-            step2HeadingUnnamed: 'Bara dina kontaktuppgifter.',
-            submitHint: 'Välj kommun, fyll i e-post och kryssa i de två obligatoriska rutorna för att skicka.',
-            submitHintUnnamed: 'Välj kommun och fyll i e-post för att skicka.',
+            submitHint: 'Fyll i namn och e-post och kryssa i tillståndet för att skicka.',
+            submitHintUnnamed: 'Fyll i e-post för att skicka.',
             total: (euros) => `Din gåva: ${euros} €`,
             unnamed: {
                 hint: 'Du kan också stödja skyltar utan att ditt namn kommer på dem.',
