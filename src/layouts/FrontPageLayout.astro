@@ -32,10 +32,16 @@ const ogImage = slug
     : getImage('og-image-lauri-lavanti', 'ogFlat').src
 const resolvedLang = lang ?? 'fi'
 const slogan = sloganContent[resolvedLang]
+
+/*
+ * Search and share snippets lead with the slogan. The hero paragraph keeps the bare
+ * description, since the slogan is already the h1 right above it.
+ */
+const metaDescription = description && `${slogan.prefix} ${slogan.restingWord}. ${description}`
 ---
 
 <BaseLayout
-    description={description}
+    description={metaDescription}
     faq={faq}
     headerVariant="hero"
     heroShowsMark
