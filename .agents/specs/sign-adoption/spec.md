@@ -185,7 +185,9 @@ Never an email, payer, company detail, ref or id.
   donations per payer (company name, else payer name, else sign name): warns at 2 000 euros
   ("tarkista myös muut kanavat") and stops above 6 000. Prints a ready `mailto:` confirmation per
   row from the templates in `signAdoption.ts`; the owner sends it.
-- `reject <id>` · `approve-message <id>` · `reject-message <id>`.
+- `reject <id>` · `approve-message <id>` · `reject-message <id>`. `approve-message` sends the text
+  it prints and approves only that text: if the adopter edited it since, the server answers 409.
+  Messages are printed JSON-quoted, and `/viesti` refuses control characters and bidi overrides.
 - `print`: approved rows not yet printed → CSV in the gitignored `adoptions-print/`, then marks them
   printed.
 - `revoke <id>`: deletes the row. If it was printed, the name is appended to
