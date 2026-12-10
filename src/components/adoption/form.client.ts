@@ -1,9 +1,9 @@
 /**
- * Browser glue for SignAdoptionForm.astro: live sign preview, chips, the two steps on one page,
+ * Browser glue for SignAdoptionForm.astro: live sign preview, chips,
  * the fetch submit that keeps the edit token out of the URL, and the live line from `seina`.
  * Pure helpers live in src/lib/adoptionClient.ts (unit-tested); this file only wires the DOM.
  *
- * Without a script the form still works: both steps show, the package chip posts its sign
+ * Without a script the form still works: the package chip posts its sign
  * count, and the function answers with a 303 to the payment step.
  */
 
@@ -25,8 +25,6 @@ export interface AdoptionFormData {
     nextStepCompany: Record<number, string>
     /** The payment step the form lands on (company or not). */
     payPath: string
-    pinned: Record<number, string>
-    pinnedUnnamed: Record<number, string>
     sending: string
     total: Record<number, string>
 }
@@ -37,8 +35,6 @@ declare global {
     }
 }
 
-const STEP1_FIELDS = ['sign_name', 'quantity']
-
 const initAdoptionForm = (): void => {
     const form = document.getElementById('lomake') as HTMLFormElement | null
     const dataEl = document.getElementById('adoption-form-data')
@@ -47,8 +43,6 @@ const initAdoptionForm = (): void => {
     const q = <T extends Element>(selector: string) => form.querySelector<T>(selector)!
     const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement
     const errorBox = q<HTMLElement>('#adoption-error')
-    const step1 = q<HTMLElement>('[data-step="1"]')
-    const step2 = q<HTMLElement>('[data-step="2"]')
     const nameInput = field('sign_name')
     const company = q<HTMLDetailsElement>('[data-company]')
     const submitButton = q<HTMLButtonElement>('button[type="submit"]')
@@ -67,8 +61,8 @@ const initAdoptionForm = (): void => {
     const unnamedInput = field('unnamed')
     const unnamed = () => unnamedInput.checked
     /** The name and everything that only makes sense with it; CSS hides them when opted out. */
-    const NAMED_ONLY = ['sign_name', 'consent_print', 'consent_person', 'public', 'page']
-    const NAMED_REQUIRED = new Set(['sign_name', 'consent_print', 'consent_person'])
+    const NAMED_ONLY = ['sign_name', 'consent_print', 'public', 'page']
+    const NAMED_REQUIRED = new Set(['sign_name', 'consent_print'])
 
     const updateReady = () => {
         const ready = form.checkValidity()
@@ -88,8 +82,6 @@ const initAdoptionForm = (): void => {
             field(f).disabled = unnamed()
             field(f).required = !unnamed() && NAMED_REQUIRED.has(f)
         }
-        // A replacer function, so "$&" and friends in a typed name stay literal.
-        q('[data-pinned]').textContent = unnamed() ? data.pinnedUnnamed[n] : data.pinned[n].replace('%s', () => name())
         q('[data-consent-person]').textContent = company.open ? data.consentPersonCompany : data.consentPerson
         q('[data-next-step]').textContent = (isCompany() ? data.nextStepCompany : data.nextStep)[n]
         // The company fields are required only once a company name is given.
@@ -97,15 +89,9 @@ const initAdoptionForm = (): void => {
         updateReady()
     }
 
-    const showStep = (step: 1 | 2) => {
-        step1.hidden = step !== 1
-        step2.hidden = step !== 2
-    }
-
     const showError = (code: string) => {
         errorBox.textContent = data.errors[code] ?? data.errors.lomake
         errorBox.hidden = false
-        if (STEP1_FIELDS.includes(code)) showStep(1)
         const target = form.elements.namedItem(code)
         if (target instanceof HTMLElement) {
             target.setAttribute('aria-invalid', 'true')
@@ -124,17 +110,6 @@ const initAdoptionForm = (): void => {
         render()
     })
     company.addEventListener('toggle', render)
-
-    q('[data-next]').addEventListener('click', () => {
-        if (!nameInput.reportValidity()) return
-        render()
-        showStep(2)
-        q<HTMLElement>('[data-step="2"] h2').focus()
-    })
-    q('[data-back]').addEventListener('click', () => {
-        showStep(1)
-        ;(unnamed() ? unnamedInput : nameInput).focus()
-    })
 
     let sending = false
     form.addEventListener('submit', async (event) => {
@@ -169,7 +144,6 @@ const initAdoptionForm = (): void => {
         }
     })
 
-    showStep(1)
     render()
     window.addEventListener('pageshow', render)
     // A plain post that failed comes back with ?virhe=<code>; show it like a script error.

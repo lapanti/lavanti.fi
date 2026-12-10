@@ -40,8 +40,6 @@ const scriptData: AdoptionFormData = {
     nextStep: byPackage((p) => t.nextStep(p.euros)),
     nextStepCompany: byPackage((p) => t.nextStepCompany(p.euros)),
     payPath: PAY_PATH[lang],
-    pinned: byPackage((p) => t.pinned('%s', p.signs, p.euros)),
-    pinnedUnnamed: byPackage((p) => t.pinnedUnnamed(p.signs, p.euros)),
     sending: t.sending,
     total: byPackage((p) => t.total(p.euros)),
 }
@@ -75,7 +73,7 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
         .adoption > :global(.sign-graphic) {
             max-width: 11.5rem;
         }
-        .step[data-step='1']:not([hidden]) {
+        .adoption .step {
             gap: 1rem;
         }
     }
@@ -173,43 +171,65 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
         font-size: inherit;
         font-weight: var(--fontWeightsSemibold);
     }
-    .pinned {
-        background: var(--colorsForestGreen10);
-        color: var(--colorsForestGreen);
-        font-weight: var(--fontWeightsSemibold);
-        margin: 0;
-        padding: 0.75rem 1rem;
-    }
-    /* :not([hidden]) so the script's hidden attribute still wins over display: grid. */
-    .step:not([hidden]) {
+    .step {
         display: grid;
         gap: 1.5rem;
-    }
-    .step h2 {
-        color: var(--colorsForestGreen);
-        font-family: 'Big Shoulders Display', sans-serif;
-        font-size: 2rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin: 0;
-    }
-    .text-button {
-        background: none;
-        border: 0;
-        color: var(--colorsForestGreen);
-        cursor: pointer;
-        font: inherit;
-        justify-self: start;
-        padding: 0;
-        text-decoration: underline;
     }
     .company,
     .company-fields {
         display: grid;
         gap: 1rem;
     }
+    /*
+     * "Lahjoitan yrityksenä" reads as a button that opens more fields: a framed row with a
+     * chevron that turns when the details are open, instead of the bare disclosure triangle.
+     */
     .company summary {
         cursor: pointer;
+        list-style: none;
+    }
+    .company summary::-webkit-details-marker {
+        display: none;
+    }
+    .company-toggle {
+        align-items: center;
+        border: 2px solid var(--colorsForestGreen);
+        color: var(--colorsForestGreen);
+        display: grid;
+        gap: 0 0.75rem;
+        grid-template-columns: 1fr auto;
+        padding: 0.625rem 0.875rem;
+    }
+    .company-toggle::after {
+        border-bottom: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        content: '';
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        height: 0.5rem;
+        transform: rotate(45deg);
+        transition: transform 0.15s;
+        width: 0.5rem;
+    }
+    :global(.company[open]) .company-toggle::after {
+        transform: rotate(-135deg);
+    }
+    .company-label {
+        font-weight: var(--fontWeightsSemibold);
+    }
+    .company-hint {
+        font-size: var(--textSmallFontSize);
+        font-weight: normal;
+    }
+    .company summary:hover .company-toggle {
+        background: var(--colorsForestGreen10);
+    }
+    .company summary:focus-visible {
+        outline: none;
+    }
+    .company summary:focus-visible .company-toggle {
+        outline: 3px solid var(--colorsSignalBlue);
+        outline-offset: 2px;
     }
     .revoke {
         color: var(--colorsForestGreen);
@@ -236,7 +256,7 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
         <input name="utm_source" type="hidden" value="" />
         <input name="utm_campaign" type="hidden" value="" />
 
-        <div class="step" data-step="1">
+        <div class="step">
             <p class="price">{t.price}</p>
 
             {/* No `required` in the markup: the script sets it from the toggle; without a script the server checks. */}
@@ -292,34 +312,9 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
                 <Link href={t.association.href}>{t.association.link}</Link>
             </p>
 
-            <button class="btn btn--solid" data-cta data-next type="button">{t.cta(1)}</button>
             <p class="live" data-live hidden></p>
-        </div>
-
-        <div class="step" data-step="2">
-            <h2 tabindex="-1">
-                <span data-named-only>{t.step2Heading}</span><span data-unnamed-only>{t.step2HeadingUnnamed}</span>
-            </h2>
-            <p class="pinned" data-pinned></p>
-            <button class="text-button" data-back type="button">{t.back}</button>
 
             <p class="required-note">{t.requiredNote}</p>
-
-            <div>
-                <label for="adoption-municipality">{t.municipality}<span aria-hidden="true" class="req"> *</span></label
-                >
-                <select
-                    aria-describedby="adoption-municipality-hint"
-                    id="adoption-municipality"
-                    name="municipality"
-                    required
-                >
-                    <option value=""></option>
-                    {municipalities.map((m) => <option value={m}>{t.municipalityOptions[m]}</option>)}
-                    <option value={NO_PREFERENCE}>{t.municipalityOptions[NO_PREFERENCE]}</option>
-                </select>
-                <p class="hint" id="adoption-municipality-hint">{t.municipalityHint}</p>
-            </div>
 
             <div>
                 <label for="adoption-email">{t.email}<span aria-hidden="true" class="req"> *</span></label>
@@ -334,8 +329,23 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
                 <p class="hint" id="adoption-email-hint">{t.emailHint}</p>
             </div>
 
+            <div>
+                <label for="adoption-municipality">{t.municipality}</label>
+                <select aria-describedby="adoption-municipality-hint" id="adoption-municipality" name="municipality">
+                    <option selected value={NO_PREFERENCE}>{t.municipalityOptions[NO_PREFERENCE]}</option>
+                    {municipalities.map((m) => <option value={m}>{t.municipalityOptions[m]}</option>)}
+                </select>
+                <p class="hint" id="adoption-municipality-hint">{t.municipalityHint}</p>
+            </div>
+
             <details class="company" data-company>
-                <summary>{t.companySummary}</summary>
+                <summary
+                    ><span class="company-toggle"
+                        ><span class="company-label">{t.companySummary}</span><span class="company-hint"
+                            >{t.companyHint}</span
+                        ></span
+                    ></summary
+                >
                 <div class="company-fields">
                     <div>
                         <label for="adoption-company-name">{t.companyName}</label>
@@ -371,15 +381,8 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
             <label class="choice consent" data-named-only>
                 <input name="consent_print" type="checkbox" value="yes" />
                 <span
-                    ><span data-consent-print>{t.consentPrint(1)}</span><span aria-hidden="true" class="req">
-                        *</span
-                    ></span
-                >
-            </label>
-            <label class="choice consent" data-named-only>
-                <input name="consent_person" type="checkbox" value="yes" />
-                <span
-                    ><span data-consent-person>{t.consentPerson}</span><span aria-hidden="true" class="req">
+                    ><span data-consent-print>{t.consentPrint(1)}</span>
+                    <span data-consent-person>{t.consentPerson}</span><span aria-hidden="true" class="req">
                         *</span
                     ></span
                 >
