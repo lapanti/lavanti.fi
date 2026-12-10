@@ -129,7 +129,7 @@ local  npm run adoptions -- list | approve | reject | approve-message | reject-m
 
 Owner request 2026-11-16: people can donate for signs without their name on them.
 
-- **Form, step 1:** a checkbox "En halua nimeäni kylttiin" (sv "Jag vill inte ha mitt namn på
+- **Form:** a checkbox "En halua nimeäni kylttiin" (sv "Jag vill inte ha mitt namn på
   skylten", en "I don't want my name on the sign") under the name field, with the hint "Voit tukea
   kylttejä myös ilman, että nimesi tulee niihin." When it is on, CSS (`:has()`) hides the name field,
   the form sign's sticker, `consent_print`, `public`, `page` and the
@@ -447,7 +447,7 @@ Feature: Adopt a campaign sign
 
 ## Data Model
 
-`migrations/0004_sign_adoptions.sql`, table `sign_adoptions`: `id` INTEGER PK, `created_at`,
+`migrations/0004_sign_adoptions.sql` + `0005_sign_adoptions_unnamed.sql` (adds `named`, see No name on the sign), table `sign_adoptions`: `id` INTEGER PK, `created_at`,
 `status` (`pending` · `approved` · `rejected`), `lang`, `sign_name`, `quantity`, `municipality`,
 `email`, `payer_name?`, `company_name?`, `business_id?`, `billing_address?`, `public` (0/1),
 `message?`, `message_at?`, `message_approved_at?`, `ref_code` UNIQUE, `edit_token_hash`,
