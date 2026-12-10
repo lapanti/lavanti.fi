@@ -94,18 +94,16 @@ export async function renderOgCard(card: OgCard): Promise<Uint8Array> {
 
     const size = headlineSize([lead, emphasis].filter(Boolean).join(' '))
 
-    const headline = el(
-        'div',
-        {
-            display: 'flex',
-            flexWrap: 'wrap',
-            fontSize: size,
-            gap: Math.round(size * 0.26),
-            lineHeight: 1,
-            maxWidth: 620,
-        },
-        [...(lead ? words(lead, INK) : []), ...words(emphasis, ACCENT)]
-    )
+    const gap = Math.round(size * 0.26)
+    const row = (children: Node[]): Node =>
+        el('div', { display: 'flex', flexWrap: 'wrap', fontSize: size, gap, lineHeight: 1, maxWidth: 620 }, children)
+    const headline =
+        card.breakBeforeEmphasis && lead
+            ? el('div', { display: 'flex', flexDirection: 'column', gap }, [
+                  row(words(lead, INK)),
+                  row(words(emphasis, ACCENT)),
+              ])
+            : row([...(lead ? words(lead, INK) : []), ...words(emphasis, ACCENT)])
 
     const wordmark = el(
         'div',

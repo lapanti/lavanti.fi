@@ -12,9 +12,11 @@ import { ogId } from './id'
  * One generated OG card. `title` is the headline; `emphasis`, when present, is rendered
  * after it in bright green (mirroring SplitHero's `{title} <em>{emphasis}</em>`).
  * `photo`, when present, names a portrait file in src/lib/og/assets/ to use instead of
- * the default front-page portrait.
+ * the default front-page portrait. `breakBeforeEmphasis` starts the emphasis on its own
+ * line, as the front-page hero does with the slogan.
  */
 export interface OgCard {
+    breakBeforeEmphasis?: boolean
     emphasis?: string
     id: string
     lang: Lang
@@ -83,7 +85,13 @@ async function build(): Promise<OgCard[]> {
      */
     for (const lang of LANGS) {
         const { prefix, restingWord } = sloganContent[lang]
-        cards.push({ emphasis: cleanCardText(restingWord), id: ogId(lang), lang, title: cleanCardText(prefix) })
+        cards.push({
+            breakBeforeEmphasis: true,
+            emphasis: cleanCardText(restingWord),
+            id: ogId(lang),
+            lang,
+            title: cleanCardText(prefix),
+        })
     }
 
     /*

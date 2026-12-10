@@ -24,6 +24,21 @@ describe('renderOgCard', () => {
         expect(card.bytes).toBeLessThan(MAX_BYTES)
     })
 
+    it('renders a front-page card with the emphasis on its own line', async () => {
+        const card = await inspect(
+            await renderOgCard({
+                breakBeforeEmphasis: true,
+                emphasis: 'omilla ehdoillamme',
+                id: 'fi',
+                lang: 'fi',
+                title: 'Teknologiaa',
+            })
+        )
+
+        expect(card).toMatchObject(CARD)
+        expect(card.bytes).toBeLessThan(MAX_BYTES)
+    })
+
     it('renders a card without an emphasis word (e.g. a category page)', async () => {
         const card = await inspect(await renderOgCard({ id: 'fi__category__economy', lang: 'fi', title: 'Talous' }))
 
