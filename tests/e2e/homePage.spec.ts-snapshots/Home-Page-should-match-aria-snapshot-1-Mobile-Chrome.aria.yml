@@ -1,9 +1,9 @@
 - main:
   - 'img "Lauri Lavanti stands in front of a glass wall, wearing a dark blazer and a patterned shirt. Photo: Markus Isomeri."'
   - text: /Lead developer with an MSc from Aalto · Kirkkonummi municipal councillor The Greens' parliamentary candidate · Uusimaa electoral district · \d+/
-  - heading "Because the economy shall serve the people" [level=1]:
+  - heading "Technology on our own terms" [level=1]:
     - text: ""
-    - emphasis: the people
+    - emphasis: on our own terms
   - paragraph: My goal is a digitally independent Finland, where the economy, education, and freedom all work together in the age of AI.
   - link "Support the campaign":
     - /url: /en/elections/#support
