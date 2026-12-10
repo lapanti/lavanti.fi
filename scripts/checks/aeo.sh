@@ -34,14 +34,17 @@ question_words_en="How|What|Why|When|Who|Can|Is|Are|Does|Should|Which|Will|Has|H
 question_words_fi="Miten|Mitä|Miksi|Milloin|Kuka|Voiko|Onko|Pitäisikö|Mikä|Mikäli|Kuinka|Ketkä|Missä"
 question_words_sv="Hur|Vad|Varför|När|Vem|Kan|Är|Ska|Vilken|Vilket|Vilka|Bör|Har"
 
-if ! fm_body "$file" | grep -qP "^#{2,3} (${question_words_en}|${question_words_fi}|${question_words_sv})\b" \
-   && ! fm_body "$file" | grep -qP "^#{2,3} \S.*\?$" \
-   && ! fm_body "$file" | grep -qP "^#{2,3} \w+ko\b" \
-   && ! fm_body "$file" | grep -qP "^#{2,3} \w+kö\b" \
-   && ! fm_body "$file" | grep -qP "heading=[\"'](${question_words_en}|${question_words_fi}|${question_words_sv})\b" \
-   && ! fm_body "$file" | grep -qP "heading=[\"'][^\"']*\?[\"']" \
-   && ! fm_body "$file" | grep -qP "heading=[\"']\w+ko\b" \
-   && ! fm_body "$file" | grep -qP "heading=[\"']\w+kö\b"; then
+# Read the body once and grep a here-string: under pipefail, `fm_body | grep -q` fails
+# whenever grep exits on an early match while awk is still writing (SIGPIPE, 141).
+body="$(fm_body "$file")"
+if ! grep -qP "^#{2,3} (${question_words_en}|${question_words_fi}|${question_words_sv})\b" <<<"$body" \
+   && ! grep -qP "^#{2,3} \S.*\?$" <<<"$body" \
+   && ! grep -qP "^#{2,3} \w+ko\b" <<<"$body" \
+   && ! grep -qP "^#{2,3} \w+kö\b" <<<"$body" \
+   && ! grep -qP "heading=[\"'](${question_words_en}|${question_words_fi}|${question_words_sv})\b" <<<"$body" \
+   && ! grep -qP "heading=[\"'][^\"']*\?[\"']" <<<"$body" \
+   && ! grep -qP "heading=[\"']\w+ko\b" <<<"$body" \
+   && ! grep -qP "heading=[\"']\w+kö\b" <<<"$body"; then
     error "$file" "no conversational (question-format) H2/H3 heading found — at least one required for AEO"
     failed=1
 fi
