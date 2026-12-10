@@ -246,6 +246,13 @@ jobs:
           # wrangler derive the literal branch name "head", so every PR shared one
           # alias and concurrent PRs raced in e2e (issue #1391).
           command: pages deploy dist --project-name=laurilavanti --branch=${{ github.head_ref || github.ref_name }}
+      # Real multipart JPEG against the Functions runtime: fails when the Pages
+      # compatibility settings parse file fields as strings. Stores nothing.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+      - name: Smoke-test /api/suosittele
+        run: node --experimental-strip-types scripts/ci/smoke-suosittele.ts "${{ steps.deploy.outputs.deployment-url }}"
     outputs:
       # Unique per-deploy URL — immune to alias overwrites from concurrent runs.
       deployment-url: ${{ steps.deploy.outputs.deployment-url }}
