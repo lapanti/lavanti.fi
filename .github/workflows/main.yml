@@ -235,6 +235,16 @@ jobs:
         with:
           name: build-folder
           path: dist
+      # IndexNow: diff the live sitemap against dist/ before production changes,
+      # submit after it has. Never blocks a deploy (the script exits 0 on errors).
+      - uses: actions/setup-node@v7
+        if: github.ref == 'refs/heads/main'
+        with:
+          node-version-file: ".nvmrc"
+      - name: Plan IndexNow submission
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/indexnow.ts plan --dist dist --out "$RUNNER_TEMP/indexnow.json"
       - id: deploy
         name: Deploy
         uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
@@ -253,6 +263,10 @@ jobs:
           node-version-file: ".nvmrc"
       - name: Smoke-test /api/suosittele
         run: node --experimental-strip-types scripts/ci/smoke-suosittele.ts "${{ steps.deploy.outputs.deployment-url }}"
+      - name: Submit changed URLs to IndexNow
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: node --experimental-strip-types scripts/indexnow.ts submit --file "$RUNNER_TEMP/indexnow.json"
     outputs:
       # Unique per-deploy URL — immune to alias overwrites from concurrent runs.
       deployment-url: ${{ steps.deploy.outputs.deployment-url }}
