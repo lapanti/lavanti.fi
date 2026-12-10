@@ -40,7 +40,6 @@ describe('adoptionContent', () => {
             'business_id',
             'company_name',
             'consent_company',
-            'consent_person',
             'consent_print',
             'email',
             'lomake',
