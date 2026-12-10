@@ -124,7 +124,7 @@
           "p": 0.04
         }
       ],
-      "sourceHash": "84848a687df4affdc0488cb92ec5d9e8daca14ab34fbd0f323af4c8baea23a5a"
+      "sourceHash": "435fed767d00d3ff3368046a912216d50110fdda62b1e4942c1a231824d918d4"
     },
     "newsletter:6": {
       "ranked": [
@@ -900,7 +900,7 @@
           "p": 0.01
         }
       ],
-      "sourceHash": "f9732bb41c5f4b04933b8702c1e23a3baee7df21d343a6770e4fc7cdf057b047"
+      "sourceHash": "19e4cfc27062a53f09b16183694e2ab4a6aad811cc16b894a0c9ac5a121fd84b"
     },
     "post:20": {
       "ranked": [
@@ -3847,6 +3847,6 @@
       "sourceHash": "aa9101132d0ee23f6f5f58e0cdcc60f951d3c364d5b61b1b6e06e1624a802a31"
     }
   },
-  "generatedAt": "2026-12-09",
+  "generatedAt": "2026-12-10",
   "model": "typesafe/jev-1.13-20260917"
 }
