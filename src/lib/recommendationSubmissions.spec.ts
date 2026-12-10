@@ -175,6 +175,38 @@ describe('handleSubmit', () => {
         log.mockRestore()
     })
 
+    /*
+     * Without compatibility flag formdata_parser_supports_files (Pages date before 2021-11-03),
+     * Workers hands a multipart file field over as its text. Node always parses files, so the
+     * old parser is simulated on a genuine multipart request.
+     */
+    it('names the missing compatibility flag when the photo arrives as a string', async () => {
+        const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+        const { calls, env, objects } = setup()
+        const req = post(valid)
+        const oldParser = form(valid, null)
+        oldParser.append('photo', new TextDecoder().decode(JPEG))
+        Object.defineProperty(req, 'formData', { value: async () => oldParser })
+
+        const res = await handleSubmit(req, env, turnstile(true), NOW)
+        expect(req.headers.get('content-type')).toMatch(/^multipart\/form-data/)
+        expect(res.headers.get('Location')).toBe('https://lavanti.fi/fi/suosittele/?virhe=photo#lomake')
+        expect(log).toHaveBeenCalledWith('suosittele: photo arrived as a string; enable formdata_parser_supports_files')
+        expect(calls).toHaveLength(0)
+        expect(objects.size).toBe(0)
+        log.mockRestore()
+    })
+
+    it('does not blame the runtime for an url-encoded post', async () => {
+        const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+        const body = new URLSearchParams({ ...valid, photo: 'kuva.jpg' })
+        const req = new Request('https://lavanti.fi/api/suosittele', { body, method: 'POST' })
+        const res = await handleSubmit(req, setup().env, turnstile(true), NOW)
+        expect(res.headers.get('Location')).toContain('virhe=photo')
+        expect(log).not.toHaveBeenCalled()
+        log.mockRestore()
+    })
+
     it('removes the photo again when the insert fails', async () => {
         const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
         const { env, objects } = setup(true)
