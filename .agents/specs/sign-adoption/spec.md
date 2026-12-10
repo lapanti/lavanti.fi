@@ -2,7 +2,7 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-11-16
+> **Last updated**: 2026-12-10
 
 ---
 
@@ -28,7 +28,7 @@ All three locales (fi, sv, en) launch together. There is no "first 20" hook.
 
 ### In scope
 - Landing pages `/fi/adoptoi/`, `/sv/adoptera/`, `/en/adopt/` with a live sign preview, quantity
-  chips and a two-step form (step 2 on the same page, no reload).
+  chips and a one-step form.
 - Payment pages `/fi/adoptoi/lahjoita/`, `/sv/adoptera/donera/`, `/en/adopt/donate/` (noindex):
   MobilePay 46492, the ref and a bank transfer (or the invoice note for companies), then
   "Lahjoitin" on to the thanks page.
@@ -101,14 +101,13 @@ local  npm run adoptions -- list | approve | reject | approve-message | reject-m
 | Field | Rule |
 |---|---|
 | `lang` | `fi` · `sv` · `en` |
-| `unnamed` | optional `yes`: a donation for signs without the donor's name on them (see No name on the sign). `sign_name`, `consent_print`, `consent_person`, `public` and `page` are then ignored and not required |
+| `unnamed` | optional `yes`: a donation for signs without the donor's name on them (see No name on the sign). `sign_name`, `consent_print`, `public` and `page` are then ignored and not required |
 | `sign_name` | NFC-normalised, whitespace collapsed, 2–24 characters. Letters (`\p{L}`), space, hyphen, apostrophe (`'` `’`), period. Digits and `&` only when `company_name` is set. |
 | `quantity` | a package sign count: 1, 2, 3, 5 or 10 (`src/lib/signPackages.ts`); anything else is `quantity` |
-| `municipality` | one of the 25 municipalities of the Uusimaa electoral district (Uusimaa without Helsinki) or `ei-toivetta` |
+| `municipality` | optional: one of the 25 municipalities of the Uusimaa electoral district (Uusimaa without Helsinki) or `ei-toivetta`; empty or missing is `ei-toivetta` |
 | `email` | same rule as the volunteer form |
 | `company_name` | optional, ≤ 100. When set: `business_id` (Y-tunnus, checksum-valid), `billing_address` (≤ 200, email or e-invoice address) and `consent_company=yes` are required |
-| `consent_print` | must be `yes` |
-| `consent_person` | must be `yes` |
+| `consent_print` | must be `yes`; the one box also carries the person statement (own name, 18 or older) |
 | `public` | optional `yes`: the name may appear in the adopters list |
 | `page` | optional `yes`: personal page; implies `public` |
 | `website` | honeypot, must be empty |
@@ -133,9 +132,9 @@ Owner request 2026-11-16: people can donate for signs without their name on them
 - **Form, step 1:** a checkbox "En halua nimeäni kylttiin" (sv "Jag vill inte ha mitt namn på
   skylten", en "I don't want my name on the sign") under the name field, with the hint "Voit tukea
   kylttejä myös ilman, että nimesi tulee niihin." When it is on, CSS (`:has()`) hides the name field,
-  the form sign's sticker and, in step 2, `consent_print`, `consent_person`, `public`, `page` and the
-  revocation sentence; the step 2 heading reads "Vielä yhteystietosi." and the pinned line "Kylttisi
-  ilman nimeä · 30 €". The CTA and total follow the package price. Email, municipality, the company block and
+  the form sign's sticker, `consent_print`, `public`, `page` and the
+  revocation sentence.
+  The CTA and total follow the package price. Email, municipality, the company block and
   Turnstile stay. The script disables the hidden inputs so none are posted; without a script the
   markup has no `required` on them and the server ignores them.
 - **Packages:** one sign 30 €, two 55 €, three 80 €, five 100 € (featured with a heavier frame; the page never calls it the most popular), ten 190 €.
@@ -308,22 +307,24 @@ list (with the visitor's own pending tile "Nimi (odottaa vahvistusta)" from sess
 - Fallback "Jokainen lahjoitus auttaa. Voit lahjoittaa myös haluamasi summan MobilePayllä numerolla
   46492 tai osoitteessa lavanti.fi/lahjoita." + QR + Liity.
 
-**Step 2** "Vielä yhteystieto ja lupa nimen käyttöön." · pinned "Kylttisi: {nimi} · 30 €" (n > 1:
-"Kylttisi: {nimi} · 2 kylttiä · 55 €") · "Missä kunnassa toivot kylttisi seisovan?" (hint "Otamme toiveen
-huomioon, mutta paikkaa emme voi luvata.") · Sähköposti (hint "Lähetämme vahvistuksen, otamme
-yhteyttä, jos nimessä on kysyttävää, ja kerromme, kun kyltit ovat paikoillaan.") ·
-`<details>` "Lahjoitan yrityksenä": yrityksen nimi, Y-tunnus, laskutusosoite, required "Yritys on
-suomalainen, eikä se ole julkisyhteisö tai valtion, kunnan tai hyvinvointialueen määräysvallassa." ·
-required "Annan luvan kirjoittaa nimeni Lauri Lavannin vaalikylttiin. Tiedän, että nimeni kyltissä
-kertoo tukevani hänen ehdokkuuttaan." (n > 1: "vaalikyltteihin", "kylteissä") · required "Nimi on
-oma nimeni. Olen täysi-ikäinen." (company block open: "Nimi on oma nimeni tai sen yrityksen nimi,
-jota saan edustaa. Olen täysi-ikäinen.") · optional "Nimeni saa näkyä tämän sivun adoptoijien
+**Same form, below the package** (one step, no "Jatka" button): Sähköposti (hint "Lähetämme
+vahvistuksen, otamme yhteyttä, jos nimessä on kysyttävää, ja kerromme, kun kyltit ovat
+paikoillaan.") · optional "Missä kunnassa toivot kylttisi seisovan?", preselected "Ei toivetta"
+(hint "Otamme toiveen huomioon, mutta paikkaa emme voi luvata."; an empty post also means no
+preference) · `<details>` drawn as a framed row with a chevron, "Lahjoitan yrityksenä" + "Avaa
+kentät: yrityksen nimi, Y-tunnus ja laskutusosoite": yrityksen nimi, Y-tunnus, laskutusosoite,
+required "Yritys on suomalainen, eikä se ole julkisyhteisö tai valtion, kunnan tai
+hyvinvointialueen määräysvallassa." · one required box (`consent_print`) "Annan luvan kirjoittaa
+nimeni Lauri Lavannin vaalikylttiin. Tiedän, että nimeni kyltissä kertoo tukevani hänen
+ehdokkuuttaan. Nimi on oma nimeni. Olen täysi-ikäinen." (n > 1: "vaalikyltteihin", "kylteissä";
+company block open: "Nimi on oma nimeni tai sen yrityksen nimi, jota saan edustaa. Olen
+täysi-ikäinen.") · optional "Nimeni saa näkyä tämän sivun adoptoijien
 listalla." · optional "Haluan oman sivun osoitteeseen lavanti.fi/fi/adoptoi/<nimi>/. Sivu on
 julkinen, ja nimesi ja viestisi jäävät sivuston julkiseen muutoshistoriaan myös, jos sivu
 poistetaan. Voit pyytää sivun poistamista milloin tahansa." · "Voit perua luvan milloin tahansa
 vastaamalla vahvistusviestiimme tai kirjoittamalla osoitteeseen lauri@lavanti.fi. Jos perut luvan
 nimen käyttöön, peitämme nimen kyltistä ja poistamme sen sivustolta." · Turnstile + honeypot ·
-"Seuraavaksi lahjoitat 30 € MobilePayllä ja saat viitekoodin, jonka kirjoitat viestiksi." (the package price;
+"Seuraavaksi saat tunnisteen. Lahjoita 30 € MobilePayllä ja kirjoita tunniste viestiksi." (the package price;
 with a company name: "Seuraavaksi lähetämme 30 euron laskun antamaasi laskutusosoitteeseen.") ·
 submit "Adoptoi kyltti" / "Adoptoi 2 kylttiä".
 
@@ -375,7 +376,7 @@ repeats the name and count, says the signs go up in spring and how to revoke the
 Feature: Adopt a campaign sign
 
   Scenario: Valid submission
-    Given a form with a valid sign name, quantity 2, a municipality, an email, both required consents and a passing Turnstile check
+    Given a form with a valid sign name, quantity 2, an email, the required consent and a passing Turnstile check
     When it is POSTed to /api/adoptoi with Accept: application/json
     Then one pending row exists with a unique K-NNNNN ref and the hash of the returned token
     And the response is {ref, token} and never echoes the input
@@ -505,3 +506,4 @@ interface AdoptionPage {
 | 2026-11-23 | "Miksi adoptoin?" moved to the payment step (owner) |
 | 2026-12-08 | Sign redrawn after the print draft (owner): 2:3, photo to the top edge, one skewed stripe run, skewed LAURI LAVANTI, green sticker with a curved label in the number circle's place, three-language logo; no number until 18.3.2027 |
 | 2026-12-09 | Copy pass (owner): "nousta tienvarteen" dropped everywhere; hero, intro, share text and confirmation email carry the value proposition (digital independence); share text names Lauri a lead developer |
+| 2026-12-10 | Shorter form (owner): one step instead of two (no "Jatka", no pinned summary), municipality optional with "Ei toivetta" preselected, the print and person consents merged into one box (`CONSENT_VERSION` 2026-12-09), "Lahjoitan yrityksenä" drawn as a framed toggle with a chevron and a line saying what it opens |
