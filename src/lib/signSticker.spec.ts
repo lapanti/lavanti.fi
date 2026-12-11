@@ -7,9 +7,13 @@ import {
     LABEL_ARC,
     labelArcPath,
     labelFont,
+    LENS,
+    lensTransforms,
     type Measure,
     nameFont,
     STICKER,
+    STICKER_SPOT,
+    stickerTransform,
     twoLineSplits,
 } from './signSticker'
 
@@ -165,5 +169,36 @@ describe('fitStickerLabel', () => {
         expect(fit).toBeLessThanOrEqual(STICKER.label.size)
         expect(estimateWidth('Den här skylten adopterades av', labelFont(fit))).toBeLessThanOrEqual(LABEL_ARC)
         expect(fit).toBeGreaterThan(STICKER.label.size / 2)
+    })
+})
+
+describe('stickerTransform', () => {
+    it('maps the sticker geometry onto its spot', () => {
+        expect(stickerTransform({ cx: 366, cy: 843, scale: 0.5 })).toBe(
+            `translate(366 843) scale(0.5) translate(${-STICKER.cx} ${-STICKER.cy})`
+        )
+    })
+})
+
+describe('lensTransforms', () => {
+    const sign = { height: 900, width: 600 }
+    const edge = LENS.r + LENS.ring / 2
+
+    it('centres the lens on the point and magnifies around it', () => {
+        expect(lensTransforms(300, 400, sign)).toEqual({
+            lens: 'translate(300 400)',
+            view: `scale(${LENS.zoom}) translate(-300 -400)`,
+        })
+    })
+
+    it('keeps the whole ring on the sign near an edge, still looking at the point', () => {
+        expect(lensTransforms(0, 900, sign)).toEqual({
+            lens: `translate(${edge} ${900 - edge})`,
+            view: `scale(${LENS.zoom}) translate(0 -900)`,
+        })
+    })
+
+    it('fits the whole magnified sticker inside the lens', () => {
+        expect(STICKER.r * STICKER_SPOT.scale * LENS.zoom).toBeLessThan(LENS.r - LENS.ring / 2)
     })
 })

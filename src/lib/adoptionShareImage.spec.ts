@@ -16,7 +16,7 @@ import {
     WORDMARK,
     wrapText,
 } from './adoptionShareImage'
-import { STICKER } from './signSticker'
+import { BODY_FONT, estimateWidth, LENS, lensCentre, STICKER, STICKER_SPOT } from './signSticker'
 import { colors } from './styles'
 
 interface Call {
@@ -115,9 +115,26 @@ describe('SIGN', () => {
         expect(capTop(SIGN.firstName) - runBottom).toBeCloseTo(SIGN.stripes.band, 0)
     })
 
-    it('keeps the sticker on the photo and stripes, clear of LAURI', () => {
-        // In level units LAURI's cap line sits SKEW·x higher at the sticker's centre.
-        expect(STICKER.cy + STICKER.r).toBeLessThan(capTop(SIGN.firstName) - SKEW * STICKER.cx)
+    it('puts the sticker in the foot row, below LAVANTI and clear of the payer line and the logo', () => {
+        const { cx, cy, scale } = STICKER_SPOT
+        const r = STICKER.r * scale
+        // LAVANTI's baseline in level units at the sticker's left edge (it rises to the right).
+        expect(cy - r).toBeGreaterThan(SIGN.lastName.y - SKEW * (cx - r))
+        expect(cx + r).toBeLessThan(SIGN.logo.x)
+        expect(cy + r).toBeLessThan(SIGN.height)
+        // The longest payer line (Swedish) ends left of the sticker, even at estimateWidth's over-estimate.
+        const sv = 'Annonsens betalare: Digitaalisen itsenäisyyden puolesta ry'
+        for (const payer of [sign.payer, sv]) {
+            const end = SIGN.payer.x + estimateWidth(payer, `400 ${SIGN.payer.size}px "${BODY_FONT}"`)
+            expect(end).toBeLessThan(cx - r)
+        }
+    })
+
+    it('keeps the lens on the sign with the whole sticker inside it', () => {
+        const c = lensCentre(STICKER_SPOT.cx, STICKER_SPOT.cy, SIGN)
+        expect(c.y + LENS.r + LENS.ring / 2).toBeLessThanOrEqual(SIGN.height)
+        // The lens shows the point it looks at in its centre, LENS.zoom times larger.
+        expect(STICKER.r * STICKER_SPOT.scale * LENS.zoom).toBeLessThan(LENS.r - LENS.ring / 2)
     })
 
     it('covers the whole photo area with the photo', () => {
@@ -138,12 +155,14 @@ describe('SIGN', () => {
 })
 
 describe('drawSign', () => {
-    it('draws the name, the curved label and the name in the sticker, then the payer', () => {
+    it('draws the name, the payer, then the curved label and the name in the sticker', () => {
         const { calls, ctx } = recorder()
         drawSign(ctx, 10, 20, 0.5, sign)
-        expect(words(calls).map((c) => c.args[0])).toEqual(['LAURI', 'LAVANTI', 'Sjoerd', sign.payer])
+        // The sign, then the lens's magnified copy of it.
+        const art = ['LAURI', 'LAVANTI', sign.payer, 'Sjoerd']
+        expect(words(calls).map((c) => c.args[0])).toEqual([...art, ...art])
         const glyphs = texts(calls).filter((c) => String(c.args[0]).length === 1)
-        expect(glyphs.map((c) => c.args[0]).join('')).toBe(sign.text.sticker)
+        expect(glyphs.map((c) => c.args[0]).join('')).toBe(sign.text.sticker.repeat(2))
         for (const g of glyphs) expect(g.args.slice(1)).toEqual([0, -STICKER.label.r])
         expect(calls[0].op).toBe('save')
         expect(calls.at(-1)?.op).toBe('restore')
@@ -151,15 +170,38 @@ describe('drawSign', () => {
         const arc = calls.find((c) => c.op === 'arc')
         expect(arc?.args.slice(0, 3)).toEqual([STICKER.cx, STICKER.cy, STICKER.r])
         expect(arc?.fill).toBe(SIGN_COLORS.sticker)
-        const name = words(calls)[2]
+        const name = words(calls)[3]
         expect(name.args.slice(1)).toEqual([STICKER.cx, STICKER.cy + STICKER.nameOne.y])
         expect(name.fill).toBe(SIGN_COLORS.name)
+    })
+
+    it('draws the sticker small at its spot in the foot row', () => {
+        const { calls, ctx } = recorder()
+        drawSign(ctx, 0, 0, 1, sign)
+        const at = calls.findIndex((c) => c.op === 'arc')
+        expect(calls.slice(at - 4, at - 2).map((c) => [c.op, ...c.args])).toEqual([
+            ['translate', STICKER_SPOT.cx, STICKER_SPOT.cy],
+            ['transform', STICKER_SPOT.scale, 0, 0, STICKER_SPOT.scale, 0, 0],
+        ])
+    })
+
+    it('rests the lens on the sticker: a white ring, and the sign LENS.zoom times larger inside it', () => {
+        const { calls, ctx } = recorder()
+        drawSign(ctx, 0, 0, 1, sign)
+        const c = lensCentre(STICKER_SPOT.cx, STICKER_SPOT.cy, SIGN)
+        const lensArcs = calls.filter((a) => a.op === 'arc' && a.args[0] === c.x && a.args[1] === c.y)
+        expect(lensArcs.map((a) => a.args[2])).toEqual([LENS.r + LENS.ring / 2, LENS.r - LENS.ring / 2])
+        expect(lensArcs[0].fill).toBe(SIGN_COLORS.lens)
+        const zoom = calls.find((a) => a.op === 'transform' && a.args[0] === LENS.zoom)
+        expect(zoom).toBeDefined()
+        expect(calls.filter((a) => a.op === 'clip')).toHaveLength(2)
     })
 
     it('draws the ghost text when the name is empty', () => {
         const { calls, ctx } = recorder()
         drawSign(ctx, 0, 0, 1, { ...sign, name: '  ' })
-        const ghost = words(calls).slice(2, -1)
+        const all = words(calls)
+        const ghost = all.slice(3, all.length / 2)
         expect(ghost.map((c) => c.args[0]).join(' ')).toBe('Sinun nimesi')
         for (const c of ghost) expect(c.fill).toBe(SIGN_COLORS.ghost)
     })
@@ -176,8 +218,8 @@ describe('drawSign', () => {
         drawSign(ctx, 0, 0, 1, sign)
         const { band, top } = SIGN.stripes
         const stripes = calls.filter((c) => c.op === 'fillRect' && c.args[3] === band)
-        expect(stripes.map((c) => c.fill)).toEqual(STRIPE_RUN)
-        expect(stripes.map((c) => c.args[1])).toEqual(STRIPE_RUN.map((_, i) => top + i * band))
+        expect(stripes.map((c) => c.fill)).toEqual([...STRIPE_RUN, ...STRIPE_RUN])
+        expect(stripes.slice(0, 5).map((c) => c.args[1])).toEqual(STRIPE_RUN.map((_, i) => top + i * band))
     })
 
     it('draws no sticker for a donation without a name', () => {
@@ -243,7 +285,7 @@ describe('drawShareImage', () => {
             fillText(text, x, y, maxWidth)
         }
         drawShareImage(ctx, { ...sign, cta: 'x', headline: 'y' })
-        expect(baselines).toEqual(['alphabetic', 'alphabetic'])
+        expect(baselines).toEqual(Array(4).fill('alphabetic'))
     })
 
     it('never draws dark green text', () => {
