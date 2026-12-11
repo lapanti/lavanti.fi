@@ -133,6 +133,8 @@ interface AdoptionLocale {
         figureLabel: string
         finePrint: string
         ghostName: string
+        /** Caption line before the fine print: the sign can be zoomed. */
+        zoomHint: string
     }
     thanks: {
         /** First heading on the payment step; the amount follows the sign count. */
@@ -356,6 +358,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             figureLabel: 'Illustration of the election sign with your name on a round sticker',
             finePrint: 'Illustration. The final sign may differ from the picture.',
             ghostName: 'Your name',
+            zoomHint: 'Point at the sign or tap it to see it closer.',
         },
         thanks: {
             almost: (euros) => `Almost done: donate €${euros} with MobilePay`,
@@ -536,6 +539,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             figureLabel: 'Havainnekuva vaalikyltistä, jonka pyöreässä tarrassa on nimesi',
             finePrint: 'Havainnekuva. Lopullinen kyltti voi poiketa kuvasta.',
             ghostName: 'Sinun nimesi',
+            zoomHint: 'Vie hiiri kyltin päälle tai napauta sitä, niin näet sen lähempää.',
         },
         thanks: {
             almost: (euros) => `Melkein valmis: lahjoita ${euros} € MobilePayllä`,
@@ -720,6 +724,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             figureLabel: 'Illustration av valskylten med ditt namn på en rund dekal',
             finePrint: 'Illustration. Den slutliga skylten kan avvika från bilden.',
             ghostName: 'Ditt namn',
+            zoomHint: 'För musen över skylten eller tryck på den för att se den närmare.',
         },
         thanks: {
             almost: (euros) => `Nästan klart: ge ${euros} € med MobilePay`,

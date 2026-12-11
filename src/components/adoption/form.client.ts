@@ -102,6 +102,10 @@ const initAdoptionForm = (): void => {
     }
 
     form.addEventListener('input', render)
+    // Rest the sign's zoom lens (zoom.client.ts) on the sticker while the name is typed.
+    nameInput.addEventListener('input', () =>
+        document.querySelectorAll('[data-sign]').forEach((f) => f.dispatchEvent(new Event('signname')))
+    )
     form.addEventListener('change', (event) => {
         const target = event.target
         if (target instanceof HTMLElement && target.getAttribute('aria-invalid') === 'true') {
