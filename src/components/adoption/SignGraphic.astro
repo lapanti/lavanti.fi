@@ -4,7 +4,18 @@ import type { Lang } from '../../content/nav'
 import { adoptionContent, SIGN_TEXT } from '../../content/signAdoption'
 import { SIGN, SIGN_COLORS, SIGN_LOGO, SIGN_PHOTO_ID, STRIPE_RUN } from '../../lib/adoptionShareImage'
 import { getImage } from '../../lib/images'
-import { estimateWidth, fitStickerLabel, fitStickerName, labelArcPath, STICKER } from '../../lib/signSticker'
+import {
+    BODY_FONT,
+    DISPLAY_FONT,
+    estimateWidth,
+    fitStickerLabel,
+    fitStickerName,
+    labelArcPath,
+    LENS,
+    STICKER,
+    STICKER_SPOT,
+    stickerTransform,
+} from '../../lib/signSticker'
 
 interface Props {
     /**
@@ -28,6 +39,10 @@ const labelSize = fitStickerLabel(text.sticker, estimateWidth)
 const fit = fitStickerName(shown || t.ghostName, estimateWidth)
 /** A page shows at most one hero sign and one other, so this keeps the label arc's id unique. */
 const arcId = hero ? 'sign-label-arc-hero' : 'sign-label-arc'
+const artId = hero ? 'sign-art-hero' : 'sign-art'
+const lensClipId = 'sign-lens-clip'
+const displayStyle = (weight: number) => `font-family: '${DISPLAY_FONT}', sans-serif; font-weight: ${weight}`
+const bodyStyle = `font-family: '${BODY_FONT}', sans-serif`
 const { band, top } = SIGN.stripes
 ---
 
@@ -49,15 +64,11 @@ const { band, top } = SIGN.stripes
         height: auto;
         width: 100%;
     }
-    .sign-graphic .display {
-        font-family: 'Big Shoulders Display', sans-serif;
-        font-weight: 900;
-    }
-    .sign-graphic .name {
-        font-weight: 400;
-    }
-    .sign-graphic .body {
-        font-family: 'IBM Plex Sans', sans-serif;
+    /* The zoom lens follows a mouse; a crosshair says the sign can be looked at closer. */
+    @media (hover: hover) and (pointer: fine) {
+        .sign-graphic[data-sign] svg {
+            cursor: zoom-in;
+        }
     }
     /* In the split hero the sign sits on deep forest, so a white frame sets it off like a board. */
     .sign-graphic.hero {
@@ -94,69 +105,113 @@ const { band, top } = SIGN.stripes
         role={hero ? undefined : 'img'}
         viewBox={`0 0 ${SIGN.width} ${SIGN.height}`}
     >
-        <rect fill={SIGN_COLORS.background} height={SIGN.height} width={SIGN.width}></rect>
-        <image
-            height={SIGN.photo.size}
-            href={SIGN_PHOTO.src}
-            preserveAspectRatio="xMidYMid slice"
-            width={SIGN.photo.size}
-            x={SIGN.photo.x}
-            y={SIGN.photo.y}
-        />
-        {/* Skewed units: the ground below the photo, the stripe run and the name. */}
-        <g transform="skewY(-10)">
-            <rect
-                fill={SIGN_COLORS.background}
-                height={SIGN.height}
-                width={SIGN.width}
-                y={top + band * STRIPE_RUN.length}></rect>
-            {STRIPE_RUN.map((color, i) => <rect fill={color} height={band} width={SIGN.width} y={top + i * band} />)}
-            <text
-                class="display"
-                fill={SIGN_COLORS.candidate}
-                font-size={SIGN.firstName.size}
-                x={SIGN.firstName.x}
-                y={SIGN.firstName.y}>{text.firstName.toUpperCase()}</text
-            >
-            <text
-                class="display"
-                fill={SIGN_COLORS.candidate}
-                font-size={SIGN.lastName.size}
-                lengthAdjust="spacingAndGlyphs"
-                textLength={SIGN.lastName.width}
-                x={SIGN.lastName.x}
-                y={SIGN.lastName.y}>{text.lastName.toUpperCase()}</text
-            >
-        </g>
-        {/* Hidden for a donation without a name: the form's toggle (CSS) or the thanks page. */}
-        <g data-sticker>
-            <circle cx={STICKER.cx} cy={STICKER.cy} fill={SIGN_COLORS.sticker} r={STICKER.r}></circle>
-            <path d={labelArcPath()} fill="none" id={arcId}></path>
-            <text class="body" fill={SIGN_COLORS.label} font-size={labelSize}>
-                <textPath href={`#${arcId}`} startOffset="50%" text-anchor="middle">{text.sticker}</textPath>
-            </text>
-            <text
-                class="display name"
-                data-fill-ghost={SIGN_COLORS.ghost}
-                data-fill-name={SIGN_COLORS.name}
-                data-sign-name
-                fill={shown ? SIGN_COLORS.name : SIGN_COLORS.ghost}
-                font-size={fit.size}
-                text-anchor="middle"
-            >
+        {/* Fonts as inline styles: page CSS does not reach the copy the zoom lens draws with `<use>`. */}
+        <g id={artId}>
+            <rect fill={SIGN_COLORS.background} height={SIGN.height} width={SIGN.width}></rect>
+            <image
+                height={SIGN.photo.size}
+                href={SIGN_PHOTO.src}
+                preserveAspectRatio="xMidYMid slice"
+                width={SIGN.photo.size}
+                x={SIGN.photo.x}
+                y={SIGN.photo.y}
+            />
+            {/* Skewed units: the ground below the photo, the stripe run and the name. */}
+            <g transform="skewY(-10)">
+                <rect
+                    fill={SIGN_COLORS.background}
+                    height={SIGN.height}
+                    width={SIGN.width}
+                    y={top + band * STRIPE_RUN.length}></rect>
                 {
-                    fit.lines.map((line, i) => (
-                        <tspan x={STICKER.cx} y={STICKER.cy + fit.ys[i]}>
-                            {line}
-                        </tspan>
+                    STRIPE_RUN.map((color, i) => (
+                        <rect fill={color} height={band} width={SIGN.width} y={top + i * band} />
                     ))
                 }
-            </text>
+                <text
+                    fill={SIGN_COLORS.candidate}
+                    font-size={SIGN.firstName.size}
+                    style={displayStyle(900)}
+                    x={SIGN.firstName.x}
+                    y={SIGN.firstName.y}>{text.firstName.toUpperCase()}</text
+                >
+                <text
+                    fill={SIGN_COLORS.candidate}
+                    font-size={SIGN.lastName.size}
+                    lengthAdjust="spacingAndGlyphs"
+                    style={displayStyle(900)}
+                    textLength={SIGN.lastName.width}
+                    x={SIGN.lastName.x}
+                    y={SIGN.lastName.y}>{text.lastName.toUpperCase()}</text
+                >
+            </g>
+            <text
+                fill={SIGN_COLORS.payer}
+                font-size={SIGN.payer.size}
+                style={bodyStyle}
+                x={SIGN.payer.x}
+                y={SIGN.payer.y}>{text.payer}</text
+            >
+            <image height={SIGN.logo.height} href={SIGN_LOGO} width={SIGN.logo.width} x={SIGN.logo.x} y={SIGN.logo.y} />
+            {/* In the foot row, as printed. Hidden for a donation without a name (form toggle, thanks page). */}
+            <g data-sticker transform={stickerTransform(STICKER_SPOT)}>
+                <circle cx={STICKER.cx} cy={STICKER.cy} fill={SIGN_COLORS.sticker} r={STICKER.r}></circle>
+                <path d={labelArcPath()} fill="none" id={arcId}></path>
+                <text fill={SIGN_COLORS.label} font-size={labelSize} style={bodyStyle}>
+                    <textPath href={`#${arcId}`} startOffset="50%" text-anchor="middle">{text.sticker}</textPath>
+                </text>
+                <text
+                    data-fill-ghost={SIGN_COLORS.ghost}
+                    data-fill-name={SIGN_COLORS.name}
+                    data-sign-name
+                    fill={shown ? SIGN_COLORS.name : SIGN_COLORS.ghost}
+                    font-size={fit.size}
+                    style={displayStyle(400)}
+                    text-anchor="middle"
+                >
+                    {
+                        fit.lines.map((line, i) => (
+                            <tspan x={STICKER.cx} y={STICKER.cy + fit.ys[i]}>
+                                {line}
+                            </tspan>
+                        ))
+                    }
+                </text>
+            </g>
         </g>
-        <text class="body" fill={SIGN_COLORS.payer} font-size={SIGN.payer.size} x={SIGN.payer.x} y={SIGN.payer.y}
-            >{text.payer}</text
-        >
-        <image height={SIGN.logo.height} href={SIGN_LOGO} width={SIGN.logo.width} x={SIGN.logo.x} y={SIGN.logo.y} />
+        {
+            !hero && (
+                <>
+                    <defs>
+                        <clipPath id={lensClipId}>
+                            <circle r={LENS.r} />
+                        </clipPath>
+                    </defs>
+                    {/* The zoom lens (zoom.client.ts moves it); hidden until pointed at or a name is typed. */}
+                    <g data-lens pointer-events="none" visibility="hidden">
+                        <g clip-path={`url(#${lensClipId})`}>
+                            <rect
+                                fill={SIGN_COLORS.background}
+                                height={LENS.r * 2}
+                                width={LENS.r * 2}
+                                x={-LENS.r}
+                                y={-LENS.r}
+                            />
+                            <use data-lens-view href={`#${artId}`} />
+                        </g>
+                        <circle fill="none" r={LENS.r} stroke={SIGN_COLORS.lens} stroke-width={LENS.ring} />
+                    </g>
+                </>
+            )
+        }
     </svg>
-    {!hero && <figcaption>{t.finePrint}</figcaption>}
+    {
+        !hero && (
+            <figcaption>
+                {t.zoomHint} {t.finePrint}
+            </figcaption>
+        )
+    }
 </figure>
+
+<script src="./zoom.client.ts"></script>
