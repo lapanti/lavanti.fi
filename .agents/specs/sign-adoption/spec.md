@@ -235,14 +235,24 @@ and `STICKER` in `src/lib/signSticker.ts`, shared by the SVG, the share PNG and 
 Lauri's square close-up (`…-lahikuva-nelio`) from the top edge down to one stripe run (signal
 blue against the photo to dark green), then deep forest with LAURI LAVANTI in Big Shoulders
 Display 900. The stripes and the name are skewed 10°; LAURI sits one band below the stripes. The
-foot row holds the "Mainoksen maksaja" line and the three-language Vihreät logo. A large
-dark-green sticker sits over the photo's right side and the stripes, where the candidate number
-circle of the print draft goes (the number itself is left out until it is assigned on
-18.3.2027). Its label runs along the top of the circle: "Tämän kyltin adoptoi" (sv "Den här
+foot row holds the "Mainoksen maksaja" line, a small dark-green sticker (`STICKER_SPOT`, as on
+the print draft) and the three-language Vihreät logo. The candidate number circle of the print
+draft is left out until the number is assigned on 18.3.2027. The sticker's label runs along the
+top of the circle: "Tämän kyltin adoptoi" (sv "Den här
 skylten adopterades av", en "This sign was adopted by"), shrunk to fit the arc. The name sits
 in the middle in white Big Shoulders Display 400; it stays on one line while it fits large
 enough, otherwise wraps at a space or after a hyphen (or halfway) onto two, and shrinks until
 every line fits the circle; a 24-character name never overflows.
+
+**Zoom lens** (`LENS` in `src/lib/signSticker.ts`, `zoom.client.ts`): the form sign has a round
+lens with a white ring that shows the sign 2.2× larger, as on a shop's product photo. It follows
+the mouse over the sign and hides when the mouse leaves; a tap opens it at the tapped point
+(dragging still scrolls); typing a name rests it on the sticker. Near an edge the lens moves
+inwards so its whole ring stays on the sign, still showing the point in its centre. It is hidden
+with the sticker when "En halua nimeäni kylttiin" is ticked. The hero sign has no lens. The
+caption starts with "Vie hiiri kyltin päälle tai napauta sitä, niin näet sen lähempää." The share
+PNG draws the lens resting on the sticker, so the name reads in a feed; a donation without a name
+gets neither.
 
 **Form plate, in order:** sign graphic
 with ghost text "Sinun nimesi" in the sticker; fine print
@@ -509,3 +519,4 @@ interface AdoptionPage {
 | 2026-12-08 | Sign redrawn after the print draft (owner): 2:3, photo to the top edge, one skewed stripe run, skewed LAURI LAVANTI, green sticker with a curved label in the number circle's place, three-language logo; no number until 18.3.2027 |
 | 2026-12-09 | Copy pass (owner): "nousta tienvarteen" dropped everywhere; hero, intro, share text and confirmation email carry the value proposition (digital independence); share text names Lauri a lead developer |
 | 2026-12-10 | Shorter form (owner): one step instead of two (no "Jatka", no pinned summary), municipality optional with "Ei toivetta" preselected, the print and person consents merged into one box (`CONSENT_VERSION` 2026-12-09), "Lahjoitan yrityksenä" drawn as a framed toggle with a chevron and a line saying what it opens |
+| 2026-12-11 | Sticker back in the foot row, small, as on the print draft (donor feedback: the large circle over the photo read as an imposition); a zoom lens shows it closer on the page and rests on it in the share PNG |
