@@ -1,8 +1,9 @@
 /**
  * The round name sticker on the Adoptoi kyltti sign (spec: .agents/specs/sign-adoption/spec.md).
  *
- * The sticker is a large green circle over the right side of the photo, overlapping the stripe
- * run. Its label ("Tämän kyltin adoptoi") runs along the top of the circle, and the adopter's
+ * The sticker is a small green circle in the sign's foot row (`STICKER_SPOT`), as printed, and a
+ * zoom lens (`LENS`) shows it closer. `STICKER` is its geometry at a size where the text is easy
+ * to lay out. The label ("Tämän kyltin adoptoi") runs along the top of the circle, and the adopter's
  * name sits in the middle: one line when it fits large enough, otherwise two, and the font
  * shrinks until every line fits the circle's chord at its height, so a 24-character name never
  * spills out. The layout is pure: the SVG sign (server and browser) and the canvas share image
@@ -25,6 +26,54 @@ export const STICKER = {
     nameTwo: { max: 57, width: 236, ys: [0, 61] },
     r: 153,
 } as const
+
+/**
+ * Where the sticker sits on the printed sign: small, in the foot row between the payer line and
+ * the logo, below LAVANTI, as in the print draft. `scale` maps the `STICKER` geometry onto it.
+ */
+export const STICKER_SPOT = { cx: 366, cy: 843, scale: 48 / STICKER.r } as const
+
+/**
+ * The zoom lens, as on a shop's product photo: a round view `zoom` times the sign that follows
+ * the mouse, opens where a finger taps, and rests on the sticker while a name is typed. At this
+ * zoom the whole sticker fits inside the lens.
+ */
+export const LENS = { r: 115, ring: 5, zoom: 2.2 } as const
+
+/** SVG transform that draws the `STICKER` geometry centred at (cx, cy), `scale` times its size. */
+export const stickerTransform = ({ cx, cy, scale }: { cx: number; cy: number; scale: number }): string =>
+    `translate(${cx} ${cy}) scale(${Number(scale.toFixed(4))}) translate(${-STICKER.cx} ${-STICKER.cy})`
+
+/** Where the lens sits when it looks at sign point (x, y): there, moved so the whole ring stays on the sign. */
+export const lensCentre = (
+    x: number,
+    y: number,
+    { height, width }: { height: number; width: number }
+): { x: number; y: number } => {
+    const edge = LENS.r + LENS.ring / 2
+    const clamp = (n: number, max: number) => Math.min(Math.max(n, edge), max - edge)
+
+    return { x: clamp(x, width), y: clamp(y, height) }
+}
+
+/**
+ * Transforms for the lens looking at sign point (x, y): the view magnifies the sign around that
+ * point, and the lens itself is kept inside a `width` × `height` sign, so near an edge it shifts
+ * inwards instead of being cut off, still showing the point in its centre.
+ */
+export const lensTransforms = (
+    x: number,
+    y: number,
+    { height, width }: { height: number; width: number }
+): { lens: string; view: string } => {
+    const f = (n: number) => Number(n.toFixed(2))
+    const c = lensCentre(x, y, { height, width })
+
+    return {
+        lens: `translate(${f(c.x)} ${f(c.y)})`,
+        view: `scale(${LENS.zoom}) translate(${f(-x)} ${f(-y)})`,
+    }
+}
 
 /** Width of `text` set in a CSS `font` such as `400 20px "Big Shoulders Display"`. */
 export type Measure = (text: string, font: string) => number

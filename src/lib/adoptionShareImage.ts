@@ -6,10 +6,11 @@
  * unit-tested with a fake context; the page script only loads fonts and images and calls
  * `drawShareImage`.
  *
- * The sign follows the print design: the photo from the top edge down to a stripe run, the round
- * name sticker over the photo's right side, the name below on deep forest and a foot row with the
- * payer line and the party logo. The stripes and the name are skewed 10° (vertical lines stay
- * vertical, horizontals rise to the right); the sticker and the foot row are level.
+ * The sign follows the print design: the photo from the top edge down to a stripe run, the name
+ * below on deep forest and a foot row with the payer line, the small round name sticker and the
+ * party logo. The stripes and the name are skewed 10° (vertical lines stay vertical, horizontals
+ * rise to the right); the sticker and the foot row are level. The share PNG adds the zoom lens
+ * over the sticker, so the adopter's name is readable.
  *
  * Share PNG chrome: deep forest ground, wordmark and Vihreät logo on a top row, 76 px side padding,
  * `lavanti.fi` in the call to action and one stripe run at the foot. Never dark green text or rules
@@ -22,9 +23,12 @@ import {
     fitStickerLabel,
     fitStickerName,
     labelFont,
+    LENS,
+    lensCentre,
     type Measure,
     nameFont,
     STICKER,
+    STICKER_SPOT,
 } from './signSticker'
 import { colors } from './styles'
 
@@ -69,6 +73,8 @@ export const SIGN_COLORS = {
     candidate: colors.white,
     ghost: 'rgba(255, 255, 255, 0.6)',
     label: colors.white,
+    /** The zoom lens's ring. */
+    lens: colors.white,
     /** The adopter's name in the sticker. */
     name: colors.white,
     payer: colors.white,
@@ -214,13 +220,20 @@ const drawArcText = (ctx: CanvasLike, text: string, size: number) => {
     })
 }
 
-/** Draws the green sticker with its curved label and the name (or ghost text) fitted inside. */
+/**
+ * Draws the green sticker with its curved label and the name (or ghost text) fitted inside, at its
+ * spot in the foot row.
+ */
 const drawSticker = (ctx: CanvasLike, sign: SignDrawing & { name: string }) => {
     const { cx, cy, r } = STICKER
     const measure: Measure = (text, font) => {
         ctx.font = font
         return ctx.measureText(text).width
     }
+    ctx.save()
+    ctx.translate(STICKER_SPOT.cx, STICKER_SPOT.cy)
+    ctx.transform(STICKER_SPOT.scale, 0, 0, STICKER_SPOT.scale, 0, 0)
+    ctx.translate(-cx, -cy)
     ctx.fillStyle = SIGN_COLORS.sticker
     ctx.beginPath()
     ctx.arc(cx, cy, r, 0, 2 * Math.PI)
@@ -235,6 +248,7 @@ const drawSticker = (ctx: CanvasLike, sign: SignDrawing & { name: string }) => {
     ctx.fillStyle = name ? SIGN_COLORS.name : SIGN_COLORS.ghost
     ctx.font = nameFont(fit.size)
     fit.lines.forEach((line, i) => ctx.fillText(line, cx, cy + fit.ys[i]))
+    ctx.restore()
 }
 
 /** The stripe run, the ground below the photo and the skewed name, in skewed units. */
@@ -260,15 +274,8 @@ const drawSkewed = (ctx: CanvasLike, sign: SignDrawing) => {
     ctx.restore()
 }
 
-/** The sign at (x, y), `scale` times its SVG size. */
-export const drawSign = (ctx: CanvasLike, x: number, y: number, scale: number, sign: SignDrawing): void => {
-    ctx.save()
-    ctx.translate(x, y)
-    ctx.transform(scale, 0, 0, scale, 0, 0)
-    // The skewed ground and type reach past the sign's edges; the SVG viewBox clips them itself.
-    ctx.beginPath()
-    ctx.rect(0, 0, SIGN.width, SIGN.height)
-    ctx.clip()
+/** The sign's art in sign units, in the SVG's order: ground, photo, stripes and name, foot row, sticker. */
+const drawArt = (ctx: CanvasLike, sign: SignDrawing) => {
     // Every sign text sits on its baseline, whatever the caller left set (the share headline: top).
     ctx.textBaseline = 'alphabetic'
     ctx.fillStyle = SIGN_COLORS.background
@@ -279,8 +286,6 @@ export const drawSign = (ctx: CanvasLike, x: number, y: number, scale: number, s
     }
     drawSkewed(ctx, sign)
 
-    if (sign.name !== null) drawSticker(ctx, { ...sign, name: sign.name })
-
     ctx.textAlign = 'left'
     ctx.fillStyle = SIGN_COLORS.payer
     ctx.font = `400 ${SIGN.payer.size}px "${BODY_FONT}"`
@@ -289,6 +294,44 @@ export const drawSign = (ctx: CanvasLike, x: number, y: number, scale: number, s
         const { height, width, x: lx, y: ly } = SIGN.logo
         ctx.drawImage(sign.signLogo, lx, ly, width, height)
     }
+
+    if (sign.name !== null) drawSticker(ctx, { ...sign, name: sign.name })
+}
+
+/**
+ * The zoom lens resting on the sticker, as on the page while a name is typed: a white ring, and
+ * inside it the sign `LENS.zoom` times larger around the sticker, so the name reads in the feed.
+ */
+const drawLens = (ctx: CanvasLike, sign: SignDrawing) => {
+    const { cx, cy } = STICKER_SPOT
+    const c = lensCentre(cx, cy, SIGN)
+    ctx.save()
+    // The SVG strokes the ring on the clip edge; a disc under a smaller clip draws the same ring.
+    ctx.fillStyle = SIGN_COLORS.lens
+    ctx.beginPath()
+    ctx.arc(c.x, c.y, LENS.r + LENS.ring / 2, 0, 2 * Math.PI)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(c.x, c.y, LENS.r - LENS.ring / 2, 0, 2 * Math.PI)
+    ctx.clip()
+    ctx.translate(c.x, c.y)
+    ctx.transform(LENS.zoom, 0, 0, LENS.zoom, 0, 0)
+    ctx.translate(-cx, -cy)
+    drawArt(ctx, sign)
+    ctx.restore()
+}
+
+/** The sign at (x, y), `scale` times its SVG size; with a sticker, the zoom lens rests on it. */
+export const drawSign = (ctx: CanvasLike, x: number, y: number, scale: number, sign: SignDrawing): void => {
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.transform(scale, 0, 0, scale, 0, 0)
+    // The skewed ground and type reach past the sign's edges; the SVG viewBox clips them itself.
+    ctx.beginPath()
+    ctx.rect(0, 0, SIGN.width, SIGN.height)
+    ctx.clip()
+    drawArt(ctx, sign)
+    if (sign.name !== null) drawLens(ctx, sign)
     ctx.restore()
 }
 
