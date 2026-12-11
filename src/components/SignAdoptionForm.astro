@@ -82,10 +82,12 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
     }
     /*
      * "En halua nimeäni kylttiin": CSS alone swaps the name parts out, so the toggle works without
-     * a script too; the script only moves `required` and `disabled` along with it.
+     * a script too; the script only moves `required` and `disabled` along with it. The zoom lens
+     * goes too: its `<use>` copy of the sign would still show the sticker.
      */
     .adoption:has(#adoption-unnamed:checked) [data-named-only],
     .adoption:has(#adoption-unnamed:checked) :global([data-sticker]),
+    .adoption:has(#adoption-unnamed:checked) :global([data-lens]),
     .adoption:not(:has(#adoption-unnamed:checked)) [data-unnamed-only] {
         display: none;
     }

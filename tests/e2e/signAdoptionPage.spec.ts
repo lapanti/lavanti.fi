@@ -90,6 +90,34 @@ test.describe('Sign adoption page', () => {
         await test.expect(page.locator('#adoption-name-counter')).toHaveText('12/24')
     })
 
+    test('should show the sign closer in the zoom lens', async ({ page }) => {
+        await page.goto('/fi/adoptoi/')
+        const lens = page.locator('[data-sign] [data-lens]')
+        const svg = page.locator('[data-sign] svg')
+        await svg.scrollIntoViewIfNeeded()
+        const box = await svg.boundingBox()
+        if (!box) throw new Error('no sign')
+        await test.expect(lens).toBeHidden()
+
+        // The lens follows the mouse over the sign, looking at the point under it.
+        await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+        await test.expect(lens).toBeVisible()
+        await test
+            .expect(page.locator('[data-lens-view]'))
+            .toHaveAttribute('transform', /^scale\(2\.2\) translate\(-[\d.]+ -[\d.]+\)$/)
+        await page.mouse.move(box.x - 20, box.y - 20)
+        await test.expect(lens).toBeHidden()
+
+        // Typing a name rests it on the sticker; choosing no name hides it with the sticker.
+        await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
+        await test.expect(lens).toBeVisible()
+        await test
+            .expect(page.locator('[data-lens-view]'))
+            .toHaveAttribute('transform', 'scale(2.2) translate(-366 -843)')
+        await page.getByLabel('En halua nimeäni kylttiin').check()
+        await test.expect(lens).toBeHidden()
+    })
+
     test('should follow the chip in the CTA, total and consent', async ({ page }) => {
         await page.goto('/fi/adoptoi/')
         await page.getByText('2 kylttiä · 55 €').click()
