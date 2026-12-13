@@ -1,5 +1,5 @@
 {
-    "asOf": "2026-11-28",
+    "asOf": "2026-12-13",
     "raised": {
         "own": {
             "banked": 0,
@@ -11,7 +11,7 @@
         },
         "private": {
             "banked": 1096,
-            "pending": 24
+            "pending": 98
         },
         "companies": {
             "banked": 0,
@@ -67,5 +67,5 @@
             "committed": 500
         }
     },
-    "donors": 22
+    "donors": 23
 }
