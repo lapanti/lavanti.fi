@@ -43,6 +43,7 @@ describe('adoptionContent', () => {
             'consent_print',
             'email',
             'lomake',
+            'message',
             'municipality',
             'palvelu',
             'quantity',
