@@ -57,9 +57,8 @@ All three locales (fi, sv, en) launch together. There is no "first 20" hook.
 /…/kiitos/ · /…/tack/ · /…/thanks/               thanks (noindex, X-Robots-Tag, not in sitemap)
 /…/<slug>/                                       personal page (noindex, not in sitemap, own OG card)
 
-POST   /api/adoptoi            Turnstile + validate → pending row → JSON {ref, token}
+POST   /api/adoptoi            Turnstile + validate (optional message ≤ 140) → pending row → JSON {ref, token}
                                (Accept: application/json) or 303 lahjoita?ref&n&y (no JS)
-POST   /api/adoptoi/viesti     ref + token → message (≤ 140), from the payment step
 GET    /api/adoptoi/seina      public, Cache-Control: public, max-age=60 → the wall
 GET    /api/adoptoi/pending    Bearer ADOPTIONS_TOKEN [?status=approved] → rows
 POST   /api/adoptoi/:id        Bearer ADOPTIONS_TOKEN, JSON {action[, paid_via]}
@@ -157,12 +156,12 @@ Owner request 2026-11-16: people can donate for signs without their name on them
   count of signs without a sticker and marks it printed; `page add` refuses it; `revoke` writes no
   cover line. The confirmation mail has its own wording without the revocation line.
 
-### Message (`viesti`)
+### Message
 
-`{ref, token, message}`. The token must match the ref (otherwise 404). `message` (≤ 140) is
-accepted while the row is pending or up to 7 days after `created_at`; a new message clears
-`message_approved_at`. Any `payer_name` is ignored: only `approve --payer` sets it. One write per
-row per 30 seconds (429), tracked in `message_at`.
+The optional "Miksi adoptoin?" (≤ 140, NFC, collapsed spaces, no control or bidi characters) is
+posted with the adoption form and stored unmoderated (`message_approved_at` null). A donation
+without a name carries none. The payment step asks for no message, and no endpoint changes it
+later; a change goes by email to the owner.
 
 ### Wall (`seina`)
 
@@ -188,7 +187,7 @@ Never an email, payer, company detail, ref or id.
   into a new message in their mail client and sends it. The CLI sends nothing.
 - `reject <id>` · `approve-message <id>` · `reject-message <id>`. `approve-message` sends the text
   it prints and approves only that text: if the adopter edited it since, the server answers 409.
-  Messages are printed JSON-quoted, and `/viesti` refuses control characters and bidi overrides.
+  Messages are printed JSON-quoted, and the form refuses control characters and bidi overrides.
 - `print`: approved rows not yet printed → CSV in the gitignored `adoptions-print/`, then marks them
   printed.
 - `revoke <id>`: deletes the row. If it was printed, the name is appended to
@@ -350,8 +349,7 @@ seuraavaksi?", then in order:
    MobilePayta? Tee tilisiirto:" + Saaja Digitaalisen itsenäisyyden puolesta ry · IBAN
    FI61 5780 3820 2478 06 + "Viesti: viitekoodisi, niin yhdistämme lahjoituksen kylttiisi."
    (owner, 2026-11-15; matched with `approve --via tilisiirto`). No payer-name field: the owner
-   takes the payer from the MobilePay report with `approve --payer` (owner, 2026-12-14). Then the optional "Miksi adoptoin?" (≤ 140) → `viesti`, public only after moderation and opt-in;
-   needs the edit token, hidden for `u=1`, shown for companies too.
+   takes the payer from the MobilePay report with `approve --payer` (owner, 2026-12-14). No message here: "Miksi adoptoin?" is asked in the form.
 2. "Tarkistamme lahjoituksen ja lähetämme vahvistuksen sähköpostiisi." · "Lahjoitin", a link to the
    thanks page with the same query.
    Company (`y=1`): no MobilePay block; "Lähetämme laskun antamaasi laskutusosoitteeseen. Laskussa
@@ -414,11 +412,6 @@ Feature: Adopt a campaign sign
     Given 2 approved rows
     When GET /api/adoptoi/seina is called
     Then signs is null, names is empty and no email, payer, company, ref or id appears
-
-  Scenario: Message with a wrong token
-    Given a ref and a token that does not match it
-    When POST /api/adoptoi/viesti is called
-    Then the response is 404 and the row is unchanged
 
   Scenario: Unauthorized inbox
     Given no bearer token, or the wrong one
@@ -521,3 +514,4 @@ interface AdoptionPage {
 | 2026-12-10 | Shorter form (owner): one step instead of two (no "Jatka", no pinned summary), municipality optional with "Ei toivetta" preselected, the print and person consents merged into one box (`CONSENT_VERSION` 2026-12-09), "Lahjoitan yrityksenä" drawn as a framed toggle with a chevron and a line saying what it opens |
 | 2026-12-11 | Sticker back in the foot row, small, as on the print draft (donor feedback: the large circle over the photo read as an imposition); a zoom lens shows it closer on the page and rests on it in the share PNG |
 | 2026-12-14 | Owner's production test: the wall shows approved adopters only (no own pending tile); no payer-name field on the payment page (`approve --payer` instead); `approve` prints the confirmation email as text instead of a `mailto:` link |
+| 2026-12-14 | "Miksi adoptoin?" moved into the adoption form; the payment-step message form and `POST /api/adoptoi/viesti` are gone |
