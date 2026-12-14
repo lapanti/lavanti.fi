@@ -1,15 +1,14 @@
 /**
- * Browser glue for AdoptionPayment.astro. Reads only the validated query (ref, n, y, u) and the
- * adopter's own sessionStorage entry; writes only textContent and the thanks link.
+ * Browser glue for AdoptionPayment.astro. Reads only the validated query (ref, n, y, u); writes
+ * only textContent and the thanks link.
  */
 
-import { parseThanksParams, readStoredAdoption, thanksHref } from '../../lib/adoptionClient'
+import { parseThanksParams, thanksHref } from '../../lib/adoptionClient'
 
 export interface AdoptionPaymentData {
     almost: Record<number, string>
     continue: string
     donate: Record<number, string>
-    message: { saved: string; tooSoon: string; unavailable: string }
     refNote: string
     thanksPath: string
 }
@@ -41,34 +40,6 @@ const initAdoptionPayment = (): void => {
         q('[data-ref-note]').textContent = data.refNote.replace('%s', () => params.ref)
         q<HTMLButtonElement>('[data-ref-copy]').dataset.copy = params.ref
     }
-
-    // The message shows on the wall next to the name, so a donation without one has none.
-    if (params.unnamed) return
-    const stored = readStoredAdoption(() => window.sessionStorage)
-    // Saving needs the edit token, which only the browser that sent the form holds.
-    const token = stored && stored.ref === params.ref ? stored.token : ''
-    if (!token) return
-
-    const form = q<HTMLFormElement>('[data-message-form]')
-    form.hidden = false
-    form.addEventListener('submit', async (event) => {
-        event.preventDefault()
-        const message = (form.elements.namedItem('message') as HTMLTextAreaElement).value
-        let status = 0
-        try {
-            const res = await fetch('/api/adoptoi/viesti', {
-                body: JSON.stringify({ message, ref: params.ref, token }),
-                headers: { 'Content-Type': 'application/json' },
-                method: 'POST',
-            })
-            status = res.status
-        } catch {
-            // Offline or blocked: reported below as unavailable.
-        }
-        const { saved, tooSoon, unavailable } = data.message
-        q('[data-message-form] [data-status]').textContent =
-            status === 200 ? saved : status === 429 ? tooSoon : unavailable
-    })
 }
 
 // Loaded with <script src> from AdoptionPayment.astro.
