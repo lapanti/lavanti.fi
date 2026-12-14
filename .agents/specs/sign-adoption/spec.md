@@ -59,7 +59,7 @@ All three locales (fi, sv, en) launch together. There is no "first 20" hook.
 
 POST   /api/adoptoi            Turnstile + validate → pending row → JSON {ref, token}
                                (Accept: application/json) or 303 lahjoita?ref&n&y (no JS)
-POST   /api/adoptoi/viesti     ref + token → message (≤ 140) and/or payer_name, from the payment step
+POST   /api/adoptoi/viesti     ref + token → message (≤ 140), from the payment step
 GET    /api/adoptoi/seina      public, Cache-Control: public, max-age=60 → the wall
 GET    /api/adoptoi/pending    Bearer ADOPTIONS_TOKEN [?status=approved] → rows
 POST   /api/adoptoi/:id        Bearer ADOPTIONS_TOKEN, JSON {action[, paid_via]}
@@ -157,12 +157,12 @@ Owner request 2026-11-16: people can donate for signs without their name on them
   count of signs without a sticker and marks it printed; `page add` refuses it; `revoke` writes no
   cover line. The confirmation mail has its own wording without the revocation line.
 
-### Message and payer name (`viesti`)
+### Message (`viesti`)
 
-`{ref, token, message?, payer_name?}`. The token must match the ref (otherwise 404). `message`
-(≤ 140) is accepted while the row is pending or up to 7 days after `created_at`; a new message clears
-`message_approved_at`. `payer_name` (2–100) only while pending. One write per row per 30 seconds
-(429), tracked in `message_at`.
+`{ref, token, message}`. The token must match the ref (otherwise 404). `message` (≤ 140) is
+accepted while the row is pending or up to 7 days after `created_at`; a new message clears
+`message_approved_at`. Any `payer_name` is ignored: only `approve --payer` sets it. One write per
+row per 30 seconds (429), tracked in `message_at`.
 
 ### Wall (`seina`)
 
@@ -183,8 +183,9 @@ Never an email, payer, company detail, ref or id.
   amount and date). Refuses a sign name with a company-form token (Oy, Oyj, Ab, Ky, Tmi, ry, Osk)
   without `company_name`; warns when `payer_name` differs from the sign name. Sums the approved
   donations per payer (company name, else payer name, else sign name): warns at 2 000 euros
-  ("tarkista myös muut kanavat") and stops above 6 000. Prints a ready `mailto:` confirmation per
-  row from the templates in `signAdoption.ts`; the owner sends it.
+  ("tarkista myös muut kanavat") and stops above 6 000. Prints each row's confirmation email from
+  the templates in `signAdoption.ts` as plain text (recipient, subject, body); the owner copies it
+  into a new message in their mail client and sends it. The CLI sends nothing.
 - `reject <id>` · `approve-message <id>` · `reject-message <id>`. `approve-message` sends the text
   it prints and approves only that text: if the adopter edited it since, the server answers 409.
   Messages are printed JSON-quoted, and `/viesti` refuses control characters and bidi overrides.
@@ -266,7 +267,7 @@ live line from `seina`: "Jo 14 kylttiä on adoptoitu." and "Viimeksi adoptoivat:
 only at ≥ 3).
 
 **Below, in order:** intro → why → close + Liity → momentum (count, "Toivotut kunnat") → adopters
-list (with the visitor's own pending tile "Nimi (odottaa vahvistusta)" from sessionStorage) →
+list (approved names only; a visitor's own submission never shows before it is approved) →
 "Näin lahjoitus toimii" → fallback + QR + Liity. Never seeded names.
 
 - pageTitle "Adoptoi kyltti digitaalisen Suomen puolesta"
@@ -348,9 +349,8 @@ seuraavaksi?", then in order:
    "Kirjoita viestiksi {ref}, niin löydämme lahjoituksesi." + copy · fallback "Eikö sinulla ole
    MobilePayta? Tee tilisiirto:" + Saaja Digitaalisen itsenäisyyden puolesta ry · IBAN
    FI61 5780 3820 2478 06 + "Viesti: viitekoodisi, niin yhdistämme lahjoituksen kylttiisi."
-   (owner, 2026-11-15; matched with `approve --via tilisiirto`) · "Maksajan
-   nimi, jos maksat toisen henkilön MobilePayllä" (only with the edit token in sessionStorage).
-   Then the optional "Miksi adoptoin?" (≤ 140) → `viesti`, public only after moderation and opt-in;
+   (owner, 2026-11-15; matched with `approve --via tilisiirto`). No payer-name field: the owner
+   takes the payer from the MobilePay report with `approve --payer` (owner, 2026-12-14). Then the optional "Miksi adoptoin?" (≤ 140) → `viesti`, public only after moderation and opt-in;
    needs the edit token, hidden for `u=1`, shown for companies too.
 2. "Tarkistamme lahjoituksen ja lähetämme vahvistuksen sähköpostiisi." · "Lahjoitin", a link to the
    thanks page with the same query.
@@ -520,3 +520,4 @@ interface AdoptionPage {
 | 2026-12-09 | Copy pass (owner): "nousta tienvarteen" dropped everywhere; hero, intro, share text and confirmation email carry the value proposition (digital independence); share text names Lauri a lead developer |
 | 2026-12-10 | Shorter form (owner): one step instead of two (no "Jatka", no pinned summary), municipality optional with "Ei toivetta" preselected, the print and person consents merged into one box (`CONSENT_VERSION` 2026-12-09), "Lahjoitan yrityksenä" drawn as a framed toggle with a chevron and a line saying what it opens |
 | 2026-12-11 | Sticker back in the foot row, small, as on the print draft (donor feedback: the large circle over the photo read as an imposition); a zoom lens shows it closer on the page and rests on it in the share PNG |
+| 2026-12-14 | Owner's production test: the wall shows approved adopters only (no own pending tile); no payer-name field on the payment page (`approve --payer` instead); `approve` prints the confirmation email as text instead of a `mailto:` link |
