@@ -155,10 +155,12 @@ test.describe('Sign adoption page', () => {
 
         await page.getByRole('textbox', { name: 'Sähköposti' }).fill('sjoerd@example.fi')
         await page.locator('input[name="consent_print"]').check()
+        await page.getByLabel('Miksi adoptoin? (vapaaehtoinen)').fill('Kirkkonummi ansaitsee paremman.')
         await page.locator('button[type="submit"]').click()
 
         await page.waitForURL('**/fi/adoptoi/lahjoita/?ref=K-12345&n=2&y=0')
         test.expect(posted).toContain('Sjoerd')
+        test.expect(posted).toContain('Kirkkonummi ansaitsee paremman.')
         test.expect(page.url()).not.toContain('tok')
         await test.expect(page.locator('[data-donate]')).toHaveText('Lahjoita 55 euroa MobilePayllä numerolla 46492.')
     })
@@ -172,9 +174,11 @@ test.describe('Sign adoption page', () => {
         await page.goto('/fi/adoptoi/')
         // A name typed and a box ticked before opting out must not be sent.
         await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
+        await page.getByLabel('Miksi adoptoin? (vapaaehtoinen)').fill('Ei näy')
         await page.getByLabel('En halua nimeäni kylttiin').check()
 
         await test.expect(page.getByLabel('Nimi kylttiin')).toBeHidden()
+        await test.expect(page.locator('textarea[name="message"]')).toBeHidden()
         await test.expect(page.locator('[data-sign] [data-sticker]')).toBeHidden()
         await test.expect(page.locator('.hero-sign [data-sticker]')).toBeVisible()
         await test.expect(page.locator('button[type="submit"]')).toHaveText('Adoptoi kyltti')
@@ -191,6 +195,7 @@ test.describe('Sign adoption page', () => {
         test.expect(posted).toContain('name="unnamed"')
         test.expect(posted).not.toContain('Sjoerd')
         test.expect(posted).not.toContain('consent_print')
+        test.expect(posted).not.toContain('Ei näy')
     })
 
     test('should show the live line and the wall from seina', async ({ page }) => {

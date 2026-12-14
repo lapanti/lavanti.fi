@@ -146,6 +146,29 @@ describe('parseAdoption', () => {
         })
     })
 
+    it('takes the optional "Miksi adoptoin?" with the form, normalised; empty is none', () => {
+        const r = parseAdoption(form({ ...valid, message: '  Siksi,  että ' }), NOW)
+        expect(r.ok && r.row.message).toBe('Siksi, että')
+        const none = parseAdoption(form(valid), NOW)
+        expect(none.ok && none.row.message).toBeNull()
+    })
+
+    it('rejects a message over 140 characters or with control characters', () => {
+        expect(parseAdoption(form({ ...valid, message: 'x'.repeat(141) }), NOW)).toEqual({
+            error: 'message',
+            ok: false,
+        })
+        expect(parseAdoption(form({ ...valid, message: 'Hei \u202Eabc' }), NOW)).toEqual({
+            error: 'message',
+            ok: false,
+        })
+    })
+
+    it('drops the message of a donation without a name: it would show next to a name', () => {
+        const r = parseAdoption(form({ ...unnamed, message: 'Siksi' }), NOW)
+        expect(r.ok && r.row.message).toBeNull()
+    })
+
     it('ignores a name and opt-ins posted with the no-name toggle on', () => {
         const r = parseAdoption(
             form({ ...valid, page: 'yes', public: 'yes', sign_name: 'Mikko 2', unnamed: 'yes' }),
@@ -259,6 +282,15 @@ describe('handleSubmit', () => {
         expect(calls[0].args).toContain('K-12345')
         expect(calls[0].args).toContain(await hashToken('secret-token'))
         expect(calls[0].args).not.toContain('secret-token')
+    })
+
+    it('stores the message unmoderated; message_at stays free for the payment-step edit', async () => {
+        const { calls, db } = fakeDb()
+        await handleSubmit(post({ ...valid, message: 'Siksi' }), env(db), turnstile(true), NOW, gen)
+        expect(calls[0].sql).toContain('public, message, ref_code')
+        expect(calls[0].args).toContain('Siksi')
+        expect(calls[0].sql).not.toContain('message_at')
+        expect(calls[0].sql).not.toContain('message_approved_at')
     })
 
     it('redirects a plain form post to the payment step with ref, count and company flag only', async () => {

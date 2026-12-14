@@ -61,7 +61,7 @@ const initAdoptionForm = (): void => {
     const unnamedInput = field('unnamed')
     const unnamed = () => unnamedInput.checked
     /** The name and everything that only makes sense with it; CSS hides them when opted out. */
-    const NAMED_ONLY = ['sign_name', 'consent_print', 'public', 'page']
+    const NAMED_ONLY = ['sign_name', 'consent_print', 'public', 'page', 'message']
     const NAMED_REQUIRED = new Set(['sign_name', 'consent_print'])
 
     const updateReady = () => {
