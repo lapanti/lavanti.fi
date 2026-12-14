@@ -10,6 +10,11 @@
       "contentHash": "e5262da494951b943288626c71283e3d3a1f73574e1ef39cc2cd950ecfa54626",
       "model": "typesafe/jev-1.13-20260917"
     },
+    "newsletter:7": {
+      "checkedAt": "2026-12-14",
+      "contentHash": "a94b1f667fd1205bac4fa36ec56679d7921ebeffdd0ec7efefa16f0ef594abdf",
+      "model": "typesafe/jev-1.13-20260917"
+    },
     "newsletter:9": {
       "checkedAt": "2026-12-09",
       "contentHash": "29f1521bf3c01a7197c4edb6f07b5a463723fa06ece9a11e885e43f2f7d11587",
@@ -89,6 +94,11 @@
       "contentHash": "e5262da494951b943288626c71283e3d3a1f73574e1ef39cc2cd950ecfa54626",
       "model": "typesafe/jev-1.13-20260917"
     },
+    "newsletter:7": {
+      "checkedAt": "2026-12-14",
+      "contentHash": "a94b1f667fd1205bac4fa36ec56679d7921ebeffdd0ec7efefa16f0ef594abdf",
+      "model": "typesafe/jev-1.13-20260917"
+    },
     "newsletter:9": {
       "checkedAt": "2026-12-09",
       "contentHash": "29f1521bf3c01a7197c4edb6f07b5a463723fa06ece9a11e885e43f2f7d11587",
@@ -105,18 +115,18 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:100": {
-      "checkedAt": "2026-11-09",
-      "contentHash": "7ca5efd8b23166049745fe947e3d39e970be56cb90386b0ac4dc2f5ef50bae3d",
+      "checkedAt": "2026-12-14",
+      "contentHash": "8d90dc959bd5c81bb36f1c3d8f8b14a110d631482f58c0dc849441bbb52b12dc",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:101": {
-      "checkedAt": "2026-11-10",
-      "contentHash": "ebc45235ed3c75bf90112fbd0e6e64e5265a1ae4207d3a27ba9da1eac1f36483",
+      "checkedAt": "2026-12-14",
+      "contentHash": "395609d7669c8c0f478ab937b0e43b2cb117c46997c776011c9e7071b18fe169",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:102": {
-      "checkedAt": "2026-11-10",
-      "contentHash": "1990dec9421fb772a3dcc1d29a71fc4a3fab1c85f09edbea39375439023548c3",
+      "checkedAt": "2026-12-14",
+      "contentHash": "7c612db7bba5b24958455429ae4a9bd052c2e18545cb775f6b7df9d4c22f286a",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:103": {
@@ -125,13 +135,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:104": {
-      "checkedAt": "2026-11-27",
-      "contentHash": "ccb12f5eedad3df0e24d65b07381ef6b8464ee83574a2de6644029c94b92d184",
+      "checkedAt": "2026-12-14",
+      "contentHash": "e22c3566652f8b8b2f0eaad72854dc255de04081d9504f9b2d4586a0db1c19ff",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:105": {
-      "checkedAt": "2026-12-07",
-      "contentHash": "4a1f7a0bbe793eff5d337906d4d91619d7ae00f2875a0393dd6b08009e296024",
+      "checkedAt": "2026-12-14",
+      "contentHash": "ca1dc0d63575c3687ab7d13101c683587d4f0b8fbdb31910c91fef78ef660a6e",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:106": {
@@ -140,8 +150,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:107": {
-      "checkedAt": "2026-12-08",
-      "contentHash": "c3d6ec92478a7031172749eb43a48961571ba674b895c1abd2ff7b0d837f5032",
+      "checkedAt": "2026-12-14",
+      "contentHash": "0325dbd035e570e2e7f65f831f5e09f0afe2609e3451b444ffc542d657824dbf",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:11": {
@@ -155,8 +165,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:13": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "29fe2d1040dd82304c46bacea7236d26f53d0733ff6b63145b999835296f8f07",
+      "checkedAt": "2026-12-14",
+      "contentHash": "f5fa8a6c5bf9f86cd3e8346636bf5cf63c3d13da35df4f23d8847460fea8fc92",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:14": {
@@ -165,8 +175,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:15": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "4ceac75a6520e0b12519bef122a072d08cb1f2ee36d7be1d0ee153d01fd409e4",
+      "checkedAt": "2026-12-14",
+      "contentHash": "ea6fbde836f0ba1ec6707155e297907ba360786e9286d6006b0d4463f4f34bcd",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:16": {
@@ -175,8 +185,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:17": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "885bad7286ccac6bc4c50dacfd0e0c278c2f9a09d6ee1812747b9ba13e633108",
+      "checkedAt": "2026-12-14",
+      "contentHash": "d70feb5fb62a4e71995410ebeed72e7c4df4b34c4bcafa09a781fbfb16bdcbd8",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:18": {
+      "checkedAt": "2026-12-14",
+      "contentHash": "22a07574265553ecf584e7f5d4cdbae61b0ebc373e551277a85f5a87f20e05c2",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:19": {
@@ -194,19 +209,29 @@
       "contentHash": "c7b8268bf63d7b5c776d67d3e614265e868bbf7c3f91cb5a47e7292a906201d8",
       "model": "typesafe/jev-1.13-20260917"
     },
+    "post:21": {
+      "checkedAt": "2026-12-14",
+      "contentHash": "9b305af84f6c444b93787ac0880ca6f5fb9d7ba81b7d95e64030287f64b53324",
+      "model": "typesafe/jev-1.13-20260917"
+    },
     "post:22": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "3652c1bafb644907c6359fa1a6f31fdfda8f438c7f27717b0fea00356c91ca4f",
+      "checkedAt": "2026-12-14",
+      "contentHash": "33029ee21f9e39b6050c1931a2395f5cc45a6fedc9ed45f35058ab1e3e8bcb64",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:23": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "7476f9fda64878422059b08a277ab5277197f1616941f6a1e9677da51261a742",
+      "checkedAt": "2026-12-14",
+      "contentHash": "348f428e3e51735ae3134345258774d4fcf93a4a139f798a741c9b86e60f16f4",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:24": {
       "checkedAt": "2026-09-30",
       "contentHash": "45e040dce284e3038eac44dc61a2ede7fcedd9c440ef0341456f415cb1352aaf",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:25": {
+      "checkedAt": "2026-12-14",
+      "contentHash": "5602b57343183dcb7125095b09bee3bf850eda974abe66fa9fe7fb96c81b6ba9",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:26": {
@@ -215,8 +240,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:27": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "3a85fd6be3c19ec6a3cfca9a248dddec47d0536bc76fefb17d8c7321069eaf60",
+      "checkedAt": "2026-12-14",
+      "contentHash": "31f74479e84c7b681513f91b2c87e045d6634f69e34ccf86930e048de0b97c57",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:28": {
@@ -245,18 +270,18 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:32": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "92fbdb71b72d1eb91b3de98ac6e77573e6f31386e980f7722fad0e8b099109bf",
+      "checkedAt": "2026-12-14",
+      "contentHash": "1476218bca151a7e21fb73b7a6958c9cd2daad94b9a8cd9e412a42078ec86cec",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:34": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "feef142ee0d3a492b34f679c5760332c5f7402ed6251963046e3dd1527e538fc",
+      "checkedAt": "2026-12-14",
+      "contentHash": "54e3e75199db40ca7ec31acda3546a5a5eaa2a8f1c03917718153983d5d1c7d1",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:35": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "000d308b963e2afbd52c373095afcc93bc4f98dd849e01d3421f847f5057bec6",
+      "checkedAt": "2026-12-14",
+      "contentHash": "f818c76219e912fc159d6a739265860e0fe39feefc885e15dc83b106ebfff6f3",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:36": {
@@ -265,13 +290,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:37": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "a1d0a62a75d1efce66fc53c241b37a2766e1c353d93f1301d408b1ecd44c44ec",
+      "checkedAt": "2026-12-14",
+      "contentHash": "37d5ddb2bef3120b26a96e26ff60f5df765c852177e9c008e57edf571a485f17",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:38": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "7c5ca8cfc2e9b3a9bd5e90411616fe1b52d74e0d3a08a9c80e3fa75a66571891",
+      "checkedAt": "2026-12-14",
+      "contentHash": "a21e7c2db8a0b8f783dc7ab576d102f1cebfe7f4cff82fc75e2cfeaf1b3dd854",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:39": {
@@ -290,18 +315,18 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:42": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "ce7d7db7218d938129a70818b6fca82b2e87e15763d60ac8315e900312310c63",
+      "checkedAt": "2026-12-14",
+      "contentHash": "b87518aaf04cfaa4d0118840831e5f70ababc6a33a68d6509905222cdd0a2750",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:43": {
-      "checkedAt": "2026-09-23",
-      "contentHash": "f37905ace07ccabd76c184295299c29eeb39035ed99902696615105041820e8d",
+      "checkedAt": "2026-12-14",
+      "contentHash": "91b1496f1474777e964edc800d87e015b96d8d5ac58c532dae22a6791e5febd6",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:44": {
-      "checkedAt": "2026-09-23",
-      "contentHash": "bec00aafd22f3184c89c85c9462178f0cf6549ae4a3a9ba3ed99859db8dbecc5",
+      "checkedAt": "2026-12-14",
+      "contentHash": "75fc8ab36e29c1510515023a3dcd9840b717c5e627dc5a4be926f6f3a6a71451",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:45": {
@@ -310,13 +335,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:46": {
-      "checkedAt": "2026-10-21",
-      "contentHash": "d4ede7060a6317fdd0945f383cb652ccfaec33b8a359f7217df28551283dc25b",
+      "checkedAt": "2026-12-14",
+      "contentHash": "e25850386674278f93491b98ac353b113bd1630ed6fb8d48bf25ab2bdb47dbf6",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:47": {
-      "checkedAt": "2026-09-23",
-      "contentHash": "987a5718c27f1d4131e54f949934ed918fafa60d4a2e1f15ac600f88cd408f39",
+      "checkedAt": "2026-12-14",
+      "contentHash": "3a0c95c4471253b854c74bc3a9e07c87d6eb3a60c5e6e68f7862e2d87c43c87a",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:48": {
@@ -355,23 +380,23 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:54": {
-      "checkedAt": "2026-12-09",
-      "contentHash": "c16f3790ff57ac4b89b7cc206664726ed64b348403becbc9e576ddef1d46026d",
+      "checkedAt": "2026-12-14",
+      "contentHash": "4beaa5e6a7a3dd397e88a026c002a4094cbbba7f14973e3d0f53668c201dd97b",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:55": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "a3ef2bfbc86cf10a19574453a6c5ef4f8d0326172fb1dfc8a5a17c5e8e519bc0",
+      "checkedAt": "2026-12-14",
+      "contentHash": "d6644ebe09261e41822cce4ad7c451e8d30cb7fc5f99158366825cd0c40edff0",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:56": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "5611cab53334a084304d249be43f31bd2664eb8e5a8b2241e89acf0aafd41687",
+      "checkedAt": "2026-12-14",
+      "contentHash": "3ebe2d2d4d4c6b283ccb4bb8e7fd0b195a4caa66fdeabd5da1475673e32ecab0",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:57": {
-      "checkedAt": "2026-12-07",
-      "contentHash": "8d59c80161f58d00859f2934685bcb9c9186cf8a03380ce165bff5147a129f2f",
+      "checkedAt": "2026-12-14",
+      "contentHash": "37a6c910fcc15dc615dfa458a7dcf1ad0f7f522107f351b4833044393d4561f5",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:58": {
@@ -390,23 +415,23 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:60": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "0b7aa6b210645546f4bc1b716415e75ee256653068782236246320b4e3257bf1",
+      "checkedAt": "2026-12-14",
+      "contentHash": "43bced671409480b2ee709f37a59844c523c4a26dc44161b256b5add0154ebd3",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:61": {
-      "checkedAt": "2026-09-23",
-      "contentHash": "231949a33e80b41256157de970a09599a7c504baf7f575c7e33a157d698e146c",
+      "checkedAt": "2026-12-14",
+      "contentHash": "5862446d38b7192e815568c3a6155a2ab51706e73b84d97bf04be78ffcb3b102",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:62": {
-      "checkedAt": "2026-11-21",
-      "contentHash": "af1be4c90aab27d3e389ed6f5ee522aed50bd1c39616ad38771661dbc67d7d80",
+      "checkedAt": "2026-12-14",
+      "contentHash": "c952548f353c3c5645356773fb8263952ea31fa6a50d6f2eca410398b967f1df",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:63": {
-      "checkedAt": "2026-11-21",
-      "contentHash": "b41aeaedcd88e35fac7070340ee27097f493db0cda7cd75e2f3b85c7031206bf",
+      "checkedAt": "2026-12-14",
+      "contentHash": "06d59a546de9bb87ec27347ed9531e977f41476917f733f367c7f0e8ab5e5ab8",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:64": {
@@ -465,13 +490,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:74": {
-      "checkedAt": "2026-10-12",
-      "contentHash": "dc418afdf0ccc1ffb415ac220d6e5269352bd0bf4ac7cb7bd903a4e1749f5b27",
+      "checkedAt": "2026-12-14",
+      "contentHash": "f0d8f75821733b4830da94344a52732a73a976615a0cdfe9d2f7f4f44f6531c2",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:75": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "4f1e32d14369b5959da44eb168e67e888da8783031745bd511d0b858c721f228",
+      "checkedAt": "2026-12-14",
+      "contentHash": "36ce733c0c51349fe0744aca057361bd619a4c6aafe4a485a1cd9d93c4d8f82f",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:76": {
@@ -485,8 +510,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:78": {
-      "checkedAt": "2026-09-30",
-      "contentHash": "92aab2714ac534e1f4ab7e010dd1db0b917b92f55a76ac1c49387880af7acc72",
+      "checkedAt": "2026-12-14",
+      "contentHash": "0f404653a0dd05e39de4b9a403f138fb50b543a29ae58ef6fadfc6a9d3760adc",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:79": {
@@ -525,8 +550,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:85": {
-      "checkedAt": "2026-10-21",
-      "contentHash": "f60b8760d2f59e86c41788e88db01e2b2218ea9a5ef2fbf2ab60b41e6904bd5c",
+      "checkedAt": "2026-12-14",
+      "contentHash": "6bd417bd32b5fe1b0a8ad9677b59a5b46b7bc8d97fa53f2c91197f7e2e767824",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:86": {
@@ -535,13 +560,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:87": {
-      "checkedAt": "2026-10-25",
-      "contentHash": "8ee975926c39dc91836e33630e12d29ef66a4c188e843b750f59aef155f472cf",
+      "checkedAt": "2026-12-14",
+      "contentHash": "5e37c7e8ca62ba335c051412554877dcf69817d2f38e747e26e4f8d62958b1b8",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:88": {
-      "checkedAt": "2026-10-17",
-      "contentHash": "0a873ed1437db19d778d294b2f44a0430aaa576b33d1514b0c6ce33e78d17498",
+      "checkedAt": "2026-12-14",
+      "contentHash": "0d2053451987bae4155c5ccf7e413768b4dcd9ac6aeae1679f999c2e8c3dbc76",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:89": {
@@ -560,18 +585,18 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:91": {
-      "checkedAt": "2026-10-21",
-      "contentHash": "c27adc821e35a8d8ef3e0eac9962f273bae5ff96e18939f0d17fdfd7ac22f5e4",
+      "checkedAt": "2026-12-14",
+      "contentHash": "a6fd355a4f277bff66e28d2d7b2b047cd4264d94ab36cebe3409fb51770de5cd",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:92": {
-      "checkedAt": "2026-10-22",
-      "contentHash": "8fddbf554d382e04250866e47d3612649b3b31cf0953fd800168f5ba1dcf373c",
+      "checkedAt": "2026-12-14",
+      "contentHash": "5d7002ea29b7cd42bb21965f962d435fc10eda2b710cee451877a437258fbc67",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:93": {
-      "checkedAt": "2026-10-24",
-      "contentHash": "4a513b4c18144e1bcfa4be3f59916d7c1d0b042e21d6bc912f69fb126f051c65",
+      "checkedAt": "2026-12-14",
+      "contentHash": "0712a18613f7ba6c515e8a15a5540808d99d3155a9508cd0700fdbe2e3fc8ef3",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:94": {
@@ -595,8 +620,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:98": {
-      "checkedAt": "2026-11-05",
-      "contentHash": "c2f40d73c06b10151b178789cc5575216f3bbc15d65ed5e5bffdeeee424b2264",
+      "checkedAt": "2026-12-14",
+      "contentHash": "16b258fe4999d73be43e19d742f74a72ebbf9953a1851ad2b6ba4cb5ec232e62",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:99": {
