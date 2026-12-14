@@ -67,15 +67,15 @@ export const kirkkonummiTag: LocalTag = {
     local: true,
     metaDescription: {
         en: 'Kirkkonummi is one of Finland’s finest municipalities. Wonderful nature, yet a short trip from Helsinki. I also have the honour of serving as a councillor here.',
-        fi: 'Kirkkonummi on yksi Suomen hienoimmista kunnista. Upea luonto, mutta lyhyt matka Helsinkiin. Minulla on myös kunnia toimia kunnassa valtuutettuna.',
+        fi: 'Kirjoitan Kirkkonummen asioista, joista valtuusto päättää, kuten talousarviosta, Länsiradasta ja Keskusmetsästä. Kerron myös, miten äänestin ja miksi.',
         sv: 'Kyrkslätt är en av Finlands finaste kommuner. Fantastisk natur, men ändå en kort resa till Helsingfors. Jag har äran att verka som fullmäktigeledamot här.',
     },
     names: { en: 'Kirkkonummi', fi: 'Kirkkonummi', sv: 'Kyrkslätt' },
     pageTitle: {
         en: 'Kirkkonummi – nature, Porkkala to Nuuksio',
-        fi: 'Kirkkonummi – luontoa Porkkalasta Nuuksioon',
+        fi: 'Kirkkonummi – valtuustotyö ja kunnan asiat',
         sv: 'Kyrkslätt – natur, Porkkala till Noux',
     },
     slugs: { en: 'kirkkonummi', fi: 'kirkkonummi', sv: 'kyrkslatt' },
-    updatedDate: '2026-10-02',
+    updatedDate: '2026-12-14',
 }

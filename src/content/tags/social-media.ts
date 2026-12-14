@@ -18,7 +18,7 @@ export const socialMediaTag: LocalTag = {
     id: 'social-media',
     metaDescription: {
         en: 'On social media: a significant share of political debate now takes place on foreign platforms. Whoever controls the algorithms controls the debate.',
-        fi: 'Sosiaalisesta mediasta: merkittävä osa poliittisesta keskustelusta käydään ulkomaisten alustoilla. Se, joka hallitsee algoritmeja, hallitsee keskustelua.',
+        fi: 'Iso osa poliittisesta keskustelusta käydään ulkomaisilla alustoilla, joiden algoritmit päättävät, mitä näemme. Kuka silloin päättää, mistä puhumme?',
         sv: 'Om sociala medier: en betydande del av den politiska debatten förs på utländska plattformar. Den som styr algoritmerna styr debatten.',
     },
     names: { en: 'Social media', fi: 'Sosiaalinen media', sv: 'Sociala medier' },
@@ -28,5 +28,5 @@ export const socialMediaTag: LocalTag = {
         sv: 'Sociala medier i politik och kommunikation',
     },
     slugs: { en: 'social-media', fi: 'sosiaalinen-media', sv: 'sociala-medier' },
-    updatedDate: '2026-11-27',
+    updatedDate: '2026-12-14',
 }

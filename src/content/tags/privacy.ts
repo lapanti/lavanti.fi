@@ -21,7 +21,7 @@ export const privacyTag: LocalTag = {
     id: 'privacy',
     metaDescription: {
         en: 'Privacy is a democratic prerequisite — not a brake on innovation or security. Without protected private space, free thought and action become impossible.',
-        fi: 'Yksityisyydensuoja on demokratian edellytys — ei jarru innovaatiolle tai turvallisuudelle. Ilman suojattua yksityistä tilaa vapaa ajattelu vaikeutuu.',
+        fi: 'Ilman yksityisyyttä ei ole vapaata ajattelua. Kirjoitan chat controlista, passien sormenjälkirekisteristä, Meta Musesta ja siitä, missä tietomme ovat.',
         sv: 'Integritetsskydd är en demokratisk förutsättning — inte en broms för innovation eller säkerhet. Utan ett skyddat privat utrymme försvåras fritt tänkande.',
     },
     names: { en: 'Privacy', fi: 'Yksityi\u00ADsyyden\u00ADsuoja', sv: 'Integritets\u00ADskydd' },
@@ -31,5 +31,5 @@ export const privacyTag: LocalTag = {
         sv: 'Integritets\u00ADskydd i den digitala världen',
     },
     slugs: { en: 'privacy', fi: 'yksityisyydensuoja', sv: 'integritetsskydd' },
-    updatedDate: '2026-07-28',
+    updatedDate: '2026-12-14',
 }

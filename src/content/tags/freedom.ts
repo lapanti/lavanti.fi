@@ -66,7 +66,7 @@ export const freedomTag: LocalTag = {
     id: 'freedom',
     metaDescription: {
         en: 'Freedom matters more than ever in the AI era. When linking data and surveillance is a button press away, fundamental rights need strengthening.',
-        fi: 'Vapaus on tekoälyn aikakaudella tärkeämpää kuin koskaan. Kun datojen yhdistely ja valvonta onnistuu nappia painamalla, pitää perusoikeuksia vahvistaa.',
+        fi: 'Kun tietojen yhdistely ja valvonta onnistuvat napin painalluksella, perusoikeuksia pitää vahvistaa. Tähän liittyy esimerkiksi chat control ja passirekisteri.',
         sv: 'Frihet är viktigare än någonsin under AI-eran. När det går att koppla ihop data och övervaka med ett knapptryck, måste de grundläggande rättigheterna stärkas.',
     },
     names: { en: 'Freedom', fi: 'Vapaus', sv: 'Frihet' },
@@ -76,5 +76,5 @@ export const freedomTag: LocalTag = {
         sv: 'Frihet som tryggas i AI-erans Finland',
     },
     slugs: { en: 'freedom', fi: 'vapaus', sv: 'frihet' },
-    updatedDate: '2026-10-02',
+    updatedDate: '2026-12-14',
 }

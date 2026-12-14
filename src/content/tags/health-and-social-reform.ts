@@ -21,15 +21,15 @@ export const healthAndSocialReformTag: LocalTag = {
     id: 'health-and-social-reform',
     metaDescription: {
         en: 'On the health and social care reform and wellbeing counties. Prevention costs less than treatment, and the right services at the right time curb costs.',
-        fi: 'Sote-uudistuksesta ja hyvinvointialueista. Ennaltaehkäisy on halvempaa kuin hoito, ja oikeat palvelut oikeaan aikaan hillitsevät kustannusten kasvua.',
+        fi: 'Kirjoitan sote-uudistuksesta ja Länsi-Uudenmaan hyvinvointialueesta, esimerkiksi asiakasmaksuista ja päivystyksestä. Ennaltaehkäisy on halvempaa kuin hoito.',
         sv: 'Om vårdreformen och välfärdsområdena. Förebyggande arbete är billigare än vård, och rätt tjänster i rätt tid bromsar kostnadsökningen.',
     },
     names: { en: 'Social & health reform', fi: 'Sote-uudistus', sv: 'Vård- och service\u00ADreform' },
     pageTitle: {
         en: 'Social and health reform – welfare areas',
-        fi: 'Sote-uudistus – hyvinvointi\u00ADalueiden',
+        fi: 'Sote-uudistus ja hyvinvointi­alueet',
         sv: 'Vård- och servicereform – väl\u00ADfärds\u00ADområder',
     },
     slugs: { en: 'health-and-social-reform', fi: 'sote-uudistus', sv: 'vard-och-servicereform' },
-    updatedDate: '2026-11-27',
+    updatedDate: '2026-12-14',
 }

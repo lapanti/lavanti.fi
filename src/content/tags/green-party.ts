@@ -18,15 +18,15 @@ export const greenPartyTag: LocalTag = {
     id: 'green-party',
     metaDescription: {
         en: 'Green Party politics from inside — congress decisions, programme choices, and the trade-offs of being a Green representative.',
-        fi: 'Vihreää politiikkaa sisältä käsin: se muovautuu sisäisestä keskustelusta, tiedosta ja päätöksenteon kompromisseista. Kerron valinnoistani avoimesti.',
+        fi: 'Miksi Vihreät puolustaa markkinataloutta ja miksi velkajarrusopimuksesta ei pidä lähteä? Kirjoitan puolueen linjoista ja omista valinnoistani niiden takana.',
         sv: 'Grön politik inifrån: den formas av intern debatt, kunskap och kompromisser i beslutsfattandet. Jag berättar öppet om mina val.',
     },
     names: { en: 'Green Party', fi: 'Vihreät', sv: 'De Gröna' },
     pageTitle: {
         en: 'Green Party politics from the inside',
-        fi: 'Vihreää politiikkaa — sisältä käsin',
+        fi: 'Vihreät – puolueen linjat ja valinnat',
         sv: 'Grön politik — sedd inifrån partiet',
     },
     slugs: { en: 'green-party', fi: 'vihreat', sv: 'de-grona' },
-    updatedDate: '2026-11-27',
+    updatedDate: '2026-12-14',
 }

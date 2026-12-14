@@ -34,15 +34,15 @@ export const marketgreenTag: LocalTag = {
     id: 'marketgreen',
     metaDescription: {
         en: 'Marketgreen — market economy with priced externalities, fair competition, and tax shifted from work to harm. Greens as Finland’s market-liberal party.',
-        fi: 'Markkinavihreä — markkinatalous, jossa ulkoisvaikutukset hinnoiteltu, kilpailu reilua ja verotus haittoihin. Vihreät markkinaliberaalina puolueena.',
+        fi: 'Markkinat ovat keino, kun saastuttaja maksaa. Olemme ehdottaneet ruoan alv:tä perustuloksi, varallisuustiliä ja yrittämisen esteiden purkua.',
         sv: 'Marknadsgrön — marknadsekonomi med prissatta externa effekter, rättvis konkurrens, skatt från arbete till skador. De gröna som marknadsliberalt parti.',
     },
     names: { en: 'Marketgreen', fi: 'Markkina\u00ADvihreä', sv: 'Marknads\u00ADgrön' },
     pageTitle: {
         en: 'Marketgreen — market economy that works',
-        fi: 'Markkina­vihreä — toimiva markkina­talous',
+        fi: 'Markkina­vihreä – toimiva markkina­talous',
         sv: 'Marknads­grön — fungerande marknads­ekonomi',
     },
     slugs: { en: 'marketgreen', fi: 'markkinavihrea', sv: 'marknadsgron' },
-    updatedDate: '2026-11-21',
+    updatedDate: '2026-12-14',
 }

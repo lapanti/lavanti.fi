@@ -66,15 +66,15 @@ export const digitalIndependenceTag: LocalTag = {
     id: 'digital-independence',
     metaDescription: {
         en: "Finland and Europe must control their own digital infrastructure — I am the initiator and driving force of the Digital Independence citizens' initiative.",
-        fi: 'Digitaalinen suvereniteetti ja huoltovarmuus alkavat omasta infrastruktuurista — olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä.',
+        fi: 'Kirjoitan pilvipalveluista, IT-hankinnoista, avoimesta koodista ja huoltovarmuudesta. Olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä.',
         sv: 'Finlands digitala suveränitet och försörjningstrygghet — jag är initiativtagare och drivande kraft bakom medborgarinitiativet Digital självständighet.',
     },
     names: { en: 'Digital independence', fi: 'Digitaalinen itsenäisyys', sv: 'Digital själv\u00ADständighet' },
     pageTitle: {
         en: 'Digital independence and resilience',
-        fi: 'Digitaalinen itsenäisyys sekä huoltovarmuus',
+        fi: 'Digitaalinen itsenäisyys ja huoltovarmuus',
         sv: 'Digital själv\u00ADständighet och resiliens',
     },
     slugs: { en: 'digital-independence', fi: 'digitaalinen-itsenaisyys', sv: 'digital-sjalvstandighet' },
-    updatedDate: '2026-11-05',
+    updatedDate: '2026-12-14',
 }
