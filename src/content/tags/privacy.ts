@@ -20,9 +20,9 @@ export const privacyTag: LocalTag = {
     },
     id: 'privacy',
     metaDescription: {
-        en: 'Privacy is a democratic prerequisite — not a brake on innovation or security. Without protected private space, free thought and action become impossible.',
+        en: 'Without privacy there is no free thought. I write about chat control, the passport fingerprint register, Meta Muse and where our data is kept.',
         fi: 'Ilman yksityisyyttä ei ole vapaata ajattelua. Kirjoitan chat controlista, passien sormenjälkirekisteristä, Meta Musesta ja siitä, missä tietomme ovat.',
-        sv: 'Integritetsskydd är en demokratisk förutsättning — inte en broms för innovation eller säkerhet. Utan ett skyddat privat utrymme försvåras fritt tänkande.',
+        sv: 'Utan integritet finns inget fritt tänkande. Jag skriver om chat control, passens fingeravtrycksregister, Meta Muse och om var våra uppgifter finns.',
     },
     names: { en: 'Privacy', fi: 'Yksityi\u00ADsyyden\u00ADsuoja', sv: 'Integritets\u00ADskydd' },
     pageTitle: {

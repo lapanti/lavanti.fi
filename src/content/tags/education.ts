@@ -20,9 +20,9 @@ export const educationTag: LocalTag = {
     },
     id: 'education',
     metaDescription: {
-        en: 'Education is an investment, not a spending item. Cuts that look like savings today accumulate into skills deficits and lost competitiveness for years to come.',
+        en: 'I write about education: why upper secondary education must stay free of charge, how vocational education is funded and what AI means in school.',
         fi: 'Kirjoitan koulutuksesta: miksi toinen aste pitää pitää maksuttomana, miten ammatillinen koulutus rahoitetaan ja mitä tekoäly tarkoittaa koulussa.',
-        sv: 'Utbildning är en investering, inte en utgiftspost. Nedskärningar idag ackumuleras till kompetensbrist och förlorad konkurrenskraft under lång tid framöver.',
+        sv: 'Jag skriver om utbildning: varför andra stadiet måste förbli avgiftsfritt, hur yrkesutbildningen finansieras och vad AI betyder i skolan.',
     },
     names: { en: 'Education', fi: 'Opetus', sv: 'Utbildning' },
     pageTitle: {

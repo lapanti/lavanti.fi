@@ -20,9 +20,9 @@ export const equalityAndNonDiscriminationTag: LocalTag = {
     },
     id: 'equality-and-non-discrimination',
     metaDescription: {
-        en: 'Equality is practical governance, not ideology. Every resident deserves equal service quality regardless of background, gender, ethnicity, or disability.',
+        en: 'I write about equality: Pride flags in Kirkkonummi, which began with my motion, the wellbeing of rainbow youth and the myths about immigration.',
         fi: 'Kirjoitan yhdenvertaisuudesta: aloitteestani alkaneesta Pride-liputuksesta Kirkkonummella, sateenkaarinuorten hyvinvoinnista ja maahanmuuton myyteistä.',
-        sv: 'Jämlikhet är praktisk förvaltning, inte ideologi. Varje invånare förtjänar likvärdig servicekvalitet oavsett bakgrund, kön, etnicitet eller läggning.',
+        sv: 'Jag skriver om likabehandling: prideflaggningen i Kyrkslätt som började med min motion, regnbågsungdomars välmående och myterna om invandring.',
     },
     names: { en: 'Equality', fi: 'Tasa-arvo', sv: 'Jämlikhet' },
     pageTitle: {
