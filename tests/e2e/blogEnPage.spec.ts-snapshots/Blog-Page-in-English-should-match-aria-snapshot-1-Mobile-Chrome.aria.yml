@@ -42,7 +42,7 @@
               - img "An illustrative image for artificial intelligence, depicting a machine resembling a human head with various electronic currents flowing in and out of it."
               - heading "AI cannot do everything" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: AI has been presented as a solution for improving public services. It may have a role, but cannot replace people or clear strategic planning.
+            - paragraph: AI has been presented as a solution for developing public services. It may have a role, but it does not replace people or a clear plan.
           - list:
             - listitem:
               - link "Digitalisation":
@@ -60,7 +60,7 @@
               - img "A computer screen showing code."
               - heading "AI changes what developers get paid for" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: AI does in two minutes what used to take a developer two weeks. The price of code is collapsing — but what will developers get paid for instead?
+            - paragraph: AI does in two minutes what used to take me weeks. When the price of code collapses, what will software developers be paid for in future?
           - list:
             - listitem:
               - link "AI":
@@ -78,7 +78,7 @@
               - img "Lauri Lavanti stands in a floral shirt against a white background."
               - heading "AI helps secure municipal services, but it is not free" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: In Konnevesi, AI cut processing time for road grants from two months to days. Kirkkonummi is too small to act alone — but collaboration makes change possible.
+            - paragraph: In Konnevesi, AI cut the processing of grants from two and a half months to days. Kirkkonummi is too small to act alone, but cooperation can make it work.
           - list:
             - listitem:
               - link "AI":
@@ -168,7 +168,7 @@
               - img "A photograph of Laajakallio school."
               - heading "Education is the municipality's most important task" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Education is the municipality's most important task. Investment in education pays off far into the future — there are no quick wins.
+            - paragraph: Investment in education shows far into the future and brings no quick wins. That is why education is the most important task in Kirkkonummi too.
           - list:
             - listitem:
               - link "Kirkkonummi":
@@ -186,7 +186,7 @@
               - img "Johanna Fleming and Lauri Lavanti in front of Lyyra, the House of Culture and Education, in Kirkkonummi in wintry sunshine"
               - heading "Happy 60th, Porkkala Upper Secondary School! Are we ready to keep investing in education and culture?" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: /Porkkala Upper Secondary School turns \d+\. Even in a tighter economy, Kirkkonummi must keep funding education and culture, write Fleming and Lavanti\./
+            - paragraph: /Porkkala upper secondary school turns \d+\. Johanna Fleming and I write that even in a tight economy Kirkkonummi must secure funding for education\./
           - list:
             - listitem:
               - link "Education":
@@ -204,7 +204,7 @@
               - img "Lauri Lavanti standing in front of a mirror with a phone in his hand, taking a selfie. Wearing a black jacket, white shirt and green tie. In the background, the light corridor of the main building of the University of Helsinki."
               - heading /\d+ is the year of AI/ [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: AI is changing society — but perhaps not as you imagine. The biggest changes will be in private life and in the everyday lives of children.
+            - paragraph: /The biggest changes from AI in \d+ will come in private life, not in companies\. What happens when AI replaces a friend, a therapist or a parent\?/
           - list:
             - listitem:
               - link "Digitalisation":
@@ -231,7 +231,7 @@
               - img "A Japanese-style screen behind which a room is visible in soft focus."
               - 'heading "Chat control: parliament was right" [level=3]'
             - time: /\d+\.\d+\.\d+/
-            - paragraph: The European Parliament rejected the extension of the chat control law. The police statistics are real, but parliament was still right — here is why.
+            - paragraph: /The extension of the chat control law fell in the European Parliament by \d+ votes to \d+\. The police figures are real, but Parliament was still right\./
           - list:
             - listitem:
               - link "Privacy":
@@ -372,7 +372,7 @@
               - img /A visualisation by Länsirata Oy of what the Veikkola railway station could look like\. The image shows tracks, platforms and a pedestrian overpass\. Taken from https:\/\/lansirata\.sitowise\.com\/\?link=Pysm6# on 8 December \d+\./
               - heading "I voted for the Western Rail Link" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: I voted for Kirkkonummi to join the Western Rail Link. The decision determines whether Northern Kirkkonummi gets a commuter rail station.
+            - paragraph: /On 8 December \d+ I voted in council to join the Western Rail Link, but it decided otherwise\. This was about a commuter station in northern Kirkkonummi\./
           - list:
             - listitem:
               - link "Infrastructure":

@@ -47,7 +47,7 @@
             - img "Kuva Laajakallion koulusta"
             - heading "Koulutus on kunnan tärkein tehtävä" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Koulutus on kunnan tärkein tehtävä. Koulutusinvestoinnit näkyvät kauas tulevaisuuteen – eikä sieltä ole pikavoittoja saatavissa.
+          - paragraph: Koulutusinvestoinnit näkyvät kauas tulevaisuuteen, eikä niistä saa pikavoittoja. Siksi koulutus on Kirkkonummenkin tärkein tehtävä.
         - list:
           - listitem:
             - link "Kirkkonummi":
@@ -85,7 +85,7 @@
             - img "Kuva Kirkkonummen juna- ja bussiasemasta sekä vieressä näkyvästä parkkitalosta."
             - heading "Kasvava kunta tarvitsee elinvoimaisen keskustan" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Kirkkonummen keskustan remontti on tuhannen taalan paikka. Elinvoimainen keskusta houkuttelee asukkaita ja yrityksiä – ja parantaa kunnan taloutta.
+          - paragraph: Kirkkonummen keskustan remontti on tuhannen taalan paikka. Elinvoimainen keskusta houkuttelee asukkaita ja yrityksiä ja parantaa kunnan taloutta.
         - list:
           - listitem:
             - link /Aluevaalit \d+/:
@@ -211,7 +211,7 @@
             - img "Triptyykki, jossa vasemmalle Johanna Fleming sini-valkoinen vaate päällään, keskellä Lauri Lavanti puku ja kravatti päällään ja oikealla Paula Oittinen tumma paita päällään."
             - heading "Koulutusko erityissuojelussa?" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Koulutuksesta leikataan reilusti, vaikka hallitus väittää muuta. Indeksikorotukset ja lakiuudistukset eivät paikkaa satoja miljoonia leikkauksia.
+          - paragraph: "Vastasin opetusministerille: indeksikorotukset ja lakiuudistukset eivät paikkaa ammatillisen koulutuksen satojen miljoonien eurojen leikkauksia."
         - list:
           - listitem:
             - link "Kirkkonummi":
@@ -265,7 +265,7 @@
             - img "Hiekkatie, joka vie valkoiselle talolle."
             - 'heading "Esseitä maahanmuutosta: maahanmuuttokeskustelusta" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Maahanmuutto on monimutkainen ilmiö, jota kriittiset äänet ovat pitkään dominoineet. On aika tarkastella aihetta tasapuolisemmin ja tietoon perustuen.
+          - paragraph: Maahanmuutosta on vaikea keskustella, koska termit menevät jatkuvasti sekaisin. Esseesarjani ensimmäinen osa selventää käsitteet.
         - list:
           - listitem:
             - link /Aluevaalit \d+/:
@@ -301,7 +301,7 @@
             - img "Kuva Wohls Gårdin rannalta. Kuvassa hiekkatie rannalle, jonka varrella muutamia valkoisia penkkejä. Kahdella penkillä istuu ihmisiä, hiekkatiellä kävelee lapsi."
             - heading "Vastuu on meidän aikuisten" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Nuoret elävät kriisissä – ilmastonmuutos, pandemia, sodat. Vastuu paremmasta tulevaisuudesta on meillä aikuisilla, ei nuorilla.
+          - paragraph: "Nuoret elävät kriisien keskellä: ilmastonmuutos, pandemia ja sodat. Vastuu paremmasta tulevaisuudesta on meillä aikuisilla, ei nuorilla."
         - list:
           - listitem:
             - link /Aluevaalit \d+/:
@@ -319,7 +319,7 @@
             - img "Kuva Laajakallion koulusta"
             - heading "Kunnan pitää suunnitella pitkäjänteisesti" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Kunnan on suunniteltava pitkäjänteisesti. Lyhytnäköiset päätökset johtavat lisäkustannuksiin ja heikompiin palveluihin asukkaille.
+          - paragraph: Palveluverkkoselvitys ehdotti Laajakallion koulun muuttamista päiväkodiksi. Kirkkonummea pitää suunnitella pitkäjänteisesti eikä vain reaktiivisesti.
         - list:
           - listitem:
             - link "Kirkkonummi":

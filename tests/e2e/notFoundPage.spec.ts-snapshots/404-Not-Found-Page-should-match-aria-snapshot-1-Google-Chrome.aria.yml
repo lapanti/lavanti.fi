@@ -29,7 +29,7 @@
             - img "Jalankulkijoita Kruunuvuorensillan kevyen liikenteen väylällä Helsingissä, insinööri eduskuntaan -kirjoituksen kansikuva"
             - heading "Insinööri eduskuntaan, joka ei unohda ihmistä" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Mitä insinööri eduskuntaan tuo? Systeemiajattelua, teknologiaosaamista ja loogista päättelykykyä. Näin ne näkyvät tekoälyn aikakauden laeissa.
+          - paragraph: Kun laki muuttaa sosiaaliturvaa tai julkisia tietojärjestelmiä, arkesi riippuu siitä, toimiiko muutos käytännössä. Siksi eduskuntaan tarvitaan insinöörejä.
         - list:
           - listitem:
             - link /Eduskuntavaalit \d+/:
@@ -47,7 +47,7 @@
             - img "Lauri Lavanti Suomi-leijona-paidassa, digitaalinen itsenäisyys"
             - heading "Suomi pysyköön itsenäisenä, digitaalisestikin" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Itsenäisyyspäivänä on hyvä miettiä, mitä itsenäisyys tarkoittaa. Toivon, että Suomi on jatkossa itsenäinen myös digitaalisesti.
+          - paragraph: Suomella on varmuusvarastot lääkkeille, öljylle ja viljalle. Itsenäisyyspäivänä toivon, että digitaaliset palvelumme turvataan samalla tavalla.
         - list:
           - listitem:
             - link "Digitaalinen itsenäisyys":
@@ -83,7 +83,7 @@
             - img "Harmaita verkkokaapeleita kytkentäpaneelissa, teknologiaa omilla ehdoillamme"
             - 'heading "Teknologiaa omilla ehdoillamme: Suomi päättää itse" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Teknologiaa omilla ehdoillamme tarkoittaa, että Suomi päättää, millä ehdoilla tietomme talletetaan pilveen, järjestelmät ostetaan ja datakeskukset rakennetaan.
+          - paragraph: /Noin \d+ % Suomen julkisista verkkopalveluista on kolmen yhdysvaltayhtiön pilvessä\. Teknologiaa omilla ehdoillamme tarkoittaa, että voimme vaihtaa toimittajaa\./
         - list:
           - listitem:
             - link "Digitaalinen itsenäisyys":
@@ -119,7 +119,7 @@
             - img /Kelan Helsingin toimiston virkailijat työssään vuonna \d+\. Kannustinloukku syntyy tukien rakenteesta, joka pienentää tukea tulojen kasvaessa\./
             - heading "Kannustinloukut puretaan perustulolla, ei lisäehdoilla" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Kannustinloukku syntyy, kun tuki pienenee tulojen kasvaessa. Miksi ehtojen tiukentaminen ei pura sitä ja miten perustulo tekee työstä aina kannattavaa?
+          - paragraph: /Kelan esimerkissä yksinhuoltajalle jäi tuhannen euron palkasta käteen noin \d+ euroa\. Tällaisen kannustinloukun purkaa perustulo, ei tuen ehtojen kiristäminen\./
         - list:
           - listitem:
             - link "Perusturva":
@@ -134,7 +134,7 @@
             - 'img "Lauri Lavanti katsoo vakavana suoraan kameraan betoniseinän edessä kirjoituksessa chat controlista ja passirekisteristä, yllään tummansininen pikkutakki ja kukkakuvioinen paita. Kuva: Markus Isomeri."'
             - heading "Chat control on jo Suomessa, passirekisteri pitää lakkauttaa" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /Chat control on voimassa Suomessa vapaaehtoisena huhtikuuhun \d+\. Mikä on Suomen kanta chat controliin ja miksi passirekisteri pitäisi lakkauttaa\?/
+          - paragraph: /Vapaaehtoinen chat control eli viestien massaskannaus on voimassa 3\.\d+\.\d+ asti\. Suomen pitää vastustaa sitä, ja sormenjäljet kuuluvat vain passin siruun\./
         - list:
           - listitem:
             - link "Yksityisyydensuoja":

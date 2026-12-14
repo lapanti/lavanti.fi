@@ -33,7 +33,7 @@
             - /url: /fi/uutiskirje/7/hyotyyko-suomi-datakeskuksista/
             - heading "Hyötyykö Suomi datakeskuksista?" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /Suomessa on \d+ datakeskusta, jotka kuluttavat noin 2 prosenttia sähköstä\. Sähkövero nousi 1\.\d+\.\d+ luokkaan I\. Luvut, Irlannin vertailu ja kuntien luvitus\./
+          - paragraph: /Suomessa on \d+ datakeskusta, ja ne käyttävät noin 2 prosenttia sähköstä\. Niiden sähkövero nousi 1\.\d+\.\d+ noin \d+-kertaiseksi\. Vertaan lukuja Irlantiin\./
       - listitem:
         - article /\d+ miljardia syytä miettiä IT-hankintoja uudestaan/:
           - link /\d+ miljardia syytä miettiä IT-hankintoja uudestaan/:

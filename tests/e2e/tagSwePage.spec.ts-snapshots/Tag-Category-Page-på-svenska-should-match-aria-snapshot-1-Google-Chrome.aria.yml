@@ -47,7 +47,7 @@
             - img "Ett fotografi av Laajakallio skola."
             - heading "Utbildning är kommunens viktigaste uppgift" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Utbildning är kommunens viktigaste uppgift. Satsningar på utbildning är investeringar som syns långt in i framtiden, utan snabba vinster.
+          - paragraph: Satsningar på utbildning syns långt in i framtiden och ger inga snabba vinster. Därför är utbildning också i Kyrkslätt kommunens viktigaste uppgift.
         - list:
           - listitem:
             - link "Kyrkslätt":
@@ -85,7 +85,7 @@
             - img "Kyrkslätts järnvägs- och busstation, med det intilliggande parkeringsgaraget synligt."
             - heading "En växande kommun behöver ett livskraftigt centrum" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Renoveringen av Kyrkslätts centrum är ett gyllene tillfälle. Ett livskraftigt centrum lockar invånare och företag — och stärker kommunens ekonomi.
+          - paragraph: Renoveringen av Kyrkslätts centrum är ett gyllene tillfälle. Ett livskraftigt centrum lockar invånare och företag och förbättrar kommunens ekonomi.
         - list:
           - listitem:
             - link /Regionval \d+/:
@@ -103,7 +103,7 @@
             - img "Lauri Lavanti pekar på träd för ett barn som han håller i famnen."
             - heading "Tro är inte kunskapens värde" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Partier marknadsför sig med hjälp av bilder. Det lönar sig att utmana kandidaterna och fråga vad påståenden grundar sig på i verkligheten.
+          - paragraph: Partierna marknadsför sig med bilder. Det lönar sig att utmana kandidaterna och fråga vad påståendena bygger på och hur saker egentligen fungerar.
         - list:
           - listitem:
             - link /Regionval \d+/:
@@ -121,7 +121,7 @@
             - img "Utsikt från stranden vid Wohls Gård. Bilden visar en sandväg ner till strandkanten kantad av några vita bänkar. På två bänkar sitter folk och på sandvägen går ett barn."
             - heading "Tillsammans är vi starkare" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Ökad polarisering och ojämlikhetsskapande politik splittrar onödigt vårt folk. Historien visar att vi klarar oss bäst när vi samarbetar.
+          - paragraph: Växande motsättningar och en politik som ökar ojämlikheten river sönder folket. Historien visar att vi klarar oss bättre tillsammans.
         - list:
           - listitem:
             - link /Regionval \d+/:
@@ -211,7 +211,7 @@
             - 'img "En triptyk: till vänster Johanna Fleming i ett blåvitt plagg, i mitten Lauri Lavanti i kostym och slips och till höger Paula Oittinen i en mörk tröja."'
             - heading "Är utbildningen under särskilt skydd?" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Utbildningen skärs ned kraftigt, trots att regeringen hävdar motsatsen. Indexhöjningar och lagreformer täcker inte hundratals miljoner i nedskärningar.
+          - paragraph: "Jag svarade undervisningsministern: indexhöjningar och lagreformer täcker inte yrkesutbildningens nedskärningar på hundratals miljoner euro."
         - list:
           - listitem:
             - link "Kyrkslätt":
@@ -265,7 +265,7 @@
             - img "En grusväg som leder till ett vitt hus."
             - 'heading "Essäer om invandring: om invandringsdebatten" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Invandringsdebatten domineras länge av kritiska röster. Det är dags att granska ämnet mer balanserat och faktabaserat — med fokus på vad forskning säger.
+          - paragraph: Det är svårt att diskutera invandring eftersom termerna ständigt blandas ihop. Första delen av min essäserie reder ut begreppen.
         - list:
           - listitem:
             - link /Regionval \d+/:
@@ -283,7 +283,7 @@
             - img "Lauri Lavanti knuffar en barnvagn på en grusväg, ett barn går bredvid och hus syns i bakgrunden."
             - heading "Ett steg fram, två steg tillbaka" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /Regeringen gör nödvändiga reformer för gymnasiet, men de kompenserar inte nedskärningarna på \d+ miljoner euro i yrkesutbildningen\./
+          - paragraph: /Regeringen gör behövliga reformer för andra stadiet, men de ersätter inte nedskärningarna på \d+ miljoner euro i yrkesutbildningen\./
         - list:
           - listitem:
             - link "Kyrkslätt":
@@ -301,7 +301,7 @@
             - img "Utsikt från stranden vid Wohls Gård. Bilden visar en sandväg ner till strandkanten kantad av några vita bänkar. På två bänkar sitter folk och på sandvägen går ett barn."
             - 'heading "En bättre framtid: ansvaret ligger hos oss vuxna" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Unga lever mitt i kriser — klimat, pandemi, krig. Ansvaret för en bättre framtid ligger hos oss vuxna, inte hos ungdomarna.
+          - paragraph: "Unga lever mitt i kriser: klimatförändring, pandemi och krig. Ansvaret för en bättre framtid ligger hos oss vuxna, inte hos de unga."
         - list:
           - listitem:
             - link /Regionval \d+/:
@@ -319,7 +319,7 @@
             - img "Laajakallio skolbyggnad i Kyrkslätt"
             - heading "Kommunen måste planera långsiktigt" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Kommunen måste planera långsiktigt. Kortsiktiga beslut utan framförhållning leder till merkostnader och sämre service för invånarna på sikt.
+          - paragraph: Servicenätsutredningen föreslog att Laajakallion koulu ska bli daghem. Kyrkslätt måste planeras långsiktigt och inte bara reaktivt.
         - list:
           - listitem:
             - link "Kyrkslätt":
