@@ -91,8 +91,13 @@ describe('adoptionContent', () => {
             quantity: 2,
             ref: 'K-12345',
         })
-        expect(subject).toBe('Kylttisi on adoptoitu')
-        expect(body).toContain('"Sjoerd"')
+        expect(subject).toBe('Onnea uusista adoptiokylteistäsi')
+        expect(body).toContain('kiitos, että adoptoit 2 tienvarsikylttiäni!')
+        expect(body).toContain('nimesi "Sjoerd" tulee jokaiseen kylttiin.')
+        expect(body).not.toContain('tarra')
+        expect(adoptionContent.fi.mail({ company: false, name: 'A', quantity: 1, ref: 'K-1' }).subject).toBe(
+            'Onnea uudesta adoptiokyltistäsi'
+        )
         expect(body).toContain('K-12345')
         expect(body).not.toMatch(/\n\n\n/)
         expect(adoptionContent.en.mail({ company: true, name: 'Paja Oy', quantity: 1, ref: 'K-1' }).body).toContain(
