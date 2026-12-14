@@ -3,13 +3,12 @@
  * the thresholds (no count under 3 approved rows, no names under 3 opted-in names).
  */
 
-import { loadWall, readStoredAdoption } from '../../lib/adoptionClient'
+import { loadWall } from '../../lib/adoptionClient'
 
 export interface AdoptionWallData {
     count: string
     municipalities: Record<string, string>
     other: string
-    ownTile: string
 }
 
 const initAdoptionWall = (): void => {
@@ -18,7 +17,6 @@ const initAdoptionWall = (): void => {
     if (!root || !dataEl) return
     const data = JSON.parse(dataEl.textContent ?? '{}') as AdoptionWallData
     const part = (name: string) => root.querySelector<HTMLElement>(`[data-wall-${name}]`)!
-    const own = readStoredAdoption(() => window.sessionStorage)
 
     void loadWall().then((wall) => {
         let shown = false
@@ -44,12 +42,7 @@ const initAdoptionWall = (): void => {
             if (className) li.className = className
             tiles.append(li)
         }
-        // A donation without a name on the sign stores an empty name: no tile for it.
-        if (own?.name)
-            tile(
-                data.ownTile.replace('%s', () => own.name),
-                'own'
-            )
+        // Approved names only, from the server; nothing from this browser's own submission.
         for (const name of wall.names) tile(name)
         if (tiles.children.length > 0) {
             tiles.hidden = false
