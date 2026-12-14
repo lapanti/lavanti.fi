@@ -172,7 +172,6 @@ interface AdoptionLocale {
         messagesHeading: string
         municipalities: string
         other: string
-        ownTile: (name: string) => string
     }
 }
 
@@ -418,7 +417,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             messagesHeading: 'Why I adopted',
             municipalities: 'Requested municipalities:',
             other: 'other municipalities',
-            ownTile: (name) => `${name} (awaiting confirmation)`,
         },
     },
     fi: {
@@ -597,7 +595,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             messagesHeading: 'Miksi adoptoin?',
             municipalities: 'Toivotut kunnat:',
             other: 'muut kunnat',
-            ownTile: (name) => `${name} (odottaa vahvistusta)`,
         },
     },
     sv: {
@@ -784,7 +781,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             messagesHeading: 'Varför jag adopterade',
             municipalities: 'Önskade kommuner:',
             other: 'övriga kommuner',
-            ownTile: (name) => `${name} (väntar på bekräftelse)`,
         },
     },
 }
