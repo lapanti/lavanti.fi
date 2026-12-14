@@ -42,7 +42,7 @@
               - img "En illustrationsbild för artificiell intelligens, föreställande en maskin som liknar ett mänskligt huvud med olika elektroniska strömmar som flödar in och ut ur den."
               - heading "AI kan inte allt" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: AI har presenterats som ett sätt att göra Finlands offentliga tjänster till världens bästa. Det kan ha sin roll i det, men viktigast vore en helhetsbedömning.
+            - paragraph: AI har lyfts fram som lösning för att utveckla offentliga tjänster. Den kan ha sin roll, men den ersätter varken människor eller en tydlig plan.
           - list:
             - listitem:
               - link "Digitalisering":
@@ -60,7 +60,7 @@
               - img "En datorskärm med kod."
               - heading "AI förändrar vad utvecklare får betalt för" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: AI gör på två minuter det som en utvecklare tidigare behövde två veckor på sig för. Priset på kod rasar — men vad ska utvecklare få betalt för i stället?
+            - paragraph: AI gör på två minuter det som tidigare tog mig veckor. När priset på kod rasar, vad ska programutvecklare få betalt för framöver?
           - list:
             - listitem:
               - link "AI":
@@ -78,7 +78,7 @@
               - img "Lauri Lavanti står i en blommig skjorta mot vit bakgrund."
               - heading "AI hjälper till att trygga kommunala tjänster, men det är inte gratis" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: I Konnevesi kortade AI handläggningstiden från två månader till dagar. Kyrkslätt är för litet att agera ensamt — men samarbete gör förändring möjlig.
+            - paragraph: I Konnevesi kortade AI handläggningen av understöd från två och en halv månad till några dagar. Ensamt är Kyrkslätt för litet, men med samarbete går det.
           - list:
             - listitem:
               - link "AI":
@@ -168,7 +168,7 @@
               - img "Ett fotografi av Laajakallio skola."
               - heading "Utbildning är kommunens viktigaste uppgift" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Utbildning är kommunens viktigaste uppgift. Satsningar på utbildning är investeringar som syns långt in i framtiden, utan snabba vinster.
+            - paragraph: Satsningar på utbildning syns långt in i framtiden och ger inga snabba vinster. Därför är utbildning också i Kyrkslätt kommunens viktigaste uppgift.
           - list:
             - listitem:
               - link "Kyrkslätt":
@@ -186,7 +186,7 @@
               - img "Johanna Fleming och Lauri Lavanti framför Bildningshuset Lyyra i Kyrkslätt i vintersol"
               - heading /Grattis \d+-åriga Porkkalan lukio! Är vi beredda att satsa på bildning också i fortsättningen\?/ [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: /Porkkalan lukio fyller \d+ år\. Också i ett stramt ekonomiskt läge måste Kyrkslätt trygga finansieringen av bildningen, skriver Fleming och Lavanti\./
+            - paragraph: /Porkkalan lukio fyller \d+ år\. Johanna Fleming och jag skriver att Kyrkslätt även i en stram ekonomi måste trygga finansieringen av bildningen\./
           - list:
             - listitem:
               - link "Utbildning":
@@ -204,7 +204,7 @@
               - img "Lauri Lavanti stående framför en spegel med en telefon i handen och tar en selfie. Klädd i svart jacka, vit skjorta och grön slips. I bakgrunden den ljusa korridoren i Helsingfors universitets huvudbyggnad."
               - heading /År \d+ är AI-året/ [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: AI förändrar samhället — men kanske inte som du tror. De största förändringarna ser vi i privatlivet och i barnens och ungdomarnas vardag.
+            - paragraph: /AI:s största förändringar \d+ sker inte i företagen utan i privatlivet\. Vad händer när AI ersätter en vän, en terapeut eller en förälder\?/
           - list:
             - listitem:
               - link "Digitalisering":
@@ -231,7 +231,7 @@
               - img "Bild på en japansk skärm bakom vilken ett rum skymtar suddigt."
               - 'heading "Chat control: parlamentet handlade rätt" [level=3]'
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Chat control-lagens förlängning röstades ned i Europaparlamentet. KRP:s siffror är verkliga, men parlamentet handlade ändå rätt — och här är skälet.
+            - paragraph: /Förlängningen av chat control-lagen föll i Europaparlamentet med rösterna \d+–\d+\. CKP:s siffror är verkliga, men parlamentet gjorde ändå rätt\./
           - list:
             - listitem:
               - link "Integritetsskydd":
@@ -372,7 +372,7 @@
               - img /En visualisering av Länsirata Oy om hur Veikkola järnvägsstation skulle kunna se ut\. Bilden visar spår, plattformar och en gångbro\. Tagen från https:\/\/lansirata\.sitowise\.com\/\?link=Pysm6# den 8 december \d+\./
               - heading "Jag röstade för Västbanan" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Jag röstade för att Kyrkslätt ansluter sig till Västbanan. Beslutet avgör om norra Kyrkslätt får en närtågsstation eller inte.
+            - paragraph: /Jag röstade i Kyrkslätts fullmäktige \d+\.\d+\.\d+ för anslutning till Västbanan, men beslutet blev ett annat\. Det gällde en närtågsstation i norra Kyrkslätt\./
           - list:
             - listitem:
               - link "Infrastruktur":

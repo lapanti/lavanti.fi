@@ -47,7 +47,7 @@
             - img "A photograph of Laajakallio school."
             - heading "Education is the municipality's most important task" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Education is the municipality's most important task. Investment in education pays off far into the future — there are no quick wins.
+          - paragraph: Investment in education shows far into the future and brings no quick wins. That is why education is the most important task in Kirkkonummi too.
         - list:
           - listitem:
             - link "Kirkkonummi":
@@ -85,7 +85,7 @@
             - img "Kirkkonummi's railway and bus station, with the multi-storey car park visible beside it."
             - heading "A growing municipality needs a vibrant centre" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Kirkkonummi's centre renovation is a golden opportunity. A vibrant centre attracts residents and businesses — and improves the municipality's finances.
+          - paragraph: The renovation of Kirkkonummi's centre is a golden opportunity. A vibrant centre attracts residents and businesses and improves the municipality's finances.
         - list:
           - listitem:
             - link /Regional elections \d+/:
@@ -103,7 +103,7 @@
             - img "Lauri Lavanti pointing out trees to a child he is holding in his arms."
             - heading "Assumption is not worth knowledge" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Parties market themselves with images and slogans. It pays to challenge candidates on what their claims are actually based on before casting your vote.
+          - paragraph: Parties market themselves with images. It pays to challenge candidates and ask what their claims are based on and how things actually work.
         - list:
           - listitem:
             - link /Regional elections \d+/:
@@ -121,7 +121,7 @@
             - img "A view from the shore at Wohls Gård. The image shows a sandy path to the waterfront lined with a few white benches. Two benches have people sitting on them, and a child is walking along the sandy path."
             - heading "Together we are stronger" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Growing polarisation and inequality-creating policies unnecessarily divide our small nation. History shows we fare best when we cooperate.
+          - paragraph: Growing confrontation and policies that deepen inequality tear people apart. Our history shows that we do better when we work together.
         - list:
           - listitem:
             - link /Regional elections \d+/:
@@ -211,7 +211,7 @@
             - 'img "A triptych: on the left Johanna Fleming in a blue-and-white outfit, in the centre Lauri Lavanti in a suit and tie, and on the right Paula Oittinen in a dark top."'
             - heading "Is education under special protection?" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Education is being cut deeply, despite government claims to the contrary. Index increases and legal reforms do not cover hundreds of millions in cuts.
+          - paragraph: "I replied to the education minister: index increases and legal reforms do not make up for the hundreds of millions of euros cut from vocational education."
         - list:
           - listitem:
             - link "Kirkkonummi":
@@ -265,7 +265,7 @@
             - img "A gravel path leading to a white house."
             - 'heading "Essays on immigration: on the immigration debate" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: The immigration debate has long been dominated by critical voices. It is time to examine the topic more evenhandedly, based on facts.
+          - paragraph: Immigration is hard to discuss because the terms keep getting mixed up. The first part of my essay series clarifies the concepts.
         - list:
           - listitem:
             - link /Regional elections \d+/:
@@ -283,7 +283,7 @@
             - img "Lauri Lavanti pushing a pram on a gravel path, a child walking beside him and houses in the background."
             - heading "One step forward, two steps back" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /The government is making necessary reforms to upper secondary education, but they do not compensate for €\d+ million cuts to vocational education\./
+          - paragraph: /The government is making needed reforms to upper secondary education, but they do not make up for the \d+ million euro cuts to vocational education\./
         - list:
           - listitem:
             - link "Kirkkonummi":
@@ -301,7 +301,7 @@
             - img "A view from the shore at Wohls Gård. The image shows a sandy path to the waterfront lined with a few white benches. Two benches have people sitting on them, and a child is walking along the sandy path."
             - heading "Responsibility for a better future lies with us adults" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Young people are living through crisis after crisis. The responsibility for a better future lies with us adults, not with the young.
+          - paragraph: "Young people live amid crises: climate change, a pandemic and wars. The responsibility for a better future lies with us adults, not with the young."
         - list:
           - listitem:
             - link /Regional elections \d+/:
@@ -319,7 +319,7 @@
             - img "Laajakallio school building in Kirkkonummi"
             - heading "The municipality must plan for the long term" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Municipalities must plan for the long term. Short-sighted decisions lead to extra costs and poorer services for residents over time.
+          - paragraph: The service network review proposed turning Laajakallio school into a daycare centre. Kirkkonummi needs long-term planning, not only reactive decisions.
         - list:
           - listitem:
             - link "Kirkkonummi":

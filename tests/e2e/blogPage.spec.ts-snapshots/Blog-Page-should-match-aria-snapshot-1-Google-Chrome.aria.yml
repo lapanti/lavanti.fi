@@ -60,7 +60,7 @@
               - img "Kuvassa tietokoneen näyttö, jossa näkyy koodia."
               - heading "Tekoäly muuttaa kehittäjän palkan perustan" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Tekoäly tekee kahdessa minuutissa sen, mihin kehittäjältä meni kaksi viikkoa. Koodin hinta romahtaa — mutta mistä kehittäjille sitten maksetaan?
+            - paragraph: Tekoäly tekee kahdessa minuutissa sen, mihin minulta meni ennen viikkoja. Kun koodin hinta romahtaa, mistä ohjelmistokehittäjille jatkossa maksetaan?
           - list:
             - listitem:
               - link "Tekoäly":
@@ -78,7 +78,7 @@
               - img "Lauri Lavanti seisoo kukkapaita päällään valkoisella taustalla."
               - heading "Tekoäly auttaa palvelujen turvaamisessa, mutta se ei ole ilmaista" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Konnevedellä tekoäly lyhensi käsittelyajan kahdesta kuukaudesta päiviin. Kirkkonummi on liian pieni yksin — mutta yhteistyöllä muutos on mahdollinen.
+            - paragraph: Konnevedellä tekoäly lyhensi avustusten käsittelyn kahdesta ja puolesta kuukaudesta päiviin. Kirkkonummi on yksin liian pieni, mutta yhteistyöllä se onnistuu.
           - list:
             - listitem:
               - link "Tekoäly":
@@ -168,7 +168,7 @@
               - img "Kuva Laajakallion koulusta"
               - heading "Koulutus on kunnan tärkein tehtävä" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Koulutus on kunnan tärkein tehtävä. Koulutusinvestoinnit näkyvät kauas tulevaisuuteen – eikä sieltä ole pikavoittoja saatavissa.
+            - paragraph: Koulutusinvestoinnit näkyvät kauas tulevaisuuteen, eikä niistä saa pikavoittoja. Siksi koulutus on Kirkkonummenkin tärkein tehtävä.
           - list:
             - listitem:
               - link "Kirkkonummi":
@@ -186,7 +186,7 @@
               - img "Johanna Fleming ja Lauri Lavanti Sivistyksen talo Lyyran edessä Kirkkonummella talvisessa auringonpaisteessa"
               - heading /Onnea \d+-vuotias Porkkalan lukio! Olemmeko valmiita panostamaan sivistykseen jatkossakin\?/ [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: /Porkkalan lukio täyttää \d+ vuotta\. Tiukassakin taloudessa Kirkkonummen on huolehdittava sivistyksen rahoituksesta, kirjoittavat Fleming ja Lavanti\./
+            - paragraph: /Porkkalan lukio täyttää \d+ vuotta\. Kirjoitimme Johanna Flemingin kanssa, että tiukassakin taloudessa Kirkkonummen on pidettävä huolta sivistyksen rahoituksesta\./
           - list:
             - listitem:
               - link "Opetus":
@@ -204,7 +204,7 @@
               - img "Lauri Lavanti seisomassa peilin edessä puhelin kädessä, ottamassa itsestään kuvaa. Päällä musta takki, valkoinen kauluspaita ja kaulassa vihreä kravatti. Taustalla Helsingin Yliopiston päärakennuksen vaalea käytävä."
               - heading /Vuosi \d+ on tekoälyn/ [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Tekoäly muuttaa yhteiskuntaamme – mutta et ehkä odottaisi, miten. Suurimmat muutokset näemme yksityiselämässä ja lasten arjessa.
+            - paragraph: /Tekoälyn suurimmat muutokset vuonna \d+ eivät tule yrityksiin vaan yksityiselämään\. Mitä tapahtuu, kun tekoäly korvaa ystävän, terapeutin tai vanhemman\?/
           - list:
             - listitem:
               - link "Digitalisaatio":
@@ -231,7 +231,7 @@
               - img "Kuva japanilaistyylisestä sermistä, jonka takana näkyy sumeasti huone."
               - 'heading "Chat control: parlamentti toimi oikein" [level=3]'
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Chat control -lain jatkoaika kaatui Euroopan parlamentissa. KRP:n luvut ovat todellisia, mutta parlamentti toimi silti oikein — ja tässä syy, miksi.
+            - paragraph: /Chat control -lain jatkoaika kaatui Euroopan parlamentissa äänin \d+–\d+\. KRP:n luvut ovat todellisia, mutta parlamentti toimi silti oikein\./
           - list:
             - listitem:
               - link "Yksityisyydensuoja":
@@ -372,7 +372,7 @@
               - img /Länsirata Oyn havainnekuva siitä, millainen Veikkolan juna-asema voisi olla\. Kuvassa näkyy raiteet, laiturit ja ylikulkukävelysilta\. Otettu osoitteesta https:\/\/lansirata\.sitowise\.com\/\?link=Pysm6# \d+\.\d+\.\d+\./
               - heading "Äänestin Länsiradan puolesta" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Äänestin Kirkkonummen liittymisen Länsirataan puolesta. Päätös määrittää, saako Pohjois-Kirkkonummi lähijuna-aseman vai ei.
+            - paragraph: /Äänestin Kirkkonummen valtuustossa \d+\.\d+\.\d+ Länsirataan liittymisen puolesta, mutta valtuusto päätti toisin\. Kyse oli Pohjois-Kirkkonummen lähijuna-asemasta\./
           - list:
             - listitem:
               - link "Infra":

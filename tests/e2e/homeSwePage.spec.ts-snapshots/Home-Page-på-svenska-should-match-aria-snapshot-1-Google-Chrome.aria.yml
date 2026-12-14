@@ -4,7 +4,7 @@
   - heading "Teknik på våra egna villkor" [level=1]:
     - text: ""
     - emphasis: på våra egna villkor
-  - paragraph: Mitt mål är ett digitalt självständigt Finland, där ekonomi, bildning och frihet alla fungerar tillsammans i AI-tidsåldern.
+  - paragraph: Jag är De Grönas riksdagskandidat i Nyland, kommunfullmäktigeledamot i Kyrkslätt och ledande programutvecklare. Mitt mål är ett digitalt självständigt Finland.
   - link "Stöd kampanjen":
     - /url: /sv/riksdagsvalet/#stod
   - article:
@@ -152,7 +152,7 @@
             - img "Fotgängare på Kronbergsbrons gång- och cykelbana i Helsingfors, omslagsbild till texten om en ingenjör till riksdagen"
             - heading "En ingenjör till riksdagen som inte glömmer människan" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Vad ger en ingenjör till riksdagen? Systemtänkande, teknikkunnande och logisk slutledningsförmåga. Så syns de i lagarna under AI-eran.
+          - paragraph: När en lag ändrar socialskyddet eller offentliga it-system beror din vardag på om ändringen fungerar i praktiken. Därför behövs ingenjörer i riksdagen.
         - list:
           - listitem:
             - link /Riksdagsvalet \d+/:
@@ -170,7 +170,7 @@
             - img "Lauri Lavanti i Finlands lejon-tröja, digital självständighet"
             - heading "Må Finland förbli självständigt, även digitalt" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: På självständighetsdagen är det värt att fundera på vad självständighet betyder. Jag hoppas att Finland blir självständigt även digitalt.
+          - paragraph: Finland har beredskapslager för läkemedel, olja och spannmål. På självständighetsdagen önskar jag att våra digitala tjänster tryggas på samma sätt.
         - list:
           - listitem:
             - link "Digital självständighet":
@@ -206,7 +206,7 @@
             - img "Gråa nätverkskablar i en kopplingspanel, teknik på våra egna villkor"
             - 'heading "Teknik på våra egna villkor: Finland bestämmer själv" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Teknik på våra egna villkor betyder att Finland själv bestämmer på vilka villkor finländarnas uppgifter lagras i molnet, system upphandlas och datacenter byggs.
+          - paragraph: /Cirka \d+ % av Finlands offentliga webbtjänster ligger i tre amerikanska bolags moln\. Teknik på våra egna villkor betyder att vi kan byta leverantör\./
         - list:
           - listitem:
             - link "Digital självständighet":
@@ -242,7 +242,7 @@
             - img /Tjänstemän på FPA:s kontor i Helsingfors i arbete år \d+\. En incitamentsfälla uppstår ur ett stödsystem som minskar stödet när inkomsterna växer\./
             - heading "Incitamentsfällorna rivs med basinkomst, inte med fler villkor" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Incitamentsfällan uppstår när stödet minskar då inkomsterna stiger. Varför strängare villkor inte river den och hur basinkomsten gör arbete alltid lönsamt?
+          - paragraph: /I FPA:s exempel fick en ensamförsörjare behålla cirka \d+ euro av en lön på tusen euro\. Incitamentsfällan rivs av basinkomst, inte av strängare villkor\./
         - list:
           - listitem:
             - link "Grundläggande":
@@ -257,7 +257,7 @@
             - 'img "Lauri Lavanti tittar allvarligt rakt in i kameran framför en betongvägg, i en text om chat control och passregistret, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri."'
             - heading "Chat control gäller redan i Finland, passregistret bör avskaffas" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /Chat control är i kraft i Finland som frivillig fram till april \d+\. Vad är Finlands ståndpunkt till chat control och varför bör passregistret avskaffas\?/
+          - paragraph: /Frivillig chat control, massgranskning av meddelanden, gäller till 3\.\d+\.\d+\. Finland bör motsätta sig den, och fingeravtryck hör bara hemma i passets chip\./
         - list:
           - listitem:
             - link "Integritetsskydd":

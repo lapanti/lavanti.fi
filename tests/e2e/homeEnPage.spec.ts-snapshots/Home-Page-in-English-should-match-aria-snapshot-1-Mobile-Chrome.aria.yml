@@ -4,7 +4,7 @@
   - heading "Technology on our own terms" [level=1]:
     - text: ""
     - emphasis: on our own terms
-  - paragraph: My goal is a digitally independent Finland, where the economy, education, and freedom all work together in the age of AI.
+  - paragraph: I am the Greens' parliamentary candidate in Uusimaa, a Kirkkonummi municipal councillor and lead developer. My goal is a digitally independent Finland.
   - link "Support the campaign":
     - /url: /en/elections/#support
   - article:
@@ -150,7 +150,7 @@
             - img "Pedestrians on the Kruunuvuorensilta bridge path in Helsinki, cover image for a post on an engineer in Parliament"
             - heading "An engineer in Parliament who does not forget the human" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: "What does an engineer in Parliament bring? Systems thinking, technology expertise and logical reasoning: here is how they shape laws in the age of AI."
+          - paragraph: When a law changes social security or public IT systems, daily life depends on whether the change works in practice. That is why Parliament needs engineers.
         - list:
           - listitem:
             - link /Parliamentary elections \d+/:
@@ -168,7 +168,7 @@
             - img "Lauri Lavanti in a Finnish lion T-shirt, digital independence"
             - heading "May Finland stay independent, digitally too" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Independence Day is a good moment to ask what independence means. I hope Finland will be independent in the digital world as well.
+          - paragraph: Finland keeps emergency stockpiles of medicines, oil and grain. On Independence Day I hope our digital services will be secured in the same way.
         - list:
           - listitem:
             - link "Digital independence":
@@ -204,7 +204,7 @@
             - img "Grey network cables in a patch panel, technology on our own terms"
             - 'heading "Technology on our own terms: Finland decides for itself" [level=3]'
           - time: /\d+\.\d+\.\d+/
-          - paragraph: Technology on our own terms means Finland decides for itself the terms on which our data is stored in the cloud, systems are bought and data centres are built.
+          - paragraph: /About \d+% of Finland's public web services sit in the cloud of three US companies\. Technology on our own terms means we can switch supplier\./
         - list:
           - listitem:
             - link "Digital independence":
@@ -240,7 +240,7 @@
             - img /Clerks at the Helsinki office of Kela, the Social Insurance Institution of Finland, at work in \d+\. An incentive trap arises from a benefit structure that cuts support as income grows\./
             - heading "Basic income removes incentive traps, not extra conditions" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: An incentive trap arises when support shrinks as income grows. Why tighter conditions do not remove it, and how basic income makes work always pay.
+          - paragraph: /In a Kela example, a single parent kept about \d+ euros of a \d+,\d+ euro salary\. Basic income removes such a trap; tighter conditions do not\./
         - list:
           - listitem:
             - link "Basic welfare":
@@ -255,7 +255,7 @@
             - 'img "Lauri Lavanti looking seriously straight into the camera in front of a board-formed concrete wall, for a post on chat control and the passport register, wearing a navy blazer and a floral shirt. Photo: Markus Isomeri."'
             - heading "Chat control is already in Finland, and the passport register should be abolished" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /Voluntary chat control is in force in Finland until April \d+\. What is Finland's position on chat control and why abolish the passport register\?/
+          - paragraph: /Voluntary chat control, the mass scanning of messages, runs until 3 April \d+\. Finland should oppose it; fingerprints belong only on the passport chip\./
         - list:
           - listitem:
             - link "Privacy":
