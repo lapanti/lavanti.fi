@@ -4,10 +4,10 @@ import {
     type Adoption,
     adoptionSlug,
     capCheck,
+    confirmationMail,
     donation,
     formatPages,
     looksLikeCompany,
-    mailtoUrl,
     needsPayer,
     pageEntry,
     payerKey,
@@ -66,12 +66,12 @@ describe('donations without a name', () => {
     })
 
     it('writes a confirmation without the name or the revocation line', () => {
-        const body = decodeURIComponent(mailtoUrl(unnamed({ quantity: 2 })))
+        const body = confirmationMail(unnamed({ quantity: 2 }))
         expect(body).toContain('Kiitos, että tuet kylttejä')
         expect(body).toContain('nimesi ei tule kyltteihin')
         expect(body).not.toContain('perua luvan')
-        expect(decodeURIComponent(mailtoUrl(unnamed({ lang: 'sv' })))).toContain('inte på skylten')
-        expect(decodeURIComponent(mailtoUrl(unnamed({ lang: 'en' })))).toContain('will not go on the sign')
+        expect(confirmationMail(unnamed({ lang: 'sv' }))).toContain('inte på skylten')
+        expect(confirmationMail(unnamed({ lang: 'en' }))).toContain('will not go on the sign')
     })
 })
 
@@ -149,17 +149,16 @@ describe('pageEntry', () => {
     })
 })
 
-describe('mailtoUrl', () => {
-    it('opens a confirmation in the adopter language', () => {
-        const url = mailtoUrl(row({ lang: 'sv', quantity: 2 }))
-        expect(url.startsWith('mailto:sjoerd@example.fi?subject=')).toBe(true)
-        expect(decodeURIComponent(url)).toContain('Dina skyltar är adopterade')
-        expect(decodeURIComponent(url)).toContain('K-12345')
-    })
-
-    it('keeps a submitted address from adding fields to the link', () => {
-        const url = mailtoUrl(row({ email: 'a?cc=x@example.fi' }))
-        expect(url.startsWith('mailto:a%3Fcc=x@example.fi?subject=')).toBe(true)
+describe('confirmationMail', () => {
+    it('prints the recipient, subject and body in the adopter language, ready to copy', () => {
+        const mail = confirmationMail(row({ lang: 'sv', quantity: 2 }))
+        const lines = mail.split('\n')
+        expect(lines[0]).toBe('To:      sjoerd@example.fi')
+        expect(lines[1]).toMatch(/^Subject: \S/)
+        expect(mail).toContain('Dina skyltar är adopterade')
+        expect(mail).toContain('K-12345')
+        expect(mail).not.toContain('mailto:')
+        expect(mail).not.toMatch(/%[0-9A-F]{2}/)
     })
 })
 

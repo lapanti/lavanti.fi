@@ -129,19 +129,21 @@ export const pageEntry = (row: Adoption & { sign_name: string }, taken: Iterable
 
 export const formatPages = (pages: AdoptionPage[]): string => `${JSON.stringify(pages, null, 4)}\n`
 
-/** The confirmation email as a `mailto:` link the owner opens and sends from the campaign address. */
-export const mailtoUrl = (row: Adoption): string => {
+/**
+ * The confirmation email as plain text for the owner to copy into a new message in their mail
+ * client and send from the campaign address: recipient, subject and body, each on its own lines
+ * between rules. Nothing is sent from here.
+ */
+export const confirmationMail = (row: Adoption): string => {
     const { body, subject } = adoptionContent[row.lang].mail({
         company: row.company_name !== null,
         name: row.sign_name,
         quantity: row.quantity,
         ref: row.ref_code,
     })
+    const rule = '─'.repeat(60)
 
-    // The address check allows `?`, `&` and `#`; encode them so a submitted address cannot add fields.
-    const to = row.email.replace(/[%?&#]/g, encodeURIComponent)
-
-    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    return [`To:      ${row.email}`, `Subject: ${subject}`, rule, body, rule].join('\n')
 }
 
 const csvCell = (value: unknown): string => {

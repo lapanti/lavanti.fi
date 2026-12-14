@@ -11,7 +11,7 @@
  *
  * approve: after matching the MobilePay report by ref (or name, amount and date). Refuses a
  * company-form name without company details, warns when the payer differs from the sign name,
- * warns at 2 000 euros per giver and stops above 6 000. Prints the confirmation as a mailto: link.
+ * warns at 2 000 euros per giver and stops above 6 000. Prints the confirmation email (to, subject, body) to copy into a mail client.
  * A donation without a name on the sign and no payer name needs `--payer` (one ref) with the name
  * from the MobilePay report or bank statement, so the giver stays identifiable for the limits.
  * print: writes the approved, unprinted named rows to adoptions-print/<date>.csv (gitignored),
@@ -36,10 +36,10 @@ import { helsinkiDateOf } from '../../src/lib/publishing.ts'
 import {
     type Adoption,
     capCheck,
+    confirmationMail,
     donation,
     formatPages,
     looksLikeCompany,
-    mailtoUrl,
     needsPayer,
     pageEntry,
     payerKey,
@@ -167,7 +167,7 @@ const approve = async (args: string[]) => {
         if (r.company_name) {
             console.log(`  Invoice: ${INVOICE_TITLE}, ${donation(r)} €, no VAT → ${r.billing_address}`)
         }
-        console.log(`  Confirmation: ${mailtoUrl(r)}\n`)
+        console.log(`  Confirmation email, copy it into a new message:\n${confirmationMail(r)}\n`)
     }
 }
 
