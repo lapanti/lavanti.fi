@@ -1,6 +1,6 @@
 /**
  * Server logic for Adoptoi kyltti (spec: .agents/specs/sign-adoption/spec.md): the adoption form
- * (`POST /api/adoptoi`), the adopter's own message (`POST /api/adoptoi/viesti`), the public wall
+ * (`POST /api/adoptoi`, which also takes the optional message), the public wall
  * (`GET /api/adoptoi/seina`), the owner inbox the `npm run adoptions` CLI reads and the stats
  * endpoint. The Pages Functions in `functions/api/adoptoi*` are thin wrappers around these handlers.
  *
@@ -22,7 +22,6 @@ import {
     json,
     redirect,
     text,
-    timingSafeEqual,
     verifyTurnstile,
 } from './formHandling'
 import { helsinkiDayStartUtc, isCalendarDay } from './publishing'
@@ -71,10 +70,6 @@ export type AdoptionMunicipality = (typeof ADOPTION_MUNICIPALITIES)[number]
 
 export const MAX_NAME_LENGTH = 24
 const MAX_MESSAGE_LENGTH = 140
-/** Days after created_at during which an adopter may still change their message. */
-const MESSAGE_WINDOW_DAYS = 7
-/** Seconds between two writes to the same row through `viesti`. */
-const MESSAGE_COOLDOWN_S = 30
 /** Smallest number of approved rows (or opted-in names) the wall shows anything for. */
 const MIN_WALL = 3
 const MAX_WALL_NAMES = 50
@@ -97,7 +92,6 @@ export const PAY_PATH: Record<Lang, string> = {
 }
 
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/
-const REF = /^K-\d{5}$/
 const PERSON_NAME = /^\p{L}[\p{L} .'’-]*$/u
 const COMPANY_NAME = /^[\p{L}\p{N}][\p{L}\p{N} .'’&-]*$/u
 
@@ -375,64 +369,6 @@ export const handleSubmit = async (
             return fail('palvelu', 503)
         }
     }
-}
-
-interface MessageTarget {
-    created_at: string
-    edit_token_hash: string
-    id: number
-    message_at: null | string
-    status: string
-}
-
-/**
- * POST /api/adoptoi/viesti — `{ref, token, message}` as JSON. The message (≤ 140, '' clears it)
- * is accepted while pending or within 7 days of the submission and waits for moderation again.
- * One write per row per 30 seconds. The payer name comes only from the owner's `approve --payer`.
- */
-export const handleMessage = async (request: Request, env: AdoptionEnv, now = new Date()): Promise<Response> => {
-    if (!env.DB) return json({ error: 'palvelu' }, 503)
-    let body: Record<string, unknown>
-    try {
-        body = (await request.json()) as Record<string, unknown>
-    } catch {
-        return json({ error: 'lomake' }, 400)
-    }
-    const str = (key: string) => (typeof body[key] === 'string' ? (body[key] as string) : null)
-    const ref = str('ref') ?? ''
-    const token = str('token') ?? ''
-    if (!REF.test(ref) || token === '') return json({ error: 'not found' }, 404)
-
-    const raw = str('message')
-    if (raw === null) return json({ error: 'lomake' }, 400)
-    const message = normaliseName(raw)
-    if (CONTROL.test(message) || [...message].length > MAX_MESSAGE_LENGTH) return json({ error: 'message' }, 400)
-
-    const row = await env.DB.prepare(
-        'SELECT id, status, created_at, edit_token_hash, message_at FROM sign_adoptions WHERE ref_code = ?'
-    )
-        .bind(ref)
-        .first<MessageTarget>()
-    // A wrong token and an unknown ref look the same, so a ref can't be probed.
-    if (!row || !timingSafeEqual(row.edit_token_hash, await hashToken(token))) {
-        return json({ error: 'not found' }, 404)
-    }
-    if (row.message_at && now.getTime() - Date.parse(row.message_at) < MESSAGE_COOLDOWN_S * 1000) {
-        return json({ error: 'odota' }, 429)
-    }
-    const age = now.getTime() - Date.parse(row.created_at)
-    if (row.status !== 'pending' && age > MESSAGE_WINDOW_DAYS * 86_400_000) {
-        return json({ error: 'suljettu' }, 409)
-    }
-
-    // A changed message is moderated again before it shows anywhere.
-    await env.DB.prepare(
-        'UPDATE sign_adoptions SET message_at = ?, message = ?, message_approved_at = NULL WHERE id = ?'
-    )
-        .bind(now.toISOString(), message === '' ? null : message, row.id)
-        .run()
-
-    return json({ saved: true })
 }
 
 /** GET /api/adoptoi/seina — the public wall. Cached for a minute at the edge and in the browser. */
