@@ -329,7 +329,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                     : 'You can withdraw your permission to use the name at any time by replying to this message. We then cover the name on the sign and remove it from the website.',
                 '',
                 'Best wishes,',
-                'Lauri Lavanti',
             ]
                 .filter((line, i, all) => line !== '' || all[i - 1] !== '')
                 .join('\n'),
@@ -504,7 +503,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                     : 'Voit perua luvan nimen käyttöön milloin tahansa vastaamalla tähän viestiin. Silloin peitämme nimen kyltistä ja poistamme sen sivustolta.',
                 '',
                 'Lämpimin terveisin',
-                'Lauri Lavanti',
             ]
                 .filter((line, i, all) => line !== '' || all[i - 1] !== '')
                 .join('\n'),
@@ -679,7 +677,6 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                     : 'Du kan när som helst återkalla tillståndet att använda namnet genom att svara på det här meddelandet. Då täcker vi namnet på skylten och tar bort det från webbplatsen.',
                 '',
                 'Varma hälsningar',
-                'Lauri Lavanti',
             ]
                 .filter((line, i, all) => line !== '' || all[i - 1] !== '')
                 .join('\n'),

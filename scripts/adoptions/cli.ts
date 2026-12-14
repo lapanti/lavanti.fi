@@ -1,24 +1,29 @@
 /**
- * Owner inbox for Adoptoi kyltti (spec: .agents/specs/sign-adoption/spec.md § Owner flow).
+ * Owner inbox for Adoptoi kyltti (spec: .agents/specs/sign-adoption/spec.md § Owner flow). One npm
+ * script per command, so npm's completion lists them; flags go after `--`:
  *
- *   npm run adoptions -- list
- *   npm run adoptions -- approve <id|ref…> [--via mobilepay|tilisiirto|lasku] [--payer "<name>"]
- *   npm run adoptions -- reject <id|ref>
- *   npm run adoptions -- approve-message <id|ref> | reject-message <id|ref>
- *   npm run adoptions -- revoke <id|ref>
- *   npm run adoptions -- print
- *   npm run adoptions -- page add <id|ref> | page remove <slug>
+ *   npm run adoptions:list
+ *   npm run adoptions:approve <id|ref…> [-- --via mobilepay|tilisiirto|lasku] [--payer "<name>"] [--reject-message]
+ *   npm run adoptions:reject <id|ref>
+ *   npm run adoptions:approve-message <id|ref> · npm run adoptions:reject-message <id|ref>
+ *   npm run adoptions:revoke <id|ref>
+ *   npm run adoptions:print
+ *   npm run adoptions:page-add <id|ref> · npm run adoptions:page-remove <slug>
  *
  * approve: after matching the MobilePay report by ref (or name, amount and date). Refuses a
  * company-form name without company details, warns when the payer differs from the sign name,
- * warns at 2 000 euros per giver and stops above 6 000. Prints the confirmation email (to, subject, body) to copy into a mail client.
+ * warns at 2 000 euros per giver and stops above 6 000. Then, per row: approves the message that
+ * came with the form (`--reject-message` rejects it instead), opens the personal page PR when one
+ * was asked for, and opens the confirmation email as a Thunderbird draft to check and send (printed
+ * instead without Thunderbird); Thunderbird adds the signature.
  * A donation without a name on the sign and no payer name needs `--payer` (one ref) with the name
  * from the MobilePay report or bank statement, so the giver stays identifiable for the limits.
  * print: writes the approved, unprinted named rows to adoptions-print/<date>.csv (gitignored),
  * counts the signs without a name apart, and marks all of them printed. revoke: deletes the row; a
- * printed name goes to adoptions-print/cover.csv. page add refuses a row without a name.
- * page add|remove: changes one entry of src/content/adoptionPages.json in a commit of its own
- * (GPG-signed) on its own branch from origin/main, pushes it and opens the PR.
+ * printed name goes to adoptions-print/cover.csv. page-add refuses a row without a name.
+ * page-add|page-remove: changes one entry of src/content/adoptionPages.json in a commit of its own
+ * (GPG-signed) on its own branch from origin/main, pushes it and opens the PR. It needs a clean
+ * working tree.
  *
  * Env (.env): ADOPTIONS_TOKEN. ADOPTIONS_URL overrides the site origin (default https://lavanti.fi).
  */
@@ -26,7 +31,7 @@
 /* eslint-disable import-x/extensions -- node --experimental-strip-types needs explicit extensions */
 import type { AdoptionPage } from '../../src/content/adoptionPages.ts'
 
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -36,10 +41,12 @@ import { helsinkiDateOf } from '../../src/lib/publishing.ts'
 import {
     type Adoption,
     capCheck,
+    composeArgument,
     confirmationMail,
     donation,
     formatPages,
     looksLikeCompany,
+    mailFields,
     needsPayer,
     pageEntry,
     payerKey,
@@ -123,50 +130,46 @@ const takeFlag = (args: string[], flag: string): [string | undefined, string[]] 
     return [args[i + 1], args.filter((_, j) => j !== i && j !== i + 1)]
 }
 
-const approve = async (args: string[]) => {
-    const [via, rest] = takeFlag(args, '--via')
-    if (via !== undefined && !['lasku', 'mobilepay', 'tilisiirto'].includes(via))
-        fail('--via is mobilepay, tilisiirto or lasku.')
-    const [payer, refs] = takeFlag(rest, '--payer')
-    if (payer !== undefined && refs.length !== 1) fail('--payer goes with exactly one id or ref.')
-    const { adoptions } = await inbox()
-    const totals = payerTotals(await approvedRows())
+/**
+ * Approves the message that came with the form, or rejects it with `--reject-message`. Returns the
+ * row as the personal page should see it.
+ */
+const moderateMessage = async (r: Adoption, reject: boolean): Promise<Adoption> => {
+    if (r.message === null) return r
+    // Quoted with JSON escapes, so stray control characters show instead of acting on the terminal.
+    const quoted = JSON.stringify(r.message)
+    if (reject) {
+        await act(r.id, 'reject-message')
+        console.log(`  Rejected the message ${quoted}.`)
 
-    for (const id of idsFrom(refs, adoptions)) {
-        const found = adoptions.find((x) => x.id === id)!
-        if (needsPayer(found) && payer === undefined) {
-            console.error(`${found.ref_code}: no name on the sign and no payer name. Find the payer in the`)
-            console.error(`  MobilePay report or bank statement and run: approve ${found.ref_code} --payer "<name>"`)
-            continue
-        }
-        const r = payer === undefined ? found : { ...found, payer_name: payer }
-        if (r.sign_name !== null && looksLikeCompany(r.sign_name) && !r.company_name) {
-            console.error(`${r.ref_code}: "${r.sign_name}" looks like a company but has no company details;`)
-            console.error('  a company name goes on a sign only when the company pays by invoice. Skipped.')
-            continue
-        }
-        if (r.payer_name && r.sign_name !== null && !sameName(r.payer_name, r.sign_name)) {
-            console.warn(`${r.ref_code}: payer "${r.payer_name}" differs from the sign name "${r.sign_name}".`)
-        }
-        const key = payerKey(r)
-        const total = (totals.get(key) ?? 0) + donation(r)
-        const check = capCheck(total)
-        if (check === 'stop') {
-            console.error(`${r.ref_code}: ${key} would reach ${total} €, above the 6 000 € cap. Skipped.`)
-            continue
-        }
-        if (check === 'warn')
-            console.warn(`${r.ref_code}: ${key} reaches ${total} € (≥ 2 000 €): tarkista myös muut kanavat.`)
+        return { ...r, message: null, message_approved_at: null }
+    }
+    await act(r.id, 'approve-message', { message: r.message })
+    console.log(`  Approved the message ${quoted}.`)
 
-        await act(r.id, 'approve', {
-            paid_via: via ?? (r.company_name ? 'lasku' : 'mobilepay'),
-            ...(payer === undefined ? {} : { payer_name: payer }),
-        })
-        totals.set(key, total)
-        console.log(`Approved ${r.ref_code} ${signLabel(r)} × ${r.quantity}.`)
-        if (r.company_name) {
-            console.log(`  Invoice: ${INVOICE_TITLE}, ${donation(r)} €, no VAT → ${r.billing_address}`)
-        }
+    return { ...r, message_approved_at: new Date().toISOString() }
+}
+
+/**
+ * Opens the confirmation email as a Thunderbird draft to check and send; nothing is sent from
+ * here. Without Thunderbird, or with a value the compose argument can't carry, prints it instead.
+ */
+const openMail = async (r: Adoption) => {
+    const { body, subject, to } = mailFields(r)
+    const argument = composeArgument(to, subject, body)
+    const opened =
+        argument !== null &&
+        (await new Promise<boolean>((resolve) => {
+            const child = spawn('thunderbird', ['-compose', argument], { detached: true, stdio: 'ignore' })
+            child.once('error', () => resolve(false))
+            child.once('spawn', () => {
+                child.unref()
+                resolve(true)
+            })
+        }))
+    if (opened) {
+        console.log(`  Opened the confirmation email to ${to} in Thunderbird; check it and send.`)
+    } else {
         console.log(`  Confirmation email, copy it into a new message:\n${confirmationMail(r)}\n`)
     }
 }
@@ -210,7 +213,7 @@ const revoke = async (args: string[]) => {
             console.log('  The name was already printed: added to adoptions-print/cover.csv for the next sign round.')
         }
         for (const page of readPages().filter((p) => p.name === r.sign_name && p.lang === r.lang)) {
-            console.log(`  It has a personal page: npm run adoptions -- page remove ${page.slug}`)
+            console.log(`  It has a personal page: npm run adoptions:page-remove ${page.slug}`)
         }
     }
 }
@@ -271,6 +274,82 @@ const commitPages = (branch: string, title: string, change: (pages: AdoptionPage
     git('switch', start)
 }
 
+/** Opens the PR that adds the personal page; the approved message goes on it, an unapproved one not. */
+const addPage = (r: Adoption, signName: string) => {
+    const entry = pageEntry(
+        { ...r, sign_name: signName },
+        readPages().map((p) => p.slug)
+    )
+    commitPages(`feat/adoptoi-page-${entry.slug}`, `feat(adoptoi): add page for ${entry.slug}`, (pages) => [
+        ...pages,
+        entry,
+    ])
+    console.log(`  Opened the PR for the page ${entry.slug}; it goes live when the PR is merged.`)
+}
+
+const approve = async (args: string[]) => {
+    const [via, rest] = takeFlag(args, '--via')
+    if (via !== undefined && !['lasku', 'mobilepay', 'tilisiirto'].includes(via))
+        fail('--via is mobilepay, tilisiirto or lasku.')
+    const rejectMessage = rest.includes('--reject-message')
+    const [payer, refs] = takeFlag(
+        rest.filter((a) => a !== '--reject-message'),
+        '--payer'
+    )
+    if (payer !== undefined && refs.length !== 1) fail('--payer goes with exactly one id or ref.')
+    const { adoptions } = await inbox()
+    const totals = payerTotals(await approvedRows())
+
+    for (const id of idsFrom(refs, adoptions)) {
+        const found = adoptions.find((x) => x.id === id)!
+        if (needsPayer(found) && payer === undefined) {
+            console.error(`${found.ref_code}: no name on the sign and no payer name. Find the payer in the`)
+            console.error(
+                `  MobilePay report or bank statement and run: npm run adoptions:approve ${found.ref_code} -- --payer "<name>"`
+            )
+            continue
+        }
+        const r = payer === undefined ? found : { ...found, payer_name: payer }
+        if (r.sign_name !== null && looksLikeCompany(r.sign_name) && !r.company_name) {
+            console.error(`${r.ref_code}: "${r.sign_name}" looks like a company but has no company details;`)
+            console.error('  a company name goes on a sign only when the company pays by invoice. Skipped.')
+            continue
+        }
+        if (r.payer_name && r.sign_name !== null && !sameName(r.payer_name, r.sign_name)) {
+            console.warn(`${r.ref_code}: payer "${r.payer_name}" differs from the sign name "${r.sign_name}".`)
+        }
+        const key = payerKey(r)
+        const total = (totals.get(key) ?? 0) + donation(r)
+        const check = capCheck(total)
+        if (check === 'stop') {
+            console.error(`${r.ref_code}: ${key} would reach ${total} €, above the 6 000 € cap. Skipped.`)
+            continue
+        }
+        if (check === 'warn')
+            console.warn(`${r.ref_code}: ${key} reaches ${total} € (≥ 2 000 €): tarkista myös muut kanavat.`)
+
+        await act(r.id, 'approve', {
+            paid_via: via ?? (r.company_name ? 'lasku' : 'mobilepay'),
+            ...(payer === undefined ? {} : { payer_name: payer }),
+        })
+        totals.set(key, total)
+        console.log(`Approved ${r.ref_code} ${signLabel(r)} × ${r.quantity}.`)
+        if (r.company_name) {
+            console.log(`  Invoice: ${INVOICE_TITLE}, ${donation(r)} €, no VAT → ${r.billing_address}`)
+        }
+        const approved = await moderateMessage(r, rejectMessage)
+        if (approved.consent_page_at && approved.sign_name !== null) {
+            try {
+                addPage(approved, approved.sign_name)
+            } catch (err) {
+                console.error(`  The page PR failed: ${errorText(err)}`)
+                console.error(`  Retry with: npm run adoptions:page-add ${r.ref_code}`)
+            }
+        }
+        await openMail(r)
+    }
+}
+
 const page = async ([sub, arg]: string[]) => {
     if (sub === 'add') {
         const rows = await approvedRows()
@@ -278,15 +357,7 @@ const page = async ([sub, arg]: string[]) => {
         const r = rows.find((x) => x.id === id)!
         const signName = r.sign_name ?? fail(`${r.ref_code} has no name on the sign, so it gets no personal page.`)
         if (!r.consent_page_at) fail(`${r.ref_code} did not ask for a personal page.`)
-        const entry = pageEntry(
-            { ...r, sign_name: signName },
-            readPages().map((p) => p.slug)
-        )
-        commitPages(`feat/adoptoi-page-${entry.slug}`, `feat(adoptoi): add page for ${entry.slug}`, (pages) => [
-            ...pages,
-            entry,
-        ])
-        console.log(`Opened the PR for ${entry.slug}; it goes live when the PR is merged.`)
+        addPage(r, signName)
     } else if (sub === 'remove') {
         if (!arg || !readPages().some((p) => p.slug === arg)) fail('Give the slug of an existing page.')
         commitPages(`chore/adoptoi-remove-${arg}`, `chore(adoptoi): remove page for ${arg}`, (pages) =>
@@ -294,7 +365,7 @@ const page = async ([sub, arg]: string[]) => {
         )
         console.log(`Opened the PR removing ${arg}; the page leaves the site when it is merged.`)
     } else {
-        fail('Usage: npm run adoptions -- page add <id|ref> | page remove <slug>')
+        fail('Usage: npm run adoptions:page-add <id|ref> · npm run adoptions:page-remove <slug>')
     }
 }
 
@@ -314,7 +385,7 @@ try {
         commands[command ?? ''] ??
         (() =>
             fail(
-                'Usage: npm run adoptions -- list | approve <id…> [--via mobilepay|tilisiirto|lasku] [--payer "<name>"] | reject <id> | approve-message <id> | reject-message <id> | revoke <id> | print | page add <id> | page remove <slug>'
+                'Usage: npm run adoptions:<list | approve | reject | approve-message | reject-message | revoke | print | page-add | page-remove> [<id|ref…>] [-- <flags>]; see scripts/adoptions/cli.ts'
             ))
     )(args)
 } catch (err) {
