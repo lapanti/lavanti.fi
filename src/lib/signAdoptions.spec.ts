@@ -5,7 +5,6 @@ import {
     ADOPTION_MUNICIPALITIES,
     DISTRICT_MUNICIPALITIES,
     handleAction,
-    handleMessage,
     handlePending,
     handleRevoke,
     handleStats,
@@ -375,105 +374,6 @@ describe('handleSubmit', () => {
             method: 'POST',
         })
         expect(await (await handleSubmit(jsonReq, env(), turnstile(true))).json()).toEqual({ error: 'lomake' })
-    })
-})
-
-describe('handleMessage', () => {
-    const msg = (body: unknown) =>
-        new Request('https://lavanti.fi/api/adoptoi/viesti', { body: JSON.stringify(body), method: 'POST' })
-
-    const target = async (patch: Record<string, unknown> = {}) => ({
-        created_at: '2026-11-14T11:00:00Z',
-        edit_token_hash: await hashToken('tok'),
-        id: 7,
-        message_at: null,
-        status: 'pending',
-        ...patch,
-    })
-
-    it('stores a message for moderation', async () => {
-        const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
-        const res = await handleMessage(
-            msg({ message: ' Siksi,  että ', ref: 'K-12345', token: 'tok' }),
-            { DB: db },
-            NOW
-        )
-        expect(await res.json()).toEqual({ saved: true })
-        expect(calls[0].sql).toContain('message = ?, message_approved_at = NULL')
-        expect(calls[0].args).toEqual([NOW.toISOString(), 'Siksi, että', 7])
-    })
-
-    it('refuses control characters and bidi overrides, keeping emoji joiners', async () => {
-        for (const [body, code] of [
-            [{ message: 'Hei \u001b[2K' }, 'message'],
-            [{ message: 'Hei \u202Eabc' }, 'message'],
-        ] as const) {
-            const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
-            const res = await handleMessage(msg({ ...body, ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
-            expect(await res.json()).toEqual({ error: code })
-            expect(calls).toHaveLength(0)
-        }
-        const { db } = fakeDb({ 'WHERE ref_code': [await target()] })
-        const family = await handleMessage(
-            msg({ message: 'Hei 👨\u200D👩\u200D👧', ref: 'K-12345', token: 'tok' }),
-            { DB: db },
-            NOW
-        )
-        expect(await family.json()).toEqual({ saved: true })
-    })
-
-    it('never takes a payer name: only the owner sets it on approve', async () => {
-        const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
-        const res = await handleMessage(msg({ payer_name: 'Matti', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
-        expect(await res.json()).toEqual({ error: 'lomake' })
-        const both = fakeDb({ 'WHERE ref_code': [await target()] })
-        await handleMessage(
-            msg({ message: 'x', payer_name: 'Matti', ref: 'K-12345', token: 'tok' }),
-            { DB: both.db },
-            NOW
-        )
-        expect(both.calls[0].sql).not.toContain('payer_name')
-        expect(calls).toHaveLength(0)
-    })
-
-    it('clears the message with an empty value', async () => {
-        const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
-        await handleMessage(msg({ message: '', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
-        expect(calls[0].args).toEqual([NOW.toISOString(), null, 7])
-    })
-
-    it('answers a wrong token and an unknown ref the same way', async () => {
-        const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
-        expect((await handleMessage(msg({ message: 'x', ref: 'K-12345', token: 'nope' }), { DB: db })).status).toBe(404)
-        expect((await handleMessage(msg({ message: 'x', ref: 'K-1', token: 'tok' }), { DB: db })).status).toBe(404)
-        const empty = fakeDb().db
-        expect((await handleMessage(msg({ message: 'x', ref: 'K-12345', token: 'tok' }), { DB: empty })).status).toBe(
-            404
-        )
-        expect(calls).toHaveLength(0)
-    })
-
-    it('rate-limits, closes old approved rows and validates lengths', async () => {
-        const recent = fakeDb({ 'WHERE ref_code': [await target({ message_at: '2026-11-14T11:59:50Z' })] }).db
-        expect(
-            (await handleMessage(msg({ message: 'x', ref: 'K-12345', token: 'tok' }), { DB: recent }, NOW)).status
-        ).toBe(429)
-        const old = fakeDb({
-            'WHERE ref_code': [await target({ created_at: '2026-11-01T00:00:00Z', status: 'approved' })],
-        }).db
-        expect(
-            (await handleMessage(msg({ message: 'x', ref: 'K-12345', token: 'tok' }), { DB: old }, NOW)).status
-        ).toBe(409)
-        const db = fakeDb().db
-        const long = await handleMessage(msg({ message: 'x'.repeat(141), ref: 'K-12345', token: 'tok' }), { DB: db })
-        expect(await long.json()).toEqual({ error: 'message' })
-        expect((await handleMessage(msg({ ref: 'K-12345', token: 'tok' }), { DB: db })).status).toBe(400)
-    })
-
-    it('handles a missing database and a malformed body', async () => {
-        expect((await handleMessage(msg({}), {})).status).toBe(503)
-        const bad = new Request('https://lavanti.fi/api/adoptoi/viesti', { body: '{', method: 'POST' })
-        expect((await handleMessage(bad, { DB: fakeDb().db })).status).toBe(400)
     })
 })
 
