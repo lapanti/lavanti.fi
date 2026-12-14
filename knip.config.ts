@@ -11,7 +11,7 @@ const config: KnipConfig = {
         'scripts/lib/read-json-field.mjs',
         'scripts/gh-pr.mjs',
     ],
-    ignoreBinaries: ['magick', 'scripts/mdx-validate.sh'],
+    ignoreBinaries: ['magick', 'scripts/mdx-validate.sh', 'thunderbird'],
     ignoreDependencies: ['@iconify-json/fa7-brands', '@iconify-json/fa7-solid'],
 }
 
