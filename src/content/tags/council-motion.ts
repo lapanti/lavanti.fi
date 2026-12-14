@@ -22,7 +22,7 @@ export const councilMotionTag: LocalTag = {
     local: true,
     metaDescription: {
         en: "My council motions in Kirkkonummi with the Green group: Pride flags, digital security of supply and turning the municipal strategy's promises into action.",
-        fi: 'Valtuustoaloitteeni Kirkkonummella vihreän valtuustoryhmän kanssa: Pride-liputus, digitaalinen huoltovarmuus ja kuntastrategian lupausten muuttaminen teoiksi.',
+        fi: 'Valtuustoaloitteeni Kirkkonummella: Pride-liputus, joka hyväksyttiin, digitaalinen huoltovarmuus ja tekoälyopastus työnhakijoille. Jätämme ne Vihreiden ryhmänä.',
         sv: 'Mina motioner i Kyrkslätts fullmäktige med den gröna fullmäktigegruppen: Pride-flaggning, digital försörjningsberedskap och kommunstrategins löften i praktiken.',
     },
     names: { en: 'Council motion', fi: 'Valtuusto\u00ADaloite', sv: 'Fullmäktige\u00ADinitiativ' },
@@ -32,5 +32,5 @@ export const councilMotionTag: LocalTag = {
         sv: 'Full\u00ADmäktige\u00ADinitiativ – kommun\u00ADfull\u00ADmäktige',
     },
     slugs: { en: 'council-motion', fi: 'valtuustoaloite', sv: 'fullmaktigeinitiativ' },
-    updatedDate: '2026-11-27',
+    updatedDate: '2026-12-14',
 }

@@ -66,15 +66,15 @@ export const artificialIntelligenceTag: LocalTag = {
     id: 'artificial-intelligence',
     metaDescription: {
         en: 'I use and build AI tools for a living. It is critical that Finland seizes the opportunities AI brings, while managing the risks that come with it.',
-        fi: 'Käytän ja rakennan tekoälytyökaluja työkseni. On kriittistä, että Suomi tarttuu tekoälyn tuomiin mahdollisuuksiin, halliten samalla siihen liittyviä riskejä.',
+        fi: 'Käytän ja rakennan tekoälytyökaluja työkseni. Kirjoitan tekoälystä koulussa, ohjelmoijan työssä, kunnan palveluissa ja startupien rahoituksessa.',
         sv: 'Jag använder och bygger AI-verktyg för mitt uppehälle. Det är avgörande att Finland tar vara på möjligheterna AI ger, samtidigt som vi hanterar riskerna.',
     },
     names: { en: 'AI', fi: 'Tekoäly', sv: 'AI' },
     pageTitle: {
         en: 'Artificial intelligence – benefits and harms',
-        fi: 'Tekoäly – hyödyistä, haitoista, politiikasta',
+        fi: 'Tekoäly – hyödyt, riskit ja politiikka',
         sv: 'Artificiell intelligens – nyttor och skador',
     },
     slugs: { en: 'artificial-intelligence', fi: 'tekoaly', sv: 'artificiell-intelligens' },
-    updatedDate: '2026-10-02',
+    updatedDate: '2026-12-14',
 }

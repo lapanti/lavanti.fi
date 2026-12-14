@@ -22,15 +22,15 @@ export const enlightenmentTag: LocalTag = {
     id: 'enlightenment',
     metaDescription: {
         en: 'On enlightenment in the AI era: learning must stay seamless from early childhood education to working life, so that no one gets left behind.',
-        fi: 'Tekoälyn aikakaudella sivistyksen on pysyttävä saumattomana varhaiskasvatuksesta työelämään — että kukaan ei jää jälkeen.',
+        fi: 'Sivistys kuuluu kaikille varhaiskasvatuksesta eläkepäiviin. Kirjoitan siitä, miten koulutus ja oppiminen pysyvät mukana, kun tekoäly muuttaa työtä.',
         sv: 'Om bildning i AI-eran: lärandet måste förbli sömlöst från småbarnspedagogiken till arbetslivet, så att ingen lämnas efter.',
     },
     names: { en: 'Enlighten\u00ADment', fi: 'Sivistys', sv: 'Lärande' },
     pageTitle: {
         en: 'Seamless enlightenment in the age of AI',
-        fi: 'Sivistys saumattomaksi tekoälyn aikana',
+        fi: 'Sivistys ja koulutus tekoälyn aikana',
         sv: 'Sömlös bildning i AI-erans Finland',
     },
     slugs: { en: 'enlightenment', fi: 'sivistys', sv: 'bildning' },
-    updatedDate: '2026-11-27',
+    updatedDate: '2026-12-14',
 }

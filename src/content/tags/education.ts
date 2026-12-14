@@ -21,7 +21,7 @@ export const educationTag: LocalTag = {
     id: 'education',
     metaDescription: {
         en: 'Education is an investment, not a spending item. Cuts that look like savings today accumulate into skills deficits and lost competitiveness for years to come.',
-        fi: 'Koulutus on investointi, ei menoerä. Tämänpäiväiset säästöt kertyvät osaamispuutteiksi ja heikentyneeksi kilpailukyvyksi vuosiksi eteenpäin.',
+        fi: 'Kirjoitan koulutuksesta: miksi toinen aste pitää pitää maksuttomana, miten ammatillinen koulutus rahoitetaan ja mitä tekoäly tarkoittaa koulussa.',
         sv: 'Utbildning är en investering, inte en utgiftspost. Nedskärningar idag ackumuleras till kompetensbrist och förlorad konkurrenskraft under lång tid framöver.',
     },
     names: { en: 'Education', fi: 'Opetus', sv: 'Utbildning' },
@@ -31,5 +31,5 @@ export const educationTag: LocalTag = {
         sv: 'Om utbildning och utbildnings\u00ADpolitik',
     },
     slugs: { en: 'education', fi: 'opetus', sv: 'utbildning' },
-    updatedDate: '2026-05-15',
+    updatedDate: '2026-12-14',
 }

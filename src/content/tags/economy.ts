@@ -66,15 +66,15 @@ export const economyTag: LocalTag = {
     id: 'economy',
     metaDescription: {
         en: "On economic policy: Finland's economy needs to work through the AI era, with new companies, new jobs and world-class public services.",
-        fi: 'Suomen talous tulee saada toimivaksi tekoälyn aikakaudella — uusia yrityksiä, työpaikkoja ja maailmanluokan julkisia palveluita.',
+        fi: 'Kirjoitan julkisen talouden tuloista ja menoista, työeläkkeistä, perustulosta, sähkömarkkinasta ja siitä, miten tekoälystartupit saavat rahoitusta.',
         sv: 'Om ekonomisk politik: Finlands ekonomi måste fungera i AI-eran, med nya företag, nya jobb och offentliga tjänster i världsklass.',
     },
     names: { en: 'Economy', fi: 'Talous', sv: 'Ekonomi' },
     pageTitle: {
         en: 'Keeping the economy working with AI',
-        fi: 'Talous toimivaksi tekoälyn aikakaudella',
+        fi: 'Talous ja työ tekoälyn aikakaudella',
         sv: 'Ekonomi som fungerar i AI-erans Finland',
     },
     slugs: { en: 'economy', fi: 'talous', sv: 'ekonomi' },
-    updatedDate: '2026-11-27',
+    updatedDate: '2026-12-14',
 }
