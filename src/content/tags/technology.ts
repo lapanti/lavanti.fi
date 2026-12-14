@@ -20,9 +20,9 @@ export const technologyTag: LocalTag = {
     },
     id: 'technology',
     metaDescription: {
-        en: 'Finland has a strong tradition of technological competence. Maintaining that edge requires people with practical expertise at the table where policy is made.',
+        en: 'I write about technology policy as an AI and software expert: why I am a techno-optimist, oppose chat control and favour open source code.',
         fi: 'Kirjoitan teknologiapolitiikasta tekoälyn ja ohjelmistojen asiantuntijana: miksi olen tekno-optimisti, vastustan chat controlia ja suosin avointa lähdekoodia.',
-        sv: 'Finland har en stark tradition av teknologisk kompetens. Att upprätthålla den fördelen kräver praktisk expertis vid bordet där politiska beslut fattas.',
+        sv: 'Jag skriver om teknologipolitik som expert på AI och programvara: varför jag är teknooptimist, motsätter mig chat control och föredrar öppen källkod.',
     },
     names: { en: 'Technology', fi: 'Teknologia', sv: 'Teknologi' },
     pageTitle: {

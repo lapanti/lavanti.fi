@@ -65,9 +65,9 @@ export const freedomTag: LocalTag = {
     featured: [54, 48, 45],
     id: 'freedom',
     metaDescription: {
-        en: 'Freedom matters more than ever in the AI era. When linking data and surveillance is a button press away, fundamental rights need strengthening.',
+        en: 'When combining data and surveillance takes one click, fundamental rights must be strengthened. Chat control and the passport register are examples of this.',
         fi: 'Kun tietojen yhdistely ja valvonta onnistuvat napin painalluksella, perusoikeuksia pitää vahvistaa. Tähän liittyy esimerkiksi chat control ja passirekisteri.',
-        sv: 'Frihet är viktigare än någonsin under AI-eran. När det går att koppla ihop data och övervaka med ett knapptryck, måste de grundläggande rättigheterna stärkas.',
+        sv: 'När data kan kopplas ihop och övervakas med ett knapptryck måste grundrättigheterna stärkas. Hit hör till exempel chat control och passregistret.',
     },
     names: { en: 'Freedom', fi: 'Vapaus', sv: 'Frihet' },
     pageTitle: {
