@@ -149,7 +149,6 @@ interface AdoptionLocale {
         fallback: { lead: string; message: string; recipient: string }
         invalid: string
         invalidLink: string
-        /** The optional "Miksi adoptoin?" on the payment step. */
         missingName: string
         next: string
         share: {
