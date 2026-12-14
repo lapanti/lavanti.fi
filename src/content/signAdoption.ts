@@ -88,6 +88,8 @@ interface AdoptionLocale {
         errors: Record<string, string>
         liveCount: (n: number) => string
         liveNames: (names: string) => string
+        /** The optional "Miksi adoptoin?", sent with the form. */
+        message: { hint: string; label: string }
         municipality: string
         municipalityHint: string
         municipalityOptions: Record<AdoptionMunicipality, string>
@@ -275,6 +277,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 consent_print: 'Give permission to write the name on the sign and confirm that it is your own name.',
                 email: 'Check the email address.',
                 lomake: 'Sending the form failed. Please try again.',
+                message: 'The message can be at most 140 characters.',
                 municipality: 'Choose a municipality or "No preference".',
                 palvelu: 'Adopting a sign does not work right now. Please try again shortly or email lauri@lavanti.fi.',
                 quantity: 'Choose a sign package.',
@@ -284,6 +287,10 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             },
             liveCount: (n) => `${n} ${n === 1 ? 'sign' : 'signs'} adopted so far.`,
             liveNames: (names) => `Most recent adopters: ${names}.`,
+            message: {
+                hint: 'Up to 140 characters. The message appears on the page only after we have checked it, and only if you allowed your name to be shown.',
+                label: 'Why am I adopting? (optional)',
+            },
             municipality: 'In which municipality would you like your sign to stand?',
             municipalityHint: 'We take your wish into account, but we cannot promise a spot.',
             municipalityOptions: { ...fiMunicipalities, 'ei-toivetta': 'No preference' },
@@ -452,6 +459,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 consent_print: 'Anna lupa nimen kirjoittamiseen kylttiin ja vahvista, että nimi on oma nimesi.',
                 email: 'Tarkista sähköpostiosoite.',
                 lomake: 'Lomakkeen lähetys epäonnistui. Yritä uudelleen.',
+                message: 'Viestissä voi olla enintään 140 merkkiä.',
                 municipality: 'Valitse kunta tai "Ei toivetta".',
                 palvelu:
                     'Kyltin adoptointi ei juuri nyt onnistu. Yritä hetken päästä uudelleen tai lähetä viesti osoitteeseen lauri@lavanti.fi.',
@@ -462,6 +470,10 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             },
             liveCount: (n) => `Jo ${n} ${n === 1 ? 'kyltti' : 'kylttiä'} on adoptoitu.`,
             liveNames: (names) => `Viimeisimmät adoptoijat: ${names}.`,
+            message: {
+                hint: 'Enintään 140 merkkiä. Viesti näkyy sivulla vasta, kun olemme tarkistaneet sen, ja vain jos annoit luvan nimesi näyttämiseen.',
+                label: 'Miksi adoptoin? (vapaaehtoinen)',
+            },
             municipality: 'Missä kunnassa toivot kylttisi seisovan?',
             municipalityHint: 'Otamme toiveen huomioon, mutta paikkaa emme voi luvata.',
             municipalityOptions: fiMunicipalities,
@@ -625,6 +637,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 consent_print: 'Ge tillstånd att skriva namnet på skylten och bekräfta att det är ditt eget namn.',
                 email: 'Kontrollera e-postadressen.',
                 lomake: 'Det gick inte att skicka formuläret. Försök igen.',
+                message: 'Meddelandet får vara högst 140 tecken.',
                 municipality: 'Välj en kommun eller "Ingen önskan".',
                 palvelu:
                     'Det går inte att adoptera en skylt just nu. Försök igen om en stund eller skicka e-post till lauri@lavanti.fi.',
@@ -635,6 +648,10 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             },
             liveCount: (n) => `Redan ${n} ${n === 1 ? 'skylt har' : 'skyltar har'} adopterats.`,
             liveNames: (names) => `Senast adopterade: ${names}.`,
+            message: {
+                hint: 'Högst 140 tecken. Meddelandet syns på sidan först när vi har granskat det, och bara om du gav tillstånd att visa ditt namn.',
+                label: 'Varför adopterar jag? (frivilligt)',
+            },
             municipality: 'I vilken kommun vill du att din skylt ska stå?',
             municipalityHint: 'Vi tar hänsyn till din önskan, men vi kan inte lova en plats.',
             municipalityOptions: svMunicipalities,

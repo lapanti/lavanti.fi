@@ -146,6 +146,8 @@ interface AdoptionRow {
     created_at: string
     email: string
     lang: Lang
+    /** The optional "Miksi adoptoin?", unmoderated until the owner approves it. */
+    message: null | string
     municipality: AdoptionMunicipality
     /** 0: the donor supports signs without their name on them. */
     named: 0 | 1
@@ -198,6 +200,10 @@ export const parseAdoption = (form: FormData, now: Date): ParseResult => {
     // One box covers both the print permission and "the name is my own, I am 18 or older".
     if (named && text(form, 'consent_print') !== 'yes') return { error: 'consent_print', ok: false }
 
+    // "Miksi adoptoin?" shows next to the name, so a donation without a name carries none.
+    const message = named ? normaliseName(text(form, 'message')) : ''
+    if (CONTROL.test(message) || [...message].length > MAX_MESSAGE_LENGTH) return { error: 'message', ok: false }
+
     const iso = now.toISOString()
     // Opt-ins posted with the toggle on (ticked before it was switched) are ignored.
     const page = named && text(form, 'page') === 'yes'
@@ -218,6 +224,7 @@ export const parseAdoption = (form: FormData, now: Date): ParseResult => {
             created_at: iso,
             email,
             lang,
+            message: message === '' ? null : message,
             municipality,
             named: named ? 1 : 0,
             public: listed ? 1 : 0,
@@ -331,8 +338,8 @@ export const handleSubmit = async (
         const ref = gen.ref()
         try {
             await env.DB.prepare(
-                `INSERT INTO sign_adoptions (created_at, status, lang, named, sign_name, quantity, municipality, email, company_name, business_id, billing_address, public, ref_code, edit_token_hash, consent_print_at, consent_public_at, consent_page_at, consent_company_at, consent_version, utm_source, utm_campaign)
-                 VALUES (?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+                `INSERT INTO sign_adoptions (created_at, status, lang, named, sign_name, quantity, municipality, email, company_name, business_id, billing_address, public, message, ref_code, edit_token_hash, consent_print_at, consent_public_at, consent_page_at, consent_company_at, consent_version, utm_source, utm_campaign)
+                 VALUES (?, 'pending', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
             )
                 .bind(
                     r.created_at,
@@ -346,6 +353,7 @@ export const handleSubmit = async (
                     r.business_id,
                     r.billing_address,
                     r.public,
+                    r.message,
                     ref,
                     tokenHash,
                     r.consent_print_at,
@@ -514,7 +522,7 @@ export const handlePending = async (request: Request, env: AdoptionEnv): Promise
         .all()
     const { results: messages } = await db
         .prepare(
-            `SELECT ${INBOX_COLUMNS} FROM sign_adoptions WHERE status != 'rejected' AND message IS NOT NULL AND message_approved_at IS NULL ORDER BY message_at`
+            `SELECT ${INBOX_COLUMNS} FROM sign_adoptions WHERE status != 'rejected' AND message IS NOT NULL AND message_approved_at IS NULL ORDER BY COALESCE(message_at, created_at)`
         )
         .all()
 

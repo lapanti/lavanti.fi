@@ -397,6 +397,16 @@ const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'na
                 <input name="page" type="checkbox" value="yes" />
                 <span>{t.consentPage(pagePath)}</span>
             </label>
+            <div data-named-only>
+                <label for="adoption-message">{t.message.label}</label>
+                <p class="hint" id="adoption-message-hint">{t.message.hint}</p>
+                <textarea
+                    aria-describedby="adoption-message-hint"
+                    id="adoption-message"
+                    maxlength="140"
+                    name="message"
+                    rows="3"></textarea>
+            </div>
 
             <p class="revoke">
                 <span data-named-only>{t.revokeNote}</span>
