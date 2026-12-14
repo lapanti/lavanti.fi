@@ -147,11 +147,10 @@ interface AdoptionLocale {
         fallback: { lead: string; message: string; recipient: string }
         invalid: string
         invalidLink: string
-        /** The optional "Miksi adoptoin?" on the payment step; tooSoon is shared with payer. */
-        message: { hint: string; label: string; save: string; saved: string; unavailable: string }
+        /** The optional "Miksi adoptoin?" on the payment step. */
+        message: { hint: string; label: string; save: string; saved: string; tooSoon: string; unavailable: string }
         missingName: string
         next: string
-        payer: { label: string; save: string; saved: string; tooSoon: string; unavailable: string }
         share: {
             copyImage: string
             copyText: string
@@ -377,17 +376,11 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 label: 'Why did I adopt? (optional)',
                 save: 'Save the message',
                 saved: 'Thank you! We will check the message before it appears.',
+                tooSoon: 'Wait a moment and try again.',
                 unavailable: 'Saving the message does not work right now. Please email lauri@lavanti.fi.',
             },
             missingName: 'Type the name again to see your sign.',
             next: 'We will check the donation and send a confirmation to your email.',
-            payer: {
-                label: "Payer's name, if you pay with someone else's MobilePay",
-                save: 'Save',
-                saved: 'Saved.',
-                tooSoon: 'Wait a moment and try again.',
-                unavailable: "Saving does not work right now. Please email the payer's name to lauri@lavanti.fi.",
-            },
             share: {
                 copyImage: 'Copy the image',
                 copyText: 'Copy the text',
@@ -557,17 +550,11 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 label: 'Miksi adoptoin? (vapaaehtoinen)',
                 save: 'Tallenna viesti',
                 saved: 'Kiitos! Tarkistamme viestin, ennen kuin se näkyy.',
+                tooSoon: 'Odota hetki ja yritä uudelleen.',
                 unavailable: 'Viestin tallennus ei juuri nyt onnistu. Lähetä viesti osoitteeseen lauri@lavanti.fi.',
             },
             missingName: 'Kirjoita nimi uudelleen, niin näet kylttisi.',
             next: 'Tarkistamme lahjoituksen ja lähetämme vahvistuksen sähköpostiisi.',
-            payer: {
-                label: 'Maksajan nimi, jos maksat toisen henkilön MobilePayllä',
-                save: 'Tallenna',
-                saved: 'Tallennettu.',
-                tooSoon: 'Odota hetki ja yritä uudelleen.',
-                unavailable: 'Tallennus ei juuri nyt onnistu. Lähetä maksajan nimi osoitteeseen lauri@lavanti.fi.',
-            },
             share: {
                 copyImage: 'Kopioi kuva',
                 copyText: 'Kopioi teksti',
@@ -741,17 +728,11 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 label: 'Varför adopterade jag? (frivilligt)',
                 save: 'Spara meddelandet',
                 saved: 'Tack! Vi granskar meddelandet innan det syns.',
+                tooSoon: 'Vänta en stund och försök igen.',
                 unavailable: 'Det går inte att spara meddelandet just nu. Skicka e-post till lauri@lavanti.fi.',
             },
             missingName: 'Skriv namnet igen, så ser du din skylt.',
             next: 'Vi kontrollerar gåvan och skickar en bekräftelse till din e-post.',
-            payer: {
-                label: 'Betalarens namn, om du betalar med någon annans MobilePay',
-                save: 'Spara',
-                saved: 'Sparat.',
-                tooSoon: 'Vänta en stund och försök igen.',
-                unavailable: 'Det går inte att spara just nu. Skicka betalarens namn till lauri@lavanti.fi.',
-            },
             share: {
                 copyImage: 'Kopiera bilden',
                 copyText: 'Kopiera texten',
