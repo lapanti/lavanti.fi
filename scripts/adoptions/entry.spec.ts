@@ -4,10 +4,12 @@ import {
     type Adoption,
     adoptionSlug,
     capCheck,
+    composeArgument,
     confirmationMail,
     donation,
     formatPages,
     looksLikeCompany,
+    mailFields,
     needsPayer,
     pageEntry,
     payerKey,
@@ -159,6 +161,22 @@ describe('confirmationMail', () => {
         expect(mail).toContain('K-12345')
         expect(mail).not.toContain('mailto:')
         expect(mail).not.toMatch(/%[0-9A-F]{2}/)
+    })
+})
+
+describe('composeArgument', () => {
+    it('puts the body inline, so Thunderbird adds its own signature', () => {
+        const { body, subject, to } = mailFields(row())
+        expect(subject).toBe('Onnea uudesta adoptiokyltistäsi')
+        expect(body.trimEnd().endsWith('Lämpimin terveisin')).toBe(true)
+        expect(composeArgument(to, subject, 'Hei,\nkiitos')).toBe(
+            "to='sjoerd@example.fi',subject='Onnea uudesta adoptiokyltistäsi',body='Hei,\nkiitos'"
+        )
+    })
+
+    it('gives up on a single quote, which would end the quoted value', () => {
+        expect(composeArgument("o'brien@example.fi", 'S', 'B')).toBeNull()
+        expect(composeArgument('a@example.fi', 'S', 'nimesi "O\'Brien"')).toBeNull()
     })
 })
 

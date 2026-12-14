@@ -129,22 +129,35 @@ export const pageEntry = (row: Adoption & { sign_name: string }, taken: Iterable
 
 export const formatPages = (pages: AdoptionPage[]): string => `${JSON.stringify(pages, null, 4)}\n`
 
-/**
- * The confirmation email as plain text for the owner to copy into a new message in their mail
- * client and send from the campaign address: recipient, subject and body, each on its own lines
- * between rules. Nothing is sent from here.
- */
-export const confirmationMail = (row: Adoption): string => {
-    const { body, subject } = adoptionContent[row.lang].mail({
+/** Recipient, subject and body of the confirmation email, in the adopter's language. */
+export const mailFields = (row: Adoption): { body: string; subject: string; to: string } => ({
+    ...adoptionContent[row.lang].mail({
         company: row.company_name !== null,
         name: row.sign_name,
         quantity: row.quantity,
         ref: row.ref_code,
-    })
+    }),
+    to: row.email,
+})
+
+/**
+ * The confirmation email as plain text, for when no Thunderbird draft can be opened: recipient,
+ * subject and body, each on its own lines between rules. Nothing is sent from here.
+ */
+export const confirmationMail = (row: Adoption): string => {
+    const { body, subject, to } = mailFields(row)
     const rule = '─'.repeat(60)
 
-    return [`To:      ${row.email}`, `Subject: ${subject}`, rule, body, rule].join('\n')
+    return [`To:      ${to}`, `Subject: ${subject}`, rule, body, rule].join('\n')
 }
+
+/**
+ * The `thunderbird -compose` argument for a draft with the body inline, so Thunderbird adds the
+ * identity's own signature (a body read with `message=` gets none). Null when a value holds a
+ * single quote, which would end the quoted value; the caller then prints the email instead.
+ */
+export const composeArgument = (to: string, subject: string, body: string): null | string =>
+    [to, subject, body].some((v) => v.includes("'")) ? null : `to='${to}',subject='${subject}',body='${body}'`
 
 const csvCell = (value: unknown): string => {
     const s = value === null || value === undefined ? '' : String(value)
