@@ -16,13 +16,16 @@ const t = adoptionContent.en.personal
 
 <PageLayout
     description={t.description(page.name)}
+    heroImage="Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-pysty-v2"
     lang="en"
+    mobileHeroImage="Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-vaaka"
     noindex
     ogCard
     pageTitle={t.pageTitle(page.name)}
     plated
     slug={`en/adopt/${page.slug}`}
     title={t.title(page.name)}
+    variant="split"
 >
     <AdoptionPersonal page={page} />
 </PageLayout>
