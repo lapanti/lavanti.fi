@@ -375,7 +375,6 @@ describe('handleMessage', () => {
         for (const [body, code] of [
             [{ message: 'Hei \u001b[2K' }, 'message'],
             [{ message: 'Hei \u202Eabc' }, 'message'],
-            [{ payer_name: 'Åsa\u0007' }, 'payer_name'],
         ] as const) {
             const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
             const res = await handleMessage(msg({ ...body, ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
@@ -391,10 +390,23 @@ describe('handleMessage', () => {
         expect(await family.json()).toEqual({ saved: true })
     })
 
-    it('stores the payer name while pending and clears it with an empty value', async () => {
+    it('never takes a payer name: only the owner sets it on approve', async () => {
         const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
-        await handleMessage(msg({ payer_name: '', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
-        expect(calls[0].sql).toContain('payer_name = ?')
+        const res = await handleMessage(msg({ payer_name: 'Matti', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
+        expect(await res.json()).toEqual({ error: 'lomake' })
+        const both = fakeDb({ 'WHERE ref_code': [await target()] })
+        await handleMessage(
+            msg({ message: 'x', payer_name: 'Matti', ref: 'K-12345', token: 'tok' }),
+            { DB: both.db },
+            NOW
+        )
+        expect(both.calls[0].sql).not.toContain('payer_name')
+        expect(calls).toHaveLength(0)
+    })
+
+    it('clears the message with an empty value', async () => {
+        const { calls, db } = fakeDb({ 'WHERE ref_code': [await target()] })
+        await handleMessage(msg({ message: '', ref: 'K-12345', token: 'tok' }), { DB: db }, NOW)
         expect(calls[0].args).toEqual([NOW.toISOString(), null, 7])
     })
 
@@ -420,16 +432,9 @@ describe('handleMessage', () => {
         expect(
             (await handleMessage(msg({ message: 'x', ref: 'K-12345', token: 'tok' }), { DB: old }, NOW)).status
         ).toBe(409)
-        const approved = fakeDb({ 'WHERE ref_code': [await target({ status: 'approved' })] }).db
-        expect(
-            (await handleMessage(msg({ payer_name: 'Matti', ref: 'K-12345', token: 'tok' }), { DB: approved }, NOW))
-                .status
-        ).toBe(409)
         const db = fakeDb().db
         const long = await handleMessage(msg({ message: 'x'.repeat(141), ref: 'K-12345', token: 'tok' }), { DB: db })
         expect(await long.json()).toEqual({ error: 'message' })
-        const payer = await handleMessage(msg({ payer_name: 'M', ref: 'K-12345', token: 'tok' }), { DB: db })
-        expect(await payer.json()).toEqual({ error: 'payer_name' })
         expect((await handleMessage(msg({ ref: 'K-12345', token: 'tok' }), { DB: db })).status).toBe(400)
     })
 

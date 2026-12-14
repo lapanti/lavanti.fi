@@ -378,9 +378,9 @@ interface MessageTarget {
 }
 
 /**
- * POST /api/adoptoi/viesti — `{ref, token, message?, payer_name?}` as JSON. The message
- * (≤ 140, '' clears it) is accepted while pending or within 7 days of the submission and waits
- * for moderation again; the payer name only while pending. One write per row per 30 seconds.
+ * POST /api/adoptoi/viesti — `{ref, token, message}` as JSON. The message (≤ 140, '' clears it)
+ * is accepted while pending or within 7 days of the submission and waits for moderation again.
+ * One write per row per 30 seconds. The payer name comes only from the owner's `approve --payer`.
  */
 export const handleMessage = async (request: Request, env: AdoptionEnv, now = new Date()): Promise<Response> => {
     if (!env.DB) return json({ error: 'palvelu' }, 503)
@@ -395,15 +395,10 @@ export const handleMessage = async (request: Request, env: AdoptionEnv, now = ne
     const token = str('token') ?? ''
     if (!REF.test(ref) || token === '') return json({ error: 'not found' }, 404)
 
-    const message = str('message') === null ? null : normaliseName(str('message') ?? '')
-    const payer = str('payer_name') === null ? null : normaliseName(str('payer_name') ?? '')
-    if (message === null && payer === null) return json({ error: 'lomake' }, 400)
-    if (message !== null && CONTROL.test(message)) return json({ error: 'message' }, 400)
-    if (payer !== null && CONTROL.test(payer)) return json({ error: 'payer_name' }, 400)
-    if (message !== null && [...message].length > MAX_MESSAGE_LENGTH) return json({ error: 'message' }, 400)
-    if (payer !== null && payer !== '' && (payer.length < 2 || payer.length > 100)) {
-        return json({ error: 'payer_name' }, 400)
-    }
+    const raw = str('message')
+    if (raw === null) return json({ error: 'lomake' }, 400)
+    const message = normaliseName(raw)
+    if (CONTROL.test(message) || [...message].length > MAX_MESSAGE_LENGTH) return json({ error: 'message' }, 400)
 
     const row = await env.DB.prepare(
         'SELECT id, status, created_at, edit_token_hash, message_at FROM sign_adoptions WHERE ref_code = ?'
@@ -418,24 +413,15 @@ export const handleMessage = async (request: Request, env: AdoptionEnv, now = ne
         return json({ error: 'odota' }, 429)
     }
     const age = now.getTime() - Date.parse(row.created_at)
-    if (message !== null && row.status !== 'pending' && age > MESSAGE_WINDOW_DAYS * 86_400_000) {
+    if (row.status !== 'pending' && age > MESSAGE_WINDOW_DAYS * 86_400_000) {
         return json({ error: 'suljettu' }, 409)
     }
-    if (payer !== null && row.status !== 'pending') return json({ error: 'suljettu' }, 409)
 
-    const sets: string[] = ['message_at = ?']
-    const args: unknown[] = [now.toISOString()]
-    if (message !== null) {
-        // A changed message is moderated again before it shows anywhere.
-        sets.push('message = ?', 'message_approved_at = NULL')
-        args.push(message === '' ? null : message)
-    }
-    if (payer !== null) {
-        sets.push('payer_name = ?')
-        args.push(payer === '' ? null : payer)
-    }
-    await env.DB.prepare(`UPDATE sign_adoptions SET ${sets.join(', ')} WHERE id = ?`)
-        .bind(...args, row.id)
+    // A changed message is moderated again before it shows anywhere.
+    await env.DB.prepare(
+        'UPDATE sign_adoptions SET message_at = ?, message = ?, message_approved_at = NULL WHERE id = ?'
+    )
+        .bind(now.toISOString(), message === '' ? null : message, row.id)
         .run()
 
     return json({ saved: true })

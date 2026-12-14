@@ -14,7 +14,7 @@ interface Props {
 
 /*
  * The payment step between the form and the thanks page: the amount, MobilePay 46492, the ref,
- * the bank-transfer fallback, the payer name and the optional "Miksi adoptoin?" message, then "Lahjoitin", a link to the thanks page with
+ * the bank-transfer fallback and the optional "Miksi adoptoin?" message, then "Lahjoitin", a link to the thanks page with
  * the same query. A company (y=1) gets the invoice note and a plain continue link instead.
  * payment.client.ts fills in everything that depends on the validated query.
  */
@@ -25,12 +25,9 @@ const scriptData: AdoptionPaymentData = {
     almost: byPackage((p) => t.almost(p.euros)),
     continue: t.continue,
     donate: byPackage((p) => content.mobilePay.donate(p.euros)),
-    message: { saved: t.message.saved, unavailable: t.message.unavailable },
-    payerSaved: t.payer.saved,
+    message: { saved: t.message.saved, tooSoon: t.message.tooSoon, unavailable: t.message.unavailable },
     refNote: content.mobilePay.refNote('%s'),
     thanksPath: THANKS_PATH[lang],
-    tooSoon: t.payer.tooSoon,
-    unavailable: t.payer.unavailable,
 }
 ---
 
@@ -70,7 +67,6 @@ const scriptData: AdoptionPaymentData = {
         flex-wrap: wrap;
         gap: 0.5rem;
     }
-    .payment .inline-form input,
     .payment .inline-form textarea {
         flex: 1 1 14rem;
         min-height: 3rem;
@@ -137,14 +133,6 @@ const scriptData: AdoptionPaymentData = {
                 </dl>
                 <p>{t.fallback.message}</p>
             </div>
-            <form class="inline-form site-form" data-payer-form hidden>
-                <label for="adoption-payer">{t.payer.label}</label>
-                <div class="row">
-                    <input autocomplete="name" id="adoption-payer" maxlength="100" name="payer_name" type="text" />
-                    <button class="btn" type="submit">{t.payer.save}</button>
-                </div>
-                <p aria-live="polite" class="status" data-status></p>
-            </form>
         </div>
 
         <form class="inline-form site-form" data-message-form hidden>
