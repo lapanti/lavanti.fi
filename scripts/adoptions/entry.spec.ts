@@ -155,7 +155,7 @@ describe('confirmationMail', () => {
         const lines = mail.split('\n')
         expect(lines[0]).toBe('To:      sjoerd@example.fi')
         expect(lines[1]).toMatch(/^Subject: \S/)
-        expect(mail).toContain('Dina skyltar är adopterade')
+        expect(mail).toContain('Grattis till dina nya adoptivskyltar')
         expect(mail).toContain('K-12345')
         expect(mail).not.toContain('mailto:')
         expect(mail).not.toMatch(/%[0-9A-F]{2}/)

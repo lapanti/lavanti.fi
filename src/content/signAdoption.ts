@@ -318,8 +318,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 'Hello,',
                 '',
                 name === null
-                    ? `thank you for supporting ${quantity > 1 ? `${quantity} election signs` : 'an election sign'}! We have received your donation (${ref}). As you wished, your name will not go on ${quantity > 1 ? 'the signs' : 'the sign'}.`
-                    : `thank you for adopting ${quantity > 1 ? `${quantity} election signs` : 'an election sign'}! We have received your donation (${ref}), and the name "${name}" will go on ${quantity > 1 ? 'a round sticker on each sign' : 'a round sticker on the sign'}.`,
+                    ? `thank you for supporting ${quantity > 1 ? `${quantity} of my roadside signs` : 'my roadside sign'}! We have received your donation (${ref}). As you wished, your name will not go on ${quantity > 1 ? 'the signs' : 'the sign'}.`
+                    : `thank you for adopting ${quantity > 1 ? `${quantity} of my roadside signs` : 'my roadside sign'}! We have received your donation (${ref}), and ${company ? 'the name' : 'your name'} "${name}" will go on ${quantity > 1 ? 'each sign' : 'the sign'}.`,
                 '',
                 company ? 'The invoice is on its way to the billing address you gave.' : '',
                 'You are now helping take digital independence to Parliament. The signs go up in Uusimaa in spring before the election, and we will let you know when they are in place.',
@@ -337,8 +337,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 name === null
                     ? 'Thank you for supporting the signs'
                     : quantity > 1
-                      ? 'Your signs are adopted'
-                      : 'Your sign is adopted',
+                      ? 'Congratulations on your newly adopted signs'
+                      : 'Congratulations on your newly adopted sign',
         }),
         mobilePay: {
             copied: 'Copied',
@@ -493,8 +493,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 'Hei,',
                 '',
                 name === null
-                    ? `kiitos, että tuet ${quantity > 1 ? `${quantity} vaalikylttiä` : 'vaalikylttiä'}! Lahjoituksesi (${ref}) on vastaanotettu. Toiveesi mukaan nimesi ei tule ${quantity > 1 ? 'kyltteihin' : 'kylttiin'}.`
-                    : `kiitos, että adoptoit ${quantity > 1 ? `${quantity} vaalikylttiä` : 'vaalikyltin'}! Lahjoituksesi (${ref}) on vastaanotettu, ja nimi "${name}" tulee ${quantity > 1 ? 'jokaisen kyltin' : 'kyltin'} pyöreään tarraan.`,
+                    ? `kiitos, että tuet ${quantity > 1 ? `${quantity} tienvarsikylttiäni` : 'tienvarsikylttiäni'}! Lahjoituksesi (${ref}) on vastaanotettu. Toiveesi mukaan nimesi ei tule ${quantity > 1 ? 'kyltteihin' : 'kylttiin'}.`
+                    : `kiitos, että adoptoit ${quantity > 1 ? `${quantity} tienvarsikylttiäni` : 'tienvarsikylttini'}! Lahjoituksesi (${ref}) on vastaanotettu, ja ${company ? 'nimi' : 'nimesi'} "${name}" tulee ${quantity > 1 ? 'jokaiseen kylttiin' : 'kylttiin'}.`,
                 '',
                 company ? 'Lasku on tulossa antamaasi laskutusosoitteeseen.' : '',
                 'Olet nyt mukana viemässä digitaalista itsenäisyyttä eduskuntaan. Kyltit pystytetään Uudellamaalla keväällä ennen vaaleja, ja kerromme, kun kyltit ovat paikoillaan.',
@@ -508,8 +508,12 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             ]
                 .filter((line, i, all) => line !== '' || all[i - 1] !== '')
                 .join('\n'),
-            // "Kylttisi" reads as one sign or several, so one subject fits both.
-            subject: name === null ? 'Kiitos, että tuet kylttejä' : 'Kylttisi on adoptoitu',
+            subject:
+                name === null
+                    ? 'Kiitos, että tuet kylttejä'
+                    : quantity > 1
+                      ? 'Onnea uusista adoptiokylteistäsi'
+                      : 'Onnea uudesta adoptiokyltistäsi',
         }),
         mobilePay: {
             copied: 'Kopioitu',
@@ -664,8 +668,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 'Hej,',
                 '',
                 name === null
-                    ? `tack för att du stöder ${quantity > 1 ? `${quantity} valskyltar` : 'en valskylt'}! Vi har tagit emot din gåva (${ref}). Som du önskade kommer ditt namn inte på ${quantity > 1 ? 'skyltarna' : 'skylten'}.`
-                    : `tack för att du adopterade ${quantity > 1 ? `${quantity} valskyltar` : 'en valskylt'}! Vi har tagit emot din gåva (${ref}), och namnet "${name}" hamnar på en rund dekal på ${quantity > 1 ? 'varje skylt' : 'skylten'}.`,
+                    ? `tack för att du stöder ${quantity > 1 ? `${quantity} av mina skyltar längs vägen` : 'min skylt längs vägen'}! Vi har tagit emot din gåva (${ref}). Som du önskade kommer ditt namn inte på ${quantity > 1 ? 'skyltarna' : 'skylten'}.`
+                    : `tack för att du adopterade ${quantity > 1 ? `${quantity} av mina skyltar längs vägen` : 'min skylt längs vägen'}! Vi har tagit emot din gåva (${ref}), och ${company ? 'namnet' : 'ditt namn'} "${name}" kommer på ${quantity > 1 ? 'varje skylt' : 'skylten'}.`,
                 '',
                 company ? 'Fakturan kommer till den faktureringsadress du angav.' : '',
                 'Nu hjälper du till att föra digital självständighet till riksdagen. Skyltarna sätts upp i Nyland i vår före valet, och vi hör av oss när de står på plats.',
@@ -683,8 +687,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 name === null
                     ? 'Tack för att du stöder skyltarna'
                     : quantity > 1
-                      ? 'Dina skyltar är adopterade'
-                      : 'Din skylt är adopterad',
+                      ? 'Grattis till dina nya adoptivskyltar'
+                      : 'Grattis till din nya adoptivskylt',
         }),
         mobilePay: {
             copied: 'Kopierat',
