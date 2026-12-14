@@ -64,8 +64,8 @@ GET    /api/adoptoi/pending    Bearer ADOPTIONS_TOKEN [?status=approved] → row
 POST   /api/adoptoi/:id        Bearer ADOPTIONS_TOKEN, JSON {action[, paid_via]}
 DELETE /api/adoptoi/:id        Bearer ADOPTIONS_TOKEN → revoke (row deleted)
 GET    /api/adoptoi/stats      Bearer LIITY_STATS_TOKEN [?since=YYYY-MM-DD] → counts
-local  npm run adoptions -- list | approve | reject | approve-message | reject-message
-                            | revoke | print | page add | page remove
+local  npm run adoptions:list | :approve | :reject | :approve-message | :reject-message
+                            | :revoke | :print | :page-add | :page-remove
 ```
 
 - **Logic:** `src/lib/signAdoptions.ts`; the Functions in `functions/api/adoptoi*` are thin
@@ -153,7 +153,7 @@ Owner request 2026-11-16: people can donate for signs without their name on them
   unnamed private row without `payer_name` is approved only with `--payer "<name>"` from the
   MobilePay report or bank statement; `approve` stores it as `payer_name`.
 - **CLI:** `list` marks the row `[EI NIMEÄ KYLTTIIN]`; `print` leaves it out of the CSV, prints the
-  count of signs without a sticker and marks it printed; `page add` refuses it; `revoke` writes no
+  count of signs without a sticker and marks it printed; `page-add` refuses it; `revoke` writes no
   cover line. The confirmation mail has its own wording without the revocation line.
 
 ### Message
@@ -178,13 +178,20 @@ Never an email, payer, company detail, ref or id.
 ### Owner flow
 
 - `list`: pending rows and unmoderated messages.
-- `approve <id|ref…> [--via mobilepay|tilisiirto|lasku]`: after matching the MobilePay report by ref (or name,
-  amount and date). Refuses a sign name with a company-form token (Oy, Oyj, Ab, Ky, Tmi, ry, Osk)
-  without `company_name`; warns when `payer_name` differs from the sign name. Sums the approved
-  donations per payer (company name, else payer name, else sign name): warns at 2 000 euros
-  ("tarkista myös muut kanavat") and stops above 6 000. Prints each row's confirmation email from
-  the templates in `signAdoption.ts` as plain text (recipient, subject, body); the owner copies it
-  into a new message in their mail client and sends it. The CLI sends nothing.
+- One npm script per command (`npm run adoptions:approve` …), so npm's completion lists them; flags
+  go after `--`.
+- `approve <id|ref…> [-- --via mobilepay|tilisiirto|lasku] [--payer "<name>"] [--reject-message]`:
+  after matching the MobilePay report by ref (or name, amount and date). Refuses a sign name with a
+  company-form token (Oy, Oyj, Ab, Ky, Tmi, ry, Osk) without `company_name`; warns when
+  `payer_name` differs from the sign name. Sums the approved donations per payer (company name,
+  else payer name, else sign name): warns at 2 000 euros ("tarkista myös muut kanavat") and stops
+  above 6 000. Then, per row: approves the message that came with the form (`--reject-message`
+  rejects it instead); opens the personal page PR when one was asked for (as `page-add`; a failure
+  prints the retry command); and opens the confirmation email from the templates in
+  `signAdoption.ts` as a Thunderbird draft (`thunderbird -compose` with the body inline, so
+  Thunderbird adds the identity's signature; the templates end at the greeting without the name).
+  Without Thunderbird, or with a single quote in a value, it prints the email as plain text
+  instead. The CLI sends nothing.
 - `reject <id>` · `approve-message <id>` · `reject-message <id>`. `approve-message` sends the text
   it prints and approves only that text: if the adopter edited it since, the server answers 409.
   Messages are printed JSON-quoted, and the form refuses control characters and bidi overrides.
@@ -192,16 +199,16 @@ Never an email, payer, company detail, ref or id.
   printed.
 - `revoke <id>`: deletes the row. If it was printed, the name is appended to
   `adoptions-print/cover.csv` for the next sign round. If it has a personal page, the CLI says to
-  run `page remove`.
-- `page add <id>` / `page remove <slug>`: see Personal pages.
+  run `page-remove`.
+- `page-add <id>` / `page-remove <slug>`: see Personal pages.
 - Moderation: reject offensive names and the names of other candidates or public figures.
 
 ### Personal pages (static)
 
-An approved row with `consent_page_at` can get a page. `page add <id>` writes one entry
+An approved row with `consent_page_at` can get a page. `page-add <id>` (or `approve`) writes one entry
 (`slug`, `name`, `lang`, approved `message?`) to `src/content/adoptionPages.json` and commits only
 that file on its own branch from `origin/main` (`feat(adoptoi): add page for <slug>`), pushes and
-opens the PR. `page remove <slug>` does the same with `chore(adoptoi): remove page for <slug>`.
+opens the PR. `page-remove <slug>` does the same with `chore(adoptoi): remove page for <slug>`.
 The page leaves the site on the next deploy; git history keeps the name (no history rewrites,
 because a rewrite unsigns commits). The consent text says so.
 
@@ -515,3 +522,4 @@ interface AdoptionPage {
 | 2026-12-11 | Sticker back in the foot row, small, as on the print draft (donor feedback: the large circle over the photo read as an imposition); a zoom lens shows it closer on the page and rests on it in the share PNG |
 | 2026-12-14 | Owner's production test: the wall shows approved adopters only (no own pending tile); no payer-name field on the payment page (`approve --payer` instead); `approve` prints the confirmation email as text instead of a `mailto:` link |
 | 2026-12-14 | "Miksi adoptoin?" moved into the adoption form; the payment-step message form and `POST /api/adoptoi/viesti` are gone |
+| 2026-12-14 | `approve` also moderates the message, opens the page PR and opens the confirmation as a Thunderbird draft; mail subject "Onnea uudesta adoptiokyltistäsi", roadside sign wording, no round sticker, no name line; one npm script per command |
