@@ -1,0 +1,50 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsJumpList /> > should render 1`] = `
+<nav
+  aria-label="Tällä sivulla"
+  class="goals-jump"
+  data-astro-cid-ot6ogfj2=""
+>
+   
+  <p
+    aria-hidden="true"
+    class="goals-jump-label"
+    data-astro-cid-ot6ogfj2=""
+  >
+    Tällä sivulla
+  </p>
+   
+  <ol
+    data-astro-cid-ot6ogfj2=""
+  >
+     
+    <li
+      data-astro-cid-ot6ogfj2=""
+    >
+       
+      <a
+        data-astro-cid-ot6ogfj2=""
+        href="#goal-a"
+      >
+        First goal
+      </a>
+       
+    </li>
+    <li
+      data-astro-cid-ot6ogfj2=""
+    >
+       
+      <a
+        data-astro-cid-ot6ogfj2=""
+        href="#goal-b"
+      >
+        Second goal
+      </a>
+       
+    </li>
+     
+  </ol>
+   
+</nav>
+`;
