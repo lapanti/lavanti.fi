@@ -11,7 +11,8 @@
  *   - non-empty meta description
  *   - canonical present, absolute on the site origin, trailing slash, and
  *     pointing at the page's own path
- *   - hreflang links for exactly fi+sv+en plus x-default equal to the fi URL
+ *   - hreflang links for exactly fi+sv+en plus x-default equal to the fi URL; a goals
+ *     page, translated unit by unit, may list fewer languages but always fi and its own
  *   - every hreflang target exists as a built page (guards the locale-swap
  *     fallback in Head.astro against pages shipped in fewer than 3 locales)
  *   - og:title, og:description and og:url present; og:url equals canonical
@@ -28,6 +29,10 @@
  *     fetchpriority=high hero has an image preload whose imagesrcset/imagesizes
  *     are byte-equal to the hero <img>/<source> markup, with no crossorigin and
  *     no href; post pages carry exactly one image preload
+ *
+ * Goals pages (.agents/specs/goals/spec.md) are checked whether indexable or not:
+ *   - while GOALS_INDEXABLE is false every one of them carries a robots noindex
+ *   - no fragment id appears twice on a page (goal anchors, aliases, commitments, sources)
  */
 
 import { readdirSync, readFileSync } from 'node:fs'
@@ -35,6 +40,7 @@ import { join, sep } from 'node:path'
 import process from 'node:process'
 
 /* eslint-disable import-x/extensions -- node --experimental-strip-types needs explicit extensions */
+import { GOALS_INDEXABLE, isGoalsPath } from '../../src/lib/goalsRoutes.ts'
 import { NEWSLETTER_SEGMENTS } from '../../src/lib/newsletterRoutes.ts'
 /* eslint-enable import-x/extensions */
 
@@ -198,7 +204,9 @@ export function checkPage(html: string, pagePath: string, builtPaths: Set<string
 
     const hreflangs = links.filter((t) => t.rel === 'alternate' && t.hreflang)
     const byLang = new Map(hreflangs.map((t) => [t.hreflang, t.href]))
-    const expected = [...LANGS, 'x-default']
+    /* A goals page exists only in the languages its units are translated into. */
+    const partial = isGoalsPath(pagePath) && byLang.has('fi') && byLang.has(lang) && byLang.has('x-default')
+    const expected = partial ? [...LANGS.filter((l) => byLang.has(l)), 'x-default'] : [...LANGS, 'x-default']
     if (hreflangs.length !== expected.length || !expected.every((l) => byLang.has(l))) {
         problems.push(
             `expected hreflang set ${expected.join(',')}, found ${hreflangs.map((t) => t.hreflang).join(',') || 'none'}`
@@ -287,6 +295,22 @@ export function checkPage(html: string, pagePath: string, builtPaths: Set<string
     return problems
 }
 
+/**
+ * Rules for a goals page that hold whether or not it is indexable, so they run before
+ * the noindex skip: the section-wide noindex while unpublished, and unique fragment ids.
+ */
+export function checkGoalsPage(html: string, indexable: boolean = GOALS_INDEXABLE): string[] {
+    const problems: string[] = []
+    const noindex = findTags(html, 'meta').some((t) => t.name === 'robots' && /noindex/.test(t.content ?? ''))
+    if (!indexable && !noindex) problems.push('goals page without robots noindex while GOALS_INDEXABLE is false')
+
+    const ids = [...html.matchAll(/<[a-z][^>]*\sid="([^"]+)"/g)].map((m) => m[1])
+    for (const id of new Set(ids.filter((value, index) => ids.indexOf(value) !== index)))
+        problems.push(`fragment id "${id}" appears more than once`)
+
+    return problems
+}
+
 const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(sep).join('/'))
 
 if (isMain) {
@@ -301,9 +325,14 @@ if (isMain) {
     let checked = 0
     let hasError = false
     for (const [pagePath, html] of pages) {
-        if (isSkippablePage(html)) continue
-        checked += 1
-        for (const problem of checkPage(html, pagePath, builtPaths)) {
+        const isGoalsPage = isGoalsPath(pagePath) && !/http-equiv="refresh"/.test(html)
+        const skipped = isSkippablePage(html)
+        if (!skipped) checked += 1
+        const problems = [
+            ...(isGoalsPage ? checkGoalsPage(html) : []),
+            ...(skipped ? [] : checkPage(html, pagePath, builtPaths)),
+        ]
+        for (const problem of problems) {
             process.stderr.write(`\x1b[31mERROR\x1b[0m [dist-head] ${pagePath}: ${problem}\n`)
             hasError = true
         }
