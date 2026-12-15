@@ -1,0 +1,21 @@
+{
+  "kind": "theme",
+  "theme": "talous-toimivaksi",
+  "order": 4,
+  "anchor": "talous-toimivaksi",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "Cautious default applied: compute reservation for growth companies (5-10 % of capacity at half price, grid-connection priority 'etusija', 24-month handling) left out of all goal lines and the also list; no wiki backing and it conflicts with the wiki's 'no sector-specific obligations' line.",
+    "Dropped with the compute reservation: national target of 3-4 GW of European compute by 2030 (source item 5). Decide whether it belongs in theme 1 or 5 or stays out.",
+    "Dropped: affordable-supply obligation in the state-municipality MAL agreements (source l. 73); only the ARA production line is in the also list.",
+    "Also list: humanitarian residence permit sits in the economy theme because the source puts it in the labour-migration paragraph; consider moving to theme 2 (yhdenvertaisuus).",
+    "Also list: short-term rental limits and 'no broad rent regulation' have no hit in the wiki positions.",
+    "Also list: Tesi Series B co-investment with a domicile condition is taken from source item 3; wiki says the fund of funds should primarily be separate from Tesi.",
+    "Answer names Wolt, Supercell and Silo AI as companies whose ownership moved abroad for reasons other than the corporate tax rate; claim is from the source text l. 69, not independently sourced.",
+    "Not included here: 'no national robot or AI tax' (source l. 89, public-finance section); left to theme 6, no wiki backing.",
+    "Candidate additions from the wiki, not added: YEL reform for small entrepreneurs, wealth account for wage earners, exit tax, fresh start after bankruptcy, platform work."
+  ]
+}

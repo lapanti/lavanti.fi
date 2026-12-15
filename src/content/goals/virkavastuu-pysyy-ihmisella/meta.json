@@ -1,0 +1,27 @@
+{
+  "kind": "goal",
+  "theme": "vapaus-varmaksi",
+  "order": 2,
+  "anchor": "virkavastuu-pysyy-ihmisella",
+  "aliases": ["tekoaly-ja-demokratia"],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Yle",
+      "title": "Pieni kunta kokeili tekoälyä: kuukausien työ hoitui päivissä",
+      "url": "https://yle.fi/a/74-20217687",
+      "date": "21.4.2026"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "Adversarial review: the Konnevesi sentence was rewritten to match the wiki source summary (wiki/sources/konnevesi-tekoaly-kuntakokeilu: Konnevesi led an 8-municipality pilot on road grants, AI proposes and an official approves, processing time from about 2,5 months to days). The source text l. 164 says 'Konnevesi ja kahdeksan muuta kuntaa ... Sitran tuella'; per the wiki the pilot had 8 municipalities and Sitra's 600 000 euros fund the next phase with 9, so 'kahdeksan muuta' and 'Sitran tuella' were dropped. The same wording in docs/ohjelma/index.md l. 164 needs the same check.",
+    "Source 1 is the Yle article behind the wiki summary (URL from wiki/sources, not from wiki/positions or the source text); it is a news article, not a primary document. The article itself was not opened: verify the 2,5 months figure and the headline before publishing.",
+    "Merged duplicates from source l. 164, 197 (human review of automated decisions) and 227 (virkavastuu, staged rollout, 10-year log) into this one goal.",
+    "No new anchor existed in the main source text for this measure; anchor 'virkavastuu-pysyy-ihmisella' is new. Alias 'tekoaly-ja-demokratia' is the background-page anchor the source linked to. The legacy H2 anchor 'kuka-vastaa-tekoalysta' is not claimed here; confirm its owner with theme 1.",
+    "Body's last sentence (audit tools for the Parliamentary Ombudsman and the National Audit Office) comes from background perusoikeudet#tekoaly-ja-demokratia, not the main source text; it is not a commitment line.",
+    "No proof line: no record found of a Kirkkonummi council action by Lauri on AI accountability. Add one if it exists.",
+    "Wiki adds an asymmetry rule (decisions favourable to the citizen may be automated, negative and unclear ones go to a human); not in the source, not added."
+  ]
+}

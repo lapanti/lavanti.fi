@@ -1,0 +1,36 @@
+{
+  "kind": "goal",
+  "theme": "sivistys-saumattomaksi",
+  "order": 3,
+  "anchor": "elinikainen-oppiminen",
+  "aliases": ["ammatillinen-koulutus"],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Valtioneuvosto",
+      "title": "Jatkuvaan oppimiseen avautuu uusia mahdollisuuksia, mutta uudistusta on jatkettava",
+      "url": "https://valtioneuvosto.fi/-/1410845/jatkuvaan-oppimiseen-avautuu-uusia-mahdollisuuksia-mutta-uudistusta-on-jatkettava-",
+      "date": "2023-03-01"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": -100,
+    "note": "Fiskaalinen kehys rivi S5 'Aikuisen oikeus osaamisen päivittämiseen', −0,1 mrd €/v 2031; oma mitoitus. Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
+  },
+  "reviewFlags": [
+    "No legacy anchor in index.md (the measure sat under #vieko-tekoaly-tyopaikat, owned by theme 4); anchor and alias reuse the background page's ids 'elinikainen-oppiminen' and 'ammatillinen-koulutus'.",
+    "Source 1 opened in review (press release dated 1.3.2023, title confirmed). The page does NOT mention osaamistili or a missing cost estimate, so the sentence 'kuvasi osaamistilin vaihtoehdot, mutta jätti hinnan laskematta' (from fiskaalinen-kehys S5) was removed; the footnote now backs only 'uudistusta on jatkettava'. Fix S5's citation in the background page or supply the report that does describe osaamistili.",
+    "Second review, language only: commitments 'oikeus-paivittaa-osaaminen' and 'opintopolut' put in the partitive after 'Ajan' ('aikuiselle oikeutta', 'opintopolkuja').",
+    "'Se olisi oikeus eikä pakko' and 'osaamista pitää päivittää tiheämmin kuin ennen' come from the background page koulutus-ja-tekoaly#elinikainen-oppiminen, not from index.md. 'silloin, kun oma työ muuttuu' is the drafter's gloss; the background says only 'työuransa aikana useammin kuin kerran'.",
+    "Title changed from a statement of fact ('Aikuisella on oikeus ...') to a stand ('Aikuisella pitää olla oikeus ...').",
+    "'ilman vuosien korvaavia opintoja' simplified to 'alan vaihtaminen ei vie vuosia' in summary and commitment.",
+    "The employer training tax incentive (source l. 157) is already a commitment in theme 4's goal 'vieko-tekoaly-tyopaikat', so it is only referred to here, not committed twice. It has no fiscal row or cost estimate. Decide which theme should own it.",
+    "Commitment 'tulot-opiskelun-aikana' restates the source's 'ilman tulotason romahtamista' (l. 151); the source names no mechanism or benefit level for it.",
+    "No wiki position note backs the adult right to update skills; it rests on index.md and the background pages only.",
+    "'Modulaariset opintopolut' is written in plain words as 'osista koottavat opintopolut'.",
+    "Measures that stay with theme 4 'tekoäly ja työ' and are not repeated here: strengthening employment services before touching dismissal protection, earnings-related benefit tied to work history, the 80 % employment target (75,8 %), LähiTapiola survey 62 % / 32 %.",
+    "Candidate figure not used: EY 2025 via wiki/sources/hietanen-hirvonen-tekoalysopimukset-2026 (56 % of Finnish employees have had under 4 h of AI training), second-hand, no primary link.",
+    "No proof line: nothing in the wiki shows a council act or initiative on adult learning."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "goal",
+  "theme": "talous-toimivaksi",
+  "order": 4,
+  "anchor": "vieko-tekoaly-tyopaikat",
+  "aliases": ["tekoaly-tyopaikoilla", "moderni-tyoelama"],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Yle",
+      "title": "LähiTapiolan kysely työttömyys- ja tekoälyhuolista",
+      "url": "https://yle.fi/a/74-20227986",
+      "date": "2026-05-27"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": 200,
+    "note": "Ansiosidonnaisen keston sitominen työhistoriaan (fiskaalinen kehys, rivi R8: +0,2 mrd €, oma mitoitus). Henkilöstökoulutuksen verokannustimella ei ole omaa riviä."
+  },
+  "reviewFlags": [
+    "Source [1] is Yle's news report of the LähiTapiola survey, not the survey itself; the source title is descriptive because the article headline was not in the source text. Replace with the primary survey if available.",
+    "Statistics Finland employment trend 75,8 % (September 2026) and the 80 % target come from the source text without a URL.",
+    "Earnings-related unemployment benefit tied to work history (+0,2 bn) is placed here because the source puts it in this section; make sure theme 6 and the fiscal page do not also claim it as a commitment. The +0,2 bn is the document's own sizing; VM's survey only estimates a 300-day cap at 39 M EUR.",
+    "Employee-training tax incentive is placed here (employer side); the source lists it under the AI-literacy item, which the brief gives to theme 3. Reviewer check: theme 3 (elinikainen-oppiminen) only refers to it in its body and does not repeat it as a commitment.",
+    "Commitment 'tekoälyn käyttöönotosta neuvotellaan työpaikalla (yhteistoimintalaki)' comes from the background page osaajat-ja-paaoma#tekoaly-tyopaikoilla, not from the main source text; candidate addition for Lauri's decision.",
+    "Wiki tension: Lauri has publicly assumed a net loss of jobs (Mastodon 24.10.2026); the body says 'vie tehtäviä ja osan työpaikoista' per the source and blog 87.",
+    "Flexicurity: the commitment says dismissal protection is touched only after employment services are strengthened; it does not commit to easing dismissal. Confirm this reading.",
+    "Proof line is Lauri's own work experience (source l. 147, blog 87), not a political act; drop if proof should only list council or initiative work.",
+    "Measures from this source section that belong elsewhere: right to lifelong learning and AI literacy in the curriculum (theme 3), first-stage basic income (theme 6). 'No national robot or AI tax' (source l. 89) is not included; no wiki backing.",
+    "Wiki candidate not added: AI-assisted programming as its own subject in upper secondary and vocational schools (theme 3 material)."
+  ]
+}

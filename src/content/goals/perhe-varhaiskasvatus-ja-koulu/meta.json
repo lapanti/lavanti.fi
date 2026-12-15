@@ -1,0 +1,41 @@
+{
+  "kind": "goal",
+  "theme": "sivistys-saumattomaksi",
+  "order": 4,
+  "anchor": "perhe-varhaiskasvatus-ja-koulu",
+  "aliases": ["kotihoidon-tuki-uudistus"],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Meno- ja rakennekartoitus (VM 2026:44), s. 131 ja 382",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/d77f84d1-c6fd-45d8-9a1f-ef6ccd595718/content",
+      "date": "2026"
+    },
+    {
+      "n": 2,
+      "publisher": "Kela",
+      "title": "Kotihoidon tuen saajamäärä on lähes puolittunut kymmenessä vuodessa",
+      "url": "https://www.kela.fi/tietotarjotin/1359979-kotihoidon-tuen-saajamaara-on-lahes-puolittunut-kymmenessa-vuodessa",
+      "date": "2026-03-12"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": 0,
+    "note": "Fiskaalinen kehys rivi S11: kotihoidon tuen 137 M€ (2025) siirtyy samansuuruisena vanhempien lisäjaksoon, ei nettovaikutusta. Varhaiskasvatuksen mitoitus ja ryhmäkoot ovat osa riviä S4 (palvelujen vähimmäistaso, −0,1 mrd €/v), jonka teema 2 omistaa; sitä ei lasketa tähän toiseen kertaan."
+  },
+  "reviewFlags": [
+    "Source 1: the VM publication's name is inferred from index.md ('VM:n meno- ja rakennekartoitus') plus the id 'VM 2026:44' in fiskaalinen-kehys S4; the PDF was not opened, so the 17,3 M€ figure and page numbers rest on the background page. Source 2 (Kela) opened in review: title, date 12.3.2026 and '137 miljoonaa euroa vuonna 2025' confirmed.",
+    "17,3 M€/year is from fiskaalinen-kehys S4 ('mitoitus 1:7 eikä 1:8 maksaa 17,3 M€/v', citing VM 2026:44); the text now states the direction as S4 does (seven children per adult instead of eight costs 17,3 M€). S4 does not say which age group the ratio concerns.",
+    "Proof line: 'Vihreä valtuustoryhmä' changed to 'Vihreiden valtuustoryhmä'. Second review: 'koska' changed to 'jossa', because the group speech of 16.11.2026 gave a wider reason (the result did not follow agreed lines and put the burden on children and young people), not the early-education cut alone.",
+    "Second review, language only: the 17,3 M€ sentence reordered into a conditional ('maksaisi ..., jos yhtä aikuista kohti olisi ...'); summary now says 'hoitorahaa paremmin korvatun jakson'.",
+    "The block title covers only the early-education floor, while the block also holds the home-care allowance reform (legacy anchor kotihoidon-tuki-uudistus). Decide whether the reform deserves its own goal block.",
+    "500 000 € + 200 000 € early-education cut in Kirkkonummi's 2027 budget is from Lauri's council group speech 16.11.2026 (wiki koulutus-prioriteetti, raw/published/speeches); no public URL, so no footnote. Wording 'alkuperäisen arvion mukaan' kept from the speech.",
+    "'Tuki hidastaa etenkin äitien paluuta työhön' rests on the background page sosiaaliturva ('Kela 2014') with no link.",
+    "Wiki drift: the public line treats abolishing the home-care allowance and extending parental leave as separate (kotihoidontuki-poisto l. 121-124); the source merges them (money moves to each parent's own extra period). The source's merged form is used. 6+6+6 is not named; candidate addition.",
+    "The early-education floor is cost-wise inside row S4, which belongs to theme 2's 'palvelujen vähimmäistaso'; the commitment lives here per the brief. Check theme 2 does not repeat it.",
+    "Proof line names the Green council group's refusal to back the 2027 budget; Lauri is described as the group's chair ('johtamani'). Verify the final council vote wording before publication.",
+    "Source l. 174 ('Lapsi saa käyttää tekoälyä koulussa, kun opettaja on koulutettu') is merged into the goal 'tekoalylukutaito'; this block covers early education and family leave only."
+  ]
+}

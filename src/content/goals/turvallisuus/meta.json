@@ -1,0 +1,28 @@
+{
+  "kind": "goal",
+  "theme": "digitaalinen-itsenaisyys",
+  "order": 4,
+  "anchor": "turvallisuus",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Sisäministeriö",
+      "title": "Kansallinen riskiarvio 2026",
+      "url": "https://urn.fi/URN:ISBN:978-952-324-888-5",
+      "date": "2026"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "Ukraine commitment is an addition: the brief asks for one sentence, the wording follows the wiki note ukrainan-tuki-kaikin-voimin (thin note), and the source text does not mention Ukraine.",
+    "Exclusive-economic-zone jurisdiction and shadow-fleet insurance checks are in the source text (l. 211) but have no wiki backing.",
+    "Eagle S: 'ratkaistu kahdessa oikeusasteessa päinvastoin' is taken from the source text without a URL; verify the court status is still current at publication.",
+    "Election protection (source l. 212: free security check for candidates, platform election-risk assessments) is left to theme 2 (demokratian pelisäännöt), not covered here.",
+    "The source's defence-spending baseline (3 % of GDP by 2029) was left out for length; the Nato 1,5 % share appears in the critical-dependencies goal.",
+    "No price line: none of the four commitments has a row in the fiscal table.",
+    "Review: title changed from 'merenalaisen infransa' (colloquial) to 'merenalaisen infrastruktuurinsa'. Stand quality is still weak, few voters would disagree; a sharper alternative is 'Merenalaisen kaapelin katkaisija on voitava tuomita Suomessa', which covers only the first commitment.",
+    "Review: body reordered conclusion first (digital security of supply is defence) and the duplicated opening sentence removed; the Eagle S court sentence was rephrased, facts unchanged."
+  ]
+}
