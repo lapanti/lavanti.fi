@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content'
 
+import { goalsLoader } from './content/lib/goalsLoader'
 import { localizedCollectionLoader } from './content/lib/postsLoader'
 import { LANGS } from './content/nav'
 import { embargoLiftDate } from './lib/publishing'
@@ -103,4 +104,93 @@ const newsletters = defineCollection({
         }),
 })
 
-export const collections = { newsletters, posts }
+/*
+ * Campaign goals (.agents/specs/goals/spec.md): one directory per unit with a shared
+ * meta.json and one Markdown file per language. `kind` picks the frontmatter shape.
+ * The schema checks structure only; lengths and wording are scripts/checks/goals.ts.
+ */
+const kebab = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lowercase kebab-case')
+
+const goalUnitBase = {
+    /** Legacy anchors that must keep resolving to this unit; rendered as empty anchors. */
+    aliases: z.array(kebab).default([]),
+    /** Stable fragment id of the unit, the same in every language. */
+    anchor: kebab,
+    fiscal: z
+        .object({ mEur: z.number(), note: z.string().default('') })
+        .nullable()
+        .default(null),
+    lang: z.enum(LANGS),
+    /** Position within the theme (goals) or among the themes. */
+    order: z.number().int(),
+    relatedPosts: z.array(z.number().int().positive()).default([]),
+    /** Notes for the author's review. Never rendered. */
+    reviewFlags: z.array(z.string()).default([]),
+    sources: z
+        .array(
+            z.object({
+                date: z.string().default(''),
+                n: z.number().int().positive(),
+                publisher: z.string(),
+                title: z.string().min(1),
+                url: z.url(),
+            })
+        )
+        .default([]),
+    title: z.string().min(1),
+    /** Directory name, filled in by the loader. */
+    unit: z.string(),
+    /** Optional; the hub shows the latest one across the units. */
+    updatedDate: isoDate.optional(),
+}
+
+const goalPageBase = {
+    ...goalUnitBase,
+    description: z.string().min(1),
+    /** Overrides the derived `<title>`. */
+    pageTitle: z.string().optional(),
+    theme: z.null().optional(),
+}
+
+const goals = defineCollection({
+    loader: goalsLoader({ base: './src/content/goals', name: 'goals-loader' }),
+    schema: z.discriminatedUnion('kind', [
+        z.object({
+            ...goalUnitBase,
+            commitments: z.array(z.object({ id: kebab, text: z.string().min(1) })).min(1),
+            kind: z.literal('goal'),
+            price: z.string().optional(),
+            proof: z.string().optional(),
+            summary: z.string().min(1),
+            /** The owning theme's id. */
+            theme: kebab,
+        }),
+        z.object({
+            ...goalUnitBase,
+            also: z.array(z.string().min(1)).max(5).default([]),
+            answer: z.string().min(1),
+            description: z.string().min(1),
+            kind: z.literal('theme'),
+            pageTitle: z.string().optional(),
+            pillar: z.string().optional(),
+            question: z.string().min(1),
+            sloganLine: z.string().min(1),
+            /** Localised URL segment; defaults to the unit id. */
+            slug: kebab.optional(),
+            standLine: z.string().min(1),
+            /** The theme's own id, which its goals point at. */
+            theme: kebab,
+        }),
+        z.object({
+            ...goalPageBase,
+            emphasis: z.string().min(1),
+            kind: z.literal('hub'),
+            storyShort: z.string().min(1),
+        }),
+        z.object({ ...goalPageBase, kind: z.literal('story') }),
+        z.object({ ...goalPageBase, kind: z.literal('closing') }),
+        z.object({ ...goalPageBase, kind: z.literal('fiscal') }),
+    ]),
+})
+
+export const collections = { goals, newsletters, posts }
