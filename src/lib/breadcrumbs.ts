@@ -2,18 +2,20 @@ import type { Lang } from '../content/nav'
 import type { BreadcrumbItem } from './jsonld'
 
 import { aboutHref } from '../content/nav'
+import { goalsHubPath } from './goalsRoutes'
 import { landingPath } from './newsletterRoutes'
 
 const SITE = 'https://lavanti.fi'
 
 /** Trilingual breadcrumb labels shared by PostLayout, NewsletterLayout and PageLayout. */
 export const breadcrumbLabels: Record<
-    'about' | 'blog' | 'elections' | 'home' | 'newsletter' | 'newsletterArchive',
+    'about' | 'blog' | 'elections' | 'goals' | 'home' | 'newsletter' | 'newsletterArchive',
     Record<Lang, string>
 > = {
     about: { en: 'About Lauri', fi: 'Laurista', sv: 'Om Lauri' },
     blog: { en: 'Blog', fi: 'Blogi', sv: 'Blogg' },
     elections: { en: 'Elections', fi: 'Eduskuntavaalit', sv: 'Riksdagsvalet' },
+    goals: { en: 'My goals', fi: 'Tavoitteeni', sv: 'Mina mål' },
     home: { en: 'Home', fi: 'Etusivu', sv: 'Hem' },
     newsletter: { en: 'Newsletter', fi: 'Uutiskirje', sv: 'Nyhetsbrev' },
     newsletterArchive: { en: 'Archive', fi: 'Arkisto', sv: 'Arkiv' },
@@ -23,7 +25,7 @@ export const breadcrumbLabels: Record<
  * The section a PageLayout page sits under. The trail is Home → parent → the page;
  * `home` leaves out the middle step for a page that sits directly under the front page.
  */
-export type BreadcrumbParent = 'about' | 'blog' | 'elections' | 'home' | 'newsletter'
+export type BreadcrumbParent = 'about' | 'blog' | 'elections' | 'goals' | 'home' | 'newsletter'
 
 const ELECTIONS_PATHS: Record<Lang, string> = {
     en: '/en/elections/',
@@ -35,6 +37,7 @@ const parentPaths: Record<Exclude<BreadcrumbParent, 'home'>, (lang: Lang) => str
     about: (lang) => aboutHref[lang],
     blog: (lang) => `/${lang}/blog/`,
     elections: (lang) => ELECTIONS_PATHS[lang],
+    goals: goalsHubPath,
     newsletter: landingPath,
 }
 

@@ -1,0 +1,133 @@
+---
+/**
+ * The hub's theme cards: number, title, the one-sentence stand and the theme's first goal.
+ * The whole card is one link. Themes not yet translated into this language have no card,
+ * and the numbering keeps their place.
+ */
+import type { Lang } from '../../content/nav'
+import type { GoalsTheme } from '../../lib/goals'
+
+import { goalsLabels } from '../../content/goals'
+import { typographics } from '../../lib/styles'
+
+interface Props {
+    lang: Lang
+    themes: GoalsTheme[]
+    /** Number of themes in the collection, the "6" of "2/6". */
+    total: number
+}
+
+const { lang, themes, total } = Astro.props
+const t = goalsLabels[lang]
+---
+
+<style
+    define:vars={{
+        titleFontFamily: typographics.title.fontFamily,
+        titleFontSize: typographics.title.fontSize,
+        titleFontWeight: typographics.title.fontWeight,
+        titleLineHeight: typographics.title.lineHeight,
+    }}
+>
+    .goals-cards {
+        display: grid;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 1.5rem 0 0;
+    }
+
+    a {
+        background: var(--colorsWhite);
+        border-top: 3px solid var(--colorsForestGreen);
+        color: var(--colorsTextPrimary);
+        display: block;
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: var(--textFontWeight);
+        height: 100%;
+        line-height: var(--textLineHeight);
+        overflow-wrap: break-word;
+        padding: 1.25rem;
+        text-decoration: none;
+        transition: background var(--dur-base) var(--ease);
+    }
+
+    a:hover {
+        background: var(--colorsOffWhite);
+    }
+
+    .goals-card-n {
+        color: var(--colorsDarkGreen);
+        display: block;
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+    }
+
+    h3 {
+        color: var(--colorsForestGreen);
+        font-family: var(--titleFontFamily);
+        font-size: var(--titleFontSize);
+        font-weight: var(--titleFontWeight);
+        hyphens: auto;
+        line-height: var(--titleLineHeight);
+        margin: 0;
+        padding-top: 0.375rem;
+    }
+
+    a:hover h3 {
+        text-decoration: underline;
+        text-underline-offset: 0.1875rem;
+    }
+
+    p {
+        margin: 0;
+        padding-top: 0.625rem;
+    }
+
+    .goals-card-first {
+        color: var(--colorsTextSecondary);
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+    }
+
+    .goals-card-first span {
+        font-weight: 700;
+    }
+
+    @media (min-width: 769px) {
+        .goals-cards {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 1200px) {
+        .goals-cards {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+</style>
+
+<ul class="goals-cards">
+    {
+        themes.map((theme) => (
+            <li>
+                <a href={theme.path}>
+                    <span class="goals-card-n">
+                        {theme.n}/{total}
+                    </span>
+                    <h3>{theme.theme.title}</h3>
+                    <p>{theme.theme.standLine}</p>
+                    {theme.goals[0] && (
+                        <p class="goals-card-first">
+                            <span>{t.firstGoal}</span> {theme.goals[0].title}
+                        </p>
+                    )}
+                </a>
+            </li>
+        ))
+    }
+</ul>

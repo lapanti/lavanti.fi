@@ -1,0 +1,23 @@
+---
+/**
+ * Empty anchors for ids that must keep resolving to a theme or a page unit
+ * (.agents/specs/goals/spec.md): the unit's `aliases`, and its own `anchor` on a page whose
+ * heading does not carry it. A goal renders its aliases itself, in GoalBlock.
+ */
+interface Props {
+    ids: string[]
+}
+
+const { ids } = Astro.props
+---
+
+<style>
+    /* Takes no room; clears the sticky header when a link lands on it. */
+    .goals-alias {
+        display: block;
+        height: 0;
+        scroll-margin-top: 6.5rem;
+    }
+</style>
+
+{ids.map((id) => <span class="goals-alias" id={id} />)}

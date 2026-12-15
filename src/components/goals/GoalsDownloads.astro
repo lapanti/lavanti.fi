@@ -1,0 +1,98 @@
+---
+/**
+ * The whole text as files, with the date it was last changed. The PDF is written after the
+ * build by scripts/goals-pdf.ts, the Markdown file by the `[goals].md.ts` endpoint.
+ */
+import type { Lang } from '../../content/nav'
+
+import { goalsLabels } from '../../content/goals'
+import { formatDate } from '../../lib/campaignFinance'
+
+interface Props {
+    /** The fiscal page. */
+    fiscalHref?: string
+    /** The full-text page, the same text as a web page. */
+    fullTextHref?: string
+    lang: Lang
+    markdownHref: string
+    pdfHref: string
+    /** ISO day of the latest change to any unit. */
+    updatedDate?: string
+}
+
+const { fiscalHref, fullTextHref, lang, markdownHref, pdfHref, updatedDate } = Astro.props
+const t = goalsLabels[lang]
+---
+
+<style>
+    .goals-downloads {
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        line-height: var(--textLineHeight);
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        list-style: none;
+        margin: 0;
+        padding: 1.25rem 0 0;
+    }
+
+    /* The global .btn is 1rem tall of padding on each side: a 44 px target with room to spare. */
+    .goals-downloads :global(.btn) {
+        padding: 0.875rem 1.25rem;
+    }
+
+    .goals-updated {
+        color: var(--colorsTextSecondary);
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+        margin: 0;
+        padding-top: 1.25rem;
+    }
+
+    @media print {
+        .goals-downloads ul {
+            display: none;
+        }
+    }
+</style>
+
+<div class="goals-downloads">
+    <ul>
+        {
+            fullTextHref && (
+                <li>
+                    <a class="btn" href={fullTextHref}>
+                        {t.fullText}
+                    </a>
+                </li>
+            )
+        }
+        {
+            fiscalHref && (
+                <li>
+                    <a class="btn" href={fiscalHref}>
+                        {t.fiscalLink}
+                    </a>
+                </li>
+            )
+        }
+        <li>
+            <a class="btn" data-astro-prefetch="false" href={pdfHref} type="application/pdf">{t.downloadPdf}</a>
+        </li>
+        <li>
+            <a class="btn" data-astro-prefetch="false" href={markdownHref} type="text/markdown">{t.downloadMarkdown}</a>
+        </li>
+    </ul>
+    {
+        updatedDate && (
+            <p class="goals-updated">
+                {t.updated} <time datetime={updatedDate}>{formatDate(updatedDate, lang)}</time>
+            </p>
+        )
+    }
+</div>

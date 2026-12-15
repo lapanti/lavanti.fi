@@ -1,0 +1,338 @@
+---
+import type { Lang } from '../../../../content/nav'
+import type { GoalsPage } from '../../../../lib/goals'
+
+import GoalsAliases from '../../../../components/goals/GoalsAliases.astro'
+import GoalsBody from '../../../../components/goals/GoalsBody.astro'
+import GoalsDownloads from '../../../../components/goals/GoalsDownloads.astro'
+import GoalsSources from '../../../../components/goals/GoalsSources.astro'
+import GoalsTheme from '../../../../components/goals/GoalsTheme.astro'
+import GoalsThemeNav from '../../../../components/goals/GoalsThemeNav.astro'
+import Plate from '../../../../components/Plate.astro'
+import { goalsHero, goalsLabels } from '../../../../content/goals'
+import { LANGS } from '../../../../content/nav'
+import PageLayout from '../../../../layouts/PageLayout.astro'
+import { breadcrumbLabels } from '../../../../lib/breadcrumbs'
+import { getGoalsSites, goalsPageHead, goalsPagePath, goalsPages, goalsPageTitle } from '../../../../lib/goals'
+import { GOALS_SEGMENTS, goalsMarkdownPath, goalsPdfPath, goalsThemeMarkdownPath } from '../../../../lib/goalsRoutes'
+import { WEBPAGE } from '../../../../lib/jsonld'
+
+/*
+ * The pages under the goals hub (.agents/specs/goals/spec.md): one per theme, the fiscal
+ * page and the full-text page, which is also what the PDF is printed from. A language gets
+ * a page only when every unit the page needs exists in it.
+ */
+export async function getStaticPaths() {
+    const sites = await getGoalsSites()
+
+    return LANGS.flatMap((lang) =>
+        goalsPages(sites[lang])
+            .filter((page) => page.kind !== 'hub')
+            .map((page) => ({
+                params: {
+                    goals: GOALS_SEGMENTS[lang],
+                    lang,
+                    page: goalsPagePath(sites[lang], page)!.split('/').at(-2),
+                },
+                props: { page },
+            }))
+    )
+}
+
+interface Props {
+    page: GoalsPage
+}
+
+const { page } = Astro.props
+const { lang } = Astro.params as { lang: Lang }
+const sites = await getGoalsSites()
+const site = sites[lang]
+const t = goalsLabels[lang]
+const section = breadcrumbLabels.goals[lang]
+
+const hubHref = goalsPagePath(site, { kind: 'hub' })
+const fiscalHref = goalsPagePath(site, { kind: 'fiscal' })
+const title = goalsPageTitle(site, page)
+
+const themeIndex = page.kind === 'theme' ? site.themes.findIndex((theme) => theme.id === page.id) : -1
+const theme = site.themes[themeIndex]
+const neighbour = (index: number) => {
+    const other = site.themes[index]
+
+    return other && { href: other.path, title: other.theme.title }
+}
+
+const unit = page.kind === 'theme' ? theme?.theme : page.kind === 'fiscal' ? site.fiscal : site.hub
+const heading =
+    page.kind === 'all'
+        ? { eyebrow: section, intro: site.hub?.storyShort, pageTitle: `${title}: ${t.fullTextTitle}` }
+        : page.kind === 'theme' && theme
+          ? {
+                eyebrow: t.eyebrow(theme.n, site.themeTotal),
+                intro: theme.theme.sloganLine,
+                pageTitle: `${title} | ${section}`,
+            }
+          : { eyebrow: section, intro: undefined, pageTitle: `${title} | ${section}` }
+---
+
+<style is:global>
+    .goals-all-heading {
+        color: var(--colorsDarkGreen);
+        font-family: var(--buttonFontFamily);
+        font-size: 2rem;
+        font-weight: 900;
+        hyphens: auto;
+        letter-spacing: -0.01em;
+        line-height: 1.05;
+        margin: 3.5rem 0 1rem;
+        overflow-wrap: break-word;
+        scroll-margin-top: 6.5rem;
+        text-transform: uppercase;
+    }
+
+    .goals-all > :first-child .goals-all-heading {
+        margin-top: 0;
+    }
+
+    .goals-back {
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        margin: 0;
+        padding-top: 1.5rem;
+    }
+
+    .goals-back a {
+        color: var(--colorsDarkGreen);
+        display: inline-block;
+        font-weight: 700;
+        padding-block: 0.625rem;
+        text-underline-offset: 0.1875rem;
+    }
+
+    .goals-back a + a {
+        margin-left: 1.5rem;
+    }
+
+    @media (min-width: 769px) {
+        .goals-all-heading {
+            font-size: 2.625rem;
+        }
+    }
+
+    /*
+     * Print and PDF (scripts/goals-pdf.ts prints the full-text page): the text only, on
+     * white, without the site chrome. !important because the components' scoped rules
+     * outrank a plain selector.
+     */
+    @media print {
+        @page {
+            margin: 18mm 16mm 20mm;
+            size: A4;
+        }
+
+        html {
+            font-size: 11pt;
+        }
+
+        body > div {
+            display: block !important;
+            min-height: 0 !important;
+        }
+
+        body > div > header,
+        body > div > footer,
+        .stripes,
+        .hero-left,
+        .goals-back {
+            display: none !important;
+        }
+
+        /* `section.hero`: the header carries a `hero` class of its own and must stay hidden. */
+        section.hero,
+        .hero-right,
+        .plate {
+            background: none !important;
+            display: block !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+        }
+
+        section.hero h1 {
+            font-size: 2.25rem !important;
+            max-width: none !important;
+        }
+
+        .section {
+            padding-block: 0.5rem !important;
+        }
+
+        .sheet {
+            padding-inline: 0 !important;
+        }
+
+        .inner {
+            max-width: none !important;
+        }
+
+        .goals-all-heading {
+            break-after: avoid;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            break-after: avoid;
+        }
+
+        p,
+        li {
+            orphans: 3;
+            widows: 3;
+        }
+
+        a {
+            color: inherit !important;
+        }
+
+        .goal-sources a::after {
+            content: ' (' attr(href) ')';
+        }
+    }
+</style>
+
+{
+    unit && (
+        <PageLayout
+            alt={goalsHero.alt[lang]}
+            breadcrumbName={page.kind === 'all' ? t.fullTextTitle : title}
+            breadcrumbParent={hubHref ? 'goals' : 'home'}
+            description={unit.description}
+            eyebrow={heading.eyebrow}
+            heroImage={goalsHero.heroImage}
+            intro={heading.intro}
+            lang={lang}
+            mobileHeroImage={goalsHero.mobileHeroImage}
+            pageTitle={(page.kind !== 'all' && unit.pageTitle) || heading.pageTitle}
+            plated
+            title={title}
+            type={WEBPAGE}
+            updatedDate={site.updatedDate}
+            variant="split"
+            {...goalsPageHead(sites, lang, page)}
+        >
+            {page.kind === 'theme' && theme && (
+                <Fragment>
+                    <Plate ground="white">
+                        <GoalsTheme fiscalHref={fiscalHref} lang={lang} mode="page" theme={theme} />
+                    </Plate>
+                    <Plate ground="sand">
+                        <GoalsThemeNav
+                            lang={lang}
+                            next={neighbour(themeIndex + 1)}
+                            previous={neighbour(themeIndex - 1)}
+                        />
+                        <p class="goals-back">
+                            {hubHref && <a href={hubHref}>{section}</a>}
+                            <a data-astro-prefetch="false" href={goalsThemeMarkdownPath(lang, theme.slug)}>
+                                {t.downloadMarkdown}
+                            </a>
+                        </p>
+                    </Plate>
+                </Fragment>
+            )}
+            {page.kind === 'fiscal' && site.fiscal && (
+                <Plate ground="white">
+                    <GoalsAliases ids={[site.fiscal.anchor, ...site.fiscal.aliases]} />
+                    <GoalsBody
+                        footnotes={{ anchor: site.fiscal.anchor, label: t.source }}
+                        html={site.fiscal.html}
+                        tableLabel={site.fiscal.title}
+                    />
+
+                    <GoalsSources
+                        anchor={site.fiscal.anchor}
+                        heading={t.sources}
+                        level={2}
+                        sources={site.fiscal.sources}
+                    />
+                    {hubHref && (
+                        <p class="goals-back">
+                            <a href={hubHref}>{section}</a>
+                        </p>
+                    )}
+                </Plate>
+            )}
+            {page.kind === 'all' && (
+                <Fragment>
+                    <Plate ground="white">
+                        <div class="goals-all">
+                            {site.story && (
+                                <section>
+                                    <GoalsAliases ids={site.story.aliases} />
+                                    <h2 class="goals-all-heading" id={site.story.anchor}>
+                                        {site.story.title}
+                                    </h2>
+                                    <GoalsBody html={site.story.html} shift={1} tableLabel={t.table} />
+                                </section>
+                            )}
+                            {site.themes.map((each) => (
+                                <GoalsTheme
+                                    fiscalHref={site.fiscal && `#${site.fiscal.anchor}`}
+                                    lang={lang}
+                                    mode="section"
+                                    theme={each}
+                                />
+                            ))}
+                            {site.fiscal && (
+                                <section>
+                                    <GoalsAliases ids={site.fiscal.aliases} />
+                                    <h2 class="goals-all-heading" id={site.fiscal.anchor}>
+                                        {site.fiscal.title}
+                                    </h2>
+                                    <GoalsBody
+                                        footnotes={{ anchor: site.fiscal.anchor, label: t.source }}
+                                        html={site.fiscal.html}
+                                        shift={1}
+                                        tableLabel={site.fiscal.title}
+                                    />
+
+                                    <GoalsSources
+                                        anchor={site.fiscal.anchor}
+                                        heading={t.sources}
+                                        level={3}
+                                        sources={site.fiscal.sources}
+                                    />
+                                </section>
+                            )}
+                            {site.closing && (
+                                <section>
+                                    <GoalsAliases ids={site.closing.aliases} />
+                                    <h2 class="goals-all-heading" id={site.closing.anchor}>
+                                        {site.closing.title}
+                                    </h2>
+                                    <GoalsBody html={site.closing.html} shift={1} tableLabel={t.table} />
+                                </section>
+                            )}
+                        </div>
+                    </Plate>
+                    <Plate ground="sand">
+                        <GoalsDownloads
+                            lang={lang}
+                            markdownHref={goalsMarkdownPath(lang)}
+                            pdfHref={goalsPdfPath(lang)}
+                            updatedDate={site.updatedDate}
+                        />
+                        {hubHref && (
+                            <p class="goals-back">
+                                <a href={hubHref}>{section}</a>
+                            </p>
+                        )}
+                    </Plate>
+                </Fragment>
+            )}
+        </PageLayout>
+    )
+}
