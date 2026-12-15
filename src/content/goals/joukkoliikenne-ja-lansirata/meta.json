@@ -1,0 +1,24 @@
+{
+  "kind": "goal",
+  "theme": "ilmasto-ja-luonto",
+  "order": 4,
+  "anchor": "joukkoliikenne-ja-lansirata",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": 300,
+    "note": "Part of fiscal row R6 Aluetuet, maakuntalennot ja liikennehankkeet (+0,7 mrd): the 0,3 mrd cut to the reservation for new transport projects, own sizing. The rest of R6 is not in this goal."
+  },
+  "reviewFlags": [
+    "No sources and no footnote markers: the source text gives no URL for the HSL ticket price (121,80 €), the ~3 % yearly increases, the LVM officials' statement on infrakorvaus or the 905 M€ Länsirata share (fiscal background cites 'LVM:n taustamuistio Ratahankeyhtiöt 14.10.2026' without a link). Add primary links before publishing.",
+    "The brief's working name for this goal uses 'reilu'; the style guide bans reilu/reiluus as an opponent-owned word, so the title avoids it.",
+    "Title rewritten in review: the draft's 'Junalipun hinta korjataan rahoitusmallista, ei matkustajan kukkarosta' did not parse (a price is not fixed 'from a model'). The title names HSL but not Länsirata, which the anchor and the body cover.",
+    "The VAT commitment now opens 'Kun arvonlisäveroa yhtenäistetään' so it stands alone; note that fiscal row R9 as written does not list public transport among the rates moved to the general rate.",
+    "Fiscal: only 0,3 of row R6's 0,7 mrd is attributed here; check against theme 6 and the fiscal page so that R6 is not counted twice. The switch of public transport VAT to direct support is fiscally inside row R9 (theme 6).",
+    "Dropped for length: the 183-195 M€ efficiency loss from projects decided past Väylävirasto's investment programme since 2021 (source l. 236).",
+    "The ticket price 121,80 € is the 2026 ABCD 30-day adult price per the wiki; it changes when HSL's 2027 prices take effect.",
+    "Proof line is from the wiki (joukkoliikenteen-hinnat-hsl): published 3.9.2026 in Kirkkonummen Sanomat with Pinja Pekkarniemi and Mervi Somervuori; colleagues are not named in the text.",
+    "Candidates not added: congestion charges and fuel-neutral car tax (wiki-rich, absent from the main text). Rail passenger competition belongs to theme 4."
+  ]
+}

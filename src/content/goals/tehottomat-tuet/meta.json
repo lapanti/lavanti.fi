@@ -1,0 +1,48 @@
+{
+  "kind": "goal",
+  "theme": "julkinen-talous",
+  "order": 4,
+  "anchor": "tehottomat-tuet",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Työ- ja elinkeinoministeriö",
+      "title": "Muistio yritystukien kehityksestä 2012–24",
+      "url": "https://tem.fi/-/muistio-yritystukien-kehityksesta-2012-24-julki",
+      "date": ""
+    },
+    {
+      "n": 2,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Verokartoitus (Valtiovarainministeriön julkaisuja 2026:48), s. 294–297",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a989e9ef-d6f7-494c-b684-85741551f55a/content",
+      "date": "2026"
+    },
+    {
+      "n": 3,
+      "publisher": "VATT",
+      "title": "Tutkimus: Kotitalousvähennys ei lisää työllisyyttä tai kitke harmaata taloutta",
+      "url": "https://vatt.fi/-/tutkimus-kotitalousvahennys-ei-lisaa-tyollisyytta-tai-kitke-harmaata-taloutta",
+      "date": "2021"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": 4300,
+    "note": "R3 yritystuet +1,6, R4 verotuet +1,8, R16 turve +0,1, R18 kotitalousvähennys +0,1 (lähdetekstissä yhteensä 3,6 mrd €) sekä R5 maataloustuet ja lomitus +0,7."
+  },
+  "reviewFlags": [
+    "Reviewer: the price line no longer states 4,3 bn, which was a sum the source never gives. It now uses the source's own 3,6 bn (business subsidies, tax expenditures, peat, household deduction; l. 140) and 0,7 bn for farm support (R5). meta.fiscal.mEur stays 4300 as the sum of those table rows for the build: check that it is not shown as a quoted figure.",
+    "New anchor: the source has no anchor for this measure. Merges source l. 140 with the subsidy half of l. 259 (peat tax expenditure) in the climate section.",
+    "The 1,6 bn business-subsidy row is the document's own sizing from TEM's support level; VM's survey names only about 0,06–0,16 bn of concrete savings in these targets. It includes shipping (varustamo) support, which is not named in the commitment.",
+    "The 1,8 bn tax-expenditure figure is static; VM notes that removing the diesel expenditure requires lowering the motive-power tax, which reduces the net yield. Diesel tax removal raises costs for transport and commuters: confirm the plain naming.",
+    "Reviewer: 'lomituksen valtionrahoituksen puolittaminen' (halving state funding of farm relief services, part of R5 +0,7, 0,1 bn) is now named in the farm commitment, because the figure included it and no other unit carried it. Cut it only if the 0,7 is lowered too.",
+    "Household-deduction row counts only household and care work (21 % of costs) at +0,1; the commitment text follows the source ('rajataan energiaremontteihin'), which reads wider than the figure.",
+    "Google figure: the main text says '13 miljardin' and the background page 'vähintään 13 miljardin' with date 9.9.2026 (Yle, https://yle.fi/a/74-20245271); the body uses the background wording and has no footnote for it, as Yle is not a primary source.",
+    "Source titles and dates are read from URL slugs and the background page's labels; the TEM memo's date is not given in the source. Verify before publication.",
+    "Regional air-route support and regional aid (R6) are an 'also' line on the theme, not here.",
+    "Farm-support row R5 (+0,7) is the document's own sizing, wider than VM's phased path (about 0,36 bn).",
+    "'Sanon sen ääneen' also appears in the fiscal and closing units; fine once per page, check for repetition on the full-text page."
+  ]
+}

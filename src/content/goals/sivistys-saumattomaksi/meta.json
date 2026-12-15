@@ -1,0 +1,20 @@
+{
+  "kind": "theme",
+  "theme": "sivistys-saumattomaksi",
+  "order": 3,
+  "anchor": "sivistys-saumattomaksi",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "Question heading is new: the source's own question heading here ('Mitä ohjelma lupaa lapsiperheelle?') uses the banned word 'ohjelma', so it was not reused.",
+    "'also' items (Swedish teaching and language immersion; Nordplus/NordForsk mobility) come from the source's digital-independence section (index.md l. 49) and have no wiki backing. Checked in review: theme 1 dropped them, so they live only here.",
+    "Yle funding lock (2/3 majority, source l. 166) is left to theme 2 'demokratian pelisäännöt' per the brief; not covered here.",
+    "Konnevesi municipal AI pilot (source l. 164) is an example, not a measure; dropped from this theme. The background page's 'Konnevesi-malli laajennetaan valtakunnalliseksi' is not in the main source and was not added.",
+    "Background-only measures not added as goals or 'also' lines (not in index.md): tekoälyavusteinen ohjelmointi as a school subject, distributed AI lab network, long-term funding for vocational education, digilompakko, training-data copyright.",
+    "Candidate additions with wiki backing but absent from the source: no upper-secondary tuition fees (koulutus-prioriteetti), 6+6+6 parental leave by name (perhevapaat-6-6-6-malli).",
+    "Henkilöstökoulutuksen verokannustin (source l. 157) is committed in theme 4's goal 'vieko-tekoaly-tyopaikat'; theme 3 only refers to it from 'elinikainen-oppiminen'.",
+    "The word 'kukoistaa' is not used in this theme wrapper; add if wanted."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "goal",
+  "theme": "sivistys-saumattomaksi",
+  "order": 1,
+  "anchor": "tekoalylukutaito",
+  "aliases": ["tekoalyn-aikakauden-osaaminen", "opettajakoulutus"],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "No legacy anchor in index.md for this measure (it sat under #vieko-tekoaly-tyopaikat, which theme 4 owns); new anchor 'tekoalylukutaito', aliases taken from the background page koulutus-ja-tekoaly.",
+    "Only figure is the OECD framework's four skills (käytä, luo, hallitse, muokkaa) from the background page; no primary URL for the OECD framework exists in the source, background or wiki, so sources is empty and the body has no footnote.",
+    "Candidate figures in wiki/sources/hietanen-hirvonen-tekoalysopimukset-2026 (Cedefop 2025: 40-60 % of adult workers understand AI poorly; EY 2025: 56 % of Finnish employees got under 4 h of AI training) are second-hand citations without primary links; not used.",
+    "Commitment 'lisäraha' (new task funded with extra money) comes from the wiki note tekoalylukutaito-opetussuunnitelmaan, not from index.md; the fiscal table has no row for curriculum work or teacher training, so no price line.",
+    "No proof line: Lauri's public proposal of 20.11.2026 (social posts) is the only record; not a council act. The body uses his own work experience instead.",
+    "Wiki wording scopes the curriculum demand to perusopetus; the source adds vocational and higher education. The source's wider scope is used, but the commitment was reworded in review so that 'opetussuunnitelma' applies only to perusopetus (universities have no national curriculum).",
+    "The four OECD skills are rendered from the background page's 'käytä, luo, hallitse, muokkaa'; the framework's own wording was not checked against a primary source."
+  ]
+}

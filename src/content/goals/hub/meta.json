@@ -1,0 +1,17 @@
+{
+  "kind": "hub",
+  "theme": null,
+  "order": 0,
+  "anchor": "tavoitteet",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "Hub states no figures; the 11,0 mrd headline is deliberately absent because the fiscal unit's table sums to +9,3 after the brief's pension default, while the theme 6 units still say 11 (see fiscal unit). Decide the headline before publication.",
+    "storyShort compresses the jatkumo and murros beats from the source (l. 29, 35: 'Suomi on kilpaillut osaamisella', 'Tekoäly on saman tarinan seuraava luku'); it names three of the five source examples (Vaisala, Linux, Supercell).",
+    "The source intro (GitHub source-code link, three-promise paragraph, family and council roles) is not carried over; the bio is two sentences: canonical title + candidacy, and the source's 'turvallisia ohjelmistoja ja pankkipalveluja yli vuosikymmenen ajan' (l. 19).",
+    "The principle triad follows the source (l. 21, 280): 'vaihtoehto on aina olemassa, hinta kertoo todelliset kustannukset ja vastuu pysyy ihmisellä'. The body opens with what the voter seeks, not with the bio (core-message entry rule).",
+    "Source intro line 'julkaistaan samanaikaisesti suomeksi ja ruotsiksi' dropped (plan is FI/SV/EN)."
+  ]
+}

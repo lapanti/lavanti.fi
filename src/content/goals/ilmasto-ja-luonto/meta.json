@@ -1,0 +1,24 @@
+{
+  "kind": "theme",
+  "theme": "ilmasto-ja-luonto",
+  "order": 5,
+  "anchor": "ilmasto-ja-luonto",
+  "aliases": ["energia-ja-ilmasto-ulkoisvaikutukset-hinnoitellaan"],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "Pillar omitted: the source ties this theme to market economy only as a means; 'Toimiva talous' is a candidate if Lauri wants a pillar label here.",
+    "Question heading is new ('Kuka maksaa päästöt ja luontokadon?'); the source H2 for this section was not question-form. The source's 'Kuka maksaa junamatkan?' is not reused as a heading.",
+    "'elinkelpoinen planeetta' in the lede follows the brief's 'livable planet first' rule; the phrase has 0 hits in the wiki.",
+    "Also-line on indexing excise duties and vehicle tax to CPI from 2028 comes from the fiscal background (row R22, +0,08 mrd), not from the main text; may overlap with theme 6 or the fiscal page.",
+    "Also-line 'no electricity price cap' is a stance, not a measure; wiki-backed (sahkon-hintakatto-hylattava). Review reworded 'hintasignaali' into plain language.",
+    "Review removed the also-line on district-heat heat pumps keeping the lower electricity tax class: the same measure is a commitment in tehottomat-tuet (theme 6), and each measure lives in one place.",
+    "Review added the exclusion 'alkoholi- ja tupakkaveroa lukuun ottamatta' to the indexing also-line, per fiscal row R22.",
+    "Review changed sloganLine and standLine so they no longer repeat the same clause; sloganLine now uses the source's own gloss of the principle ('hinta kertoo todelliset kustannukset').",
+    "Dropped: the source's claim that the Nordics are 'Euroopan ainoa alue' with year-round carbon-neutral power at industrial price; no source given in the text.",
+    "Dropped from this theme and left to theme 6 (tehottomat tuet puretaan): removal of peat, diesel, work-machine fuel and industry electricity tax subsidies, inefficient business subsidies, end of regional flight support.",
+    "Candidates not added (wiki-rich, absent from the main text): congestion / road-user charges (they are inside fiscal row R10), fuel-neutral car tax, removal of the commute deduction.",
+    "Not covered anywhere in this theme: return of basic road maintenance to its earlier level (0,3 mrd inside fiscal row R6); fiscal background only, own sizing, VM recommends the opposite."
+  ]
+}
