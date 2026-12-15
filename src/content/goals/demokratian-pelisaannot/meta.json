@@ -1,0 +1,31 @@
+{
+  "kind": "goal",
+  "theme": "vapaus-varmaksi",
+  "order": 5,
+  "anchor": "demokratian-pelisaannot",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Sisäministeriö",
+      "title": "Kansallinen riskiarvio 2026",
+      "url": "https://urn.fi/URN:ISBN:978-952-324-888-5",
+      "date": "2026"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "Cautious default applied: perustuslakituomioistuin (source l. 196) is left out; it would otherwise sit in this goal.",
+    "Goal gathers three measures from different source sections: vaalien suoja (l. 212, under #turvallisuus), Yle 2/3 funding law (l. 166, under #sivistys-saumattomaksi) and provenance marking (l. 226, under #kuka-vastaa-tekoalysta). A grep of the other staged units found no repeat of them; re-check themes 1 and 3 after their reviews.",
+    "No hit in wiki/positions for election protection or provenance marking; both are source-text commitments.",
+    "Wiki tension: kansallinen-uutistoimisto-turvattava says Yle is not a news agency and wants a national news agency secured after STT; this goal secures only Yle, as the source does. Candidate addition.",
+    "Candidate not added (brief default): vaalirahoitus (spending caps, all donors published).",
+    "Provenance commitment is condensed: the source also says the duty does not cover private persons' other posts, political advertising is marked whoever publishes it, and the marking may not be used to identify the user.",
+    "Title was changed in the first review from 'Vaalit ja riippumaton tieto suojataan ennen seuraavaa hyökkäystä' to a stand a voter can disagree with (Yle funding out of a single government's reach). Heading-level change: confirm at the headings gate.",
+    "Adversarial review: summary rewritten from the candidates' point of view to the reader's (you would know whether an election ad is AI-made and who published it; Yle's news work would not depend on who governs), in the conditional. The announced list 'haluan suojata kolmea asiaa:' was rewritten as a plain sentence (style guide: no announced lists).",
+    "The sentence that AI-made image, sound and video are getting harder to tell from real follows background tekoalyn-ohjaus; it has no external source.",
+    "The risk-assessment attribution covers both claims as in the source (l. 205-207: 'Arvion mukaan Venäjä on keskeisin informaatiovaikuttaja ... operaatioita'); the URL is the one the source gives. The report itself was not opened: verify that the hack-and-leak observation is in it.",
+    "New anchor; no legacy anchor existed for these measures in the main source text."
+  ]
+}

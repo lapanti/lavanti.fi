@@ -1,0 +1,19 @@
+{
+  "kind": "closing",
+  "theme": null,
+  "order": 3,
+  "anchor": "suomi-2031",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "The source says 'Julkinen talous on 11 miljardia euroa vahvempi'. The figure is replaced by 'velkajarrusta sovittu tavoite täyttyy' because the fiscal table sums to +9,3 once the 8 % pension level cut is removed (brief default); both 9,3 and 11,0 lie inside the 8-11 mrd range. Restore the figure once the headline is decided.",
+    "Source wording 'ilman että summasta on leikattu lapsilta, köyhiltä tai sairailta' replaced by 'eikä peruspalveluista ole leikattu' (source l. 9 wording); the table still contains low-value-care cuts and the long-term-care wealth fee.",
+    "Encryption is stated only as 'perusoikeus' (source: 'perustuslain suojaama perusoikeus') and sits under freedom, not as a digital-independence measure.",
+    "Added beyond the source's five items, each from another source section: growth company keeps capital, talent and decision power in Finland (l. 21, 63),'Viranomaisen päätöksestä vastaa ihminen' (l. 227), teacher training before AI in class (l. 157/162), emissions and nature loss priced and ineffective subsidies removed (l. 246, 259).",
+    "Dropped from the source: 'isien osuus vanhempainvapaista on kasvanut' (no measure in the brief's goal list carries it by name).",
+    "The opening line no longer makes flourishing depend on checkability ('kukoistavat, jos nämä asiat voi tarkistaa'); it now reads 'Jos tavoitteeni toteutuvat, nämä asiat voi tarkistaa vuonna 2031', and 'kukoistaa' is carried by the second-to-last paragraph.",
+    "The 'Kukoistaminen tarkoittaa minulle tätä' paragraph is new wording built on wiki/positions/teknologia-kukoistuksen-keinona-ehdoin; not a quote."
+  ]
+}

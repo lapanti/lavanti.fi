@@ -1,0 +1,28 @@
+{
+  "kind": "theme",
+  "theme": "julkinen-talous",
+  "order": 6,
+  "anchor": "julkinen-talous",
+  "aliases": [
+    "vahahyotyinen-hoito"
+  ],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "BLOCKING, cross-unit: headline 11,0 bn kept per brief, but the staged fiscal unit removed the 8 % pension level cut row and now shows net +9,3. Theme 6 (stand line, answer, description), the 11 bn goal, hub and closing must match the fiscal page before publication. The 11,0 only holds with rows the cautious defaults keep out of goal lines: 8 % pension level cut (+1,65), state productivity programme (+0,5), wealth-based long-term-care fee (+0,2); without all three the net is about 8,65. Decide: restore the row and name it, or change the headline to 9,3 everywhere.",
+    "Answer repeats the source split 'about two thirds from spending cuts and fees, the rest from tax rises' (8,8 / 5,0 bn gross); that split also includes the three left-out rows.",
+    "Legacy anchor 'vahahyotyinen-hoito' has no goal block (brief lists four goals); it is an 'also' line and aliased to the theme wrapper.",
+    "Legacy inline anchor 'fiskaalinen-kehys' (index.md l. 87) is NOT claimed here; it is assumed to belong to the fiscal page unit. Check that exactly one unit carries it.",
+    "'Also' line on pensions adds two measures beyond the public line, which names only the index freeze: pension taxation tightening (+0,2) and abolishing partial early old-age pension (+0,25).",
+    "'Also' line on welfare-area procurement and technology (R27, +0,5) is the document's own sizing based on SDP's list; the 0,25 bn 'productivity' half is not named in the line.",
+    "Welfare-area taxing right has no wiki backing.",
+    "Dropped from goal lines, live only in the fiscal table: seafarers' pension state share (+0,07), group interest-deduction limit (+0,05), indexation of excise duties and vehicle tax (+0,08).",
+    "Dropped: 'no national robot or AI tax' and the defence-spending paragraph (3 % path, NATO 1,5 % share funding the digital-independence programme); the latter is assumed to belong to theme 1.",
+    "Assumed owned by other themes: public ICT frame cut (theme 1), earnings-related benefit duration (theme 4), harm pricing, flight tax and mining tax (theme 5), home-care allowance (theme 3).",
+    "Candidates rich in the wiki but absent from the source, not added: commute deduction removal (~1 bn), wealth account for wage earners, exit tax, YEL reform. Wiki note 'hallintouudistus-ei-ratkaise-velkaa' contradicts the state productivity row.",
+    "Reviewer: pillar key removed. 'Toimiva talous' is already carried by theme talous-toimivaksi, and the other non-pillar themes (digitaalinen-itsenaisyys, ilmasto-ja-luonto) omit the key; restore if two themes may share a pillar on the hub.",
+    "Reviewer: 'also' line on R6 (+0,7) rewritten. The cut to the new transport-project reserve (0,3) is named in goal joukkoliikenne-ja-lansirata (price line) and was removed here to keep it in one place; 'aluetuet' was dropped because the background row has no content for it beyond regional flights (17 M€). The line now names the basic road and rail maintenance cut (0,3), which is the document's own sizing and the opposite of VM's recommendation: confirm you want it named.",
+    "'Eikä peruspalveluista leikata' sits next to 'also' lines that slow welfare-area spending growth and restrict low-value care; the source makes the same claim, but expect the question."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "goal",
+  "theme": "digitaalinen-itsenaisyys",
+  "order": 5,
+  "anchor": "digiministeri-ja-digiministerio",
+  "aliases": [
+    "kuka-vastaa-tekoalysta"
+  ],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "No footnoted source: the source text and wiki give no URL for the German 2025 ministry or for the three-ministry split, so the figures (three ministries, 2025, 24 months) stand unlinked.",
+    "Wiki drift: the wiki builds the ministry by splitting LVM (transport to the Ministry of the Environment, number of ministries unchanged, no new money). The source text omits the split and says only 'ilman uutta hallintokerrosta'. Cautious default: source wording kept, split left out. Decide whether to state it.",
+    "No price line: the fiscal table has no row; the wiki says the ministry is built from existing parts without new money.",
+    "Wording: long form 'digi- ja teknologiaministeri' with the short form 'digiministeri' introduced once, as the consistency guide prescribes for the goals document. The title avoids both to stay under 80 characters; consider whether the search term 'digiministeri' should be in the title.",
+    "Alias 'kuka-vastaa-tekoalysta' is the source H2 whose other measures (virkavastuu, provenance marking) go to theme 2: check that theme 2 does not claim the same alias.",
+    "Provenance marking of public AI content (source l. 226) and 'virkavastuu pysyy ihmisellä' (l. 227) are left to theme 2 and not covered here.",
+    "The 10^25 FLOP threshold from the background page and wiki was left out as jargon; the commitment says only 'kynnysarvot kirjataan lakiin'.",
+    "Review: 'huippumalleille' replaced with 'suurimpia tekoälymalleja arvioivaa' as plain language (source says 'huippumalleihin'); trailing period dropped from the title."
+  ]
+}

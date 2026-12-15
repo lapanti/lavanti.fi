@@ -1,0 +1,23 @@
+{
+  "kind": "goal",
+  "theme": "sivistys-saumattomaksi",
+  "order": 2,
+  "anchor": "kirjastot-ai-infrastruktuurina",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": -50,
+    "note": "Fiskaalinen kehys rivi S6 'Kirjastolain päivitys ja kielimallien jakelu', −0,05 mrd €/v 2031; oma mitoitus, ei ulkopuolista arviota. Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
+  },
+  "reviewFlags": [
+    "The 50 M€/year figure is the programme's own sizing (fiskaalinen-kehys S6); it is not in index.md and has no external source, so sources is empty and the body has no footnote.",
+    "Training the Finnish and Swedish models is theme 1's goal (#suomenkieliset-tekoalymallit); this goal covers only library distribution and guidance. Check the two blocks do not both commit to the same measure.",
+    "Sámi-language models are named in the commitment per source l. 170; the title and summary mention only Finnish and Swedish.",
+    "No proof line: the only record is Lauri's public proposal on 10.10.2026 (social posts, wiki kirjastot-tekoalyneuvonta). Candidate proof if wanted: that proposal, or the Green council group defending culture funding in the Kirkkonummi budget (wiki koulutus-prioriteetti l. 210, date vague).",
+    "Brief's working label was 'kirjastot tekoälyn kokeilupaikkana'; the title states the stand as 'Kirjastossa pitää voida käyttää tekoälyä maksutta ja saada siihen opastusta' (changed in review from a present-tense statement of fact; second review replaced the ambiguous 'neuvoja avuksi').",
+    "Second review, language only: commitment 'kirjastolaki' restructured ('Ajan kirjastolakiin kirjausta, jolla ...'), 'joku neuvoo' changed to 'henkilökunta opastaa', and the unidiomatic 'tekoäly kuuluu samaan jatkoon' replaced with 'tekoälyn käytön opastus on samaa työtä'.",
+    "Removed in review: 'Kirjastot ovat jo ottaneet omakseen tietokoneet ja verkon' had no trace; replaced with Lauri's own comparison from wiki kirjastot-tekoalyneuvonta l. 69 (guidance on computers and information search).",
+    "Wiki counter-argument on record (kirjastot-tekoalyneuvonta l. 85): the Library Act's existing goals may already cover AI guidance, and Lauri agreed on 13.10.2026 and moved to funding. The 'kirjastolaki' commitment follows the source text; decide whether to lead with funding instead."
+  ]
+}

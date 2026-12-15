@@ -1,0 +1,41 @@
+{
+  "kind": "goal",
+  "theme": "julkinen-talous",
+  "order": 2,
+  "anchor": "elakeindeksi-jaadytys",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Eläketurvakeskus",
+      "title": "Työeläke ja eduskuntavaalit 2027",
+      "url": "https://www.etk.fi/suomen-elakejarjestelma/elaketurva/elaketurva-kokonaisuutena/tyoelake-ja-eduskuntavaalit-2027/",
+      "date": "2026"
+    },
+    {
+      "n": 2,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Meno- ja rakennekartoitus (Valtiovarainministeriön julkaisuja 2026:44), s. 303 ja 570",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/d77f84d1-c6fd-45d8-9a1f-ef6ccd595718/content",
+      "date": "2026"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": 2000,
+    "note": "R1 +2,0 mrd € vuoden 2031 tasolla verojen jälkeen (VM: 2 040 M€). Vähimmäiseläkkeiden korotus on oma menorivinsä S8, −0,3 mrd €, eikä sisälly lukuun."
+  },
+  "reviewFlags": [
+    "Cautious default applied: the 8 % level cut to pensions in payment (source l. 139, R26, +1,65 bn, about 160 €/month on the average pension) is left out, as are the 1 620 / 1 800 € limits. Protection uses the canonical wording 'pienimmät työeläkkeet suojautuisivat osittain' (consistency-guide:56).",
+    "The theme headline 11,0 bn still includes the 8 % cut, while the staged fiscal unit removed that row (net +9,3); see the theme and 11 bn goal flags. Note the body's 'sanon sen ääneen' reads badly if the 8 % cut stays inside the headline number without being named.",
+    "Proof line is from the wiki note elakeindeksin-jaadytys-saastokarki ('viisi faktaa työeläkkeistä' video, 22.11.2026, blog 97); the wiki itself says blog 97 is not in raw/published and its figures should be checked with ETK. Confirm or replace.",
+    "Source titles are read from URL slugs and the background page's labels ('ETK', 'VM 2026:44'); dates are year only. Verify before publication.",
+    "'Työeläkemaksu on jo noin neljännes palkasta' comes from the source text without its own reference.",
+    "S8 cost 0,3 bn is the document's own sizing; exact amounts are to be sized with Kela's calculation (fiskaalinen-kehys S8).",
+    "Annual reporting to the audit committee is in the source but has no wiki backing.",
+    "Reviewer: commitment 'pienimmat-elakkeet' now says what the national-pension change is (paid alongside a larger earnings-related pension than today), per source l. 139 without the euro limits. Wiki 22.11. wording is different ('matalimmat työeläkkeet siirtyy kansan- tai takuueläkkeen piiriin'): confirm.",
+    "Reviewer: 'sosiaaliturvarahastoja' replaced with 'työeläkejärjestelmää' (same wording as the fiscal unit); duplicate 'sanon ääneen' phrases cut from the body and the proof line.",
+    "The 0,3 bn for raising minimum pensions (S8) was sized in the background page against both the freeze and the 8 % cut; with the cut left out the figure may be too high.",
+    "Reviewer addition: 'joten pienimmät eläkkeet nousisivat hintojen mukana' explains the source's 'seuraisivat omaa indeksiään' (the national pension index follows consumer prices); the source does not spell this out. Cut the clause if you want only source wording; it also becomes misleading if the 8 % level cut is restored."
+  ]
+}
