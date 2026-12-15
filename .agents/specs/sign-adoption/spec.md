@@ -293,7 +293,7 @@ list (approved names only; a visitor's own submission never shows before it is a
   > pääsyn sähköpostiinsa. Oikeusministeriö ehti jo päättää vaalitietojärjestelmän siirtämisestä
   > Amazonin pilvipalveluun ja perui päätöksen vasta maaliskuussa 2026.
   >
-  > Olen yksi Digitaalinen itsenäisyys -kansalaisaloitteen vastuuhenkilöistä, ja yli 50 000
+  > Olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä, ja yli 50 000
   > suomalaista allekirjoitti sen. Aloite vaatii, että yhteiskunnalle kriittiset julkiset digipalvelut
   > toimisivat EU:ssa sijaitsevilla suomalaisten ja eurooppalaisten toimijoiden palvelimilla ja ettei
   > Suomi jäisi yhden toimittajan varaan. Viemme aloitteen eduskuntaan kevään vaalien jälkeen, ja
