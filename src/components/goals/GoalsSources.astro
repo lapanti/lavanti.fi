@@ -1,0 +1,99 @@
+---
+/**
+ * The numbered sources of a page unit (.agents/specs/goals/spec.md), under its body. Each
+ * entry carries the id that the body's footnote links point at. A goal lists its sources
+ * itself, in GoalBlock.
+ */
+import type { GoalsUnit } from '../../lib/goals'
+
+import { goalSourceId } from '../../lib/goals'
+
+interface Props {
+    /** Anchor of the unit the sources belong to; scopes the entries' ids. */
+    anchor: string
+    heading: string
+    level: 2 | 3
+    sources: GoalsUnit['sources']
+}
+
+const { anchor, heading, level, sources } = Astro.props
+const Label = `h${level}` as const
+---
+
+<style>
+    .goals-sources {
+        color: var(--colorsTextSecondary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+        max-width: 672px;
+        overflow-wrap: anywhere;
+    }
+
+    .goals-sources :global(.goals-sources-label) {
+        color: var(--colorsEyebrowNeutral);
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+        margin: 0;
+        padding-top: 1.5rem;
+        text-transform: uppercase;
+    }
+
+    ol {
+        list-style: decimal;
+        margin: 0;
+        padding: 0.5rem 0 0 1.5rem;
+    }
+
+    /* Clears the sticky header when a footnote link lands on the entry. */
+    li {
+        scroll-margin-top: 6.5rem;
+    }
+
+    a {
+        color: var(--colorsDarkGreen);
+        display: inline-block;
+        min-height: 2.75rem;
+        padding-block: 0.625rem;
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.1875rem;
+    }
+
+    .goals-source-meta {
+        display: block;
+    }
+
+    @media print {
+        .goals-sources {
+            max-width: none;
+        }
+
+        li {
+            break-inside: avoid;
+        }
+    }
+</style>
+
+{
+    sources.length > 0 && (
+        <div class="goals-sources">
+            <Label class="goals-sources-label">{heading}</Label>
+            <ol>
+                {sources.map((source) => (
+                    <li id={goalSourceId(anchor, source.n)} value={source.n}>
+                        <a href={source.url} rel="noopener">
+                            {source.title}
+                        </a>
+                        <span class="goals-source-meta">
+                            {[source.publisher, source.date].filter(Boolean).join(', ')}
+                        </span>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    )
+}

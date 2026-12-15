@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsThemeNav /> > should render 1`] = `
+<nav
+  aria-label="Muut teemat"
+  class="goals-theme-nav"
+  data-astro-cid-ud732e5n=""
+>
+   
+  <a
+    class="goals-theme-previous"
+    data-astro-cid-ud732e5n=""
+    href="/fi/tavoitteet/yksi/"
+    rel="prev"
+  >
+     
+    <span
+      data-astro-cid-ud732e5n=""
+    >
+      Edellinen
+    </span>
+     Yksi 
+  </a>
+   
+  <a
+    class="goals-theme-next"
+    data-astro-cid-ud732e5n=""
+    href="/fi/tavoitteet/kolme/"
+    rel="next"
+  >
+     
+    <span
+      data-astro-cid-ud732e5n=""
+    >
+      Seuraava
+    </span>
+     Kolme 
+  </a>
+   
+</nav>
+`;

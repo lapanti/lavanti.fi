@@ -1,0 +1,488 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsTheme /> > should render 1`] = `
+<div
+  class="goals-theme goals-theme--page"
+  data-astro-cid-o7ss7qty=""
+  style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+>
+   
+  <span
+    class="goals-alias"
+    data-astro-cid-ctf7dq5b=""
+    id="one"
+  />
+    
+  <div
+    class="goals-body"
+    data-astro-cid-p3lpwozs=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+  >
+    <p>
+      Body of one.
+    </p>
+  </div>
+   
+  <nav
+    aria-label="Tällä sivulla"
+    class="goals-jump"
+    data-astro-cid-ot6ogfj2=""
+  >
+     
+    <p
+      aria-hidden="true"
+      class="goals-jump-label"
+      data-astro-cid-ot6ogfj2=""
+    >
+      Tällä sivulla
+    </p>
+     
+    <ol
+      data-astro-cid-ot6ogfj2=""
+    >
+       
+      <li
+        data-astro-cid-ot6ogfj2=""
+      >
+         
+        <a
+          data-astro-cid-ot6ogfj2=""
+          href="#goal-a"
+        >
+          Title of goal-a
+        </a>
+         
+      </li>
+      <li
+        data-astro-cid-ot6ogfj2=""
+      >
+         
+        <a
+          data-astro-cid-ot6ogfj2=""
+          href="#goal-b"
+        >
+          Title of goal-b
+        </a>
+         
+      </li>
+       
+    </ol>
+     
+  </nav>
+   
+  <h2
+    class="goals-theme-heading goals-theme-question"
+    data-astro-cid-o7ss7qty="true"
+  >
+    What does this theme change?
+  </h2>
+   
+  <p
+    class="goals-theme-answer"
+    data-astro-cid-o7ss7qty=""
+    style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+  >
+    The direct answer.
+  </p>
+   
+  <section
+    aria-labelledby="goal-a"
+    class="goal"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+     
+    <span
+      class="goal-alias"
+      data-astro-cid-24oczfkv=""
+      id="goal-a-old"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    />
+     
+    <div
+      class="goal-head"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <h2
+        class="goal-title"
+        data-astro-cid-24oczfkv="true"
+        id="goal-a"
+      >
+        Title of goal-a
+      </h2>
+       
+      <a
+        aria-label="Kopioi linkki tavoitteeseen: Title of goal-a"
+        class="goal-copy"
+        data-astro-cid-24oczfkv=""
+        data-copied="Linkki kopioitu"
+        data-goal-link=""
+        href="#goal-a"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        #
+      </a>
+       
+    </div>
+     
+    <p
+      aria-live="polite"
+      class="goal-copied"
+      data-astro-cid-24oczfkv=""
+      data-goal-link-status=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    />
+     
+    <p
+      class="goal-summary"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      Summary of goal-a.
+    </p>
+     
+    <h3
+      class="goal-label"
+      data-astro-cid-24oczfkv="true"
+    >
+      Miksi
+    </h3>
+     
+    <div
+      class="goal-body"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      <p>
+        Because of 42 percent.
+        <sup
+          class="goal-ref"
+        >
+          <a
+            aria-label="Lähde 1"
+            href="#goal-a-source-1"
+          >
+            1
+          </a>
+        </sup>
+      </p>
+    </div>
+     
+    <h3
+      class="goal-label"
+      data-astro-cid-24oczfkv="true"
+    >
+      Mitä teen eduskunnassa
+    </h3>
+     
+    <ol
+      class="goal-commitments"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <li
+        data-astro-cid-24oczfkv=""
+        id="goal-a-first"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        I will do the first thing.
+      </li>
+      <li
+        data-astro-cid-24oczfkv=""
+        id="goal-a-second"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        I will do the second thing.
+      </li>
+       
+    </ol>
+     
+    <p
+      class="goal-fact goal-price"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <strong
+        data-astro-cid-24oczfkv=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        Hinta
+      </strong>
+       About 10 million euros a year.  
+    </p>
+     
+    <p
+      class="goal-fact goal-proof"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <strong
+        data-astro-cid-24oczfkv=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        Näyttö
+      </strong>
+       I have already proposed this. 
+    </p>
+      
+    <h3
+      class="goal-label"
+      data-astro-cid-24oczfkv="true"
+    >
+      Lähteet
+    </h3>
+     
+    <ol
+      class="goal-sources"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <li
+        data-astro-cid-24oczfkv=""
+        id="goal-a-source-1"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+        value="1"
+      >
+         
+        <a
+          data-astro-cid-24oczfkv=""
+          href="https://example.com/report"
+          rel="noopener"
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+        >
+           A report 
+        </a>
+         
+        <span
+          class="goal-source-meta"
+          data-astro-cid-24oczfkv=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+        >
+           Statistics Office, 2026 
+        </span>
+         
+      </li>
+       
+    </ol>
+      
+  </section>
+  <!-- Copy-link enhancement; the control is a plain anchor link without it. Bundled once per page. -->
+  <section
+    aria-labelledby="goal-b"
+    class="goal"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+     
+    <span
+      class="goal-alias"
+      data-astro-cid-24oczfkv=""
+      id="goal-b-old"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    />
+     
+    <div
+      class="goal-head"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <h2
+        class="goal-title"
+        data-astro-cid-24oczfkv="true"
+        id="goal-b"
+      >
+        Title of goal-b
+      </h2>
+       
+      <a
+        aria-label="Kopioi linkki tavoitteeseen: Title of goal-b"
+        class="goal-copy"
+        data-astro-cid-24oczfkv=""
+        data-copied="Linkki kopioitu"
+        data-goal-link=""
+        href="#goal-b"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        #
+      </a>
+       
+    </div>
+     
+    <p
+      aria-live="polite"
+      class="goal-copied"
+      data-astro-cid-24oczfkv=""
+      data-goal-link-status=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    />
+     
+    <p
+      class="goal-summary"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      Summary of goal-b.
+    </p>
+     
+    <h3
+      class="goal-label"
+      data-astro-cid-24oczfkv="true"
+    >
+      Miksi
+    </h3>
+     
+    <div
+      class="goal-body"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      <p>
+        Because of 42 percent.
+        <sup
+          class="goal-ref"
+        >
+          <a
+            aria-label="Lähde 1"
+            href="#goal-b-source-1"
+          >
+            1
+          </a>
+        </sup>
+      </p>
+    </div>
+     
+    <h3
+      class="goal-label"
+      data-astro-cid-24oczfkv="true"
+    >
+      Mitä teen eduskunnassa
+    </h3>
+     
+    <ol
+      class="goal-commitments"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <li
+        data-astro-cid-24oczfkv=""
+        id="goal-b-first"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        I will do the first thing.
+      </li>
+      <li
+        data-astro-cid-24oczfkv=""
+        id="goal-b-second"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        I will do the second thing.
+      </li>
+       
+    </ol>
+     
+    <p
+      class="goal-fact goal-price"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <strong
+        data-astro-cid-24oczfkv=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        Hinta
+      </strong>
+       About 10 million euros a year.  
+    </p>
+     
+    <p
+      class="goal-fact goal-proof"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <strong
+        data-astro-cid-24oczfkv=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+        Näyttö
+      </strong>
+       I have already proposed this. 
+    </p>
+      
+    <h3
+      class="goal-label"
+      data-astro-cid-24oczfkv="true"
+    >
+      Lähteet
+    </h3>
+     
+    <ol
+      class="goal-sources"
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+       
+      <li
+        data-astro-cid-24oczfkv=""
+        id="goal-b-source-1"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+        value="1"
+      >
+         
+        <a
+          data-astro-cid-24oczfkv=""
+          href="https://example.com/report"
+          rel="noopener"
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+        >
+           A report 
+        </a>
+         
+        <span
+          class="goal-source-meta"
+          data-astro-cid-24oczfkv=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+        >
+           Statistics Office, 2026 
+        </span>
+         
+      </li>
+       
+    </ol>
+      
+  </section>
+  <!-- Copy-link enhancement; the control is a plain anchor link without it. Bundled once per page. -->
+    
+  <h2
+    class="goals-theme-heading goals-theme-question"
+    data-astro-cid-o7ss7qty="true"
+  >
+    Lisäksi
+  </h2>
+   
+  <ul
+    class="goals-theme-also"
+    data-astro-cid-o7ss7qty=""
+    style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+  >
+     
+    <li
+      data-astro-cid-o7ss7qty=""
+      style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+    >
+      A minor measure.
+    </li>
+     
+  </ul>
+    
+</div>
+`;

@@ -1,0 +1,168 @@
+---
+/**
+ * The content of one theme: slogan line, lede, the question with its answer, the goal
+ * blocks and the "Lisäksi" list. A theme page shows it under the page's own h1 with a jump
+ * list; the full-text page stacks all themes, each under an h2 with the theme's anchor.
+ */
+import type { Lang } from '../../content/nav'
+import type { GoalsTheme } from '../../lib/goals'
+
+import { goalsLabels } from '../../content/goals'
+import { typographics } from '../../lib/styles'
+import GoalBlock from './GoalBlock.astro'
+import GoalsAliases from './GoalsAliases.astro'
+import GoalsBody from './GoalsBody.astro'
+import GoalsJumpList from './GoalsJumpList.astro'
+
+interface Props {
+    /** The fiscal page, linked from the price lines; left out when this language has none. */
+    fiscalHref?: string
+    lang: Lang
+    /**
+     * `page`: the theme's own page, whose banner already carries the title and slogan line.
+     * `section`: one theme among all on the full-text page.
+     */
+    mode: 'page' | 'section'
+    theme: GoalsTheme
+}
+
+const { fiscalHref, lang, mode, theme } = Astro.props
+const t = goalsLabels[lang]
+const isPage = mode === 'page'
+const level = isPage ? 2 : 3
+const Sub = `h${level}` as const
+const { also, answer, question, sloganLine, title } = theme.theme
+---
+
+<style
+    define:vars={{
+        headingFontFamily: typographics.articleHeadline.fontFamily,
+        headingFontWeight: typographics.articleHeadline.fontWeight,
+        headingLetterSpacing: typographics.articleHeadline.letterSpacing,
+        headingLineHeight: typographics.articleHeadline.lineHeight,
+    }}
+>
+    .goals-theme {
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: var(--textFontWeight);
+        line-height: var(--textLineHeight);
+        max-width: 672px;
+    }
+
+    .goals-theme--section {
+        margin-top: 3.5rem;
+    }
+
+    .goals-theme :global(.goals-theme-heading) {
+        color: var(--colorsDarkGreen);
+        font-family: var(--headingFontFamily);
+        font-size: 2rem;
+        font-weight: var(--headingFontWeight);
+        hyphens: auto;
+        letter-spacing: var(--headingLetterSpacing);
+        line-height: var(--headingLineHeight);
+        margin: 0;
+        overflow-wrap: break-word;
+        scroll-margin-top: 6.5rem;
+        text-transform: uppercase;
+    }
+
+    .goals-theme :global(.goals-theme-question) {
+        font-size: 1.625rem;
+        padding-top: 2rem;
+    }
+
+    .goals-theme-slogan {
+        color: var(--colorsDarkGreen);
+        font-size: 1.1875rem;
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0;
+        padding-top: 0.75rem;
+    }
+
+    .goals-theme-answer {
+        margin: 0;
+        padding-top: 0.75rem;
+    }
+
+    ul {
+        list-style: disc;
+        margin: 0;
+        padding: 0.75rem 0 0 1.5rem;
+    }
+
+    li + li {
+        margin-top: 0.5rem;
+    }
+
+    @media (min-width: 769px) {
+        .goals-theme :global(.goals-theme-heading) {
+            font-size: 2.625rem;
+        }
+
+        .goals-theme :global(.goals-theme-question) {
+            font-size: 2rem;
+        }
+    }
+
+    @media print {
+        .goals-theme {
+            max-width: none;
+        }
+
+        .goals-theme--section {
+            break-before: page;
+            margin-top: 0;
+        }
+
+        .goals-theme :global(.goals-theme-heading) {
+            break-after: avoid;
+            font-size: 1.5rem;
+        }
+
+        .goals-theme :global(.goals-theme-question) {
+            font-size: 1.125rem;
+        }
+    }
+</style>
+
+<div class:list={['goals-theme', `goals-theme--${mode}`]}>
+    <GoalsAliases ids={isPage ? [theme.theme.anchor, ...theme.theme.aliases] : theme.theme.aliases} />
+    {
+        !isPage && (
+            <Fragment>
+                <h2 class="goals-theme-heading" id={theme.theme.anchor}>
+                    {theme.n}. {title}
+                </h2>
+                <p class="goals-theme-slogan">{sloganLine}</p>
+            </Fragment>
+        )
+    }
+    <GoalsBody html={theme.theme.html} tableLabel={t.table} />
+    {
+        isPage && (
+            <GoalsJumpList
+                items={theme.goals.map((goal) => ({ href: `#${goal.anchor}`, label: goal.title }))}
+                label={t.jumpList}
+            />
+        )
+    }
+    <Sub class="goals-theme-heading goals-theme-question">{question}</Sub>
+    <p class="goals-theme-answer">{answer}</p>
+    {theme.goals.map((goal) => <GoalBlock fiscalHref={fiscalHref} goal={goal} lang={lang} level={level} />)}
+    {
+        also.length > 0 && (
+            <Fragment>
+                <Sub class="goals-theme-heading goals-theme-question">{t.also}</Sub>
+                <ul class="goals-theme-also">
+                    {also.map((item) => (
+                        <li>{item}</li>
+                    ))}
+                </ul>
+            </Fragment>
+        )
+    }
+</div>

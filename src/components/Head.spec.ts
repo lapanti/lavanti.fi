@@ -815,6 +815,28 @@ describe('<Head />', () => {
         expect(result.querySelector('link[rel="alternate"][hreflang]')).toBeNull()
     })
 
+    it('should emit hreflang and og:locale:alternate only for the languages in hreflangLangs', async () => {
+        const result = await renderAstroComponent(Head, {
+            props: {
+                hreflangLangs: ['fi', 'sv'],
+                lang: 'sv',
+                langAlternates: { en: '/en/', fi: '/fi/tavoitteet/yksi/', sv: '/sv/mal/ett/' },
+                slug: 'sv/mal/ett',
+                title: 'Ett',
+            },
+        })
+        const hreflangs = [...result.querySelectorAll('link[rel="alternate"][hreflang]')].map((link) =>
+            link.getAttribute('hreflang')
+        )
+
+        expect(hreflangs.toSorted()).toEqual(['fi', 'sv', 'x-default'])
+        expect(
+            [...result.querySelectorAll('meta[property="og:locale:alternate"]')].map((meta) =>
+                meta.getAttribute('content')
+            )
+        ).toEqual(['fi_FI'])
+    })
+
     it('should emit two og:locale:alternate tags for fi page (en_GB, sv_SE)', async () => {
         const result = await renderAstroComponent(Head, {
             props: {
