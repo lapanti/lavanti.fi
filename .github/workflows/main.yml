@@ -45,6 +45,20 @@ jobs:
         run: rm -f .astro/data-store.json
       - name: build it
         run: npm run build
+      # The goals hub links to a PDF of the full-text page, printed from the build
+      # with the Playwright Chromium the e2e jobs use (scripts/goals-pdf.ts).
+      - uses: actions/cache@v6
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install Chromium for the goals PDF
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+      - name: Install Chromium system dependencies
+        run: npx playwright install-deps chromium
+      - name: Print the goals PDFs
+        run: npm run goals:pdf
       - uses: actions/upload-artifact@v7
         with:
           name: build-folder
@@ -148,6 +162,8 @@ jobs:
         run: node scripts/checks/cross-file.mjs
       - name: Run redirect audit (chains + dead-ends)
         run: node --experimental-strip-types scripts/checks/redirects.mjs
+      - name: Run goals collection checks (structure, unit format, wording)
+        run: node --experimental-strip-types scripts/checks/goals.ts
       # Backstop for the pre-commit hook, which cannot see deleted post directories.
       - name: Check related.json is in sync with posts and newsletters
         run: node --experimental-strip-types scripts/checks/related-stale.ts
