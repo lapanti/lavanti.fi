@@ -17,6 +17,11 @@
  *   - page links: every internal <a href> on every built page resolves to a
  *     built page, asset or Pages Function route, and not to a redirect source.
  *
+ *   - goals section (.agents/specs/goals/spec.md): while GOALS_INDEXABLE is false no
+ *     goals URL is in the sitemap and `_headers` carries the noindex rules; the
+ *     whole-text Markdown file exists beside every hub. The hub's PDF link is an
+ *     ordinary page link, so a build that skipped `npm run goals:pdf` fails here.
+ *
  * Unit tests cover the pure checks; the CLI runs them against dist/.
  *
  * Run: node --experimental-strip-types scripts/checks/dist-crawl.ts dist
@@ -26,8 +31,16 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import process from 'node:process'
 
-// eslint-disable-next-line import-x/extensions -- node --experimental-strip-types needs explicit extensions
+/* eslint-disable import-x/extensions -- node --experimental-strip-types needs explicit extensions */
+import {
+    GOALS_INDEXABLE,
+    goalsHeaderRules,
+    goalsHubPath,
+    goalsMarkdownPath,
+    isGoalsPath,
+} from '../../src/lib/goalsRoutes.ts'
 import { ROOT_TARGETS } from '../../src/lib/rootRedirect.ts'
+/* eslint-enable import-x/extensions */
 
 const SITE = 'https://lavanti.fi'
 
@@ -228,6 +241,39 @@ export function checkRedirectsOutput(rules: RedirectRule[], servable: Set<string
     return problems
 }
 
+/**
+ * Goals-section delivery rules. `sitemapXml` is every sitemap file concatenated,
+ * `headers` the built `_headers` file.
+ */
+export function checkGoalsOutput(
+    servable: Set<string>,
+    sitemapXml: string,
+    headers: string,
+    indexable: boolean = GOALS_INDEXABLE
+): string[] {
+    const problems: string[] = []
+    const listed = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+        .map((m) => new URL(m[1]).pathname)
+        .filter(isGoalsPath)
+    if (!indexable) {
+        for (const path of listed) problems.push(`sitemap lists "${path}" while GOALS_INDEXABLE is false`)
+        for (const rule of goalsHeaderRules(false).filter((line) => line.startsWith('/'))) {
+            if (
+                !new RegExp(`^${rule.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\n {2}X-Robots-Tag: noindex$`, 'm').test(
+                    headers
+                )
+            )
+                problems.push(`_headers has no "X-Robots-Tag: noindex" rule for "${rule}"`)
+        }
+    }
+    for (const lang of ['fi', 'sv', 'en'] as const) {
+        if (servable.has(goalsHubPath(lang)) && !servable.has(goalsMarkdownPath(lang)))
+            problems.push(`${goalsHubPath(lang)} is built but ${goalsMarkdownPath(lang)} is not`)
+    }
+
+    return problems
+}
+
 const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(sep).join('/'))
 
 if (isMain) {
@@ -251,6 +297,13 @@ if (isMain) {
     const llmsText = readFileSync(join(distDir, 'llms.txt'), 'utf8')
     for (const problem of checkLlmsTxt(llmsText, servable, redirectSources)) report('llms.txt', problem)
     for (const problem of checkRedirectsOutput(rules, servable)) report('_redirects', problem)
+
+    const sitemapXml = readdirSync(distDir)
+        .filter((file) => /^sitemap-\d+\.xml$/.test(file))
+        .map((file) => readFileSync(join(distDir, file), 'utf8'))
+        .join('\n')
+    for (const problem of checkGoalsOutput(servable, sitemapXml, readFileSync(join(distDir, '_headers'), 'utf8')))
+        report('goals', problem)
 
     /*
      * Every generated per-page OG card (og:image → /og/*.jpg) must have been built.

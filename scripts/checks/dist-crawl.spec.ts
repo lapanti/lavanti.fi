@@ -1,7 +1,9 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
+import { goalsHeaderRules } from '../../src/lib/goalsRoutes'
 import {
+    checkGoalsOutput,
     checkLlmsTxt,
     checkPageLinks,
     checkRedirectsOutput,
@@ -194,5 +196,34 @@ describe('collectFunctionRoutes', () => {
         expect(routes).toContain('/lahjoita/')
         expect(routes).toContain('/api/suosittele/stats/')
         expect([...routes].some((route) => route.includes('['))).toBe(false)
+    })
+})
+
+describe('checkGoalsOutput', () => {
+    const headers = goalsHeaderRules(false).join('\n')
+    const servable = new Set(['/fi/tavoitteet/', '/fi/tavoitteet.md'])
+    const sitemap = (path: string): string => `<urlset><url><loc>https://lavanti.fi${path}</loc></url></urlset>`
+
+    it('accepts an unpublished section that is out of the sitemap and carries its header rules', () => {
+        expect(checkGoalsOutput(servable, sitemap('/fi/laurista/'), headers, false)).toEqual([])
+    })
+
+    it('flags a goals URL in the sitemap while the section is unpublished', () => {
+        expect(checkGoalsOutput(servable, sitemap('/fi/tavoitteet/'), headers, false)).toEqual([
+            'sitemap lists "/fi/tavoitteet/" while GOALS_INDEXABLE is false',
+        ])
+        expect(checkGoalsOutput(servable, sitemap('/fi/tavoitteet/'), '', true)).toEqual([])
+    })
+
+    it('flags a missing noindex header rule', () => {
+        const problems = checkGoalsOutput(servable, '', headers.replace('/fi/tavoitteet.pdf', '/fi/other.pdf'), false)
+
+        expect(problems).toEqual(['_headers has no "X-Robots-Tag: noindex" rule for "/fi/tavoitteet.pdf"'])
+    })
+
+    it('flags a hub built without its Markdown file', () => {
+        expect(checkGoalsOutput(new Set(['/sv/mal/']), '', headers, false)).toEqual([
+            '/sv/mal/ is built but /sv/mal.md is not',
+        ])
     })
 })
