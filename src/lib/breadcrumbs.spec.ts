@@ -39,4 +39,12 @@ describe('pageBreadcrumbs', () => {
 
         expect(trail.at(-1)?.name).toBe('Vaalirahoitus')
     })
+
+    it('puts a goals sub-page under the localized goals hub', () => {
+        expect(pageBreadcrumbs('sv', 'sv/mal/ett', 'Ett', 'goals')).toEqual([
+            { name: 'Hem', url: 'https://lavanti.fi/sv/' },
+            { name: 'Mina mål', url: 'https://lavanti.fi/sv/mal/' },
+            { name: 'Ett', url: 'https://lavanti.fi/sv/mal/ett/' },
+        ])
+    })
 })

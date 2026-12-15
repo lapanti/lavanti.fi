@@ -1,0 +1,93 @@
+---
+/** Previous and next theme at the foot of a theme page. Either side may be missing. */
+import type { Lang } from '../../content/nav'
+
+import { goalsLabels } from '../../content/goals'
+
+interface ThemeLink {
+    href: string
+    title: string
+}
+
+interface Props {
+    lang: Lang
+    next?: ThemeLink
+    previous?: ThemeLink
+}
+
+const { lang, next, previous } = Astro.props
+const t = goalsLabels[lang]
+---
+
+<style>
+    .goals-theme-nav {
+        display: grid;
+        gap: 1rem;
+    }
+
+    a {
+        border: 2px solid var(--colorsDeepForest);
+        color: var(--colorsDeepForest);
+        display: block;
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: 700;
+        line-height: 1.35;
+        min-height: 2.75rem;
+        overflow-wrap: break-word;
+        padding: 0.875rem 1rem;
+        text-decoration: none;
+        transition:
+            background var(--dur-base) var(--ease),
+            color var(--dur-base) var(--ease);
+    }
+
+    a:hover {
+        background: var(--colorsDeepForest);
+        color: var(--colorsLightSand);
+    }
+
+    span {
+        display: block;
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+        text-transform: uppercase;
+    }
+
+    @media (min-width: 769px) {
+        .goals-theme-nav {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .goals-theme-next {
+            grid-column: 2;
+            text-align: right;
+        }
+    }
+
+    @media print {
+        .goals-theme-nav {
+            display: none;
+        }
+    }
+</style>
+
+{
+    (previous || next) && (
+        <nav aria-label={t.themeNav} class="goals-theme-nav">
+            {previous && (
+                <a class="goals-theme-previous" href={previous.href} rel="prev">
+                    <span>{t.previous}</span> {previous.title}
+                </a>
+            )}
+            {next && (
+                <a class="goals-theme-next" href={next.href} rel="next">
+                    <span>{t.next}</span> {next.title}
+                </a>
+            )}
+        </nav>
+    )
+}

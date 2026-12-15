@@ -1,0 +1,87 @@
+---
+/** The "on this page" list of a theme page: one link per goal, each a full-width 44 px tap target. */
+interface Props {
+    items: Array<{ href: string; label: string }>
+    /** Accessible name and visible caption of the list. */
+    label: string
+}
+
+const { items, label } = Astro.props
+---
+
+<style>
+    .goals-jump {
+        max-width: 672px;
+        padding-top: 1.5rem;
+    }
+
+    .goals-jump-label {
+        color: var(--colorsEyebrowNeutral);
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    ol {
+        counter-reset: goal;
+        list-style: none;
+        margin: 0;
+        padding: 0.5rem 0 0;
+    }
+
+    li {
+        border-top: 1px solid var(--colorsSand);
+        counter-increment: goal;
+    }
+
+    a {
+        align-items: center;
+        color: var(--colorsDeepForest);
+        display: flex;
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: 700;
+        gap: 0.75rem;
+        line-height: 1.35;
+        min-height: 2.75rem;
+        overflow-wrap: anywhere;
+        padding-block: 0.625rem;
+        text-decoration: none;
+    }
+
+    a::before {
+        color: var(--colorsDarkGreen);
+        content: counter(goal);
+        flex: none;
+        font-variant-numeric: tabular-nums;
+        width: 1.25rem;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.1875rem;
+    }
+
+    @media print {
+        .goals-jump {
+            display: none;
+        }
+    }
+</style>
+
+<nav aria-label={label} class="goals-jump">
+    <p aria-hidden="true" class="goals-jump-label">{label}</p>
+    <ol>
+        {
+            items.map((item) => (
+                <li>
+                    <a href={item.href}>{item.label}</a>
+                </li>
+            ))
+        }
+    </ol>
+</nav>

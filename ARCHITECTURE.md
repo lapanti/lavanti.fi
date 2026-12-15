@@ -139,6 +139,14 @@ Routes are localized and nested under the subscribe landing page: `/fi/uutiskirj
 
 ---
 
+## Goals content collection (Tavoitteeni)
+
+The campaign goals live at `src/content/goals/<unit-id>/{meta.json,fi.md,sv.md,en.md}`: plain Markdown, one unit per directory, `meta.json` naming its `kind` (`goal`, `theme`, `hub`, `story`, `closing`, `fiscal`). `src/content/lib/goalsLoader.ts` wraps `glob()` and merges `meta.json` plus the path-derived `unit` and `lang` into each entry; `src/lib/goals.ts` builds one site model per language and decides which pages that language gets (a theme page needs the theme and all its goals translated; hub, full text, Markdown and PDF need every unit). The build references no unit id.
+
+Routes use localized segments from `src/lib/goalsRoutes.ts`: hub `/fi/tavoitteet/` (`/sv/mal/`, `/en/goals/`), theme pages under it, plus `laskelma` (costing) and `kaikki` (full text), and raw Markdown at `/fi/tavoitteet.md` and `/fi/tavoitteet/<slug>.md`. `npm run goals:pdf` (`scripts/goals-pdf.ts`) prints the built full-text page to `dist/fi/tavoitteet.pdf` after the build. `GOALS_INDEXABLE` in `goalsRoutes.ts` is the one switch for noindex meta, the sitemap filter, the `_headers` rules, OG cards and llms.txt. Rules shared by the build and `npm run check:goals` are in `src/lib/goalsRules.ts`. Spec: `.agents/specs/goals/spec.md`.
+
+---
+
 ## Jev decision pipeline (author-run tooling)
 
 `scripts/jev/` talks to TypeSafe AI's Jev decision model, which returns typed decisions (choice, score, yes/no) with probabilities and cannot generate text. `client.ts` is a dependency-free `fetch` wrapper; `corpus.ts` turns every post and newsletter into one locale-invariant `Document` with a sha256 over `meta.json` and all three locale files; `eval.ts` (`npm run jev:eval`) scores Jev's tag and link-target decisions against the tags in `meta.json` and the internal links already in post bodies.

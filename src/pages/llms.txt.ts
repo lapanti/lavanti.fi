@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro'
 
 import { getTagName, tags } from '../content/tags'
+import { getGoalsSites, type GoalsLlmsLink, goalsLlmsLinks } from '../lib/goals'
 import { getAllNewsletters, type Newsletter } from '../lib/newsletters'
 import { getAllPosts, type Post } from '../lib/posts'
 import { stripSoftHyphens } from '../lib/text'
@@ -34,8 +35,16 @@ const linkLine = (entry: { description: string; title: string; url: string }, si
     return `- [${stripSoftHyphens(entry.title)}](${new URL(entry.url, site).href})${summary ? `: ${summary}` : ''}`
 }
 
-/** @param newsletters — published archive issues; embargoed ones never reach here. */
-export const buildLlmsTxt = (posts: Post[], site: URL, newsletters: Newsletter[] = []): string => {
+/**
+ * @param newsletters — published archive issues; embargoed ones never reach here.
+ * @param goals — the goals pages; empty while the section is noindex (goalsLlmsLinks).
+ */
+export const buildLlmsTxt = (
+    posts: Post[],
+    site: URL,
+    newsletters: Newsletter[] = [],
+    goals: GoalsLlmsLink[] = []
+): string => {
     const fiPosts = posts.filter((p) => p.lang === 'fi')
 
     const tagIds = [
@@ -63,7 +72,11 @@ export const buildLlmsTxt = (posts: Post[], site: URL, newsletters: Newsletter[]
     const newsletterSection =
         fiNewsletters.length > 0 ? `## Uutiskirjeet\n\n${fiNewsletters.map((n) => linkLine(n, site)).join('\n')}` : ''
 
-    const nonFi = [...posts, ...newsletters].filter((p) => p.lang !== 'fi')
+    const fiGoals = goals.filter((g) => g.lang === 'fi')
+    const goalsSection =
+        fiGoals.length > 0 ? `## Tavoitteet\n\n${fiGoals.map((g) => linkLine(g, site)).join('\n')}` : ''
+
+    const nonFi = [...goals, ...posts, ...newsletters].filter((p) => p.lang !== 'fi')
     const multilingualLinks = nonFi.map((p) => linkLine(p, site)).join('\n')
 
     const pillarLinks = PILLAR_LINKS.map((l) => `- [${l.label}](${new URL(l.url, site).href})`).join('\n')
@@ -77,7 +90,7 @@ export const buildLlmsTxt = (posts: Post[], site: URL, newsletters: Newsletter[]
 
 ${pillarLinks}
 
-${[tagSections, newsletterSection].filter(Boolean).join('\n\n')}
+${[goalsSection, tagSections, newsletterSection].filter(Boolean).join('\n\n')}
 
 ## Muut kielet / Other languages / Andra språk
 
@@ -86,5 +99,7 @@ ${multilingualLinks}
 }
 
 export const GET: APIRoute = async ({ site }) => {
-    return new Response(buildLlmsTxt(await getAllPosts(), site!, await getAllNewsletters()))
+    return new Response(
+        buildLlmsTxt(await getAllPosts(), site!, await getAllNewsletters(), goalsLlmsLinks(await getGoalsSites()))
+    )
 }

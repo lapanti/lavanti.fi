@@ -66,6 +66,11 @@ interface Props {
      * content themselves but point at content, like the root language dispatcher.
      */
     follow?: boolean
+    /**
+     * The languages the page exists in, when that is fewer than all three (the goals pages,
+     * which are translated unit by unit). Limits the hreflang set; default is every language.
+     */
+    hreflangLangs?: readonly Lang[]
     lang?: Lang
     langAlternates?: Record<Lang, string>
     noindex?: boolean
@@ -87,6 +92,7 @@ const {
     events,
     faq,
     follow = false,
+    hreflangLangs = LANGS,
     lang: rawLang = 'fi',
     langAlternates,
     noindex,
@@ -142,7 +148,7 @@ const siteUrl = Astro.site?.toString()
 
 const hreflangLinks =
     !noindex && siteUrl
-        ? LANGS.map((l) => ({
+        ? LANGS.filter((l) => hreflangLangs.includes(l)).map((l) => ({
               href: langAlternates?.[l]
                   ? new URL(langAlternates[l], siteUrl).toString()
                   : new URL(slug ? slug.replace(/^(fi|sv|en)/, l) + '/' : `${l}/`, siteUrl).toString(),
@@ -152,7 +158,9 @@ const hreflangLinks =
 
 const xDefaultHref = hreflangLinks.find((l) => l.hreflang === 'fi')?.href ?? null
 
-const ogLocaleAlternates = !noindex ? LANGS.filter((l) => l !== lang).map((l) => ogLocale[l]) : []
+const ogLocaleAlternates = !noindex
+    ? LANGS.filter((l) => l !== lang && hreflangLangs.includes(l)).map((l) => ogLocale[l])
+    : []
 
 const canonical = !noindex && (slug === 'index' ? Astro.site : slug ? new URL(`${slug}/`, siteUrl) : null)
 

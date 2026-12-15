@@ -1,0 +1,285 @@
+---
+/**
+ * One goal as an anchored section (.agents/specs/goals/spec.md): the stand as the heading,
+ * what changes for the reader, the reasons, the numbered commitments, the price, the track
+ * record and the sources. Every part a link can point at carries a stable id.
+ */
+import type { Lang } from '../../content/nav'
+import type { GoalsUnit } from '../../lib/goals'
+
+import { goalsLabels } from '../../content/goals'
+import { goalSourceId, linkFootnotes } from '../../lib/goals'
+import { typographics } from '../../lib/styles'
+
+interface Props {
+    /** The fiscal page, linked from the price line; left out when this language has none. */
+    fiscalHref?: string
+    goal: GoalsUnit<'goal'>
+    lang: Lang
+    /** Level of the goal's own heading: 2 on a theme page, 3 on the full-text page. */
+    level?: 2 | 3
+}
+
+const { fiscalHref, goal, lang, level = 2 } = Astro.props
+const t = goalsLabels[lang]
+const Title = `h${level}` as const
+const Label = `h${level + 1}` as 'h3' | 'h4'
+---
+
+<style define:vars={{ titleFontFamily: typographics.title.fontFamily }}>
+    .goal {
+        border-top: 3px solid var(--colorsForestGreen);
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: var(--textFontWeight);
+        line-height: var(--textLineHeight);
+        margin-top: 2.5rem;
+        padding-top: 1.5rem;
+    }
+
+    .goal-alias {
+        display: block;
+        height: 0;
+    }
+
+    /* Clears the sticky header when a link lands on the goal, a commitment or a source. */
+    .goal :global([id]) {
+        scroll-margin-top: 6.5rem;
+    }
+
+    .goal-head {
+        align-items: flex-start;
+        display: flex;
+        gap: 0.25rem;
+        justify-content: space-between;
+    }
+
+    .goal :global(.goal-title) {
+        color: var(--colorsForestGreen);
+        font-family: var(--titleFontFamily);
+        font-size: 1.5rem;
+        font-weight: 700;
+        hyphens: auto;
+        line-height: 1.25;
+        margin: 0;
+        min-width: 0;
+        overflow-wrap: break-word;
+        padding-top: 0.5rem;
+    }
+
+    /* The copy-link control: a plain link to the goal's anchor, at least 44 × 44 px. */
+    .goal-copy {
+        align-items: center;
+        color: var(--colorsDarkGreen);
+        display: inline-flex;
+        flex: none;
+        font-family: var(--textSmallFontFamily);
+        font-size: 1.25rem;
+        font-weight: 700;
+        height: 2.75rem;
+        justify-content: center;
+        margin-right: -0.5rem;
+        text-decoration: none;
+        width: 2.75rem;
+    }
+
+    .goal-copy:hover {
+        color: var(--colorsDeepForest);
+    }
+
+    .goal-copied {
+        color: var(--colorsDarkGreen);
+        font-family: var(--textSmallFontFamily);
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+        margin: 0;
+    }
+
+    .goal-copied:empty {
+        display: none;
+    }
+
+    .goal-summary {
+        font-size: 1.1875rem;
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0;
+        padding-top: 0.75rem;
+    }
+
+    .goal :global(.goal-label) {
+        color: var(--colorsEyebrowNeutral);
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+        margin: 0;
+        padding-top: 1.5rem;
+        text-transform: uppercase;
+    }
+
+    .goal-body :global(p) {
+        margin: 0;
+        padding-top: 0.5rem;
+    }
+
+    /* The footnote number stays small in the line; its ::after stretches the tap area to 44 px. */
+    .goal :global(.goal-ref a) {
+        display: inline-block;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        padding: 0 0.25rem;
+        position: relative;
+    }
+
+    .goal :global(.goal-ref a::after) {
+        content: '';
+        height: 2.75rem;
+        left: 50%;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 2.75rem;
+    }
+
+    .goal ol {
+        list-style: decimal;
+        margin: 0;
+        padding: 0.5rem 0 0 1.5rem;
+    }
+
+    .goal ol li + li {
+        margin-top: 0.5rem;
+    }
+
+    .goal-fact {
+        background: var(--colorsLightSand);
+        border-left: 3px solid var(--colorsForestGreen);
+        margin: 1rem 0 0;
+        padding: 0.75rem 1rem;
+    }
+
+    .goal-fact strong {
+        color: var(--colorsDarkGreen);
+        display: block;
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+        text-transform: uppercase;
+    }
+
+    .goal-fact a {
+        display: block;
+        padding-block: 0.625rem;
+        width: fit-content;
+    }
+
+    .goal-sources {
+        color: var(--colorsTextSecondary);
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+        overflow-wrap: anywhere;
+    }
+
+    .goal-sources a {
+        display: inline-block;
+        min-height: 2.75rem;
+        padding-block: 0.625rem;
+    }
+
+    .goal-source-meta {
+        display: block;
+    }
+
+    .goal a:not(.goal-copy),
+    .goal :global(.goal-body a) {
+        color: var(--colorsDarkGreen);
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.1875rem;
+    }
+
+    @media print {
+        .goal {
+            border-top-width: 1px;
+            margin-top: 1.25rem;
+            padding-top: 0.75rem;
+        }
+
+        .goal-fact,
+        .goal li {
+            break-inside: avoid;
+        }
+
+        .goal-copy,
+        .goal-copied {
+            display: none;
+        }
+
+        .goal-fact {
+            background: none;
+        }
+    }
+</style>
+
+<section aria-labelledby={goal.anchor} class="goal">
+    {goal.aliases.map((alias) => <span class="goal-alias" id={alias} />)}
+    <div class="goal-head">
+        <Title class="goal-title" id={goal.anchor}>{goal.title}</Title>
+        <a
+            aria-label={t.copyLink(goal.title)}
+            class="goal-copy"
+            data-copied={t.copied}
+            data-goal-link
+            href={`#${goal.anchor}`}>#</a
+        >
+    </div>
+    <p aria-live="polite" class="goal-copied" data-goal-link-status></p>
+    <p class="goal-summary">{goal.summary}</p>
+    <Label class="goal-label">{t.why}</Label>
+    <div class="goal-body" set:html={linkFootnotes(goal.html, goal.anchor, t.source)} />
+    <Label class="goal-label">{t.commitments}</Label>
+    <ol class="goal-commitments">
+        {goal.commitments.map((commitment) => <li id={commitment.id}>{commitment.text}</li>)}
+    </ol>
+    {
+        goal.price && (
+            <p class="goal-fact goal-price">
+                <strong>{t.price}</strong> {goal.price} {fiscalHref && <a href={fiscalHref}>{t.fiscalLink}</a>}
+            </p>
+        )
+    }
+    {
+        goal.proof && (
+            <p class="goal-fact goal-proof">
+                <strong>{t.proof}</strong> {goal.proof}
+            </p>
+        )
+    }
+    {
+        goal.sources.length > 0 && (
+            <Fragment>
+                <Label class="goal-label">{t.sources}</Label>
+                <ol class="goal-sources">
+                    {goal.sources.map((source) => (
+                        <li id={goalSourceId(goal.anchor, source.n)} value={source.n}>
+                            <a href={source.url} rel="noopener">
+                                {source.title}
+                            </a>
+                            <span class="goal-source-meta">
+                                {[source.publisher, source.date].filter(Boolean).join(', ')}
+                            </span>
+                        </li>
+                    ))}
+                </ol>
+            </Fragment>
+        )
+    }
+</section>
+
+<!-- Copy-link enhancement; the control is a plain anchor link without it. Bundled once per page. -->
+<script src="./copyLink.client.ts"></script>

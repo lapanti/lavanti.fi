@@ -1,0 +1,91 @@
+---
+import type { Lang } from '../../../content/nav'
+
+import GoalsAliases from '../../../components/goals/GoalsAliases.astro'
+import GoalsBody from '../../../components/goals/GoalsBody.astro'
+import GoalsDownloads from '../../../components/goals/GoalsDownloads.astro'
+import GoalsThemeCards from '../../../components/goals/GoalsThemeCards.astro'
+import Plate from '../../../components/Plate.astro'
+import { goalsHero, goalsLabels } from '../../../content/goals'
+import { LANGS } from '../../../content/nav'
+import PageLayout from '../../../layouts/PageLayout.astro'
+import { breadcrumbLabels } from '../../../lib/breadcrumbs'
+import { getGoalsSites, goalsPageHead, goalsPagePath } from '../../../lib/goals'
+import { GOALS_SEGMENTS, goalsMarkdownPath, goalsPdfPath } from '../../../lib/goalsRoutes'
+import { WEBPAGE } from '../../../lib/jsonld'
+
+/*
+ * The goals hub, /fi/tavoitteet/ (/sv/mal/, /en/goals/): .agents/specs/goals/spec.md.
+ * Built only for a language in which every unit of the collection exists.
+ */
+export async function getStaticPaths() {
+    const sites = await getGoalsSites()
+
+    return LANGS.filter((lang) => sites[lang].complete).map((lang) => ({
+        params: { goals: GOALS_SEGMENTS[lang], lang },
+    }))
+}
+
+const { lang } = Astro.params as { lang: Lang }
+const sites = await getGoalsSites()
+const site = sites[lang]
+const hub = site.hub!
+const t = goalsLabels[lang]
+const { closing, story } = site
+---
+
+<PageLayout
+    alt={goalsHero.alt[lang]}
+    breadcrumbName={breadcrumbLabels.goals[lang]}
+    breadcrumbParent="home"
+    description={hub.description}
+    emphasis={hub.emphasis}
+    heroImage={goalsHero.heroImage}
+    intro={hub.storyShort}
+    lang={lang}
+    mobileHeroImage={goalsHero.mobileHeroImage}
+    pageTitle={hub.pageTitle ?? `${hub.title}: ${hub.emphasis}`}
+    plated
+    title={hub.title}
+    type={WEBPAGE}
+    updatedDate={site.updatedDate}
+    variant="split"
+    {...goalsPageHead(sites, lang, { kind: 'hub' })}
+>
+    {
+        hub.html.trim() && (
+            <Plate ground="sand">
+                <GoalsBody html={hub.html} tableLabel={t.table} />
+            </Plate>
+        )
+    }
+    <Plate eyebrow={t.themes} ground="offWhite" heading={t.themesHeading(site.themeTotal)}>
+        <GoalsThemeCards lang={lang} themes={site.themes} total={site.themeTotal} />
+    </Plate>
+    {
+        story && (
+            <Plate ground="white" heading={story.title} id={story.anchor}>
+                <GoalsAliases ids={story.aliases} />
+                <GoalsBody html={story.html} shift={1} tableLabel={t.table} />
+            </Plate>
+        )
+    }
+    {
+        closing && (
+            <Plate ground="sand" heading={closing.title} id={closing.anchor}>
+                <GoalsAliases ids={closing.aliases} />
+                <GoalsBody html={closing.html} shift={1} tableLabel={t.table} />
+            </Plate>
+        )
+    }
+    <Plate ground="offWhite" heading={t.downloads}>
+        <GoalsDownloads
+            fiscalHref={goalsPagePath(site, { kind: 'fiscal' })}
+            fullTextHref={goalsPagePath(site, { kind: 'all' })}
+            lang={lang}
+            markdownHref={goalsMarkdownPath(lang)}
+            pdfHref={goalsPdfPath(lang)}
+            updatedDate={site.updatedDate}
+        />
+    </Plate>
+</PageLayout>
