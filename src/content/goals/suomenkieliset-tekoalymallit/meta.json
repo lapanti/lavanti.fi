@@ -1,0 +1,22 @@
+{
+  "kind": "goal",
+  "theme": "digitaalinen-itsenaisyys",
+  "order": 3,
+  "anchor": "suomenkieliset-tekoalymallit",
+  "aliases": [
+    "suomenkieliset-tekoalymallit-kansallisena-infrastruktuurina"
+  ],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "No sourced figure, so the unit breaks the 'at least one figure with a source' rule: the only number in the body is 'kolmella saamen kielellä'. Neither the source text nor the wiki gives a traceable euro or usage figure for the models themselves, so there are no footnotes. Supply one or accept the exception.",
+    "No price line: the fiscal table has no row for training the models (row S6, 0,05 mrd EUR, covers the library law and distribution, which is theme 3). The background page's Nordic model family at 250-400 M EUR was left out as untraced to the wiki.",
+    "Body follows the wiki line (newsletter 3.11.2026, video 8.12.2026): permanent public service instead of projects, Poro and Viking named, daily-use observation. This goes beyond the source text, which only says the models would be trained and distributed.",
+    "Distribution through libraries and schools is left to theme 3 (kirjastot); this goal covers building and opening the models.",
+    "Dropped: 10-15 % of operators' capacity reserved for open-model training (source l. 55), per the brief's cautious default on compute reservations.",
+    "No proof line: nothing concrete done yet beyond published writing.",
+    "Review: 'Suomi on pieni markkina, eikä suomen kielioppi ole ... kärjessä' traces to Lauri's own Threads reply quoted in the wiki note (Dec 2026), not to the source text.",
+    "Review: EU commitment reworded from 'Ajan Suomelle linjaa, joka puolustaa' to 'Ajan sitä, että Suomi puolustaa'; trailing period dropped from the title."
+  ]
+}

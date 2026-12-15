@@ -1,0 +1,29 @@
+{
+  "kind": "goal",
+  "theme": "julkinen-talous",
+  "order": 1,
+  "anchor": "yhdentoista-miljardin-vahvistus",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Valtiovarainministeriö päivitti arviotaan julkisen talouden sopeutustarpeesta",
+      "url": "https://vm.fi/-/valtiovarainministerio-paivitti-arviotaan-julkisen-talouden-sopeutustarpeesta",
+      "date": ""
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": null,
+  "reviewFlags": [
+    "BLOCKING, cross-unit: 11,0 bn kept per brief (title, first commitment, price, 'haarukan ylärajalle'), but the staged fiscal unit shows net +9,3 after removing the 8 % pension level cut row (+1,65). The 11,0 also includes state productivity (+0,5) and the long-term-care wealth fee (+0,2), both without wiki backing. If the headline becomes 9,3, the title, commitment 'vahvistus-2031', price and the sentence 'Tavoitteeni asettuu haarukan ylärajalle' must all change.",
+    "fiscal is null on purpose: 11,0 bn is the net of the whole table, not a row; a number here would double count if the build sums goal rows. The figure is carried in 'price'.",
+    "New anchor: the source has no anchor for this goal other than the theme's own 'julkinen-talous'.",
+    "Proof line comes from the wiki note velkajarru-vihreat (Verde oped 15.5.2026, Kirkkonummi budget talks autumn 2025). Role title aligned by the reviewer to consistency-guide:45 ('Vihreän valtuustoryhmän puheenjohtaja'). Confirm it is the proof you want here.",
+    "Work-tax relief 0,5 bn, restaurant/accommodation/culture/sport VAT (+1,1), unlisted dividends (+0,4) and land property tax (+0,35) are placed here as commitments; the wiki backs the tax-structure direction but not each row. The VAT row is the largest single tax rise and hits culture and sport: confirm it should be named this plainly.",
+    "'Olen laskenut mukaan vain päätöksiä, joiden vaikutukselle on julkaistu arvio tai joiden mitoituksen olen avannut' softens the source's rule 1, because several table rows are the document's own sizing.",
+    "Reviewer: footnote [1] changed from the MTV news article to VM's own 7–12 bn estimate (vm.fi, URL from tausta/fiskaalinen-kehys.md l. 11), because sources must be primary. The working group's 8–11 bn stays in the text without a footnote: the background page sources it only to Yle (https://yle.fi/a/74-20212104) and MTV; add the working group's own report if there is one. VM title is read from the URL slug and the date is unknown: verify both.",
+    "Reviewer: 'kiinteistöveron laskemista' read as lowering the tax; reworded to 'määrätään ajantasaisista verotusarvoista'. The source limits this to half during the term (+0,35); the commitment does not say 'half'.",
+    "Price line no longer names the fiscal page by title ('omalla sivullaan'), since that unit's title is still open."
+  ]
+}

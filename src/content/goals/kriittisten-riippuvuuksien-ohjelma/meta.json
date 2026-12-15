@@ -1,0 +1,45 @@
+{
+  "kind": "goal",
+  "theme": "digitaalinen-itsenaisyys",
+  "order": 2,
+  "anchor": "kriittisten-riippuvuuksien-ohjelma",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Sitra ja EVA",
+      "title": "Kysely: Turvaa ja toimintakykyä – suomalaiset haluavat vahvan ja omavaraisen Euroopan unionin",
+      "url": "https://www.sitra.fi/uutiset/kysely-turvaa-ja-toimintakykya-suomalaiset-haluavat-vahvan-ja-omavaraisen-euroopan-unionin/",
+      "date": "2026-05-08"
+    },
+    {
+      "n": 2,
+      "publisher": "Oikeusministeriö, kansalaisaloite.fi",
+      "title": "Digitaalinen itsenäisyys -kansalaisaloite",
+      "url": "https://www.kansalaisaloite.fi/fi/aloite/16691",
+      "date": "2026-07-22"
+    },
+    {
+      "n": 3,
+      "publisher": "Nato",
+      "title": "The Hague Summit Declaration",
+      "url": "https://www.nato.int/cps/en/natohq/official_texts_236705.htm",
+      "date": "2025"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": -250,
+    "note": "Critical dependencies programme, 2-3 mrd EUR over ten years; -0,25 mrd EUR/yr in the fiscal background table (row S1, the programme's own sizing). Negative = expenditure. Row S1 also contains the Gov.fi Fediverse instance and Matrix messaging (0,5-1 M EUR/yr), which belong to theme 2."
+  },
+  "reviewFlags": [
+    "Review, encryption rule (brief + Lauri 10.12): the commitment on customer-held encryption keys and quantum-safe encryption of national systems was REMOVED from this goal, although the source lists both as digital-independence measures (l. 43) and the wiki names key custody as the Kanta fallback. They concern control of state systems, not message privacy. Decide: restore here, move to theme 2, or leave out. The goal now has two commitments.",
+    "Review: the 'kaksi kolmasosaa' figure was removed from this body because the theme lede on the same page already carries it. It has no URL in the source or wiki; the wiki also holds a newer measured figure of 56 % (Aalto/ETLA GEOCLOUD, Nov 2026, doi 10.5281/zenodo.24380536).",
+    "Review: body now cites the Sitra/EVA 77 % (less dependence on the US) instead of the 79 % (EU self-sufficiency in critical technologies), because the theme answer says 'omavaraisuudesta ei ole kyse'. Both are in the source text (l. 45) and the wiki source note; the survey URL and date 8.5.2026 come from the wiki source note.",
+    "Review: the initiative figure (50 819, footnote 2) was moved from the proof line into the body so that no footnote marker sits in frontmatter; footnotes renumbered (2 = kansalaisaloite.fi, 3 = Nato). Source 2 date 22.7.2026 is the day the 50 000 threshold was passed.",
+    "Review: 'ohjelma' as the name of the measure was replaced with 'kokonaisuus' / 'vaihtoehtojen rakentaminen' in reader-facing text to keep the word away from Lauri's goals; the anchor keeps the legacy id.",
+    "Price states the 2-3 mrd EUR total and Nato funding; the background page says 10-15 years while the main text says ten.",
+    "Proof omits 'jätetään eduskuntaan kevään 2027 vaalien jälkeen' for length.",
+    "The annual ransomware recovery exercise (source l. 213) was placed in the security goal, not here."
+  ]
+}
