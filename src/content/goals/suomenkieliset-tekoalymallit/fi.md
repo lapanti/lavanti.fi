@@ -1,5 +1,5 @@
 ---
-title: "Suomen- ja ruotsinkielinen tekoäly tehdään pysyväksi julkiseksi palveluksi"
+title: "Suomen- ja ruotsinkielisestä tekoälystä tehdään pysyvä julkinen palvelu"
 summary: "Julkinen palvelu vastaisi sinulle hyvällä suomella tai ruotsilla myös silloin, kun vastauksen kirjoittaa tekoäly."
 commitments:
   - id: "pysyva-rahoitus-kielimalleille"

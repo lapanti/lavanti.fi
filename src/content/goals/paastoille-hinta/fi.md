@@ -1,5 +1,5 @@
 ---
-title: "Päästöllä on oltava hinta, jonka saastuttaja maksaa itse"
+title: "Päästöllä on hinta, ja sen maksaa saastuttaja"
 summary: "Puhdas valinta tulee saastuttavaa halvemmaksi, ja päästötavoitteet pysyvät voimassa hallituksen vaihtuessa."
 commitments:
   - id: "valietapit-lakiin"
