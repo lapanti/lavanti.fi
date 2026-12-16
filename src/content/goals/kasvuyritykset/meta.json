@@ -1,9 +1,15 @@
 {
   "kind": "goal",
   "theme": "talous-toimivaksi",
+  "group": "kasvu-ja-tyo",
+  "ai": false,
   "order": 1,
   "anchor": "kasvuyritykset",
-  "aliases": ["elakeyhtiot-venture-mandaatti", "bspce-optio-uudistus", "eurooppalainen-paaomamarkkina"],
+  "aliases": [
+    "elakeyhtiot-venture-mandaatti",
+    "bspce-optio-uudistus",
+    "eurooppalainen-paaomamarkkina"
+  ],
   "sources": [
     {
       "n": 1,
@@ -18,6 +24,7 @@
     "mEur": -50,
     "note": "Osakeoptioiden verotuksen siirto myyntihetkeen, ajoitusvaikutus (fiskaalinen kehys, rivi S9, oma mitoitus). Muilla sitoumuksilla ei ole riviä taulukossa."
   },
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Source [1]: the HE's full title and date were not in the source text; the description of the 2027 reform (deferral only, unlisted companies only) was verified on 10.12.2026 from secondary sources (PwC, KPMG), not from the HE text itself (consistency-guide l. 295).",
     "Pension-company commitment uses the wiki's public wording ('mahdollisuus sijoittaa ... kolme prosenttia'); the source text says 'venture-mandaatin katto 1 -> 3 %'. Reviewer change: the body no longer states a legal one-percent cap ('saa ohjata enintään yhden prosentin'); the wiki's public wording (Tela: 3,2 of 285 bn EUR, 'noin prosentti') describes an actual share, so the body now says 'kasvuyrityksissä siitä on noin prosentti'. Confirm whether a statutory cap exists before restoring the source wording.",

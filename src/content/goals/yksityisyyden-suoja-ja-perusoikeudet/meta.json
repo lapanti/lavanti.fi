@@ -7,7 +7,11 @@
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
+  "group": "yksityisyys-ja-oikeusturva",
+  "ai": false,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
+    "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai false as prescribed (the body's scanning argument is about encryption, not AI); text unchanged.",
     "No primary source URL for the body's two dates: European Parliament rejected the extension of the interim scanning rule on 26.3.2026 and adopted it in a new vote on 9.7.2026 (in force until 2028). Both come from wiki/positions/chat-control-hylkays-oli-oikein (l. 39 and 97) only, and that note carries no URL. Add a European Parliament link or drop the sentence. The wiki adds that the July vote passed although more members voted against than for (314 to 276, absolute majority of 361 needed to reject); not used.",
     "Adversarial review: title changed from 'Viestisi kuuluvat sinulle: salaus suojataan perustuslaissa' (colon joining two clauses, style guide) to 'Viestiesi salaus kuuluu perustuslakiin, eikä kaikkien viestejä saa skannata'. Heading-level change: confirm at the headings gate.",
     "Adversarial review: 'chat control' written 'Chat Control' and inflected 'Chat Controllia' per style-guide-finnish-language glossary; the source text has it in lower case.",

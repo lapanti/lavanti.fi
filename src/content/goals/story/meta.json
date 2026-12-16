@@ -7,13 +7,19 @@
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
+    "RESTRUCTURE 16.12.2026: paragraph order is now continuity, AI shift, why the three pillars, digital independence as what they build (with the Asti/eVaka and Schleswig-Holstein evidence as its illustration), conditions and decisions, slogan. No figure or stand was changed.",
+    "The pillar paragraph ('Tekoälyn aikakaudella tarvitsemme siksi kolme asiaa ...') is new wording. Its three reasons come from the theme units and the brief: value, jobs and ownership stay in Finland (talous-toimivaksi standLine), everyone keeps up when work changes (sivistys), rights hold and a human answers for the decision (vapaus). Lauri should check that these are the reasons he would give.",
+    "'Tekoäly on saman tarinan seuraava luku' moved from the second-to-last paragraph to the start of the second paragraph, joined to 'nyt muuttuu kaksi asiaa samaan aikaan'.",
+    "The list of Finland's conditions still opens with 'hiilineutraali sähkö' (source wording). It is one item in a list of assets, not an argument that climate policy serves digital independence; drop it if even that link is unwanted.",
+    "The last paragraph replaces 'Päämäärä on, että ihmiset ja Suomi kukoistavat. Teknologia on siihen keino ...'. It now ends the chain at 'käyttää teknologiaa omilla ehdoillamme' and uses 'kukoistavat' only to describe that Finland ('Sellaisessa Suomessa ihmiset ja yritykset kukoistavat'). 'ihmiset ja yritykset' follows the talous-toimivaksi lede.",
     "Asti (~32 M€) and eVaka (~9 M€, four cities, over ten municipalities) come from docs/ohjelma/index.md l. 25 and tausta/osaajat-ja-paaoma.md l. 37; neither gives a URL, so sources[] is empty. The source's attribution 'kaupunkien omien tietojen mukaan' is kept so the figures are not unanchored; a primary link is still needed.",
     "Left out for lack of a traceable source: European AI compute 2 GW (2026) -> 20 GW (2030), which the source gives only as 'arvioiden mukaan'.",
     "Schleswig-Holstein (over 15 M€/y licence savings after a ~9 M€ migration, the state's own estimate) is from the source l. 27 and tausta/huoltovarmuus.md l. 15; neither gives a URL. Needs a primary link.",
     "'ettei eduskunnassa ole ketään, joka on itse rakentanut vastaavia järjestelmiä' is carried over from the source (l. 33) with its hedge 'useimmiten'. It is an absolute claim about sitting MPs with no source behind it; soften or confirm.",
-    "'tekoäly kirjoittaa jo suurimman osan koodista, josta vastaan' is taken from the source section 'Viekö tekoäly työpaikat?' (l. 147), not from the story section; theme 4 may use the same sentence.",
-    "The closing paragraph (goal = flourish, means = technology, condition = our own terms) is added per the brief; 'kukoistaa' does not occur in the source. The same sentence closes the hub's storyShort on purpose.",
-    "The bridge sentence 'Miksi ehdoilla on väliä, näkyy kunnan laskussa' is new wording that ties the municipal example to the slogan."
+    "'tekoäly kirjoittaa jo suurimman osan koodista, josta vastaan' is taken from the source section 'Viekö tekoäly työpaikat?' (l. 147), not from the story section; the goal vieko-tekoaly-tyopaikat (talous-toimivaksi) may use the same sentence.",
+    "'kukoistaa' does not occur in the source; it is campaign vocabulary added per the brief.",
+    "The bridge sentence is now 'Näiden kolmen varaan rakennamme digitaalisesti itsenäisen Suomen. Mitä se tarkoittaa, näkyy kunnan laskussa' (was 'Miksi ehdoilla on väliä, näkyy kunnan laskussa'); new wording that ties the municipal example to the goal."
   ]
 }

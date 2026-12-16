@@ -2,8 +2,12 @@
   "kind": "goal",
   "theme": "ilmasto-ja-luonto",
   "order": 2,
+  "group": null,
+  "ai": false,
   "anchor": "puhdas-sahko",
-  "aliases": ["datakeskukset-ja-hukkalampo"],
+  "aliases": [
+    "datakeskukset-ja-hukkalampo"
+  ],
   "sources": [
     {
       "n": 1,
@@ -22,6 +26,7 @@
   ],
   "relatedPosts": [],
   "fiscal": null,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Source 1 (Korkia) is a consultancy article, not a primary source; the 50 000 MW / one-tenth figure comes from docs/ohjelma/tausta/tekoalytalous.md. Replace with Fingrid's own figure if one exists.",
     "Source 2: the background page links this Microsoft release for the campus description; that the 40 % figure is in the same release was not verified. Titles of both sources are inferred from the URLs.",
