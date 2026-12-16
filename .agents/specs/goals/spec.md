@@ -6,15 +6,20 @@
 
 The campaign's goals are published as a small section of their own: a hub, one page per theme, a costing page, a full-text page, and the same text as Markdown and PDF. The text is written unit by unit in a sibling repository and arrives as files; this site renders whatever units are in `src/content/goals/` and depends on none of their ids. Until the text is approved the whole section is built but kept out of search (issue #1786).
 
+The section follows the campaign story: in the age of AI the economy, education and freedom (the three pillars) carry a digitally independent Finland (the goal), so that technology is used on our own terms. Climate and nature is the foundation: the precondition for the rest, and deliberately not a link in that chain. Every theme has one of these three tiers, and the pages, the Markdown and the PDF show them in the order foundation, pillars, goal.
+
 ### Content
 
 One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, en.md}`. Plain Markdown with YAML frontmatter, not MDX. Finnish is written first; a unit without `fi.md` fails the build.
 
-- `meta.json` (shared by the languages): `kind` (`goal | theme | hub | story | closing | fiscal`), `theme`, `order`, `anchor`, `aliases`, `sources[{n, publisher, title, url, date}]`, `relatedPosts`, `fiscal: null | {mEur, note}`, `reviewFlags`, optional `updatedDate`.
-- `goal`: `title` (≤ 80 chars), `summary` (≤ 25 words), `commitments[{id, text}]` (2–4), optional `price`, `proof`. Body 60–120 words, prose only, at least one figure, `[^n]` markers that match `sources`. Unit 150–220 words.
-- `theme`: `title`, optional `pillar`, `slug`, `standLine`, `sloganLine` (Finnish opens "Omilla ehdoillamme tarkoittaa, että"), `question`, `answer` (60–90 words), `description` (120–160 chars), `also[]` (≤ 5). Body is the lede. Unit 120–200 words.
-- `hub`, `story`, `closing`, `fiscal`: `title`, `description`; `hub` also `storyShort` and `emphasis` (exactly "Teknologiaa omilla ehdoillamme"). Body headings start at `##`; no paragraph over 140 words. A page unit may cite `sources` with `[^n]` markers under the same matching rule as a goal; its sources are listed under the body.
-- Every unit's `aliases` render as empty anchors where the unit is shown. A theme page and the costing page also carry the unit's own `anchor`, which their h1 does not.
+- `meta.json` (shared by the languages): `kind` (`goal | theme | hub | story | closing | fiscal`), `theme`, `order`, `anchor`, `aliases`, `sources[{n, publisher, title, url, date}]`, `relatedPosts`, `fiscal: null | {mEur, note}`, `reviewFlags`, optional `updatedDate`. A theme adds `tier` (`foundation | pillar | goal`) and `pillar` (`1 | 2 | 3` for tier `pillar`, else `null`). A goal adds `group` (a group id of its theme, or `null`), `ai` (the goal is about AI) and optional `noFigure: true`.
+- `goal`: `title` (≤ 80 chars), `summary` (≤ 25 words), `commitments[{id, text}]` (2–4), optional `price`, `proof`. Body 60–120 words, prose only, at least one figure unless `noFigure` waives it, `[^n]` markers that match `sources`. Unit 150–220 words.
+- `theme`: `title`, `slug`, `standLine`, the line of its tier, optional `groups[{id, title}]`, `question`, `answer` (60–90 words), `description` (120–160 chars), `also[]` (≤ 5). Body is the lede. Unit 120–200 words.
+    - Tier `goal` takes `sloganLine` (Finnish opens "Omilla ehdoillamme tarkoittaa, että"). Tiers `pillar` and `foundation` take `linkLine` and may not carry a `sloganLine`: a pillar's says why a digitally independent Finland needs it, the foundation's states the precondition and, in Finnish, names neither AI, digital independence nor the slogan.
+    - A collection has at most one foundation, one goal and one theme per pillar number. Nothing in the code fixes the number of themes.
+    - `groups` are in-page sections of the theme's goals. When a theme has groups, every goal of it names one in `group`; a goal of a theme without groups has `group: null`. Page order is group by group, and by `order` inside a group. A group id is a fragment id like any anchor.
+- `hub`, `story`, `closing`, `fiscal`: `title`, `description`; `hub` also `lede` (the campaign story, shown under the title), `storyShort` and `emphasis` (exactly "Teknologiaa omilla ehdoillamme"). Body headings start at `##`; no paragraph over 140 words. A page unit may cite `sources` with `[^n]` markers under the same matching rule as a goal; its sources are listed under the body.
+- Every unit's `aliases` render as empty anchors where the unit is shown. A theme page and the costing page also carry the unit's own `anchor`, which their h1 does not. An alias equal to one of the theme's own group ids is not rendered separately: the group heading carries the id, so a link to a theme that became a group lands on the group.
 
 ### Architecture
 
@@ -27,8 +32,9 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
 | Site model per language, alternates, head props, OG and llms.txt entries, HTML helpers | `src/lib/goals.ts` |
 | Markdown files | `src/lib/goalsMarkdown.ts` |
 | `_headers` noindex rules (Astro integration) | `src/lib/goalsIntegration.ts` |
-| Labels FI/SV/EN, hero image | `src/content/goals.ts` |
-| Components | `src/components/goals/` (`GoalBlock`, `GoalsBody`, `GoalsTheme`, `GoalsThemeCards`, `GoalsThemeNav`, `GoalsJumpList`, `GoalsDownloads`, `GoalsAliases`, `GoalsSources`) |
+| Labels FI/SV/EN (tier labels included), pillar tones, hero image | `src/content/goals.ts` |
+| Components | `src/components/goals/` (`GoalBlock`, `GoalsBody`, `GoalsTheme`, `GoalsThemeCards`, `GoalsThemeNav`, `GoalsJumpList`, `GoalsDownloads`, `GoalsAliases`, `GoalsSources`, `GoalsTierBand`, `GoalsLinkList`; `tones.ts`) |
+| Pillar and goal blocks of the home and election pages | `src/components/frontPage/Pillar.astro` (`goalsPillar`), `Synthesis.astro` (`lang`) |
 | Routes | `src/pages/[lang]/[goals]/index.astro`, `[goals]/[page]/index.astro`, `[goals].md.ts`, `[goals]/[page].md.ts` |
 | PDF | `scripts/goals-pdf.ts` (`npm run goals:pdf`, after the build) |
 | Content check | `scripts/checks/goals.ts` (`npm run check:goals`, lint-staged, CI) |
@@ -53,7 +59,15 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
 - The costing page: the fiscal unit exists in the language.
 - Hub, full text, Markdown-all and PDF: the language is complete, that is the hub exists, at least one theme exists and every hub, story, closing, fiscal, theme and goal unit has the language file.
 - hreflang lists only the languages the page exists in (`hreflangLangs`); the header language switch sends a missing language to its front page.
-- Theme numbering ("Tavoitteeni 2/6") counts all Finnish themes, translated or not.
+
+### Tiers on the pages
+
+- Tier label (`goalsLabels[lang].tier`): "Perusta", "Pilari yksi / kaksi / kolme", "Tavoite" (sv "Grunden", "Pelare ett / två / tre", "Målet"; en "Foundation", "Pillar one / two / three", "The goal"). The pillar wording is that of the home page's Pillar eyebrows.
+- Hub: `lede` under the title, `storyShort` ahead of the body, then the theme cards in one band per run of a tier (`goalsBands`): foundation, the pillars side by side, goal. Each card carries its tier label. Under the cards "Tekoäly tavoitteissani" links every goal with `ai: true` to its anchor on its theme page (`goalsAiLinks`).
+- Theme page: the tier label is the eyebrow, the tier's line the intro. `GoalsTierBand` under the banner shows `standLine` on the ground of the tier (`goalsTone`): pillar 1 oat, 2 peach, 3 aqua, the tones of the home page's Pillar blocks; foundation sand; goal off-white with blue ink. A pillar's band links to the pillar's block on the home page (`goalsPillarHomePath`, `/fi/#pilari-1`). Previous and next follow `order`.
+- A theme with groups renders each group under a heading with the group's id and its goals one heading level down; the jump list shows the groups, each linked.
+- Full text, Markdown and PDF: same order; each theme opens with its tier label ("Pilari yksi: Talous toimivaksi" in Markdown) and groups get their own heading.
+- Home and election pages: a `Pillar` block with `goalsPillar={n}` carries the anchor `pilari-n` (`pelare-n`, `pillar-n`) and lists "Tavoitteeni tässä pilarissa": the pillar's theme page and its goals. `Synthesis` with `lang` lists the goals of the goal theme. Both lists render only when the language builds that theme's page (`goalsThemeLinks`).
 
 ### Indexing
 
@@ -75,13 +89,25 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
 
 - The build must not reference any unit id. Sample units are named `sample-*` and are deleted when the real text lands.
 - Anchors, aliases and commitment ids are unique within a language (`structureProblems`), and within a page (`checkGoalsPage`).
-- Rules live once in `src/lib/goalsRules.ts`; the build asserts structure, the check adds the editorial budgets.
+- Rules live once in `src/lib/goalsRules.ts`; the build asserts structure, the check adds the editorial budgets. Tier, pillar number, which line a tier takes, the shape of `groups` and a goal's `group` are structure.
 - `scripts/checks/goals.ts` parses a restricted YAML subset and fails on anything else rather than passing it unexamined.
 - A goals unit changed without an `updatedDate` bump in its `meta.json` fails `updated-date`.
 
 ### Scenarios
 
 ```gherkin
+Scenario: Theme with groups
+  Given a pillar theme with groups A and B and a legacy alias equal to B's id
+  Then its page shows A's goals under a heading with id A, then B's
+  And the jump list links both groups ahead of their goals
+  And the alias renders no anchor of its own
+
+Scenario: Pillar bound to the home page
+  Given Finnish builds the page of pillar 2 and Swedish does not
+  Then /fi/ lists that theme and its goals inside the "Pilari kaksi" block
+  And /sv/ shows the block without a list
+  And the theme page links back to /fi/#pilari-2
+
 Scenario: Partly translated theme
   Given a theme and all its goals have sv.md, and the hub does not
   Then /sv/mal/<slug>/ and its .md are built
@@ -101,4 +127,5 @@ Scenario: Copy link without JavaScript
 ### Open items
 
 - Sitemap `lastmod` for goals pages is not wired; do it when the flag is flipped.
-- No e2e spec yet.
+- No e2e spec yet for the goals pages themselves.
+- The home and election pages now link into the section while `GOALS_INDEXABLE` is `false`: the pages stay `noindex` but are reachable from published pages.
