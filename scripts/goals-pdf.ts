@@ -16,9 +16,9 @@
  * Exit 0 = every expected PDF written (or no language has a full-text page yet).
  * Exit 1 = a page failed to load or print.
  */
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { createServer, type Server } from 'node:http'
-import { extname, join, normalize, sep } from 'node:path'
+import { extname, join, relative, sep } from 'node:path'
 import process from 'node:process'
 
 /* eslint-disable import-x/extensions -- node --experimental-strip-types needs explicit extensions */
@@ -42,22 +42,33 @@ const MIME: Record<string, string> = {
 export const contentType = (file: string): string => MIME[extname(file).toLowerCase()] ?? 'application/octet-stream'
 
 /**
- * The file a URL path maps to under the build output, or undefined when the path leaves
- * the directory or names nothing servable. A directory answers with its index.html.
+ * Every file of the build output by the URL path it is served at. An index.html also
+ * answers at its directory's path with the trailing slash. The server only ever opens a
+ * path from this listing, so a request cannot name a file: it can only pick one.
  */
-export function resolveFile(distDir: string, urlPath: string): string | undefined {
-    let decoded: string
+export function servableFiles(distDir: string): Map<string, string> {
+    const files = new Map<string, string>()
+    for (const entry of readdirSync(distDir, { recursive: true, withFileTypes: true })) {
+        if (!entry.isFile()) continue
+        const file = join(entry.parentPath, entry.name)
+        const urlPath = `/${relative(distDir, file).split(sep).join('/')}`
+        files.set(urlPath, file)
+        if (entry.name === 'index.html') files.set(urlPath.slice(0, -entry.name.length), file)
+    }
+
+    return files
+}
+
+/**
+ * The file a request path picks from the listing, or undefined when it matches none: a
+ * missing file, a directory without its slash, a path with `..` in it, a broken escape.
+ */
+export function resolveFile(files: ReadonlyMap<string, string>, urlPath: string): string | undefined {
     try {
-        decoded = decodeURIComponent(urlPath.split(/[?#]/)[0])
+        return files.get(decodeURIComponent(urlPath.split(/[?#]/)[0]))
     } catch {
         return undefined
     }
-    const root = normalize(distDir)
-    const candidate = normalize(join(root, decoded))
-    if (candidate !== root && !candidate.startsWith(root.endsWith(sep) ? root : root + sep)) return undefined
-    const file = decoded.endsWith('/') ? join(candidate, 'index.html') : candidate
-
-    return existsSync(file) && statSync(file).isFile() ? file : undefined
 }
 
 export interface PdfTarget {
@@ -73,7 +84,7 @@ export const pdfTargets = (distDir: string): PdfTarget[] =>
     (Object.keys(GOALS_SEGMENTS) as Lang[])
         .toSorted()
         .map((lang) => ({ lang, page: goalsAllPath(lang), pdf: goalsPdfPath(lang) }))
-        .filter((target) => resolveFile(distDir, target.page) !== undefined)
+        .filter((target) => existsSync(join(distDir, target.page, 'index.html')))
 
 /** Footer of every PDF page: where the text lives and the page number. Chromium fills the two classes in. */
 export const footerTemplate = (address: string): string =>
@@ -82,8 +93,9 @@ export const footerTemplate = (address: string): string =>
 
 const serve = (distDir: string): Promise<Server> =>
     new Promise((resolve, reject) => {
+        const files = servableFiles(distDir)
         const server = createServer((request, response) => {
-            const file = resolveFile(distDir, request.url ?? '/')
+            const file = resolveFile(files, request.url ?? '/')
             if (!file) {
                 response.writeHead(404).end()
 
