@@ -13,6 +13,19 @@ describe('<GoalsBody />', () => {
         expect(result.firstChild).toMatchSnapshot()
     })
 
+    it('should put the lead paragraph ahead of the body, and no paragraph without one', async () => {
+        const led = await renderAstroComponent(GoalsBody, {
+            props: { html, lead: 'The story in two sentences.', tableLabel: 'Laskelma' },
+        })
+        const plain = await renderAstroComponent(GoalsBody, { props: { html: '', tableLabel: 'Laskelma' } })
+
+        expect([...led.querySelectorAll('.goals-body > p')].map((p) => p.textContent)).toEqual([
+            'The story in two sentences.',
+            'Intro.',
+        ])
+        expect(plain.querySelector('p')).toBeNull()
+    })
+
     it('should keep the heading levels by default and shift them on request', async () => {
         const plain = await renderAstroComponent(GoalsBody, { props: { html, tableLabel: 'Laskelma' } })
         const shifted = await renderAstroComponent(GoalsBody, { props: { html, shift: 1, tableLabel: 'Laskelma' } })

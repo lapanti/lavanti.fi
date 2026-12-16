@@ -1,114 +1,130 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`<GoalsThemeCards /> > should render 1`] = `
-<ul
-  class="goals-cards"
+<div
+  class="goals-bands"
   data-astro-cid-5ohcpegq=""
   style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
 >
    
-  <li
+  <ul
+    class="goals-cards goals-cards--pillar"
     data-astro-cid-5ohcpegq=""
     style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
   >
      
-    <a
+    <li
       data-astro-cid-5ohcpegq=""
-      href="/fi/tavoitteet/yksi/"
       style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
     >
        
-      <span
-        class="goals-card-n"
+      <a
         data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
-      >
-         1/2 
-      </span>
-       
-      <h3
-        data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
-      >
-        Title of one
-      </h3>
-       
-      <p
-        data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
-      >
-        Stand of one.
-      </p>
-       
-      <p
-        class="goals-card-first"
-        data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        href="/fi/tavoitteet/yksi/"
+        style="--band: #E4D77E; --titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
       >
          
         <span
+          class="goals-card-tier"
           data-astro-cid-5ohcpegq=""
           style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
         >
-          Ensimmäinen tavoite:
+          Pilari yksi
         </span>
-         Title of goal-a 
-      </p>
+         
+        <h3
+          data-astro-cid-5ohcpegq=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        >
+          Title of one
+        </h3>
+         
+        <p
+          data-astro-cid-5ohcpegq=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        >
+          Stand of one.
+        </p>
+         
+        <p
+          class="goals-card-first"
+          data-astro-cid-5ohcpegq=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        >
+           
+          <span
+            data-astro-cid-5ohcpegq=""
+            style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+          >
+            Ensimmäinen tavoite:
+          </span>
+           Title of goal-a 
+        </p>
+         
+      </a>
        
-    </a>
+    </li>
      
-  </li>
-  <li
+  </ul>
+  <ul
+    class="goals-cards goals-cards--goal"
     data-astro-cid-5ohcpegq=""
     style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
   >
      
-    <a
+    <li
       data-astro-cid-5ohcpegq=""
-      href="/fi/tavoitteet/two/"
       style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
     >
        
-      <span
-        class="goals-card-n"
+      <a
         data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
-      >
-         2/2 
-      </span>
-       
-      <h3
-        data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
-      >
-        Title of two
-      </h3>
-       
-      <p
-        data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
-      >
-        Stand of two.
-      </p>
-       
-      <p
-        class="goals-card-first"
-        data-astro-cid-5ohcpegq=""
-        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        href="/fi/tavoitteet/two/"
+        style="--band: #122631; --titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
       >
          
         <span
+          class="goals-card-tier"
           data-astro-cid-5ohcpegq=""
           style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
         >
-          Ensimmäinen tavoite:
+          Tavoite
         </span>
-         Title of goal-c 
-      </p>
+         
+        <h3
+          data-astro-cid-5ohcpegq=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        >
+          Title of two
+        </h3>
+         
+        <p
+          data-astro-cid-5ohcpegq=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        >
+          Stand of two.
+        </p>
+         
+        <p
+          class="goals-card-first"
+          data-astro-cid-5ohcpegq=""
+          style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+        >
+           
+          <span
+            data-astro-cid-5ohcpegq=""
+            style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+          >
+            Ensimmäinen tavoite:
+          </span>
+           Title of goal-c 
+        </p>
+         
+      </a>
        
-    </a>
+    </li>
      
-  </li>
+  </ul>
    
-</ul>
+</div>
 `;

@@ -12,13 +12,15 @@ interface Props {
     footnotes?: { anchor: string; label: string }
     /** The unit's rendered HTML. */
     html: string
+    /** A plain-text paragraph ahead of the body: the hub's `storyShort`. */
+    lead?: string
     /** How many levels to move the body's headings down: a body's `##` under an h2 needs 1. */
     shift?: number
     /** Accessible name of the scroll container around a wide table. */
     tableLabel: string
 }
 
-const { footnotes, html, shift = 0, tableLabel } = Astro.props
+const { footnotes, html, lead, shift = 0, tableLabel } = Astro.props
 const linked = footnotes ? linkFootnotes(html, footnotes.anchor, footnotes.label) : html
 ---
 
@@ -150,4 +152,7 @@ const linked = footnotes ? linkFootnotes(html, footnotes.anchor, footnotes.label
     }
 </style>
 
-<div class="goals-body" set:html={wrapTables(shiftHeadings(linked, shift), tableLabel)} />
+<div class="goals-body">
+    {lead && <p>{lead}</p>}
+    <Fragment set:html={wrapTables(shiftHeadings(linked, shift), tableLabel)} />
+</div>

@@ -16,14 +16,14 @@ interface Props {
     fiscalHref?: string
     goal: GoalsUnit<'goal'>
     lang: Lang
-    /** Level of the goal's own heading: 2 on a theme page, 3 on the full-text page. */
-    level?: 2 | 3
+    /** Level of the goal's own heading: 2 on a theme page, 3 on the full-text page, one more under a group heading. */
+    level?: 2 | 3 | 4
 }
 
 const { fiscalHref, goal, lang, level = 2 } = Astro.props
 const t = goalsLabels[lang]
 const Title = `h${level}` as const
-const Label = `h${level + 1}` as 'h3' | 'h4'
+const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
 ---
 
 <style define:vars={{ titleFontFamily: typographics.title.fontFamily }}>

@@ -45,6 +45,88 @@ exports[`<GoalsJumpList /> > should render 1`] = `
     </li>
      
   </ol>
+    
+</nav>
+`;
+
+exports[`<GoalsJumpList /> > should render with groups 1`] = `
+<nav
+  aria-label="Tällä sivulla"
+  class="goals-jump"
+  data-astro-cid-ot6ogfj2=""
+>
    
+  <p
+    aria-hidden="true"
+    class="goals-jump-label"
+    data-astro-cid-ot6ogfj2=""
+  >
+    Tällä sivulla
+  </p>
+   
+  <p
+    class="goals-jump-group"
+    data-astro-cid-ot6ogfj2=""
+  >
+     
+    <a
+      data-astro-cid-ot6ogfj2=""
+      href="#group-a"
+    >
+      Group A
+    </a>
+     
+  </p>
+  <ol
+    data-astro-cid-ot6ogfj2=""
+  >
+     
+    <li
+      data-astro-cid-ot6ogfj2=""
+    >
+       
+      <a
+        data-astro-cid-ot6ogfj2=""
+        href="#goal-a"
+      >
+        First goal
+      </a>
+       
+    </li>
+     
+  </ol>
+   
+  <p
+    class="goals-jump-group"
+    data-astro-cid-ot6ogfj2=""
+  >
+     
+    <a
+      data-astro-cid-ot6ogfj2=""
+      href="#group-b"
+    >
+      Group B
+    </a>
+     
+  </p>
+  <ol
+    data-astro-cid-ot6ogfj2=""
+  >
+     
+    <li
+      data-astro-cid-ot6ogfj2=""
+    >
+       
+      <a
+        data-astro-cid-ot6ogfj2=""
+        href="#goal-b"
+      >
+        Second goal
+      </a>
+       
+    </li>
+     
+  </ol>
+    
 </nav>
 `;
