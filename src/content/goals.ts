@@ -76,9 +76,9 @@ const tierLabel =
 
 /** The Finnish pillar lists are headed by the pillar's subject: economy, education, freedom. */
 const PILLAR_GOALS_FI: Record<GoalsPillar, string> = {
-    1: 'Tavoitteeni taloudessa',
-    2: 'Tavoitteeni sivistyksessä',
-    3: 'Tavoitteeni vapaudessa',
+    1: 'Tavoitteeni taloudelle',
+    2: 'Tavoitteeni sivistykselle',
+    3: 'Tavoitteeni vapaudelle',
 }
 
 export const goalsLabels: Record<Lang, GoalsLabels> = {

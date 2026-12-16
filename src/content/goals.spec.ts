@@ -51,9 +51,9 @@ describe('goalsLabels', () => {
         const headings = (lang: Lang): string[] => ([1, 2, 3] as const).map((n) => goalsLabels[lang].pillarGoals(n))
 
         expect(headings('fi')).toEqual([
-            'Tavoitteeni taloudessa',
-            'Tavoitteeni sivistyksessä',
-            'Tavoitteeni vapaudessa',
+            'Tavoitteeni taloudelle',
+            'Tavoitteeni sivistykselle',
+            'Tavoitteeni vapaudelle',
         ])
         expect(new Set(headings('sv'))).toEqual(new Set(['Mina mål i den här pelaren']))
         expect(new Set(headings('en'))).toEqual(new Set(['My goals in this pillar']))
