@@ -28,7 +28,8 @@ const Heading = `h${level}` as const
         color: var(--ink);
         font-family: var(--textSmallFontFamily);
         font-size: var(--textSmallFontSize);
-        line-height: 1.4;
+        /* 1.5 is the floor for paragraph text (Siteimprove SIA-R73). */
+        line-height: 1.5;
         margin-top: 2rem;
         padding-top: 1.15rem;
     }
