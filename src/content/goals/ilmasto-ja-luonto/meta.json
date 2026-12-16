@@ -27,7 +27,8 @@
     "Title is a proposal: 'Elinkelpoinen planeetta ensin'. Alternative: the earlier title 'Hinta kertoo totuuden'. Other candidates considered: 'Elinkelpoinen planeetta', 'Päästöt ja luontokato pysäytetään'. Note the pillar titles follow the form 'X Y:ksi'; this one does not.",
     "linkLine is new wording ('Elinkelpoinen planeetta on ehto kaikelle muulle, mitä näillä sivuilla tavoittelen.'); confirm.",
     "Lede rewritten to open with stopping emissions and nature loss as the precondition of everything else; the sentence 'Jos planeetta ei pysy elinkelpoisena, muutkaan tavoitteeni eivät toteudu' is new. The markets-as-means sentence is kept from the earlier lede.",
-    "standLine, question, answer, description and also list are unchanged; they still lead with pricing ('Kuka maksaa päästöt ja luontokadon?'). Decide whether the question should also lead with the livable planet.",
+    "Decision 16.12.2026 (Lauri): public transport is part of the foundation, because HSL's current funding model raises its price artificially and that puts cost pressure on the municipalities to cut it. The answer ends with two sentences that say so (commit 199d2dc79, reworded and moved to the end in review).",
+    "standLine, question, description and also list are unchanged; they still lead with pricing ('Kuka maksaa päästöt ja luontokadon?'). Decide whether the question should also lead with the livable planet.",
     "Older flags above refer to 'theme 6' = the former julkinen-talous theme, now the group 'Julkinen talous' in talous-toimivaksi."
   ]
 }
