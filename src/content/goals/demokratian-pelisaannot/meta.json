@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "vapaus-varmaksi",
-  "order": 6,
+  "order": 7,
   "anchor": "demokratian-pelisaannot",
   "aliases": [],
   "sources": [
@@ -15,7 +15,7 @@
   ],
   "relatedPosts": [],
   "fiscal": null,
-  "group": "demokratia-ja-yhdenvertaisuus",
+  "group": "demokratia",
   "ai": false,
   "updatedDate": "2026-12-16",
   "reviewFlags": [
