@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 
-import { contentType, footerTemplate, pdfTargets, resolveFile } from './goals-pdf'
+import { contentType, footerTemplate, pdfTargets, resolveFile, servableFiles } from './goals-pdf'
 
 const dist = mkdtempSync(join(tmpdir(), 'goals-pdf-'))
 mkdirSync(join(dist, 'fi', 'tavoitteet', 'kaikki'), { recursive: true })
@@ -20,24 +20,41 @@ describe('contentType', () => {
     })
 })
 
+describe('servableFiles', () => {
+    it('lists every file by its URL path, and an index.html also at its directory', () => {
+        const page = join(dist, 'fi', 'tavoitteet', 'kaikki', 'index.html')
+
+        expect([...servableFiles(dist)].toSorted()).toEqual([
+            ['/fi/tavoitteet/kaikki/', page],
+            ['/fi/tavoitteet/kaikki/index.html', page],
+            ['/style.css', join(dist, 'style.css')],
+        ])
+    })
+})
+
 describe('resolveFile', () => {
+    const files = servableFiles(dist)
+
     it('answers a directory path with its index.html and a file path with the file', () => {
-        expect(resolveFile(dist, '/fi/tavoitteet/kaikki/')).toBe(join(dist, 'fi', 'tavoitteet', 'kaikki', 'index.html'))
-        expect(resolveFile(dist, '/style.css?v=1#top')).toBe(join(dist, 'style.css'))
+        expect(resolveFile(files, '/fi/tavoitteet/kaikki/')).toBe(
+            join(dist, 'fi', 'tavoitteet', 'kaikki', 'index.html')
+        )
+        expect(resolveFile(files, '/style.css?v=1#top')).toBe(join(dist, 'style.css'))
     })
 
     it('answers nothing for a missing file, a directory without a slash or a broken escape', () => {
-        expect(resolveFile(dist, '/missing.css')).toBeUndefined()
-        expect(resolveFile(dist, '/sv/mal/')).toBeUndefined()
-        expect(resolveFile(dist, '/fi/tavoitteet')).toBeUndefined()
-        expect(resolveFile(dist, '/%E0%A4%A')).toBeUndefined()
+        expect(resolveFile(files, '/missing.css')).toBeUndefined()
+        expect(resolveFile(files, '/sv/mal/')).toBeUndefined()
+        expect(resolveFile(files, '/fi/tavoitteet')).toBeUndefined()
+        expect(resolveFile(files, '/%E0%A4%A')).toBeUndefined()
     })
 
     it('never leaves the build output', () => {
         writeFileSync(join(dist, '..', 'goals-pdf-outside.txt'), 'x')
 
-        expect(resolveFile(dist, '/../goals-pdf-outside.txt')).toBeUndefined()
-        expect(resolveFile(dist, '/%2e%2e/goals-pdf-outside.txt')).toBeUndefined()
+        expect(resolveFile(servableFiles(dist), '/../goals-pdf-outside.txt')).toBeUndefined()
+        expect(resolveFile(servableFiles(dist), '/%2e%2e/goals-pdf-outside.txt')).toBeUndefined()
+        expect(resolveFile(servableFiles(dist), '/fi/../style.css')).toBeUndefined()
         rmSync(join(dist, '..', 'goals-pdf-outside.txt'))
     })
 })
