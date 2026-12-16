@@ -5,6 +5,24 @@
     - heading "Olisiko se joku seuraavista?" [level=2]
     - list:
       - listitem:
+        - article "Koodari vastaan kone":
+          - link "Lauri Lavanti tummaa taustaa vasten, yllään bleiseri ja digitaalinen itsenäisyys -paita. Koodari vastaan kone":
+            - /url: /fi/blog/72/koodari-vastaan-kone/
+            - img "Lauri Lavanti tummaa taustaa vasten, yllään bleiseri ja digitaalinen itsenäisyys -paita."
+            - heading "Koodari vastaan kone" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Vastustin tekoälyä koodaamisessa vuosia – kunnes eräänä viikonloppuna annoin Clauden kirjoittaa kaiken. Henkilökohtainen kertomus käsityön muutoksesta.
+        - list:
+          - listitem:
+            - link "Tekoäly":
+              - /url: /fi/kategoria/tekoaly/
+          - listitem:
+            - link "Teknologia":
+              - /url: /fi/kategoria/teknologia/
+          - listitem:
+            - link "Sivistys":
+              - /url: /fi/kategoria/kulttuuri/
+      - listitem:
         - 'article "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
           - 'link "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan. Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
             - /url: /fi/blog/95/sahkon-hinta-pidempi-kiintea-sopimus/
@@ -127,21 +145,3 @@
           - listitem:
             - link "Talous":
               - /url: /fi/kategoria/talous/
-      - listitem:
-        - article "Chat control on jo Suomessa, passirekisteri pitää lakkauttaa":
-          - 'link "Lauri Lavanti katsoo vakavana suoraan kameraan betoniseinän edessä kirjoituksessa chat controlista ja passirekisteristä, yllään tummansininen pikkutakki ja kukkakuvioinen paita. Kuva: Markus Isomeri. Chat control on jo Suomessa, passirekisteri pitää lakkauttaa"':
-            - /url: /fi/blog/101/chat-control-ja-passirekisteri/
-            - 'img "Lauri Lavanti katsoo vakavana suoraan kameraan betoniseinän edessä kirjoituksessa chat controlista ja passirekisteristä, yllään tummansininen pikkutakki ja kukkakuvioinen paita. Kuva: Markus Isomeri."'
-            - heading "Chat control on jo Suomessa, passirekisteri pitää lakkauttaa" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Vapaaehtoinen chat control eli viestien massaskannaus on voimassa 3\.\d+\.\d+ asti\. Suomen pitää vastustaa sitä, ja sormenjäljet kuuluvat vain passin siruun\./
-        - list:
-          - listitem:
-            - link "Yksityisyydensuoja":
-              - /url: /fi/kategoria/yksityisyydensuoja/
-          - listitem:
-            - link "Vapaus":
-              - /url: /fi/kategoria/vapaus/
-          - listitem:
-            - link "Teknologia":
-              - /url: /fi/kategoria/teknologia/

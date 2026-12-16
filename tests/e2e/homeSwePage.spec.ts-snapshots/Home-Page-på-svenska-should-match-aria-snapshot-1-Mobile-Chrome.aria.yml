@@ -126,6 +126,24 @@
     - heading "Inlägg" [level=2]
     - list:
       - listitem:
+        - article "Kodare mot maskin":
+          - link "Lauri Lavanti mot mörk bakgrund, klädd i kavaj och en t-shirt med texten digitaalinen itsenäisyys. Kodare mot maskin":
+            - /url: /sv/blog/72/kodare-mot-maskin/
+            - img "Lauri Lavanti mot mörk bakgrund, klädd i kavaj och en t-shirt med texten digitaalinen itsenäisyys."
+            - heading "Kodare mot maskin" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Jag motsatte mig AI i kodandet i åratal – tills jag en helg lät Claude skriva allt. En personlig berättelse om hur ett hantverk blir industri.
+        - list:
+          - listitem:
+            - link "AI":
+              - /url: /sv/kategori/artificiell-intelligens/
+          - listitem:
+            - link "Teknologi":
+              - /url: /sv/kategori/teknologi/
+          - listitem:
+            - link "Bildning":
+              - /url: /sv/kategori/kultur/
+      - listitem:
         - 'article "Elpriset: hur skulle elmarknaden fungera även framöver?"':
           - 'link "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst. Elpriset: hur skulle elmarknaden fungera även framöver?"':
             - /url: /sv/blog/95/elpriset-langre-fast-avtal/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Teknologi":
               - /url: /sv/kategori/teknologi/
-      - listitem:
-        - article /Kyrkslätts budget \d+ skär ned på småbarnspedagogiken/:
-          - link /Lauri Lavanti håller Gröna fullmäktigegruppens gruppanförande om Kyrkslätts budget \d+ vid talarstolen i fullmäktigesalen\. Kyrkslätts budget \d+ skär ned på småbarnspedagogiken/:
-            - /url: /sv/blog/103/kyrkslatts-budget-grona-gruppanforande/
-            - img /Lauri Lavanti håller Gröna fullmäktigegruppens gruppanförande om Kyrkslätts budget \d+ vid talarstolen i fullmäktigesalen\./
-            - heading /Kyrkslätts budget \d+ skär ned på småbarnspedagogiken/ [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Kyrkslätts budget \d+ skär cirka \d+ \d+ euro i småbarnspedagogiken utan barnkonsekvensanalys\. Gröna fullmäktigegruppens gruppanförande och video\./
-        - list:
-          - listitem:
-            - link "Kyrkslätt":
-              - /url: /sv/kategori/kyrkslatt/
-          - listitem:
-            - link "Småbarnspedagogik":
-              - /url: /sv/kategori/smabarnspedagogik/
-          - listitem:
-            - link "Ekonomi":
-              - /url: /sv/kategori/ekonomi/
     - link "Alla inlägg":
       - /url: /sv/blog/all/
     - text: Nyhetsbrev
