@@ -1,13 +1,13 @@
 {
   "kind": "goal",
   "theme": "vapaus-varmaksi",
-  "order": 4,
+  "order": 6,
   "anchor": "aborttioikeus-perustuslakiin",
   "aliases": ["yhdenvertaisuus"],
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
-  "group": "demokratia-ja-yhdenvertaisuus",
+  "group": "henkilokohtainen-vapaus",
   "ai": false,
   "updatedDate": "2026-12-16",
   "reviewFlags": [
