@@ -1,5 +1,5 @@
 ---
-title: "Kirjastossa saa käyttää tekoälyä maksutta ja opastettuna"
+title: "Kirjastossa voi käyttää tekoälyä maksutta ja saada siihen opastusta"
 summary: "Pääset kokeilemaan suomen- ja ruotsinkielistä tekoälyä lähikirjastossa ilman kuukausimaksua, ja henkilökunta opastaa sen käytössä."
 commitments:
   - id: "kirjastolaki"

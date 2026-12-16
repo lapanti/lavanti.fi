@@ -1,6 +1,6 @@
 ---
 title: "Sivistys saumattomaksi"
-standLine: "Oppiminen jatkuu katkotta päiväkodista työuran loppuun, ja tekoälyn käytön oppii jokainen."
+standLine: "Oppiminen jatkuu katkeamatta päiväkodista työuran loppuun, ja tekoälyn käytön oppii jokainen."
 linkLine: "Digitaalisesti itsenäinen Suomi tarvitsee ihmisiä, jotka osaavat käyttää, arvioida ja rakentaa teknologiaa itse."
 question: "Miten sivistys pysyy kaikkien saatavilla?"
 answer: "Sivistys pysyy kaikkien saatavilla, kun taidon oppii siellä, missä jokainen jo käy. Koulussa tekoälylukutaito kirjattaisiin opetussuunnitelmaan, ja opettaja saisi täydennyskoulutuksen, ennen kuin työkalu tulee luokkaan. Aikuinen saisi oikeuden päivittää osaamisensa useammin kuin kerran työuran aikana. Kirjastosta saisi suomen- ja ruotsinkielisen tekoälyn käyttöönsä maksutta, ja siellä olisi ihminen neuvomassa. Lapsiperheelle sama ajatus alkaa päiväkodista, jossa aikuisten määrä ei saa riippua kunnan budjetista."
