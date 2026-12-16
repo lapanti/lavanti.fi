@@ -2,12 +2,14 @@ import type { CollectionEntry } from 'astro:content'
 
 import { describe, expect, it } from 'vitest'
 
-import { goalsUnits, goalUnit, themeUnit } from '../../tests/goalsFixtures'
+import { goalsUnits, goalThemeUnit, goalUnit, groupedUnits, themeUnit } from '../../tests/goalsFixtures'
 import {
     assertGoalsStructure,
     buildGoalsSite,
     buildGoalsSites,
+    goalsAiLinks,
     goalsAlternates,
+    goalsBands,
     goalsLanguageLinks,
     goalsLlmsLinks,
     goalsOgCards,
@@ -16,6 +18,8 @@ import {
     goalsPagePath,
     goalsPages,
     goalsPageTitle,
+    goalsThemeLinks,
+    type GoalsUnit,
     linkFootnotes,
     RESERVED_THEME_SLUGS,
     shiftHeadings,
@@ -68,19 +72,71 @@ describe('buildGoalsSite', () => {
         expect(buildGoalsSite(withoutOneGoal, 'sv').themes).toEqual([])
     })
 
-    it('numbers themes among all themes, translated or not', () => {
-        const svTwo = [...goalsUnits(), themeUnit('two', 2, 'sv'), goalUnit('goal-c', 'two', 1, 'sv')].filter(
-            (unit) => !(unit.lang === 'sv' && unit.theme === 'one')
-        )
-        const site = buildGoalsSite(svTwo, 'sv')
+    it('leaves the groups empty and the goals in `order` for a theme without groups', () => {
+        expect(fi.themes[0].groups).toEqual([])
+    })
 
-        expect(site.themes.map((theme) => theme.n)).toEqual([2])
-        expect(site.themeTotal).toBe(2)
+    it('puts the goals of a grouped theme under its groups, in group order then `order`', () => {
+        const [theme] = buildGoalsSite(groupedUnits(), 'fi').themes
+
+        expect(theme.groups.map((group) => [group.id, group.title, group.goals.map((goal) => goal.unit)])).toEqual([
+            ['group-a', 'Group A', ['goal-y', 'goal-z']],
+            ['group-b', 'Group B', ['goal-x']],
+        ])
+        expect(theme.goals.map((goal) => goal.unit)).toEqual(['goal-y', 'goal-z', 'goal-x'])
     })
 
     it('reports the latest updatedDate of the language', () => {
         expect(fi.updatedDate).toBe('2026-12-10')
         expect(sv.updatedDate).toBeUndefined()
+    })
+})
+
+describe('tiers', () => {
+    const sites = buildGoalsSites(goalsUnits())
+
+    it('cuts the themes into bands wherever the tier changes, whatever their number', () => {
+        const themes = [
+            { ...themeUnit('ground', 1), linkLine: 'Kaikki muu edellyttää tätä.', pillar: null, tier: 'foundation' },
+            themeUnit('first', 2),
+            { ...themeUnit('second', 3), pillar: 2 },
+            goalThemeUnit('aim', 4),
+        ] as GoalsUnit[]
+        const bands = goalsBands(buildGoalsSite(themes, 'fi').themes)
+
+        expect(bands.map((band) => [band.tier, band.themes.map((theme) => theme.id)])).toEqual([
+            ['foundation', ['ground']],
+            ['pillar', ['first', 'second']],
+            ['goal', ['aim']],
+        ])
+        expect(goalsBands([])).toEqual([])
+    })
+
+    it('links every AI goal to its anchor on its theme page, in page order', () => {
+        expect(goalsAiLinks(sites.fi)).toEqual([
+            { href: '/fi/tavoitteet/yksi/#goal-b', title: 'Title of goal-b' },
+            { href: '/fi/tavoitteet/two/#goal-c', title: 'Title of goal-c' },
+        ])
+        expect(goalsAiLinks(sites.en)).toEqual([])
+    })
+
+    it('finds the theme of a pillar or of the goal tier with its goals as links', () => {
+        expect(goalsThemeLinks(sites.fi, 'pillar', 1)).toEqual({
+            goals: [
+                { href: '/fi/tavoitteet/yksi/#goal-a', title: 'Title of goal-a' },
+                { href: '/fi/tavoitteet/yksi/#goal-b', title: 'Title of goal-b' },
+            ],
+            href: '/fi/tavoitteet/yksi/',
+            title: 'Title of one',
+        })
+        expect(goalsThemeLinks(sites.fi, 'goal')).toMatchObject({ href: '/fi/tavoitteet/two/' })
+    })
+
+    it('finds no theme for a pillar or a language that has no such page', () => {
+        expect(goalsThemeLinks(sites.fi, 'pillar', 2)).toBeUndefined()
+        expect(goalsThemeLinks(sites.fi, 'foundation')).toBeUndefined()
+        expect(goalsThemeLinks(sites.sv, 'goal')).toBeUndefined()
+        expect(goalsThemeLinks(sites.en, 'pillar', 1)).toBeUndefined()
     })
 })
 
