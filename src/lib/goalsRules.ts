@@ -22,6 +22,14 @@ export interface RuleUnit {
 const SINGLETON_KINDS = ['hub', 'story', 'closing', 'fiscal']
 const PAGE_KINDS = [...SINGLETON_KINDS, 'theme']
 
+/**
+ * A theme's place in the campaign story: what the rest stands on, one of the pillars, or
+ * what the pillars carry. A collection has at most one foundation and one goal.
+ */
+const TIERS = ['foundation', 'pillar', 'goal']
+const SINGLE_TIERS = ['foundation', 'goal']
+const PILLARS = [1, 2, 3]
+
 const DESCRIPTION_MIN = 120
 const DESCRIPTION_MAX = 160
 const GOAL_TITLE_MAX = 80
@@ -43,6 +51,12 @@ const GOALS_EMPHASIS: Record<string, string> = {
 
 /** Opening of a Finnish theme's `sloganLine`. */
 const SLOGAN_LINE_FI = 'Omilla ehdoillamme tarkoittaa, että '
+
+/**
+ * What a Finnish foundation theme's `linkLine` leaves out: the foundation is the
+ * precondition of the campaign story, not an argument for a part of it.
+ */
+const FOUNDATION_LINK_LINE_FI = ['tekoäly', 'digitaali', 'omilla ehdoilla']
 
 /** Stock bureaucratic Finnish, the same list as scripts/checks/style-fi.sh. */
 const JARGON_FI = [
@@ -97,10 +111,26 @@ const isHeading = (block: string): boolean => /^#{1,6} /.test(block)
 
 const commitmentsOf = (unit: RuleUnit): Array<{ id: string; text: string }> => list(unit.commitments)
 
-/** Every fragment id a unit puts on a page: its anchor, its aliases and its commitments' ids. */
+/** Ids of a theme's in-page groups, in order. */
+const groupIds = (unit: { [key: string]: unknown; groups?: unknown }): string[] =>
+    list<{ id?: unknown }>(unit.groups).map((group) => str(group && typeof group === 'object' ? group.id : ''))
+
+/**
+ * A unit's aliases that are rendered as empty anchors. An alias that names one of the
+ * theme's own groups is left out: the group heading carries that id, so a legacy link
+ * to a theme that became a group lands on the group.
+ */
+export const renderedAliases = (unit: { [key: string]: unknown; aliases?: unknown; groups?: unknown }): string[] => {
+    const groups = groupIds(unit)
+
+    return list<string>(unit.aliases).filter((alias) => !groups.includes(alias))
+}
+
+/** Every fragment id a unit puts on a page: its anchor, its aliases, its groups' ids and its commitments' ids. */
 export const fragmentIds = (unit: RuleUnit): string[] => [
     str(unit.anchor),
-    ...list<string>(unit.aliases),
+    ...renderedAliases(unit),
+    ...groupIds(unit),
     ...commitmentsOf(unit).map((commitment) => commitment.id),
 ]
 
@@ -109,6 +139,34 @@ const ref = (unit: RuleUnit): string => `${unit.unit}/${unit.lang}.md`
 const duplicates = (values: string[]): string[] => [
     ...new Set(values.filter((value, index) => values.indexOf(value) !== index)),
 ]
+
+const filled = (value: unknown): boolean => str(value).trim() !== ''
+
+/** A theme's tier, its pillar number, the line its tier takes and the shape of its groups. */
+function themeTierProblems(theme: RuleUnit): string[] {
+    const found: string[] = []
+    const tier = str(theme.tier)
+    const isPillar = tier === 'pillar'
+
+    if (!TIERS.includes(tier)) return [`${ref(theme)}: tier "${tier}" is not one of ${TIERS.join(', ')}`]
+    if (isPillar && !PILLARS.includes(theme.pillar as number))
+        found.push(`tier "pillar" needs "pillar" to be one of ${PILLARS.join(', ')}`)
+    if (!isPillar && theme.pillar !== null && theme.pillar !== undefined)
+        found.push(`"pillar" must be null for tier "${tier}"`)
+    if (tier === 'goal') {
+        if (!filled(theme.sloganLine)) found.push('tier "goal" needs a sloganLine')
+    } else {
+        if (!filled(theme.linkLine)) found.push(`tier "${tier}" needs a linkLine`)
+        if (theme.sloganLine !== undefined) found.push('sloganLine is only for tier "goal"; this tier takes a linkLine')
+    }
+    if (theme.groups !== undefined && !Array.isArray(theme.groups)) found.push('groups must be a list')
+    for (const group of list<Record<string, unknown> | null>(theme.groups)) {
+        if (!group || typeof group !== 'object' || !filled(group.id) || !filled(group.title))
+            found.push('every group needs an "id" and a "title"')
+    }
+
+    return found.map((problem) => `${ref(theme)}: ${problem}`)
+}
 
 /**
  * Problems that leave the build without a coherent set of pages. `reservedSlugs` holds,
@@ -137,10 +195,36 @@ export function structureProblems(units: RuleUnit[], reservedSlugs: Record<strin
 
         for (const id of duplicates(themeIds)) problems.push(`${lang}: theme id "${id}" is used by several themes`)
 
+        for (const theme of themes) problems.push(...themeTierProblems(theme))
+        for (const tier of SINGLE_TIERS) {
+            const found = themes.filter((theme) => theme.tier === tier)
+            if (found.length > 1)
+                problems.push(`${lang}: ${found.length} themes of tier "${tier}" (${found.map(ref).join(', ')})`)
+        }
+        for (const pillar of duplicates(
+            themes.filter((theme) => theme.tier === 'pillar').map((theme) => String(theme.pillar))
+        ))
+            problems.push(`${lang}: pillar ${pillar} is used by several themes`)
+
         for (const goal of mine.filter((unit) => unit.kind === 'goal')) {
             /* The theme is shared meta, so it is looked up across languages: it may just lack this translation. */
-            if (!units.some((unit) => unit.kind === 'theme' && unit.theme === goal.theme))
+            const owner =
+                themes.find((theme) => theme.theme === goal.theme) ??
+                units.find((unit) => unit.kind === 'theme' && unit.theme === goal.theme)
+            if (!owner) {
                 problems.push(`${ref(goal)}: theme "${str(goal.theme)}" matches no unit of kind "theme"`)
+                continue
+            }
+            const groups = groupIds(owner)
+            const group = goal.group ?? null
+            if (groups.length > 0 && !groups.includes(str(group)))
+                problems.push(
+                    `${ref(goal)}: group ${JSON.stringify(group)} is not a group of theme "${str(goal.theme)}" (${groups.join(', ')})`
+                )
+            if (groups.length === 0 && group !== null)
+                problems.push(
+                    `${ref(goal)}: group ${JSON.stringify(group)} is set, but theme "${str(goal.theme)}" has no groups`
+                )
         }
 
         const slugs = themes.map((theme) => str(theme.slug) || theme.unit)
@@ -152,7 +236,7 @@ export function structureProblems(units: RuleUnit[], reservedSlugs: Record<strin
         }
 
         for (const id of duplicates(mine.flatMap(fragmentIds)))
-            problems.push(`${lang}: fragment id "${id}" (anchor, alias or commitment id) is used twice`)
+            problems.push(`${lang}: fragment id "${id}" (anchor, alias, group id or commitment id) is used twice`)
 
         for (const scope of ['', ...themeIds]) {
             const siblings = mine.filter((unit) =>
@@ -214,7 +298,8 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
             range('body', countWords(body), GOAL_BODY_WORDS, 'words'),
             range('commitments', commitments.length, GOAL_COMMITMENTS, 'items')
         )
-        if (!/\d/.test(plainText(body))) found.push('body has no figure')
+        if (unit.noFigure !== true && !/\d/.test(plainText(body)))
+            found.push('body has no figure; add a sourced one or set "noFigure": true in meta.json')
         if (/^#{1,6} /m.test(body)) found.push('body has a heading; a goal body is prose only')
         for (const paragraph of paragraphs) {
             if (countWords(paragraph) > GOAL_PARAGRAPH_WORDS_MAX)
@@ -230,6 +315,7 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
                 title,
                 str(unit.standLine),
                 str(unit.sloganLine),
+                str(unit.linkLine),
                 str(unit.question),
                 str(unit.answer),
                 body,
@@ -244,8 +330,14 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
         )
         /* The one question-form heading of the page, the rule scripts/checks/aeo.sh applies to MDX. */
         if (!str(unit.question).trim().endsWith('?')) found.push('question does not end with "?"')
-        if (lang === 'fi' && !str(unit.sloganLine).startsWith(SLOGAN_LINE_FI))
+        /* Which tier takes which line is structureProblems(); here only the wording of the line that is there. */
+        if (lang === 'fi' && filled(unit.sloganLine) && !str(unit.sloganLine).startsWith(SLOGAN_LINE_FI))
             found.push(`sloganLine does not start with "${SLOGAN_LINE_FI.trim()}"`)
+        if (lang === 'fi' && unit.tier === 'foundation') {
+            const linkLine = str(unit.linkLine).toLowerCase()
+            for (const word of FOUNDATION_LINK_LINE_FI.filter((each) => linkLine.includes(each)))
+                found.push(`linkLine of the foundation mentions "${word}"; it states the precondition only`)
+        }
         /* scripts/checks/seo.sh: a year in a slug dates the URL. */
         if (/\d{4}/.test(slug)) found.push(`slug "${slug}" carries a four-digit year`)
         if (/^#{1,6} /m.test(body)) found.push('body has a heading; a theme body is the lede only')

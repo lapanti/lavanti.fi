@@ -8,7 +8,9 @@
  *
  *   - structure (src/lib/goalsRules.ts structureProblems, which the build also enforces):
  *     Finnish first, one hub/story/closing/fiscal, unique theme ids, slugs, orders and
- *     fragment ids, every goal under an existing theme
+ *     fragment ids, every goal under an existing theme and, where the theme has groups,
+ *     in one of them; a tier per theme (one foundation, one goal, pillars 1–3), with a
+ *     sloganLine for the goal tier and a linkLine for the others
  *   - lengths and wording (editorialProblems): description 120–160 characters, goal and
  *     theme word budgets, a question-form heading per theme, a figure per goal, footnotes
  *     matching meta.json sources, no H1 in a body, no year in a slug, no vague quantifier,
@@ -142,9 +144,10 @@ const REQUIRED: Record<string, string[]> = {
     closing: ['title', 'description'],
     fiscal: ['title', 'description'],
     goal: ['title', 'summary'],
-    hub: ['title', 'description', 'storyShort', 'emphasis'],
+    hub: ['title', 'description', 'lede', 'storyShort', 'emphasis'],
     story: ['title', 'description'],
-    theme: ['title', 'standLine', 'sloganLine', 'question', 'answer', 'description'],
+    /* `sloganLine` or `linkLine`, depending on the tier: structureProblems(). */
+    theme: ['title', 'standLine', 'question', 'answer', 'description'],
 }
 
 /** Frontmatter keys a unit of its kind cannot do without; the build's schema rejects the same. */

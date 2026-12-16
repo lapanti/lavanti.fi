@@ -40,6 +40,15 @@ export const goalsThemeMarkdownPath = (lang: Lang, slug: string): string =>
 /** Whole text as PDF, written after the build by scripts/goals-pdf.ts, e.g. `/fi/tavoitteet.pdf`. */
 export const goalsPdfPath = (lang: Lang): string => `/${lang}/${GOALS_SEGMENTS[lang]}.pdf`
 
+const PILLAR_ANCHORS: Record<Lang, string> = { en: 'pillar', fi: 'pilari', sv: 'pelare' }
+
+/** Fragment id of a pillar's block on the home and election pages, e.g. `pilari-2`. */
+export const goalsPillarAnchor = (lang: Lang, pillar: number): string => `${PILLAR_ANCHORS[lang]}-${pillar}`
+
+/** A pillar's block on the home page, where its theme page links back to: `/fi/#pilari-2`. */
+export const goalsPillarHomePath = (lang: Lang, pillar: number): string =>
+    `/${lang}/#${goalsPillarAnchor(lang, pillar)}`
+
 const GOALS_PATH = new RegExp(
     `^/(?:${Object.entries(GOALS_SEGMENTS)
         .map(([lang, segment]) => `${lang}/${segment}`)

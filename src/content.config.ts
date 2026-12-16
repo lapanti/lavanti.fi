@@ -157,8 +157,14 @@ const goals = defineCollection({
     schema: z.discriminatedUnion('kind', [
         z.object({
             ...goalUnitBase,
+            /** True for a goal about AI; the hub lists these across the themes. */
+            ai: z.boolean().default(false),
             commitments: z.array(z.object({ id: kebab, text: z.string().min(1) })).min(1),
+            /** The group of its theme the goal is shown under; null when the theme has no groups. */
+            group: kebab.nullable().default(null),
             kind: z.literal('goal'),
+            /** Waives the check's "a figure in the body" rule. */
+            noFigure: z.boolean().optional(),
             price: z.string().optional(),
             proof: z.string().optional(),
             summary: z.string().min(1),
@@ -170,21 +176,34 @@ const goals = defineCollection({
             also: z.array(z.string().min(1)).max(5).default([]),
             answer: z.string().min(1),
             description: z.string().min(1),
+            /** In-page groups of the theme's goals, in order. A group's id is a fragment id. */
+            groups: z.array(z.object({ id: kebab, title: z.string().min(1) })).default([]),
             kind: z.literal('theme'),
+            /** Tiers `foundation` and `pillar`: one sentence tying the theme to the rest. */
+            linkLine: z.string().min(1).optional(),
             pageTitle: z.string().optional(),
-            pillar: z.string().optional(),
+            /** Which of the three pillars a theme of tier `pillar` is; null for the other tiers. */
+            pillar: z
+                .union([z.literal(1), z.literal(2), z.literal(3)])
+                .nullable()
+                .default(null),
             question: z.string().min(1),
-            sloganLine: z.string().min(1),
+            /** Tier `goal` only. Which of the two lines a tier takes is a rule in src/lib/goalsRules.ts. */
+            sloganLine: z.string().min(1).optional(),
             /** Localised URL segment; defaults to the unit id. */
             slug: kebab.optional(),
             standLine: z.string().min(1),
             /** The theme's own id, which its goals point at. */
             theme: kebab,
+            /** Place in the campaign story: what the rest stands on, one of its pillars, or what they carry. */
+            tier: z.enum(['foundation', 'pillar', 'goal']),
         }),
         z.object({
             ...goalPageBase,
             emphasis: z.string().min(1),
             kind: z.literal('hub'),
+            /** The campaign story in two sentences, shown under the title. */
+            lede: z.string().min(1),
             storyShort: z.string().min(1),
         }),
         z.object({ ...goalPageBase, kind: z.literal('story') }),

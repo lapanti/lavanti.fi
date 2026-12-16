@@ -1,3 +1,4 @@
+import type { GoalsPillar, GoalsTier } from '../content/goals'
 import type { Lang } from '../content/nav'
 
 import { type CollectionEntry, getCollection } from 'astro:content'
@@ -30,12 +31,21 @@ export type GoalsUnit<K extends GoalsKind = GoalsKind> = Extract<GoalsData, { ki
     html: string
 }
 
-export interface GoalsTheme {
+/** One in-page group of a theme with its goals in order. */
+interface GoalsGroup {
     goals: GoalsUnit<'goal'>[]
+    /** Fragment id of the group's heading. */
+    id: string
+    title: string
+}
+
+export interface GoalsTheme {
+    /** Every goal of the theme in page order: group by group when the theme has groups. */
+    goals: GoalsUnit<'goal'>[]
+    /** The theme's groups in order; empty when its goals sit directly under it. */
+    groups: GoalsGroup[]
     /** The theme's id, the same in every language. */
     id: string
-    /** 1-based position among all themes, whether or not the others are translated. */
-    n: number
     path: string
     /** URL segment in this language. */
     slug: string
@@ -56,8 +66,6 @@ export interface GoalsSite {
     story?: GoalsUnit<'story'>
     /** Themes whose own file and every goal exist in this language, in order. */
     themes: GoalsTheme[]
-    /** Number of themes in the collection, the "6" of "Tavoitteeni 2/6". */
-    themeTotal: number
     /** Latest `updatedDate` among this language's units. */
     updatedDate?: string
 }
@@ -92,20 +100,26 @@ export function buildGoalsSite(units: GoalsUnit[], lang: Lang): GoalsSite {
     const structure = [...new Map(units.map((unit) => [unit.unit, unit])).values()]
     const themeUnits = structure.filter(isKind('theme')).toSorted(byOrder)
 
-    const themes = themeUnits.flatMap((shared, index): GoalsTheme[] => {
+    const themes = themeUnits.flatMap((shared): GoalsTheme[] => {
         const theme = mine.filter(isKind('theme')).find((unit) => unit.unit === shared.unit)
         const goalIds = structure.filter((unit) => unit.kind === 'goal' && unit.theme === shared.theme)
         if (!theme || !goalIds.every((goal) => has(goal.unit))) return []
         const slug = theme.slug ?? theme.unit
+        const ordered = mine
+            .filter(isKind('goal'))
+            .filter((goal) => goal.theme === theme.theme)
+            .toSorted(byOrder)
+        /* structureProblems() has already made sure every goal names one of the theme's groups. */
+        const groups = theme.groups.map((group) => ({
+            ...group,
+            goals: ordered.filter((goal) => goal.group === group.id),
+        }))
 
         return [
             {
-                goals: mine
-                    .filter(isKind('goal'))
-                    .filter((goal) => goal.theme === theme.theme)
-                    .toSorted(byOrder),
+                goals: groups.length > 0 ? groups.flatMap((group) => group.goals) : ordered,
+                groups,
                 id: theme.theme,
-                n: index + 1,
                 path: goalsSubPath(lang, slug),
                 slug,
                 theme,
@@ -123,10 +137,64 @@ export function buildGoalsSite(units: GoalsUnit[], lang: Lang): GoalsSite {
         hub,
         lang,
         story,
-        themeTotal: themeUnits.length,
         themes,
         updatedDate: dates.toSorted().at(-1),
     }
+}
+
+/** Themes of one tier that follow each other: one band of cards on the hub. */
+export interface GoalsBand {
+    themes: GoalsTheme[]
+    tier: GoalsTier
+}
+
+/** The themes in order, cut into bands wherever the tier changes: foundation, pillars, goal. */
+export const goalsBands = (themes: GoalsTheme[]): GoalsBand[] =>
+    themes.reduce<GoalsBand[]>((bands, theme) => {
+        const last = bands.at(-1)
+        if (last?.tier === theme.theme.tier) last.themes.push(theme)
+        else bands.push({ themes: [theme], tier: theme.theme.tier })
+
+        return bands
+    }, [])
+
+export interface GoalsLink {
+    href: string
+    title: string
+}
+
+const goalLink = (theme: GoalsTheme, goal: GoalsUnit<'goal'>): GoalsLink => ({
+    href: `${theme.path}#${goal.anchor}`,
+    title: goal.title,
+})
+
+/** Every goal marked `ai`, in page order, each linked to its anchor on its theme page. */
+export const goalsAiLinks = (site: GoalsSite): GoalsLink[] =>
+    site.themes.flatMap((theme) => theme.goals.filter((goal) => goal.ai).map((goal) => goalLink(theme, goal)))
+
+/** A theme page and its goals as links, for a block elsewhere on the site that points at them. */
+export interface GoalsThemeLinks extends GoalsLink {
+    goals: GoalsLink[]
+}
+
+/**
+ * The theme of a tier (for `pillar`, of that pillar number) as links to its page and its
+ * goals. Undefined when this language does not build the theme's page.
+ */
+export function goalsThemeLinks(
+    site: GoalsSite,
+    tier: GoalsTier,
+    pillar: GoalsPillar | null = null
+): GoalsThemeLinks | undefined {
+    const theme = site.themes.find((each) => each.theme.tier === tier && each.theme.pillar === pillar)
+
+    return (
+        theme && {
+            goals: theme.goals.map((goal) => goalLink(theme, goal)),
+            href: theme.path,
+            title: theme.theme.title,
+        }
+    )
 }
 
 /** Path of a page in one language, or undefined when that language does not build it. */

@@ -47,18 +47,30 @@ export function goalMarkdown(goal: GoalsUnit<'goal'>, level: number, pageUrl: st
     ])
 }
 
-/** One theme with its goals; the theme's heading is at `level`, the goals one below. */
+/**
+ * One theme with its goals. The theme's heading is at `level` and opens with the tier
+ * label ("Pilari yksi: Talous toimivaksi"); the goals are one level below, or two when the
+ * theme has groups, each of which then gets a heading of its own in between.
+ */
 function themeMarkdown(theme: GoalsTheme, level: number, origin: string, site: GoalsSite): string {
     const t = goalsLabels[site.lang]
     const pageUrl = new URL(theme.path, origin).href
+    const { linkLine, pillar, sloganLine, tier, title } = theme.theme
+    const goals =
+        theme.groups.length > 0
+            ? theme.groups.flatMap((group) => [
+                  heading(level + 1, group.title),
+                  ...group.goals.map((goal) => goalMarkdown(goal, level + 2, pageUrl, site)),
+              ])
+            : theme.goals.map((goal) => goalMarkdown(goal, level + 1, pageUrl, site))
 
     return blocks([
-        heading(level, `${theme.n}. ${theme.theme.title}`),
-        `*${theme.theme.sloganLine}*`,
+        heading(level, `${t.tier(tier, pillar)}: ${title}`),
+        `*${sloganLine ?? linkLine}*`,
         theme.theme.body,
         heading(level + 1, theme.theme.question),
         theme.theme.answer,
-        ...theme.goals.map((goal) => goalMarkdown(goal, level + 1, pageUrl, site)),
+        ...goals,
         theme.theme.also.length > 0 && heading(level + 1, t.also),
         theme.theme.also.map((item) => `- ${item}`).join('\n'),
     ])
@@ -84,13 +96,14 @@ export function goalsFileMarkdown(site: GoalsSite, origin: string): string | und
 
     return `${blocks([
         heading(1, `${hub.title}: ${hub.emphasis}`),
-        `> ${hub.storyShort}`,
+        `> ${hub.lede}`,
         [
             `<${new URL(goalsHubPath(site.lang), origin).href}>`,
             site.updatedDate && `${t.updated} ${formatDate(site.updatedDate, site.lang)}`,
         ]
             .filter(Boolean)
             .join(' · '),
+        hub.storyShort,
         hub.body,
         pageUnit(site.story),
         ...site.themes.map((theme) => themeMarkdown(theme, 2, origin, site)),

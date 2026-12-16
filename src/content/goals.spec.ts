@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { goalsHero, goalsLabels } from './goals'
-import { LANGS } from './nav'
+import { goalsHero, goalsLabels, goalsPillarTones } from './goals'
+import { type Lang, LANGS } from './nav'
 
 describe('goalsLabels', () => {
     it('has the same labels in every language', () => {
@@ -24,15 +24,41 @@ describe('goalsLabels', () => {
     })
 
     it('fills in the template labels', () => {
-        expect(goalsLabels.fi.eyebrow(2, 6)).toBe('Tavoitteeni 2/6')
-        expect(goalsLabels.sv.eyebrow(2, 6)).toBe('Mina mål 2/6')
-        expect(goalsLabels.en.eyebrow(2, 6)).toBe('My goals 2/6')
         expect(goalsLabels.fi.copyLink('Otsikko')).toBe('Kopioi linkki tavoitteeseen: Otsikko')
         expect(goalsLabels.sv.copyLink('Rubrik')).toBe('Kopiera länk till målet: Rubrik')
         expect(goalsLabels.en.copyLink('Title')).toBe('Copy link to the goal: Title')
-        expect(goalsLabels.fi.themesHeading(6)).toBe('Tavoitteeni 6 teemassa')
-        expect(goalsLabels.sv.themesHeading(6)).toBe('Mina mål i 6 teman')
-        expect(goalsLabels.en.themesHeading(6)).toBe('My goals in 6 themes')
+        expect(goalsLabels.fi.pillarHome('Pilari yksi')).toBe('Pilari yksi etusivulla')
+        expect(goalsLabels.sv.pillarHome('Pelare ett')).toBe('Pelare ett på startsidan')
+        expect(goalsLabels.en.pillarHome('Pillar one')).toBe('Pillar one on the front page')
+    })
+
+    it('labels each tier, the pillars as the home page numbers them', () => {
+        const tiers = (lang: Lang): string[] => [
+            goalsLabels[lang].tier('foundation', null),
+            goalsLabels[lang].tier('pillar', 1),
+            goalsLabels[lang].tier('pillar', 2),
+            goalsLabels[lang].tier('pillar', 3),
+            goalsLabels[lang].tier('goal', null),
+        ]
+
+        expect(tiers('fi')).toEqual(['Perusta', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme', 'Tavoite'])
+        expect(tiers('sv')).toEqual(['Grunden', 'Pelare ett', 'Pelare två', 'Pelare tre', 'Målet'])
+        expect(tiers('en')).toEqual(['Foundation', 'Pillar one', 'Pillar two', 'Pillar three', 'The goal'])
+        expect(goalsLabels.fi.tier('pillar', null)).toBe('Pilari')
+    })
+
+    it('names the list of AI goals', () => {
+        expect(LANGS.map((lang) => goalsLabels[lang].aiGoals)).toEqual([
+            'Tekoäly tavoitteissani',
+            'AI i mina mål',
+            'AI in my goals',
+        ])
+    })
+})
+
+describe('goalsPillarTones', () => {
+    it('gives each pillar the tone of its block on the home page', () => {
+        expect(goalsPillarTones).toEqual({ 1: 'oat', 2: 'peach', 3: 'aqua' })
     })
 })
 
