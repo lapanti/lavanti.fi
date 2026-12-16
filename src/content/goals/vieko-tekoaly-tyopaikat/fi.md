@@ -1,5 +1,5 @@
 ---
-title: "Tekoäly vie tehtäviä, joten siirtymä uuteen työhön tehdään nopeaksi"
+title: "Kun tekoäly vie työtehtäviä, uuteen työhön pääsee ripeästi"
 summary: "Kun tekoäly muuttaa työtäsi, saat koulutusta työpaikalla ja toimivat työvoimapalvelut uuden työn löytämiseen."
 commitments:
   - id: "tyovoimapalvelut-ensin"

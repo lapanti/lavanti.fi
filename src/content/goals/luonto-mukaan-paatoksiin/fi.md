@@ -1,5 +1,5 @@
 ---
-title: "Luonnon turvaaminen on investointi, ja se lasketaan päätöksiin mukaan"
+title: "Luonnon arvo lasketaan mukaan lakeihin ja budjettiin"
 summary: "Luonnon hyödyt ja haitat näkyvät laeissa ja budjetissa, ja vanhat metsät ja vesistöt saavat suojan."
 commitments:
   - id: "luontovaikutusten-arviointi"

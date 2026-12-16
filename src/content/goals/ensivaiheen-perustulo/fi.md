@@ -1,5 +1,5 @@
 ---
-title: "Perustulo alkaa 260 eurosta, ja ruoan arvonlisävero palautetaan tasan"
+title: "Perustulo aloitetaan 260 eurosta kuukaudessa"
 summary: "Lyhytkin työkeikka kannattaisi nykyistä paremmin, ja jokainen saisi ruoan veron tuoton takaisin noin 25 eurona kuukaudessa."
 commitments:
   - id: "perustulo-260"
