@@ -1,5 +1,5 @@
 ---
-title: "Kasvuyrityksen pitää voida kasvaa suureksi Suomesta käsin"
+title: "Kasvuyritys voi kasvaa suureksi Suomesta käsin"
 summary: "Kasvuyrityksen työntekijä maksaa optioistaan veron vasta myydessään osakkeet, ja yritys löytää seuraavan rahoittajansa kotimaasta."
 commitments:
   - id: "optiot-myyntihetkeen"
