@@ -1,5 +1,5 @@
 ---
-title: "Puhdas sähkö tarvitsee nopeat luvat ja varman verkkoliittymän"
+title: "Puhtaan sähkön hankkeet saavat nopeat luvat ja varman verkkoliittymän"
 summary: "Sähkön hinta pysyy kohtuullisena, kun päästötön tuotanto ja siirtoverkko kasvavat kulutuksen tahtiin."
 commitments:
   - id: "energialuvat"

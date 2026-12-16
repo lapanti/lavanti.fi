@@ -1,5 +1,5 @@
 ---
-title: "Hoidolle säädetään vähimmäistaso, joka on voimassa koko maassa"
+title: "Hoidolle säädetään koko maahan sama vähimmäistaso"
 summary: "Terapian, päivystyksen ja vanhustenhoidon saatavuus ei putoaisi sovitun tason alle missään päin maata."
 commitments:
   - id: "sote-vahimmaisstandardi"
