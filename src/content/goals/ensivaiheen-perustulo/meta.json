@@ -1,9 +1,9 @@
 {
   "kind": "goal",
-  "theme": "talous-toimivaksi",
-  "group": "julkinen-talous",
+  "theme": "vapaus-varmaksi",
+  "group": "henkilokohtainen-vapaus",
   "ai": false,
-  "order": 7,
+  "order": 4,
   "anchor": "ensivaiheen-perustulo",
   "aliases": [
     "alv-palautus"
@@ -35,6 +35,7 @@
     "Body says the basic income is funded by 'changing' the basic deduction (source l. 142); the background page says the deduction is removed for earned income and tax tightens slightly in the top deciles. Decide how plainly to say it.",
     "'Sama raha jakautuisi tasaisemmin' is the reviewer's wording for the source's 'kohdistaa saman rahan uudelleen'; the 37 / 21 € figures are per consumption unit and the 25 € per person, so they are not directly comparable.",
     "Restructure 16.12.2026: placed in group \"julkinen-talous\" (as a costed row of the fiscal frame); the alternative home is group \"kasvu-ja-tyo\" (work incentives). Decide.",
-    "Restructure 16.12.2026: theme changed from the deleted \"julkinen-talous\" to \"talous-toimivaksi\"; order renumbered to continue after the four kasvu-ja-tyo goals."
+    "Restructure 16.12.2026: theme changed from the deleted \"julkinen-talous\" to \"talous-toimivaksi\"; order renumbered to continue after the four kasvu-ja-tyo goals.",
+    "Decision 16.12.2026: moved from theme \"talous-toimivaksi\" (group \"julkinen-talous\") to theme \"vapaus-varmaksi\", group \"henkilokohtainen-vapaus\": basic income is the basis of personal freedom. This settles the two restructure flags above. Title shortened to the 260 € step; the food VAT refund stays in the summary, commitments and body. Figures, fiscal row and anchors unchanged."
   ]
 }

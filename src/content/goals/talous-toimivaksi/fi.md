@@ -11,7 +11,6 @@ groups:
   - id: "julkinen-talous"
     title: "Julkinen talous"
 also:
-  - "Kohtuuhintaisia vuokra-asuntoja rakennettaisiin pääkaupunkiseudulle lisää, etenkin Länsimetron ja Rantaradan asemien lähelle."
   - "Vähähyötyiset hoidot rajattaisiin julkisesta palveluvalikoimasta laissa nimetyin kriteerein."
   - "Suurten ja keskisuurten eläkkeiden verotus kiristyisi, ja osittainen varhennettu vanhuuseläke lakkautettaisiin."
   - "Hyvinvointialueiden menojen kasvua hidastettaisiin yhteisillä hankinnoilla ja teknologialla."
