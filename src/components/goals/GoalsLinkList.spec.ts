@@ -13,7 +13,7 @@ describe('<GoalsLinkList />', () => {
 
     it('should render', async () => {
         const result = await renderAstroComponent(GoalsLinkList, {
-            props: { heading: 'Tavoitteeni taloudessa', lead, links },
+            props: { heading: 'Tavoitteeni taloudelle', lead, links },
         })
 
         expect(result.firstChild).toMatchSnapshot()
@@ -34,10 +34,10 @@ describe('<GoalsLinkList />', () => {
 
     it('should link the theme page ahead of the goals and take the heading level asked for', async () => {
         const result = await renderAstroComponent(GoalsLinkList, {
-            props: { heading: 'Tavoitteeni taloudessa', lead, level: 4, links },
+            props: { heading: 'Tavoitteeni taloudelle', lead, level: 4, links },
         })
 
-        expect(getByRole(result, 'heading', { level: 4, name: 'Tavoitteeni taloudessa' })).toBeDefined()
+        expect(getByRole(result, 'heading', { level: 4, name: 'Tavoitteeni taloudelle' })).toBeDefined()
         expect(getAllByRole(result, 'link')[0]).toHaveAttribute('href', lead.href)
         expect(getByRole(result, 'link', { name: 'Theme one' })).toBeDefined()
     })
