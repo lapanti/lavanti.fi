@@ -137,7 +137,7 @@
             - img /Kelan Helsingin toimiston virkailijat työssään vuonna \d+\. Kannustinloukku syntyy tukien rakenteesta, joka pienentää tukea tulojen kasvaessa\./
             - heading "Kannustinloukut puretaan perustulolla, ei lisäehdoilla" [level=3]
           - time: /\d+\.\d+\.\d+/
-          - paragraph: /Kelan esimerkissä yksinhuoltajalle jäi tuhannen euron palkasta käteen noin \d+ euroa\. Tällaisen kannustinloukun purkaa perustulo, ei tuen ehtojen kiristäminen\./
+          - paragraph: /Kannustinloukku on tilanne, jossa lisätyö ei juuri kasvata käteen jäävää rahaa\. Kelan esimerkissä \d+ \d+ euron palkasta jäi noin \d+ euroa\. Perustulo purkaa sen\./
         - list:
           - listitem:
             - link "Perusturva":
