@@ -1,24 +1,31 @@
 ---
 /**
- * The hub's theme cards: number, title, the one-sentence stand and the theme's first goal.
- * The whole card is one link. Themes not yet translated into this language have no card,
- * and the numbering keeps their place.
+ * The hub's theme cards in bands by tier: the foundation, the pillars, the goal. A card
+ * shows the theme's tier label, its title, the one-sentence stand and its first goal, and
+ * the whole card is one link. Themes not yet translated into this language have no card.
  */
 import type { Lang } from '../../content/nav'
 import type { GoalsTheme } from '../../lib/goals'
 
 import { goalsLabels } from '../../content/goals'
+import { goalsBands } from '../../lib/goals'
 import { typographics } from '../../lib/styles'
+import { goalsTone } from './tones'
 
 interface Props {
     lang: Lang
     themes: GoalsTheme[]
-    /** Number of themes in the collection, the "6" of "2/6". */
-    total: number
 }
 
-const { lang, themes, total } = Astro.props
+const { lang, themes } = Astro.props
 const t = goalsLabels[lang]
+
+/* A pillar's edge is its tone; the foundation's and the goal's grounds are plate greys, so their ink marks them. */
+const edge = ({ theme }: GoalsTheme): string => {
+    const tone = goalsTone(theme.tier, theme.pillar)
+
+    return theme.tier === 'pillar' ? tone.ground : tone.ink
+}
 ---
 
 <style
@@ -29,17 +36,24 @@ const t = goalsLabels[lang]
         titleLineHeight: typographics.title.lineHeight,
     }}
 >
+    .goals-bands {
+        display: grid;
+        gap: 1rem;
+        padding-top: 1.5rem;
+    }
+
     .goals-cards {
         display: grid;
         gap: 1rem;
         list-style: none;
         margin: 0;
-        padding: 1.5rem 0 0;
+        padding: 0;
     }
 
+    /* The top edge marks the theme's tier: a pillar's is its tone on the home page. */
     a {
         background: var(--colorsWhite);
-        border-top: 3px solid var(--colorsForestGreen);
+        border-top: 0.5rem solid var(--band);
         color: var(--colorsTextPrimary);
         display: block;
         font-family: var(--textFontFamily);
@@ -57,7 +71,7 @@ const t = goalsLabels[lang]
         background: var(--colorsOffWhite);
     }
 
-    .goals-card-n {
+    .goals-card-tier {
         color: var(--colorsDarkGreen);
         display: block;
         font-family: var(--eyebrowFontFamily);
@@ -65,6 +79,7 @@ const t = goalsLabels[lang]
         font-weight: var(--eyebrowFontWeight);
         letter-spacing: var(--eyebrowLetterSpacing);
         line-height: var(--eyebrowLineHeight);
+        text-transform: uppercase;
     }
 
     h3 {
@@ -98,36 +113,34 @@ const t = goalsLabels[lang]
         font-weight: 700;
     }
 
-    @media (min-width: 769px) {
-        .goals-cards {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-
+    /* A band of one card spans the row; the pillars share it. */
     @media (min-width: 1200px) {
         .goals-cards {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-auto-columns: minmax(0, 1fr);
+            grid-auto-flow: column;
         }
     }
 </style>
 
-<ul class="goals-cards">
+<div class="goals-bands">
     {
-        themes.map((theme) => (
-            <li>
-                <a href={theme.path}>
-                    <span class="goals-card-n">
-                        {theme.n}/{total}
-                    </span>
-                    <h3>{theme.theme.title}</h3>
-                    <p>{theme.theme.standLine}</p>
-                    {theme.goals[0] && (
-                        <p class="goals-card-first">
-                            <span>{t.firstGoal}</span> {theme.goals[0].title}
-                        </p>
-                    )}
-                </a>
-            </li>
+        goalsBands(themes).map((band) => (
+            <ul class:list={['goals-cards', `goals-cards--${band.tier}`]}>
+                {band.themes.map((theme) => (
+                    <li>
+                        <a href={theme.path} style={`--band: ${edge(theme)}`}>
+                            <span class="goals-card-tier">{t.tier(theme.theme.tier, theme.theme.pillar)}</span>
+                            <h3>{theme.theme.title}</h3>
+                            <p>{theme.theme.standLine}</p>
+                            {theme.goals[0] && (
+                                <p class="goals-card-first">
+                                    <span>{t.firstGoal}</span> {theme.goals[0].title}
+                                </p>
+                            )}
+                        </a>
+                    </li>
+                ))}
+            </ul>
         ))
     }
-</ul>
+</div>
