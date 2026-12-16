@@ -1,5 +1,5 @@
 ---
-title: "Aikuisella pitää olla oikeus päivittää osaamisensa useammin kuin kerran"
+title: "Aikuinen saa kouluttautua uudelleen useammin kuin kerran työuralla"
 summary: "Voit opiskella uutta kesken työuran, ilman että tulosi romahtavat, eikä alan vaihtaminen vie vuosia."
 commitments:
   - id: "oikeus-paivittaa-osaaminen"

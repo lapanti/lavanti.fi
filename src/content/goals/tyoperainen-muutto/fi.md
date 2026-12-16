@@ -1,5 +1,5 @@
 ---
-title: "Osaajan pitää tietää etukäteen, millä ehdoilla Suomeen pääsee töihin"
+title: "Osaaja tietää etukäteen, millä ehdoilla Suomeen pääsee töihin"
 summary: "Työhön muuttava näkee ehdot etukäteen ja saa päätöksen ripeästi, ja työnantaja löytää tekijän, jota Suomesta ei löydy."
 commitments:
   - id: "pisteytysmalli"

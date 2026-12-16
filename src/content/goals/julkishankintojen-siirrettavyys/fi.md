@@ -1,5 +1,5 @@
 ---
-title: "Julkiset tietojärjestelmät hankitaan siirrettävinä"
+title: "Julkisen tietojärjestelmän toimittajan voi aina vaihtaa"
 summary: "Kunta tai valtio voisi vaihtaa toimittajaa ilman miljoonalaskua, ja verorahoilla tehty koodi olisi kaikkien käytössä."
 commitments:
   - id: "siirrettavyys-hankintalakiin"
