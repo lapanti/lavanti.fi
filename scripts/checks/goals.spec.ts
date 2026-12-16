@@ -104,6 +104,7 @@ describe('missingFields', () => {
 
         expect(missingFields([{ ...unit, description: ' ' }])).toEqual([
             'the-hub/fi.md: "description" is missing or empty',
+            'the-hub/fi.md: "lede" is missing or empty',
             'the-hub/fi.md: "storyShort" is missing or empty',
             'the-hub/fi.md: "emphasis" is missing or empty',
         ])

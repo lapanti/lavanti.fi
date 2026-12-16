@@ -8,6 +8,8 @@ import {
     goalsHubPath,
     goalsMarkdownPath,
     goalsPdfPath,
+    goalsPillarAnchor,
+    goalsPillarHomePath,
     goalsSubPath,
     goalsThemeMarkdownPath,
     isGoalsPath,
@@ -33,6 +35,13 @@ describe('goalsRoutes', () => {
         expect(goalsMarkdownPath('fi')).toBe('/fi/tavoitteet.md')
         expect(goalsThemeMarkdownPath('sv', 'ett')).toBe('/sv/mal/ett.md')
         expect(goalsPdfPath('en')).toBe('/en/goals.pdf')
+    })
+
+    it('names the anchor of a pillar block and its address on the home page', () => {
+        expect(goalsPillarAnchor('fi', 2)).toBe('pilari-2')
+        expect(goalsPillarAnchor('sv', 1)).toBe('pelare-1')
+        expect(goalsPillarHomePath('fi', 1)).toBe('/fi/#pilari-1')
+        expect(goalsPillarHomePath('en', 3)).toBe('/en/#pillar-3')
     })
 
     it('recognises every goals URL and nothing else', () => {
