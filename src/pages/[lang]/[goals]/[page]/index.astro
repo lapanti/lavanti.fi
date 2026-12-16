@@ -8,13 +8,21 @@ import GoalsDownloads from '../../../../components/goals/GoalsDownloads.astro'
 import GoalsSources from '../../../../components/goals/GoalsSources.astro'
 import GoalsTheme from '../../../../components/goals/GoalsTheme.astro'
 import GoalsThemeNav from '../../../../components/goals/GoalsThemeNav.astro'
+import GoalsTierBand from '../../../../components/goals/GoalsTierBand.astro'
+import { goalsTone } from '../../../../components/goals/tones'
 import Plate from '../../../../components/Plate.astro'
 import { goalsHero, goalsLabels } from '../../../../content/goals'
 import { LANGS } from '../../../../content/nav'
 import PageLayout from '../../../../layouts/PageLayout.astro'
 import { breadcrumbLabels } from '../../../../lib/breadcrumbs'
 import { getGoalsSites, goalsPageHead, goalsPagePath, goalsPages, goalsPageTitle } from '../../../../lib/goals'
-import { GOALS_SEGMENTS, goalsMarkdownPath, goalsPdfPath, goalsThemeMarkdownPath } from '../../../../lib/goalsRoutes'
+import {
+    GOALS_SEGMENTS,
+    goalsMarkdownPath,
+    goalsPdfPath,
+    goalsPillarHomePath,
+    goalsThemeMarkdownPath,
+} from '../../../../lib/goalsRoutes'
 import { WEBPAGE } from '../../../../lib/jsonld'
 
 /*
@@ -62,14 +70,19 @@ const neighbour = (index: number) => {
     return other && { href: other.path, title: other.theme.title }
 }
 
+const tierLabel = theme && t.tier(theme.theme.tier, theme.theme.pillar)
+/* A pillar's page links back to the pillar's block on the home page, whose tone its band carries. */
+const pillarHome = theme?.theme.pillar &&
+    tierLabel && { href: goalsPillarHomePath(lang, theme.theme.pillar), label: t.pillarHome(tierLabel) }
+
 const unit = page.kind === 'theme' ? theme?.theme : page.kind === 'fiscal' ? site.fiscal : site.hub
 const heading =
     page.kind === 'all'
-        ? { eyebrow: section, intro: site.hub?.storyShort, pageTitle: `${title}: ${t.fullTextTitle}` }
+        ? { eyebrow: section, intro: site.hub?.lede, pageTitle: `${title}: ${t.fullTextTitle}` }
         : page.kind === 'theme' && theme
           ? {
-                eyebrow: t.eyebrow(theme.n, site.themeTotal),
-                intro: theme.theme.sloganLine,
+                eyebrow: tierLabel,
+                intro: theme.theme.sloganLine ?? theme.theme.linkLine,
                 pageTitle: `${title} | ${section}`,
             }
           : { eyebrow: section, intro: undefined, pageTitle: `${title} | ${section}` }
@@ -92,6 +105,16 @@ const heading =
 
     .goals-all > :first-child .goals-all-heading {
         margin-top: 0;
+    }
+
+    .goals-all-story {
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: var(--textFontWeight);
+        line-height: var(--textLineHeight);
+        margin: 0;
+        max-width: 672px;
     }
 
     .goals-back {
@@ -225,6 +248,11 @@ const heading =
         >
             {page.kind === 'theme' && theme && (
                 <Fragment>
+                    <GoalsTierBand
+                        home={pillarHome || undefined}
+                        stand={theme.theme.standLine}
+                        tone={goalsTone(theme.theme.tier, theme.theme.pillar)}
+                    />
                     <Plate ground="white">
                         <GoalsTheme fiscalHref={fiscalHref} lang={lang} mode="page" theme={theme} />
                     </Plate>
@@ -269,6 +297,7 @@ const heading =
                 <Fragment>
                     <Plate ground="white">
                         <div class="goals-all">
+                            {site.hub && <p class="goals-all-story">{site.hub.storyShort}</p>}
                             {site.story && (
                                 <section>
                                     <GoalsAliases ids={site.story.aliases} />

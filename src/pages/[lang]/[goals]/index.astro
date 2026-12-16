@@ -4,13 +4,14 @@ import type { Lang } from '../../../content/nav'
 import GoalsAliases from '../../../components/goals/GoalsAliases.astro'
 import GoalsBody from '../../../components/goals/GoalsBody.astro'
 import GoalsDownloads from '../../../components/goals/GoalsDownloads.astro'
+import GoalsLinkList from '../../../components/goals/GoalsLinkList.astro'
 import GoalsThemeCards from '../../../components/goals/GoalsThemeCards.astro'
 import Plate from '../../../components/Plate.astro'
 import { goalsHero, goalsLabels } from '../../../content/goals'
 import { LANGS } from '../../../content/nav'
 import PageLayout from '../../../layouts/PageLayout.astro'
 import { breadcrumbLabels } from '../../../lib/breadcrumbs'
-import { getGoalsSites, goalsPageHead, goalsPagePath } from '../../../lib/goals'
+import { getGoalsSites, goalsAiLinks, goalsPageHead, goalsPagePath } from '../../../lib/goals'
 import { GOALS_SEGMENTS, goalsMarkdownPath, goalsPdfPath } from '../../../lib/goalsRoutes'
 import { WEBPAGE } from '../../../lib/jsonld'
 
@@ -41,7 +42,7 @@ const { closing, story } = site
     description={hub.description}
     emphasis={hub.emphasis}
     heroImage={goalsHero.heroImage}
-    intro={hub.storyShort}
+    intro={hub.lede}
     lang={lang}
     mobileHeroImage={goalsHero.mobileHeroImage}
     pageTitle={hub.pageTitle ?? `${hub.title}: ${hub.emphasis}`}
@@ -52,15 +53,12 @@ const { closing, story } = site
     variant="split"
     {...goalsPageHead(sites, lang, { kind: 'hub' })}
 >
-    {
-        hub.html.trim() && (
-            <Plate ground="sand">
-                <GoalsBody html={hub.html} tableLabel={t.table} />
-            </Plate>
-        )
-    }
-    <Plate eyebrow={t.themes} ground="offWhite" heading={t.themesHeading(site.themeTotal)}>
-        <GoalsThemeCards lang={lang} themes={site.themes} total={site.themeTotal} />
+    <Plate ground="sand">
+        <GoalsBody html={hub.html} lead={hub.storyShort} tableLabel={t.table} />
+    </Plate>
+    <Plate eyebrow={t.themes} ground="offWhite" heading={t.themesHeading}>
+        <GoalsThemeCards lang={lang} themes={site.themes} />
+        <GoalsLinkList heading={t.aiGoals} links={goalsAiLinks(site)} />
     </Plate>
     {
         story && (
