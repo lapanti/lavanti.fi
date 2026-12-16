@@ -11,7 +11,7 @@ exports[`<GoalsLinkList /> > should render 1`] = `
     class="goals-links-heading"
     data-astro-cid-wbjnybw4="true"
   >
-    Tavoitteeni tässä pilarissa
+    Tavoitteeni taloudessa
   </h3>
    
   <p

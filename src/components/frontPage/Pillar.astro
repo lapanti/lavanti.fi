@@ -237,7 +237,7 @@ const toneColors = {
             {
                 pillar && pillarGoals && (
                     <GoalsLinkList
-                        heading={goalsLabels[pillar.lang].pillarGoals}
+                        heading={goalsLabels[pillar.lang].pillarGoals(pillar.n)}
                         ink={toneColors.ink}
                         lead={pillarGoals}
                         links={pillarGoals.goals}

@@ -67,7 +67,7 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
 - Theme page: the tier label is the eyebrow, the tier's line the intro. `GoalsTierBand` under the banner shows `standLine` on the ground of the tier (`goalsTone`): pillar 1 oat, 2 peach, 3 aqua, the tones of the home page's Pillar blocks; foundation sand; goal off-white with blue ink. A pillar's band links to the pillar's block on the home page (`goalsPillarHomePath`, `/fi/#pilari-1`). Previous and next follow `order`.
 - A theme with groups renders each group under a heading with the group's id and its goals one heading level down; the jump list shows the groups, each linked.
 - Full text, Markdown and PDF: same order; each theme opens with its tier label ("Pilari yksi: Talous toimivaksi" in Markdown) and groups get their own heading.
-- Home and election pages: a `Pillar` block with `goalsPillar={n}` carries the anchor `pilari-n` (`pelare-n`, `pillar-n`) and lists "Tavoitteeni tässä pilarissa": the pillar's theme page and its goals. `Synthesis` with `lang` lists the goals of the goal theme. Both lists render only when the language builds that theme's page (`goalsThemeLinks`).
+- Home and election pages: a `Pillar` block with `goalsPillar={n}` carries the anchor `pilari-n` (`pelare-n`, `pillar-n`) and lists the pillar's theme page and its goals under `goalsLabels[lang].pillarGoals(n)`: in Finnish "Tavoitteeni taloudessa", "Tavoitteeni sivistyksessä", "Tavoitteeni vapaudessa"; Swedish and English use one wording for all three. `Synthesis` with `lang` lists the goals of the goal theme. Both lists render only when the language builds that theme's page (`goalsThemeLinks`).
 
 ### Indexing
 
