@@ -229,7 +229,7 @@
     - heading /Milloin eduskuntavaalit \d+ järjestetään\?/ [level=3]
     - paragraph: /Vaalipäivä on sunnuntai \d+\. huhtikuuta \d+\. Ennakkoäänestys järjestetään kotimaassa 7\.–\d+\. huhtikuuta ja ulkomailla 7\.–\d+\. huhtikuuta \d+\./
     - heading /Mitkä ovat Lauri Lavannin vaaliteemat eduskuntavaaleissa \d+\?/ [level=3]
-    - paragraph: Kampanjan kolme pilaria ovat talous, sivistys ja vapaus. Ne yhdistyvät tavoitteeksi digitaalisesti itsenäisestä Suomesta, joka käyttää tekoälyä ja teknologiaa omilla ehdoillaan — niin, ettei kukaan jää kehityksen jalkoihin.
+    - paragraph: "Kampanjan kolme pilaria ovat talous, sivistys ja vapaus. Ne yhdistyvät tavoitteeksi: digitaalisesti itsenäinen Suomi, jossa käytämme tekoälyä ja teknologiaa omilla ehdoillamme niin, ettei kukaan jää kehityksen jalkoihin."
     - heading "Mitä mieltä Lauri Lavanti on ydinvoimasta?" [level=3]
     - paragraph: /Lauri Lavanti kannattaa ydinvoimaa, myös pienydinvoimaa\. Hän on vastannut vaalikoneissa jo vuodesta \d+ hyväksyvänsä pienydinvoimalan omaan kuntaansa\. Eduskunnassa hän saattaisi pienydinvoiman lupamenettelyn toimivaksi heti vaalikauden alussa ja keventäisi samalla tuuli- ja aurinkovoiman luvitusta, jotta uutta päästötöntä sähköä saadaan rakennettua nopeammin\./
     - heading "Mitä mieltä Lauri Lavanti on yritysverotuksesta?" [level=3]
