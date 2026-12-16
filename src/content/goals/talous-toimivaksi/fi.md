@@ -1,15 +1,19 @@
 ---
 title: "Talous toimivaksi"
-pillar: "Toimiva talous"
-standLine: "Suomessa luotu arvo, omistus ja työpaikat jäävät Suomeen."
-sloganLine: "Omilla ehdoillamme tarkoittaa, että Suomessa rakennettu yritys voi kasvaa täällä suureksi ja sen työpaikat, omistus ja verotulot jäävät meille."
-question: "Miten suomalainen yritys voi kasvaa suureksi lähtemättä Suomesta?"
-answer: "Korjaamalla kohdat, joissa Suomi nyt häviää. Työntekijän optiot verotetaan kokonaan vasta, kun osakkeet myydään. Eläkeyhtiöt saavat sijoittaa kasvuyrityksiin kolme prosenttia varoistaan nykyisen yhden sijaan. Osaaja näkee etukäteen, millä ehdoilla Suomeen pääsee töihin, ja saa päätöksen ripeästi. Suljetut markkinat avataan kilpailulle, ja yritys voi valita omistajamuodon, joka pitää päätösvallan kotimaassa. Yhteisöveron prosentti ei näitä ratkaise: se ei ratkaissut Woltin, Supercellin eikä Silo AI:n omistusta."
-description: "Tavoitteeni toimivalle taloudelle: kasvuyritykset ja osaajat pysyvät Suomessa, markkinat avataan kilpailulle ja tekoälyn muuttamaan työhön saa tukea."
+standLine: "Suomessa luotu arvo, omistus ja työpaikat jäävät Suomeen, eikä laskua siirretä lapsille."
+linkLine: "Digitaalisesti itsenäinen Suomi tarvitsee yrityksiä, jotka kasvavat täällä, ja julkisen talouden, joka maksaa laskunsa itse."
+question: "Miten talous toimii tekoälyn aikakaudella?"
+answer: "Talous toimii, kun korjaamme kohdat, joissa Suomi nyt häviää, ja maksamme laskumme itse. Työntekijän optiot verotettaisiin kokonaan vasta, kun osakkeet myydään, ja eläkeyhtiöt saisivat sijoittaa kasvuyrityksiin kolme prosenttia varoistaan nykyisen yhden sijaan. Osaaja näkisi etukäteen, millä ehdoilla Suomeen pääsee töihin. Suljetut markkinat avattaisiin kilpailulle. Tavoitteideni hinnat on laskettu yhteen: vuonna 2031 julkinen talous olisi 11 miljardia euroa vahvempi. Suurin rivi on työeläkeindeksin jäädytys. Tehottomat tuet purettaisiin, ja työn verotus kevenisi puolella miljardilla eurolla."
+description: "Tavoitteeni toimivalle taloudelle: kasvuyritykset ja osaajat pysyvät Suomessa, ja julkinen talous vahvistuu 11 miljardilla eurolla vuoteen 2031 mennessä."
+groups:
+  - id: "kasvu-ja-tyo"
+    title: "Kasvu ja työ"
+  - id: "julkinen-talous"
+    title: "Julkinen talous"
 also:
-  - "Kohtuuhintaisia vuokra-asuntoja rakennetaan pääkaupunkiseudulle lisää, etenkin Länsimetron ja Rantaradan asemien lähelle."
-  - "Kunta saa oikeuden rajoittaa asuntojen lyhytvuokrausta, mutta laajaa vuokrasääntelyä ei oteta käyttöön."
-  - "Humanitaarinen oleskelulupa palautetaan."
-  - "Valtion sijoitusyhtiön Tesin yhteissijoituksiin kasvuyrityksiin liitetään ehto yhtiön kotipaikasta."
+  - "Kohtuuhintaisia vuokra-asuntoja rakennettaisiin pääkaupunkiseudulle lisää, etenkin Länsimetron ja Rantaradan asemien lähelle."
+  - "Vähähyötyiset hoidot rajattaisiin julkisesta palveluvalikoimasta laissa nimetyin kriteerein."
+  - "Suurten ja keskisuurten eläkkeiden verotus kiristyisi, ja osittainen varhennettu vanhuuseläke lakkautettaisiin."
+  - "Hyvinvointialueiden menojen kasvua hidastettaisiin yhteisillä hankinnoilla ja teknologialla."
 ---
-Talous toimii, kun täällä luotu arvo myös jää tänne. Suomessa koulutetaan osaajat ja perustetaan yritykset, mutta liian usein omistus, palkat ja verotulot siirtyvät ulkomaille kasvun ratkaisevassa vaiheessa. Tavoitteeni on, että ihmiset ja yritykset voivat kukoistaa Suomessa myös tekoälyn aikakaudella.
+Tekoäly muuttaa työn, kilpailukyvyn ja julkisten palveluiden perustan. Talous toimii, kun täällä luotu arvo myös jää tänne. Velka, jota otamme nyt, on lasku lapsillemme, joten kerron, mitä tavoitteeni maksavat. Silloin ihmiset ja yritykset voivat kukoistaa Suomessa myös tekoälyn aikakaudella.

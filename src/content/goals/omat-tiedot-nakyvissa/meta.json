@@ -7,7 +7,12 @@
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
+  "noFigure": true,
+  "group": "yksityisyys-ja-oikeusturva",
+  "ai": false,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
+    "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai false as prescribed; text unchanged. 'noFigure': true was already set on this unit by the parallel site-code change (no sourced figure, see the next flag); kept.",
     "No primary source URL and no footnote: the only figure is the goal's own one-month deadline (source l. 197, background perusoikeudet), which also is the GDPR's general time limit. The claim that the Finnish exceptions are wider than the GDPR requires is the source's own assessment (tietosuojalaki 1050/2018, GDPR art. 23); add a legal reference or soften.",
     "Anchor 'omat-tiedot-nakyvissa' is new; alias 'gdpr-yksilonoikeudet-julkishallinnossa' is the background-page anchor the source linked to.",
     "The human-review rule for automated decisions (same source item) lives in goal 'virkavastuu-pysyy-ihmisella'; Gov.fi Fediverse and Matrix (same item) are in the theme's also list.",

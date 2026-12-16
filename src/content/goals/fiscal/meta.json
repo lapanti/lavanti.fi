@@ -22,10 +22,12 @@
   ],
   "relatedPosts": [],
   "fiscal": null,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
+    "RESTRUCTURE 16.12.2026: the body names no theme, so the text is unchanged; only these flags were updated. The old theme 'julkinen-talous' is now the group 'julkinen-talous' inside talous-toimivaksi.",
     "REMOVED ROW (brief default 'name only the index freeze'): 'Maksussa olevien työeläkkeiden 8 prosentin tasoleikkaus (nettona)' +1,65.",
     "CHANGED TOTAL: net is +9,3 (9,31 = 12,10 income and savings - 2,79 spending), not the source's +11,0 (10,96). 9,3 is arithmetic on the source rows, not a figure the source states. The brief's headline default of 11,0 mrd and its pension default cannot both hold; Lauri must choose: restore the 8 % cut row (net 11,0) or change the headline to 9,3 everywhere.",
-    "CROSS-UNIT CONFLICT (reviewer): the theme 6 units still say 11: julkinen-talous (standLine, answer, description) and yhdentoista-miljardin-vahvistus (title, commitment, price '+11,0 ... koko laskelma on julkisen talouden sivulla', anchor). They point readers to this table, which sums to +9,3. Do not publish both as they stand.",
+    "CROSS-UNIT CONFLICT (reviewer): the public-finance goals still say 11: yhdentoista-miljardin-vahvistus (title, commitment, price '+11,0 ... koko laskelma on julkisen talouden sivulla', anchor), and before 16.12.2026 the deleted theme unit julkinen-talous (standLine, answer, description), whose text may have been carried into talous-toimivaksi. The price line's 'julkisen talouden sivulla' also names a page that no longer exists; the table is on this page (/fi/tavoitteet/laskelma/). They point readers to this table, which sums to +9,3. Do not publish both as they stand.",
     "KEPT but flagged, no wiki backing per brief: 'Varallisuusperusteinen lisämaksu pitkäaikaishoivassa' +0,2 and 'Valtionhallinnon tuottavuusohjelma' +0,5 (wiki note hallintouudistus-ei-ratkaise-velkaa argues the opposite). The brief says to leave them out of goal lines, not out of the table. If both rows are also removed, net becomes +8,6 (8,61), which equals the 'stale' 8,6 in the source summary.",
     "KEPT but flagged: 'Lentovero ja kaivosmineraaliveron korotus' +0,3 stays as one row with the source figure, although the brief's default is flight tax 'selvitetään'. The background page gives flight tax 100-140 M€/y and no split of the 0,3, so the row cannot be reduced without a new figure.",
     "KEPT but flagged: the aggregated row 'Muut menolisäykset (11 pienempää riviä)' -1,09 includes perustuslakituomioistuin -0,01 (no wiki backing) and vähimmäiseläkkeiden korotus -0,3, whose background text ties it to the removed level cut and the 1 620 / 1 800 € limits. Removing the court would make the row -1,08 over 10 rows; the net stays +9,3.",
@@ -34,8 +36,8 @@
     "Velkajarru 8-11 mrd is sourced in tausta/fiskaalinen-kehys.md only to news (Yle, MTV), so it is not in sources[]; a primary link (working group report) is needed.",
     "sources[] lists the two primary sources behind the index-freeze sentence (ETK: 3,0 mrd pension expenditure; VM 2026:44: net 2 040 M€). The body now carries [^1] and [^2] in that sentence so markers match sources[]; the format defines markers for goal bodies, so check that the fiscal page renders them.",
     "Wording changes by the reviewer: 'alv' in lower case (Kielitoimisto form, same as the other units); 'työeläkerahastoja' instead of 'työeläkejärjestelmää' (source: 'sosiaaliturvarahastoja'); 'vuoden 2031 tasolla' added to the 3,0 mrd figure (tausta/fiskaalinen-kehys.md R1).",
-    "Alias 'fiskaalinen-kehys' is the legacy inline anchor at the source's fiscal section; check it does not collide with a theme 6 goal alias.",
-    "Not carried over (belong to theme 6 or nowhere): hyvinvointialueiden verotusoikeus, defence spending / NATO 1,5 % paragraph, 'no robot tax' sentence. Wiki-rich candidates absent from the table: työmatkavähennyksen poisto (~1 mrd), ruuhkamaksut, YEL.",
+    "Alias 'fiskaalinen-kehys' is the legacy inline anchor at the source's fiscal section; check it does not collide with an alias of talous-toimivaksi (which inherits the anchor and aliases of the deleted theme julkinen-talous) or of its public-finance goals.",
+    "Not carried over (belong to the public-finance group of talous-toimivaksi or nowhere): hyvinvointialueiden verotusoikeus, defence spending / NATO 1,5 % paragraph, 'no robot tax' sentence. Wiki-rich candidates absent from the table: työmatkavähennyksen poisto (~1 mrd), ruuhkamaksut, YEL.",
     "meta.fiscal is null: the schema defines it for goals. The table net in million euros would be 9 310."
   ]
 }

@@ -2,6 +2,8 @@
   "kind": "goal",
   "theme": "digitaalinen-itsenaisyys",
   "order": 4,
+  "group": null,
+  "ai": false,
   "anchor": "turvallisuus",
   "aliases": [],
   "sources": [
@@ -15,6 +17,7 @@
   ],
   "relatedPosts": [],
   "fiscal": null,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Ukraine commitment is an addition: the brief asks for one sentence, the wording follows the wiki note ukrainan-tuki-kaikin-voimin (thin note), and the source text does not mention Ukraine.",
     "Exclusive-economic-zone jurisdiction and shadow-fleet insurance checks are in the source text (l. 211) but have no wiki backing.",

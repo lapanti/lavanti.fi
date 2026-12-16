@@ -1,0 +1,10 @@
+---
+title: "Aborttioikeus kirjataan perustuslakiin"
+summary: "Yksi eduskuntaenemmistö ei voisi perua oikeutta aborttiin yhden vaalikauden aikana, ja sukupuolen vahvistaminen etenisi ennakoitavasti ja tutkittuun tietoon perustuen."
+commitments:
+  - id: "abortti-perustuslakiin"
+    text: "Ajan aborttioikeuden kirjaamista perustuslakiin."
+  - id: "translaki-loppuun"
+    text: "Ajan translain uudistuksen viemistä loppuun niin, että sukupuolen vahvistaminen etenee ennakoitavasti ja tutkittuun tietoon perustuen."
+---
+Oikeus, jonka yksi eduskuntaenemmistö voi perua, ei ole varma. Yhdysvalloissa Dobbs-päätös osoitti, että vakiintunutkin oikeus voidaan ottaa pois. Siksi haluan kirjata aborttioikeuden perustuslakiin osaksi yhdenvertaisuuden (6 §) ja henkilökohtaisen koskemattomuuden (7 §) suojaa. Perustuslain muuttaminen vaatii kahden peräkkäisen eduskunnan hyväksynnän tai viiden kuudesosan enemmistön, joten suoja ei katoaisi yhden vaalikauden aikana. Suoja olisi rakenteellinen, eli se ei nojaisi siihen, että jokainen tuleva hallitus ajattelee asiasta samoin. Yhtäkään perusoikeutta ei saa kaventaa vähän kerrallaan, hallituskausi kerrallaan. Kirjaus vaatii laajaa poliittista yhteisymmärrystä, ja se on tarkoituskin. Sama ajatus koskee translakia. Uudistus on vietävä loppuun niin, että sukupuolen vahvistaminen etenee ennakoitavasti ja tutkittuun tietoon perustuen eikä riipu siitä, mikä enemmistö eduskunnassa kulloinkin on.

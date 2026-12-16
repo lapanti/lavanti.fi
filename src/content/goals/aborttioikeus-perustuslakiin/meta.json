@@ -1,0 +1,25 @@
+{
+  "kind": "goal",
+  "theme": "vapaus-varmaksi",
+  "order": 4,
+  "anchor": "aborttioikeus-perustuslakiin",
+  "aliases": ["yhdenvertaisuus"],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "group": "demokratia-ja-yhdenvertaisuus",
+  "ai": false,
+  "updatedDate": "2026-12-16",
+  "reviewFlags": [
+    "Restructure 16.12.2026: new unit, split from 'yhdenvertaisuus-ja-palvelujen-vahimmaistaso' (the source item 'Yhdenvertaisuus perustuslain tasolle', l. 198). New anchor 'aborttioikeus-perustuslakiin'; alias 'yhdenvertaisuus' (the background-page anchor) moved here from the parent. The parent's id and anchor stay on the care-floor half. Commitment ids 'abortti-perustuslakiin' and 'translaki-loppuun' are unchanged.",
+    "Title is the first half of the parent's approved-looking title ('Aborttioikeus kirjataan perustuslakiin, ja hoidolle säädetään vähimmäistaso'); the trans law reform is a commitment and a body sentence but not in the title. Heading-level change: confirm at the headings gate.",
+    "No externally sourced figure and no footnote: the body's numbers are constitution sections (6 §, 7 §) and the amendment procedure, all from the source text and background page perusoikeudet. noFigure is NOT set because the body carries digits; set it if the waiver is meant for every body without a footnoted figure.",
+    "Thin material: the source gives this half one measure. Summary lengthened and one body sentence added ('Suoja olisi rakenteellinen, eli se ei nojaisi siihen, että jokainen tuleva hallitus ajattelee asiasta samoin', from source l. 198 'Suoja olisi rakenteellinen') to reach the 150-word unit minimum; the unit sits just above it. The sentence 'Yhtäkään perusoikeutta ei saa kaventaa vähän kerrallaan, hallituskausi kerrallaan' (final review 16.12.2026: was 'Perusoikeutta ei saa voida kaventaa ...', stacked modal verbs; same word count) follows the principle of wiki/positions/perusoikeudet-pysyvat as quoted in wiki/positions/aborttimaksu-konservatiivisin-hallitus ('oikeuksia ei nakerreta vähän kerrallaan'); the abortion-fee case itself is not used (chatham note, names the government).",
+    "New body sentence on Dobbs ('Yhdysvalloissa Dobbs-päätös osoitti, että vakiintunutkin oikeus voidaan ottaa pois') rests on background perusoikeudet l. 59 ('Dobbs-päätöksen jälkeisen rollback-riskin'); no URL there. The background's 'Portugal-tyyppinen perustuslakitason suoja' was NOT used: unverified whether Portugal's constitution protects abortion.",
+    "New body sentences from source l. 198: 'Kirjaus vaatii laajaa poliittista yhteisymmärrystä, ja se on tarkoituskin' and the trans law sentence, which extends the source's 'ei riippuisi yksittäisen vaalikauden enemmistöstä' to the trans law as the source does. Added to reach the 150-word unit minimum after the split.",
+    "The amendment-procedure figure (two consecutive parliaments or a 5/6 majority, PL 73 §) comes from background page perusoikeudet l. 59; no URL given there. It is a simplification: the 5/6 majority is needed to declare the bill urgent, after which 2/3 adopts it. Tighten if a lawyer reads this.",
+    "Source inconsistency: the intro of docs/ohjelma/index.md (l. 14 and 21) says both the abortion right and 'sukupuolen vahvistaminen' go into the constitution, while the measure itself (l. 198) puts only the abortion right there and completes the trans law reform by ordinary law. The goal follows l. 198. Confirm.",
+    "Trans law and constitutional abortion right have no hit in wiki/positions (abortion only as the fee note); they are source-text commitments kept as is.",
+    "No proof line and no price: fiscal is null, the measure has no row in the fiscal table."
+  ]
+}

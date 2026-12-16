@@ -1,7 +1,9 @@
 {
   "kind": "goal",
-  "theme": "julkinen-talous",
-  "order": 3,
+  "theme": "talous-toimivaksi",
+  "group": "julkinen-talous",
+  "ai": false,
+  "order": 7,
   "anchor": "ensivaiheen-perustulo",
   "aliases": [
     "alv-palautus"
@@ -20,6 +22,7 @@
     "mEur": -800,
     "note": "S15 ensivaiheen perustulo −0,8 mrd € (staattinen −797 M€). R15 ruoan ALV ja ruokaperustulo 0,0: tuottoneutraali."
   },
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Two source measures merged into one goal per the brief; anchor 'ensivaiheen-perustulo', alias 'alv-palautus' (a PBI links to /ohjelma/#alv-palautus).",
     "Commitment 'loppumalli' (from 260 € later to the Greens' 600 € model) is in the source, but the wiki marks the relation between 25 / 260 / 600 € as open (perustulo-yhtenainen-sosiaaliturva:259–262). The end model is not funded this term. Reviewer reworded it away from 'ensiaskel kohti' (anglicism list in suomen-kieli 9.1). Keep or cut.",
@@ -30,6 +33,8 @@
     "Reviewer: summary softened from 'kannattaisi aina' (source l. 153) to 'kannattaisi nykyistä paremmin', because tausta/sosiaaliturva.md l. 25 says the first step narrows the incentive trap but does not remove it. Restore 'aina' only if you accept that gap.",
     "Background text under tausta/sosiaaliturva#alv-palautus still describes an older, means-tested VAT refund; this goal follows the newer flat 'ruokaperustulo' form (R15).",
     "Body says the basic income is funded by 'changing' the basic deduction (source l. 142); the background page says the deduction is removed for earned income and tax tightens slightly in the top deciles. Decide how plainly to say it.",
-    "'Sama raha jakautuisi tasaisemmin' is the reviewer's wording for the source's 'kohdistaa saman rahan uudelleen'; the 37 / 21 € figures are per consumption unit and the 25 € per person, so they are not directly comparable."
+    "'Sama raha jakautuisi tasaisemmin' is the reviewer's wording for the source's 'kohdistaa saman rahan uudelleen'; the 37 / 21 € figures are per consumption unit and the 25 € per person, so they are not directly comparable.",
+    "Restructure 16.12.2026: placed in group \"julkinen-talous\" (as a costed row of the fiscal frame); the alternative home is group \"kasvu-ja-tyo\" (work incentives). Decide.",
+    "Restructure 16.12.2026: theme changed from the deleted \"julkinen-talous\" to \"talous-toimivaksi\"; order renumbered to continue after the four kasvu-ja-tyo goals."
   ]
 }
