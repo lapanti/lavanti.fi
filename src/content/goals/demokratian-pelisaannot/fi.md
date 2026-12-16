@@ -1,5 +1,5 @@
 ---
-title: "Vaalit suojataan vaikuttamiselta"
+title: "Vaalit suojataan informaatiovaikuttamiselta"
 summary: "Tietäisit, onko vaalimainos tehty tekoälyllä ja kuka sen on julkaissut, ja ehdokas saisi tietoturvansa tarkastettua ennen vaaleja."
 commitments:
   - id: "vaalien-suoja"
