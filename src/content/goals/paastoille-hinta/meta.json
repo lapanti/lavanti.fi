@@ -2,6 +2,8 @@
   "kind": "goal",
   "theme": "ilmasto-ja-luonto",
   "order": 1,
+  "group": null,
+  "ai": false,
   "anchor": "paastoille-hinta",
   "aliases": [],
   "sources": [
@@ -18,6 +20,7 @@
     "mEur": 800,
     "note": "Fiscal rows R10 Haittojen hinnoittelu (+0,5 mrd) and R13 Lentovero ja kaivosmineraaliveron korotus (+0,3 mrd), 2031 level."
   },
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Cautious default: flight tax is worded 'ajan selvitystä' (wiki: 'voisi selvittää'), but the fiscal table still counts it inside the 0,3 mrd row R13. Either commit to the tax or lower the row.",
     "The source sizes the flight tax 'Ruotsin mallin mukaan'; left out because the fiscal background notes Sweden abolished its flight tax on 1.7.2025.",

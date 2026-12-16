@@ -1,26 +1,38 @@
 {
   "kind": "goal",
   "theme": "vapaus-varmaksi",
-  "order": 4,
+  "order": 5,
   "anchor": "yhdenvertaisuus-ja-palvelujen-vahimmaistaso",
-  "aliases": ["yhdenvertaisuus", "sote"],
-  "sources": [],
+  "aliases": ["sote"],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Meno- ja rakennekartoitus (VM 2026:44), s. 131 ja 382",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/d77f84d1-c6fd-45d8-9a1f-ef6ccd595718/content",
+      "date": "2026"
+    }
+  ],
   "relatedPosts": [],
   "fiscal": {
     "mEur": -300,
-    "note": "Spending, shown negative as in the fiscal table: S14 henkilökohtainen apu -0,2 mrd €/v and S4 sote-vähimmäisstandardin ensimmäinen vaihe -0,1 mrd €/v (2031 level). S4 also covers the early-education staffing floor that belongs to theme 3. S3 (terapiatakuu to the whole population, -0,1 mrd) is not counted here."
+    "note": "Spending, shown negative as in the fiscal table: S14 henkilökohtainen apu -0,2 mrd €/v and S4 sote-vähimmäisstandardin ensimmäinen vaihe -0,1 mrd €/v (2031 level). S4 also covers the early-education staffing floor that belongs to the theme sivistys-saumattomaksi. S3 (terapiatakuu to the whole population, -0,1 mrd) is not counted here."
   },
+  "group": "demokratia-ja-yhdenvertaisuus",
+  "ai": false,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
-    "Adversarial review: title changed from 'Perusoikeutesi eivät saa riippua asuinpaikasta tai vaalituloksesta' (nobody disagrees with it) to the stand 'Aborttioikeus kirjataan perustuslakiin, ja hoidolle säädetään vähimmäistaso'. Heading-level change: confirm at the headings gate.",
-    "Adversarial review: summary rewritten to say what changes for the reader (availability does not fall below the floor anywhere; one parliamentary majority cannot repeal the abortion right) instead of repeating the title.",
-    "Sign and scope of fiscal.mEur need a decision: -300 = rows S14 + S4; S4 is shared with theme 3's early-education goal, and S3 terapiatakuu (-0,1 mrd, background page only) is not included although therapy is named in the floor. Avoid double counting on the fiscal page.",
-    "Both price figures are the source's own sizing (fiskaalinen-kehys rows S14 and S4: 'Ohjelman oma mitoitus'; STM and THL have not costed the national floor). No primary source, so sources is empty and the body has no footnote. The price line uses the source's impersonal 'on mitoitettu' form (style guide: no first-person estimates).",
-    "The amendment-procedure figure (two consecutive parliaments or a 5/6 majority, PL 73 §) comes from background page perusoikeudet l. 59; no URL given there. It is a simplification: the 5/6 majority is needed to declare the bill urgent, after which 2/3 adopts it. Tighten if a lawyer reads this.",
-    "Source inconsistency: the intro of docs/ohjelma/index.md (l. 14 and 21) says both the abortion right and 'sukupuolen vahvistaminen' go into the constitution, while the measure itself (l. 198) puts only the abortion right there and completes the trans law reform by ordinary law. The goal follows l. 198. Confirm.",
-    "Trans law and constitutional abortion right have no hit in wiki/positions (abortion only as the fee note); they are source-text commitments kept as is.",
-    "Condensed from the source: the sanction (a wellbeing county loses part of its state funding below the floor) and the Folktinget hearing are dropped; the chancellor of justice's yearly language check and the Länsi-Uusimaa Swedish emergency service are in the theme's also list.",
-    "Goal merges two source items (yhdenvertaisuus perustuslain tasolle; sote-vähimmäisstandardi ja ruotsinkielinen palvelu) as the brief's table prescribes. New anchor; aliases are the two background-page anchors.",
-    "Theme 3 goal 'perhe-varhaiskasvatus-ja-koulu' has a commitment tying early-education staffing to the same national floor (same fiscal row S4); the sote floor itself lives only here.",
-    "Wellbeing-county taxing right (background perusoikeudet#sote, source l. 133) is not handled here; it belongs to theme 6 or needs dropping."
+    "Restructure 16.12.2026: this unit keeps the legacy id and anchor 'yhdenvertaisuus-ja-palvelujen-vahimmaistaso' but now holds only the care-floor half (source item 'Sote-vähimmäisstandardi ja ruotsinkielinen palvelu', l. 199). The abortion and trans law half moved to the new unit 'aborttioikeus-perustuslakiin', with the alias 'yhdenvertaisuus'. Old links to this anchor that meant the abortion right now land on the care floor, one goal above it in the same group; decide whether that is acceptable or whether the anchor should move.",
+    "Title is new: 'Hoidolle säädetään vähimmäistaso, joka on voimassa koko maassa' (second half of the parent's title plus 'koko maassa'). Summary is the first half of the parent's summary. Heading-level change: confirm at the headings gate.",
+    "New sourced figure: the body now cites VM 2026:44 (s. 382) for the 40 M€/v price of a 0,05-unit change in elderly-care staffing in half of the units at 0,60-0,64, taken from background fiskaalinen-kehys row S4. Source entry copied from goal 'perhe-varhaiskasvatus-ja-koulu' (same publication, same page pair). The background says 'muutos' without a direction, so the body says 'vastaa noin 40 miljoonaa euroa' and not 'maksaisi'; open the report and fix the direction and wording. The sentence is technical: simplify if the report allows.",
+    "New body sentence on personal assistance ('oikeus eikä palvelu, jonka saaminen riippuu hyvinvointialueen harkinnasta') follows background perusoikeudet l. 87 ('subjektiiviseksi oikeudeksi, ei harkintaperusteiseksi palveluksi'). 'Siksi 0,1 miljardin euron ensimmäinen vaihe on kapea' follows row S4 ('ensimmäinen vaihe mahtuu riviin vain kapeana').",
+    "Group placement: the care floor sits in 'Demokratia ja yhdenvertaisuus' as prescribed; it is an equality-between-regions measure, not a democracy one.",
+    "Sign and scope of fiscal.mEur need a decision: -300 = rows S14 + S4; S4 is shared with the early-education goal in theme sivistys-saumattomaksi, and S3 terapiatakuu (-0,1 mrd, background page only) is not included although therapy is named in the floor. Avoid double counting on the fiscal page.",
+    "Both price figures are the source's own sizing (fiskaalinen-kehys rows S14 and S4: 'Ohjelman oma mitoitus'; STM and THL have not costed the national floor). The price line uses the source's impersonal 'on mitoitettu' form (style guide: no first-person estimates).",
+    "The sanction (a wellbeing county that falls below the floor loses part of its state funding, source l. 199) was dropped from the parent as condensation and is now back in the body, to reach the 150-word unit minimum after the split; 'joten taso ei jäisi suositukseksi' is my gloss. It is a contested measure: confirm it should be said here.",
+    "Condensed from the source: the Folktinget hearing is dropped; the chancellor of justice's yearly language check and the Länsi-Uusimaa Swedish emergency service are in the theme's also list.",
+    "Goal 'perhe-varhaiskasvatus-ja-koulu' has a commitment tying early-education staffing to the same national floor (same fiscal row S4); the sote floor itself lives only here.",
+    "Wellbeing-county taxing right (background perusoikeudet#sote, source l. 133) is not handled here; it belongs to the economy theme or needs dropping.",
+    "Not used: the 271,8 M€ total cost of personal assistance in 2020 (row S14); the row does not say which source the figure is from."
   ]
 }

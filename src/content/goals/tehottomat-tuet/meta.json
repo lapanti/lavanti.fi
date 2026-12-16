@@ -1,7 +1,9 @@
 {
   "kind": "goal",
-  "theme": "julkinen-talous",
-  "order": 4,
+  "theme": "talous-toimivaksi",
+  "group": "julkinen-talous",
+  "ai": false,
+  "order": 8,
   "anchor": "tehottomat-tuet",
   "aliases": [],
   "sources": [
@@ -32,6 +34,7 @@
     "mEur": 4300,
     "note": "R3 yritystuet +1,6, R4 verotuet +1,8, R16 turve +0,1, R18 kotitalousvähennys +0,1 (lähdetekstissä yhteensä 3,6 mrd €) sekä R5 maataloustuet ja lomitus +0,7."
   },
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Reviewer: the price line no longer states 4,3 bn, which was a sum the source never gives. It now uses the source's own 3,6 bn (business subsidies, tax expenditures, peat, household deduction; l. 140) and 0,7 bn for farm support (R5). meta.fiscal.mEur stays 4300 as the sum of those table rows for the build: check that it is not shown as a quoted figure.",
     "New anchor: the source has no anchor for this measure. Merges source l. 140 with the subsidy half of l. 259 (peat tax expenditure) in the climate section.",
@@ -41,8 +44,9 @@
     "Household-deduction row counts only household and care work (21 % of costs) at +0,1; the commitment text follows the source ('rajataan energiaremontteihin'), which reads wider than the figure.",
     "Google figure: the main text says '13 miljardin' and the background page 'vähintään 13 miljardin' with date 9.9.2026 (Yle, https://yle.fi/a/74-20245271); the body uses the background wording and has no footnote for it, as Yle is not a primary source.",
     "Source titles and dates are read from URL slugs and the background page's labels; the TEM memo's date is not given in the source. Verify before publication.",
-    "Regional air-route support and regional aid (R6) are an 'also' line on the theme, not here.",
+    "Regional air-route support and regional aid (R6) are not in this goal; since the 16.12.2026 restructure they are no longer an \"also\" line on the theme either and live only in the fiscal table.",
     "Farm-support row R5 (+0,7) is the document's own sizing, wider than VM's phased path (about 0,36 bn).",
-    "'Sanon sen ääneen' also appears in the fiscal and closing units; fine once per page, check for repetition on the full-text page."
+    "'Sanon sen ääneen' also appears in the fiscal and closing units; fine once per page, check for repetition on the full-text page.",
+    "Restructure 16.12.2026: theme changed from the deleted \"julkinen-talous\" to \"talous-toimivaksi\"; order renumbered to continue after the four kasvu-ja-tyo goals."
   ]
 }
