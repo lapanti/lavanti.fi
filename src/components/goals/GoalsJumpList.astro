@@ -1,12 +1,21 @@
 ---
-/** The "on this page" list of a theme page: one link per goal, each a full-width 44 px tap target. */
-interface Props {
-    items: Array<{ href: string; label: string }>
-    /** Accessible name and visible caption of the list. */
+/**
+ * The "on this page" list of a theme page: one link per goal, each a full-width 44 px tap
+ * target. A theme with groups passes one section per group, whose heading links to the
+ * group; the numbering runs through all sections.
+ */
+interface JumpLink {
+    href: string
     label: string
 }
 
-const { items, label } = Astro.props
+interface Props {
+    /** Accessible name and visible caption of the list. */
+    label: string
+    sections: Array<{ heading?: JumpLink; items: JumpLink[] }>
+}
+
+const { label, sections } = Astro.props
 ---
 
 <style>
@@ -26,8 +35,26 @@ const { items, label } = Astro.props
         text-transform: uppercase;
     }
 
-    ol {
+    .goals-jump {
         counter-reset: goal;
+    }
+
+    .goals-jump-group {
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        margin: 0;
+        padding-top: 1rem;
+    }
+
+    .goals-jump-group a {
+        color: var(--colorsDarkGreen);
+    }
+
+    .goals-jump-group a::before {
+        content: none;
+    }
+
+    ol {
         list-style: none;
         margin: 0;
         padding: 0.5rem 0 0;
@@ -75,13 +102,22 @@ const { items, label } = Astro.props
 
 <nav aria-label={label} class="goals-jump">
     <p aria-hidden="true" class="goals-jump-label">{label}</p>
-    <ol>
-        {
-            items.map((item) => (
-                <li>
-                    <a href={item.href}>{item.label}</a>
-                </li>
-            ))
-        }
-    </ol>
+    {
+        sections.map((section) => (
+            <Fragment>
+                {section.heading && (
+                    <p class="goals-jump-group">
+                        <a href={section.heading.href}>{section.heading.label}</a>
+                    </p>
+                )}
+                <ol>
+                    {section.items.map((item) => (
+                        <li>
+                            <a href={item.href}>{item.label}</a>
+                        </li>
+                    ))}
+                </ol>
+            </Fragment>
+        ))
+    }
 </nav>

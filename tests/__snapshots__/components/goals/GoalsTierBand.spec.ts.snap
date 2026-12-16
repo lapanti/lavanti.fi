@@ -1,0 +1,51 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsTierBand /> > should render 1`] = `
+<section
+  class="goals-tier section"
+  data-astro-cid-psgh22eg=""
+  style="--ground: rgb(248, 207, 169);--ink: #33251A;--standFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--standFontSize: 1.25rem;--standFontWeight: 500;--standLineHeight: 1.5;"
+>
+   
+  <div
+    class="sheet"
+    data-astro-cid-psgh22eg=""
+    style="--ground: rgb(248, 207, 169);--ink: #33251A;--standFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--standFontSize: 1.25rem;--standFontWeight: 500;--standLineHeight: 1.5;"
+  >
+     
+    <div
+      class="inner"
+      data-astro-cid-psgh22eg=""
+      style="--ground: rgb(248, 207, 169);--ink: #33251A;--standFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--standFontSize: 1.25rem;--standFontWeight: 500;--standLineHeight: 1.5;"
+    >
+       
+      <p
+        class="goals-tier-stand"
+        data-astro-cid-psgh22eg=""
+        style="--ground: rgb(248, 207, 169);--ink: #33251A;--standFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--standFontSize: 1.25rem;--standFontWeight: 500;--standLineHeight: 1.5;"
+      >
+        Stand of the theme.
+      </p>
+       
+      <p
+        class="goals-tier-home"
+        data-astro-cid-psgh22eg=""
+        style="--ground: rgb(248, 207, 169);--ink: #33251A;--standFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--standFontSize: 1.25rem;--standFontWeight: 500;--standLineHeight: 1.5;"
+      >
+         
+        <a
+          data-astro-cid-psgh22eg=""
+          href="/fi/#pilari-2"
+          style="--ground: rgb(248, 207, 169);--ink: #33251A;--standFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--standFontSize: 1.25rem;--standFontWeight: 500;--standLineHeight: 1.5;"
+        >
+          Pilari kaksi etusivulla
+        </a>
+         
+      </p>
+       
+    </div>
+     
+  </div>
+   
+</section>
+`;
