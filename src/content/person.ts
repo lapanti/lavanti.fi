@@ -27,8 +27,8 @@ export function getPersonImageUrl(): Promise<string> {
 
 /*
  * Social profiles come from the shared list; the reference entries are not profiles.
- * The Markkinavihreät and Kirkkonummen Vihreät person pages stay out of socialUrls: that
- * list also renders the footer's rel="me" links, and an organisation-run page is not
+ * The Markkinavihreät, Kirkkonummen Vihreät and TEK person pages stay out of socialUrls:
+ * that list also renders the footer's rel="me" links, and an organisation-run page is not
  * Lauri's own profile.
  */
 export const personSameAs = [
@@ -37,6 +37,7 @@ export const personSameAs = [
     'https://www.wikidata.org/wiki/Q139711658',
     'https://markkinavihreat.fi/ketka/lauri-lavanti/',
     'https://kirkkonummenvihreat.fi/henkilot/lauri-lavanti/',
+    'https://www.tek.fi/fi/vaaliehdokas/lauri-lavanti',
 ]
 
 export const personJobTitle: Record<Lang, string> = {

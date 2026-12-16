@@ -5,10 +5,11 @@ import { PERSON_ID, personJobTitle, personName } from '../content/person'
 import { socialUrls } from '../content/social'
 import Head from './Head.astro'
 
-/** Wikipedia, Wikidata and the Markkinavihreät and Kirkkonummen Vihreät person pages: sameAs entries that are not social profiles. */
-const REFERENCE_SAME_AS = 4
+/** Wikipedia, Wikidata and the Markkinavihreät, Kirkkonummen Vihreät and TEK person pages: sameAs entries that are not social profiles. */
+const REFERENCE_SAME_AS = 5
 const MARKKINAVIHREAT_PERSON_URL = 'https://markkinavihreat.fi/ketka/lauri-lavanti/'
 const KIRKKONUMMEN_VIHREAT_PERSON_URL = 'https://kirkkonummenvihreat.fi/henkilot/lauri-lavanti/'
+const TEK_PERSON_URL = 'https://www.tek.fi/fi/vaaliehdokas/lauri-lavanti'
 
 describe('<Head />', () => {
     it('should render with required props', async () => {
@@ -635,6 +636,7 @@ describe('<Head />', () => {
         expect(jsonLd.sameAs).toContain('https://www.wikidata.org/wiki/Q139711658')
         expect(jsonLd.sameAs).toContain(MARKKINAVIHREAT_PERSON_URL)
         expect(jsonLd.sameAs).toContain(KIRKKONUMMEN_VIHREAT_PERSON_URL)
+        expect(jsonLd.sameAs).toContain(TEK_PERSON_URL)
         expect(jsonLd.sameAs).not.toContain('https://digitaalinenitsenaisyys.fi/')
         expect(jsonLd.memberOf).toEqual([
             { '@type': 'PoliticalParty', name: 'Vihreä liitto', url: 'https://www.vihreat.fi' },
@@ -743,6 +745,7 @@ describe('<Head />', () => {
         expect(jsonLd.mainEntity.sameAs).toHaveLength(socialUrls.length + REFERENCE_SAME_AS)
         expect(jsonLd.mainEntity.sameAs).toContain(MARKKINAVIHREAT_PERSON_URL)
         expect(jsonLd.mainEntity.sameAs).toContain(KIRKKONUMMEN_VIHREAT_PERSON_URL)
+        expect(jsonLd.mainEntity.sameAs).toContain(TEK_PERSON_URL)
         expect(jsonLd.mainEntity.memberOf).toHaveLength(2)
         expect(jsonLd.mainEntity.affiliation).toHaveLength(1)
     })

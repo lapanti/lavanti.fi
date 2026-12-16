@@ -36,7 +36,8 @@ describe('surfaces derived from the shared list', () => {
         expect(personSameAs).toContain('https://www.wikidata.org/wiki/Q139711658')
         expect(personSameAs).toContain('https://markkinavihreat.fi/ketka/lauri-lavanti/')
         expect(personSameAs).toContain('https://kirkkonummenvihreat.fi/henkilot/lauri-lavanti/')
-        expect(personSameAs).toHaveLength(socialUrls.length + 4)
+        expect(personSameAs).toContain('https://www.tek.fi/fi/vaaliehdokas/lauri-lavanti')
+        expect(personSameAs).toHaveLength(socialUrls.length + 5)
     })
 
     it('keeps the Markkinavihreät person page out of the rel="me" profile list', () => {
