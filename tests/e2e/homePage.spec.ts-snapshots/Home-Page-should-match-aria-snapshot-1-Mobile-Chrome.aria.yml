@@ -126,6 +126,24 @@
     - heading "Writing" [level=2]
     - list:
       - listitem:
+        - article "Coder vs Machine":
+          - link "Lauri Lavanti against a dark background, wearing a blazer over a t-shirt reading digitaalinen itsenäisyys. Coder vs Machine":
+            - /url: /en/blog/72/coder-vs-machine/
+            - img "Lauri Lavanti against a dark background, wearing a blazer over a t-shirt reading digitaalinen itsenäisyys."
+            - heading "Coder vs Machine" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: I resisted AI coding tools for years – until one weekend I let Claude write all of it. A first-person account of a craft becoming industrial work.
+        - list:
+          - listitem:
+            - link "AI":
+              - /url: /en/category/artificial-intelligence/
+          - listitem:
+            - link "Technology":
+              - /url: /en/category/technology/
+          - listitem:
+            - link "Culture & education":
+              - /url: /en/category/culture-and-education/
+      - listitem:
         - 'article "Electricity price: how would the electricity market work going forward?"':
           - 'link "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks. Electricity price: how would the electricity market work going forward?"':
             - /url: /en/blog/95/electricity-price-longer-fixed-price-contract/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Technology":
               - /url: /en/category/technology/
-      - listitem:
-        - article /Kirkkonummi's \d+ budget cuts early childhood education/:
-          - link /Lauri Lavanti delivers the Green council group's speech on the Kirkkonummi \d+ budget at the speaker's lectern in the council chamber\. Kirkkonummi's \d+ budget cuts early childhood education/:
-            - /url: /en/blog/103/kirkkonummi-budget-green-group-speech/
-            - img /Lauri Lavanti delivers the Green council group's speech on the Kirkkonummi \d+ budget at the speaker's lectern in the council chamber\./
-            - heading /Kirkkonummi's \d+ budget cuts early childhood education/ [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Kirkkonummi's \d+ budget cuts about €\d+,\d+ from early childhood education without a child impact assessment\. The Green council group's speech and video\./
-        - list:
-          - listitem:
-            - link "Kirkkonummi":
-              - /url: /en/category/kirkkonummi/
-          - listitem:
-            - link "Early childhood education":
-              - /url: /en/category/early-childhood-education/
-          - listitem:
-            - link "Economy":
-              - /url: /en/category/economy/
     - link "All posts":
       - /url: /en/blog/all/
     - text: Newsletter
