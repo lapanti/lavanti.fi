@@ -1,12 +1,17 @@
 {
   "kind": "goal",
   "theme": "talous-toimivaksi",
+  "group": "kasvu-ja-tyo",
+  "ai": false,
   "order": 3,
   "anchor": "markkinat-auki-kilpailulle",
-  "aliases": ["saatio-omisteiset-yhtiot"],
+  "aliases": [
+    "saatio-omisteiset-yhtiot"
+  ],
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "No primary source with a URL in the source text, background or wiki: the KKV and VATT recommendations on pharmacies are named without a link, so the body has no footnote. Add the KKV/VATT reports before publication.",
     "Thin wiki backing: pharmacies, rail competition, one-in-one-out and competitive neutrality have a single mention in the wiki (sosiaaliliberalismi-poliittinen-identiteetti, derived from the draft itself).",

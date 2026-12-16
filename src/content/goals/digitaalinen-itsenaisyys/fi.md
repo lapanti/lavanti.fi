@@ -1,5 +1,5 @@
 ---
-title: "Päätösvalta pysyy meillä"
+title: "Digitaalisesti itsenäinen Suomi"
 standLine: "Kriittiset digipalvelut rakennetaan niin, että toimittajan voi vaihtaa ja palvelut toimivat myös kriisissä."
 sloganLine: "Omilla ehdoillamme tarkoittaa, että vaihtoehto on olemassa ja testattu, ennen kuin sitä tarvitaan."
 question: "Mitä digitaalinen itsenäisyys tarkoittaa?"
@@ -8,4 +8,4 @@ description: "Digitaalinen itsenäisyys on kykyä valita: siirrettävät hankinn
 also:
   - "Ajan yhteisiä pohjoismaisia hankintoja ja EU:n yhteishankintoja, koska yksittäinen jäsenmaa on yksin heikko neuvottelija."
 ---
-Suomen turvallisuus edellyttää, että Kanta, Suomi.fi ja kunnan palkanmaksu toimivat myös silloin, kun maailmantilanne kiristyy. Arvioiden mukaan noin kaksi kolmasosaa Suomen viranomaistoiminnoista on yhdysvaltalaisten pilvipalvelujen varassa. Tavoitteeni on, että päätösvalta näistä järjestelmistä pysyy meillä.
+Toimivan talouden, saumattoman sivistyksen ja varman vapauden varaan rakennamme digitaalisesti itsenäisen Suomen. Suomen turvallisuus edellyttää, että Kanta, Suomi.fi ja kunnan palkanmaksu toimivat myös silloin, kun maailmantilanne kiristyy. Arvioiden mukaan noin kaksi kolmasosaa Suomen viranomaistoiminnoista on yhdysvaltalaisten pilvipalvelujen varassa. Tavoitteeni on, että päätösvalta näistä järjestelmistä pysyy meillä.

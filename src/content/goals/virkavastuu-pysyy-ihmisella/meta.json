@@ -15,7 +15,11 @@
   ],
   "relatedPosts": [],
   "fiscal": null,
+  "group": "yksityisyys-ja-oikeusturva",
+  "ai": true,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
+    "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai true as prescribed; text unchanged.",
     "Adversarial review: the Konnevesi sentence was rewritten to match the wiki source summary (wiki/sources/konnevesi-tekoaly-kuntakokeilu: Konnevesi led an 8-municipality pilot on road grants, AI proposes and an official approves, processing time from about 2,5 months to days). The source text l. 164 says 'Konnevesi ja kahdeksan muuta kuntaa ... Sitran tuella'; per the wiki the pilot had 8 municipalities and Sitra's 600 000 euros fund the next phase with 9, so 'kahdeksan muuta' and 'Sitran tuella' were dropped. The same wording in docs/ohjelma/index.md l. 164 needs the same check.",
     "Source 1 is the Yle article behind the wiki summary (URL from wiki/sources, not from wiki/positions or the source text); it is a news article, not a primary document. The article itself was not opened: verify the 2,5 months figure and the headline before publishing.",
     "Merged duplicates from source l. 164, 197 (human review of automated decisions) and 227 (virkavastuu, staged rollout, 10-year log) into this one goal.",

@@ -1,20 +1,27 @@
 {
   "kind": "theme",
   "theme": "sivistys-saumattomaksi",
+  "tier": "pillar",
+  "pillar": 2,
   "order": 3,
   "anchor": "sivistys-saumattomaksi",
   "aliases": [],
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
-    "Question heading is new: the source's own question heading here ('Mitä ohjelma lupaa lapsiperheelle?') uses the banned word 'ohjelma', so it was not reused.",
     "'also' items (Swedish teaching and language immersion; Nordplus/NordForsk mobility) come from the source's digital-independence section (index.md l. 49) and have no wiki backing. Checked in review: theme 1 dropped them, so they live only here.",
     "Yle funding lock (2/3 majority, source l. 166) is left to theme 2 'demokratian pelisäännöt' per the brief; not covered here.",
     "Konnevesi municipal AI pilot (source l. 164) is an example, not a measure; dropped from this theme. The background page's 'Konnevesi-malli laajennetaan valtakunnalliseksi' is not in the main source and was not added.",
     "Background-only measures not added as goals or 'also' lines (not in index.md): tekoälyavusteinen ohjelmointi as a school subject, distributed AI lab network, long-term funding for vocational education, digilompakko, training-data copyright.",
     "Candidate additions with wiki backing but absent from the source: no upper-secondary tuition fees (koulutus-prioriteetti), 6+6+6 parental leave by name (perhevapaat-6-6-6-malli).",
     "Henkilöstökoulutuksen verokannustin (source l. 157) is committed in theme 4's goal 'vieko-tekoaly-tyopaikat'; theme 3 only refers to it from 'elinikainen-oppiminen'.",
-    "The word 'kukoistaa' is not used in this theme wrapper; add if wanted."
+    "The word 'kukoistaa' is not used in this theme wrapper; add if wanted.",
+    "Restructure 16.12: question is now the published site's heading 'Miten sivistys pysyy kaikkien saatavilla?' (src/pages/fi/eduskuntavaalit/index.mdx). The earlier draft question 'Miten kaikki pysyvät mukana, kun tekoäly muuttaa koulun ja työn?' is the alternative. Only the answer's opening clause was reworded to answer the new question.",
+    "Restructure 16.12: sloganLine removed and replaced by linkLine ('Digitaalisesti itsenäinen Suomi tarvitsee ihmisiä, jotka osaavat käyttää, arvioida ja rakentaa teknologiaa itse.'). The wording is new, not from the source text; confirm.",
+    "Restructure 16.12: the lede was left unchanged because it already carries the AI sentence asked for ('sama tapa toimii tekoälyn aikakaudella. Kun ohjelmiston tekeminen halpenee, osaaminen kallistuu.').",
+    "Restructure 16.12: goal order is now family and school, AI literacy, libraries, lifelong learning. The answer still runs school, adult, library, family; reorder it if the answer should mirror the goal order.",
+    "Older flags above refer to themes by their pre-restructure numbers (theme 1 = digitaalinen-itsenaisyys, theme 2 = vapaus-varmaksi, theme 4 = talous-toimivaksi)."
   ]
 }

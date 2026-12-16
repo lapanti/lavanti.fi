@@ -1,9 +1,13 @@
 {
   "kind": "goal",
   "theme": "sivistys-saumattomaksi",
-  "order": 3,
+  "order": 4,
+  "group": null,
+  "ai": false,
   "anchor": "elinikainen-oppiminen",
-  "aliases": ["ammatillinen-koulutus"],
+  "aliases": [
+    "ammatillinen-koulutus"
+  ],
   "sources": [
     {
       "n": 1,
@@ -18,6 +22,7 @@
     "mEur": -100,
     "note": "Fiskaalinen kehys rivi S5 'Aikuisen oikeus osaamisen päivittämiseen', −0,1 mrd €/v 2031; oma mitoitus. Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
   },
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "No legacy anchor in index.md (the measure sat under #vieko-tekoaly-tyopaikat, owned by theme 4); anchor and alias reuse the background page's ids 'elinikainen-oppiminen' and 'ammatillinen-koulutus'.",
     "Source 1 opened in review (press release dated 1.3.2023, title confirmed). The page does NOT mention osaamistili or a missing cost estimate, so the sentence 'kuvasi osaamistilin vaihtoehdot, mutta jätti hinnan laskematta' (from fiskaalinen-kehys S5) was removed; the footnote now backs only 'uudistusta on jatkettava'. Fix S5's citation in the background page or supply the report that does describe osaamistili.",

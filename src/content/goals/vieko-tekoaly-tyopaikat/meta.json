@@ -1,9 +1,14 @@
 {
   "kind": "goal",
   "theme": "talous-toimivaksi",
+  "group": "kasvu-ja-tyo",
+  "ai": true,
   "order": 4,
   "anchor": "vieko-tekoaly-tyopaikat",
-  "aliases": ["tekoaly-tyopaikoilla", "moderni-tyoelama"],
+  "aliases": [
+    "tekoaly-tyopaikoilla",
+    "moderni-tyoelama"
+  ],
   "sources": [
     {
       "n": 1,
@@ -18,6 +23,7 @@
     "mEur": 200,
     "note": "Ansiosidonnaisen keston sitominen työhistoriaan (fiskaalinen kehys, rivi R8: +0,2 mrd €, oma mitoitus). Henkilöstökoulutuksen verokannustimella ei ole omaa riviä."
   },
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Source [1] is Yle's news report of the LähiTapiola survey, not the survey itself; the source title is descriptive because the article headline was not in the source text. Replace with the primary survey if available.",
     "Statistics Finland employment trend 75,8 % (September 2026) and the 80 % target come from the source text without a URL.",

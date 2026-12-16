@@ -2,6 +2,8 @@
   "kind": "goal",
   "theme": "ilmasto-ja-luonto",
   "order": 3,
+  "group": null,
+  "ai": false,
   "anchor": "luonto-mukaan-paatoksiin",
   "aliases": [],
   "sources": [
@@ -18,6 +20,7 @@
     "mEur": -200,
     "note": "Fiscal row S13 Luonnonsuojelun ja ennallistamisen lisärahoitus METSO- ja Helmi-ohjelmien kautta (-0,2 mrd, own sizing), earmarked from rows R4 and R16."
   },
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "Simplified: the source's discount-rate detail (under 3 % or declining rate for multi-decade nature projects) and 'arvot, joita ei voi mitata rahassa' are left out of the commitment as jargon; no wiki note backs the discount rate.",
     "No wiki backing for the ditching measures (uudisojitusten kielto, kunnostusojitusten luvanvaraisuus); they rest on the Luontopaneeli recommendations in docs/ohjelma/tausta/luonnon-hyodyt.md, and making maintenance ditching permit-based is the document's own solution.",

@@ -2,6 +2,8 @@
   "kind": "goal",
   "theme": "digitaalinen-itsenaisyys",
   "order": 5,
+  "group": null,
+  "ai": true,
   "anchor": "digiministeri-ja-digiministerio",
   "aliases": [
     "kuka-vastaa-tekoalysta"
@@ -9,6 +11,7 @@
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
+  "updatedDate": "2026-12-16",
   "reviewFlags": [
     "No footnoted source: the source text and wiki give no URL for the German 2025 ministry or for the three-ministry split, so the figures (three ministries, 2025, 24 months) stand unlinked.",
     "Wiki drift: the wiki builds the ministry by splitting LVM (transport to the Ministry of the Environment, number of ministries unchanged, no new money). The source text omits the split and says only 'ilman uutta hallintokerrosta'. Cautious default: source wording kept, split left out. Decide whether to state it.",
