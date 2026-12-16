@@ -5,7 +5,17 @@ import type { Lang } from './nav'
  * goals themselves lives in the `goals` collection, src/content/goals/<unit>/. The
  * section's own name is `breadcrumbLabels.goals` in src/lib/breadcrumbs.ts.
  */
+
+/** A theme's place in the campaign story: what the rest stands on, one of its pillars, or what they carry. */
+export type GoalsTier = 'foundation' | 'goal' | 'pillar'
+export type GoalsPillar = 1 | 2 | 3
+
+/** Ground and ink of a pillar, the same tone as its block on the home page (frontPage/Pillar.astro). */
+export const goalsPillarTones: Record<GoalsPillar, 'aqua' | 'oat' | 'peach'> = { 1: 'oat', 2: 'peach', 3: 'aqua' }
+
 interface GoalsLabels {
+    /** Heading of the hub's list of goals about AI, across the themes. */
+    aiGoals: string
     /** "Lisäksi": the theme's minor measures. */
     also: string
     /** "Mitä teen eduskunnassa": the numbered commitments. */
@@ -17,8 +27,6 @@ interface GoalsLabels {
     downloadMarkdown: string
     downloadPdf: string
     downloads: string
-    /** Eyebrow of a theme page: "Tavoitteeni 2/6". */
-    eyebrow: (n: number, total: number) => string
     /** Link from a goal's price line and from the hub to the fiscal page. */
     fiscalLink: string
     /** Lead-in to a theme's first goal on its hub card. */
@@ -27,9 +35,15 @@ interface GoalsLabels {
     fullText: string
     /** Title suffix of the full-text page: "<hub title>: koko teksti". */
     fullTextTitle: string
+    /** Heading of the goals list in the home page's block of the goal theme. */
+    goalThemeGoals: string
     /** Accessible name of the jump list on a theme page. */
     jumpList: string
     next: string
+    /** Heading of the goals list in a pillar block of the home and election pages. */
+    pillarGoals: string
+    /** Link from a pillar's theme page back to the pillar on the home page: "Pilari yksi etusivulla". */
+    pillarHome: (tier: string) => string
     previous: string
     /** "Hinta" */
     price: string
@@ -45,15 +59,24 @@ interface GoalsLabels {
     themeNav: string
     /** Eyebrow of the hub's theme cards. */
     themes: string
-    /** Heading of the hub's theme cards, with the number of themes. */
-    themesHeading: (total: number) => string
+    /** Heading of the hub's theme cards: the three bands they are grouped in. */
+    themesHeading: string
+    /** Tier label of a theme: the eyebrow of its page, its hub card and its full-text section. */
+    tier: (tier: GoalsTier, pillar: GoalsPillar | null) => string
     updated: string
     /** "Miksi" */
     why: string
 }
 
+/** `pillars`: the bare word, then the three numbered pillars, worded as the home page's Pillar eyebrows. */
+const tierLabel =
+    (foundation: string, pillars: [string, string, string, string], goal: string): GoalsLabels['tier'] =>
+    (tier, pillar) =>
+        tier === 'pillar' ? pillars[pillar ?? 0] : tier === 'goal' ? goal : foundation
+
 export const goalsLabels: Record<Lang, GoalsLabels> = {
     en: {
+        aiGoals: 'AI in my goals',
         also: 'Also',
         commitments: 'What I will do in Parliament',
         copied: 'Link copied',
@@ -61,13 +84,15 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         downloadMarkdown: 'Markdown (.md)',
         downloadPdf: 'PDF',
         downloads: 'Download all goals',
-        eyebrow: (n, total) => `My goals ${n}/${total}`,
         firstGoal: 'First goal:',
         fiscalLink: 'See the costing',
         fullText: 'Read all goals on one page',
         fullTextTitle: 'full text',
+        goalThemeGoals: 'My goals in this theme',
         jumpList: 'On this page',
         next: 'Next',
+        pillarGoals: 'My goals in this pillar',
+        pillarHome: (tier) => `${tier} on the front page`,
         previous: 'Previous',
         price: 'Cost',
         proof: 'Track record',
@@ -76,11 +101,13 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         table: 'Table',
         themeNav: 'Other themes',
         themes: 'Themes',
-        themesHeading: (total) => `My goals in ${total} themes`,
+        themesHeading: 'Foundation, pillars and goal',
+        tier: tierLabel('Foundation', ['Pillar', 'Pillar one', 'Pillar two', 'Pillar three'], 'The goal'),
         updated: 'Updated',
         why: 'Why',
     },
     fi: {
+        aiGoals: 'Tekoäly tavoitteissani',
         also: 'Lisäksi',
         commitments: 'Mitä teen eduskunnassa',
         copied: 'Linkki kopioitu',
@@ -88,13 +115,15 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         downloadMarkdown: 'Markdown (.md)',
         downloadPdf: 'PDF',
         downloads: 'Lataa kaikki tavoitteet',
-        eyebrow: (n, total) => `Tavoitteeni ${n}/${total}`,
         firstGoal: 'Ensimmäinen tavoite:',
         fiscalLink: 'Katso laskelma',
         fullText: 'Lue kaikki tavoitteet yhdeltä sivulta',
         fullTextTitle: 'koko teksti',
+        goalThemeGoals: 'Tavoitteeni tässä teemassa',
         jumpList: 'Tällä sivulla',
         next: 'Seuraava',
+        pillarGoals: 'Tavoitteeni tässä pilarissa',
+        pillarHome: (tier) => `${tier} etusivulla`,
         previous: 'Edellinen',
         price: 'Hinta',
         proof: 'Näyttö',
@@ -103,11 +132,13 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         table: 'Taulukko',
         themeNav: 'Muut teemat',
         themes: 'Teemat',
-        themesHeading: (total) => `Tavoitteeni ${total} teemassa`,
+        themesHeading: 'Perusta, pilarit ja tavoite',
+        tier: tierLabel('Perusta', ['Pilari', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme'], 'Tavoite'),
         updated: 'Päivitetty',
         why: 'Miksi',
     },
     sv: {
+        aiGoals: 'AI i mina mål',
         also: 'Dessutom',
         commitments: 'Det här gör jag i riksdagen',
         copied: 'Länken kopierad',
@@ -115,13 +146,15 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         downloadMarkdown: 'Markdown (.md)',
         downloadPdf: 'PDF',
         downloads: 'Ladda ner alla mål',
-        eyebrow: (n, total) => `Mina mål ${n}/${total}`,
         firstGoal: 'Första målet:',
         fiscalLink: 'Se kalkylen',
         fullText: 'Läs alla mål på en sida',
         fullTextTitle: 'hela texten',
+        goalThemeGoals: 'Mina mål i det här temat',
         jumpList: 'På den här sidan',
         next: 'Nästa',
+        pillarGoals: 'Mina mål i den här pelaren',
+        pillarHome: (tier) => `${tier} på startsidan`,
         previous: 'Föregående',
         price: 'Pris',
         proof: 'Det här har jag gjort',
@@ -130,7 +163,8 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         table: 'Tabell',
         themeNav: 'Andra teman',
         themes: 'Teman',
-        themesHeading: (total) => `Mina mål i ${total} teman`,
+        themesHeading: 'Grunden, pelarna och målet',
+        tier: tierLabel('Grunden', ['Pelare', 'Pelare ett', 'Pelare två', 'Pelare tre'], 'Målet'),
         updated: 'Uppdaterad',
         why: 'Varför',
     },

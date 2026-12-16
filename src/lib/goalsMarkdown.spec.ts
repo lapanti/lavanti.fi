@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { goalsUnits } from '../../tests/goalsFixtures'
+import { goalsUnits, groupedUnits } from '../../tests/goalsFixtures'
 import { buildGoalsSites } from './goals'
 import { goalMarkdown, goalsFileMarkdown, shiftMarkdownHeadings, themeFileMarkdown } from './goalsMarkdown'
 
@@ -55,13 +55,37 @@ describe('themeFileMarkdown', () => {
     const markdown = themeFileMarkdown(sites.fi.themes[0], ORIGIN, sites.fi)
 
     it('renders the theme as a document of its own', () => {
-        expect(markdown.startsWith('# 1. Title of one\n\n*Omilla ehdoillamme tarkoittaa, että päätämme itse.*')).toBe(
-            true
-        )
+        expect(
+            markdown.startsWith(
+                '# Pilari yksi: Title of one\n\n*Digitaalisesti itsenäinen Suomi tarvitsee tämän pilarin.*'
+            )
+        ).toBe(true)
         expect(markdown).toContain('## What does this theme change?\n\nThe direct answer.')
         expect(markdown).toContain('## Title of goal-a')
         expect(markdown.indexOf('## Title of goal-a')).toBeLessThan(markdown.indexOf('## Title of goal-b'))
         expect(markdown.endsWith('## Lisäksi\n\n- A minor measure.\n')).toBe(true)
+    })
+
+    it('puts a grouped theme’s goals under a heading per group, one level further down', () => {
+        const site = buildGoalsSites(groupedUnits()).fi
+        const grouped = themeFileMarkdown(site.themes[0], ORIGIN, site)
+        const order = [
+            '## Group A',
+            '### Title of goal-y',
+            '### Title of goal-z',
+            '## Group B',
+            '### Title of goal-x',
+        ].map((line) => grouped.indexOf(`\n${line}\n`))
+
+        expect(grouped.startsWith('# Pilari kaksi: Title of grouped\n')).toBe(true)
+        expect(order.every((index) => index > 0)).toBe(true)
+        expect(order).toEqual(order.toSorted((a, b) => a - b))
+    })
+
+    it('opens the goal theme with its slogan line', () => {
+        expect(themeFileMarkdown(sites.fi.themes[1], ORIGIN, sites.fi)).toContain(
+            '# Tavoite: Title of two\n\n*Omilla ehdoillamme tarkoittaa, että päätämme itse.*'
+        )
     })
 
     it('leaves out the also list when the theme has none', () => {
@@ -78,10 +102,10 @@ describe('goalsFileMarkdown', () => {
         expect(goalsFileMarkdown(sites.sv, ORIGIN)).toBeUndefined()
     })
 
-    it('opens with the title, the slogan, the short story and where the text lives', () => {
+    it('opens with the title, the slogan, the lede, where the text lives and the short story', () => {
         expect(
             markdown.startsWith(
-                '# Title of the-hub: Teknologiaa omilla ehdoillamme\n\n> The story in two sentences.\n\n<https://lavanti.fi/fi/tavoitteet/> · Päivitetty 10.12.2026'
+                '# Title of the-hub: Teknologiaa omilla ehdoillamme\n\n> The campaign story.\n\n<https://lavanti.fi/fi/tavoitteet/> · Päivitetty 10.12.2026\n\nThe story in two sentences.\n'
             )
         ).toBe(true)
     })
@@ -114,9 +138,9 @@ describe('goalsFileMarkdown', () => {
         const order = [
             '## Title of the-story',
             '### Section',
-            '## 1. Title of one',
+            '## Pilari yksi: Title of one',
             '### Title of goal-a',
-            '## 2. Title of two',
+            '## Tavoite: Title of two',
             '## Title of the-fiscal',
             '## Title of the-closing',
         ].map((line) => markdown.indexOf(`\n${line}\n`))
