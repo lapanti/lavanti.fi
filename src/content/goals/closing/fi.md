@@ -18,6 +18,6 @@ Viestien salaus on perusoikeus, jota ei avata uudelleen jokaisen hallituskauden 
 
 Kunta vaihtaa tietojärjestelmänsä toimittajaa ilman miljoonalaskua, koska siirrettävyys kirjoitettiin jo tarjouspyyntöön. Kilpailutukseen osallistuu useampi tarjoaja kuin edellisellä kerralla, ja osa niistä on kotimaisia.
 
-Tältä näyttää Suomi, jossa ihmiset kukoistavat: on työtä, osaamista ja vapaus päättää omista asioistaan. Se on digitaalisesti itsenäinen Suomi, joka käyttää teknologiaa omilla ehdoillaan: vaihtoehto on aina olemassa, hinta kertoo todelliset kustannukset ja vastuu pysyy ihmisellä.
+Tältä näyttää Suomi, jossa ihmiset kukoistavat: on työtä, osaamista ja vapaus päättää omista asioistaan. Se on digitaalisesti itsenäinen Suomi, jossa käytämme teknologiaa omilla ehdoillamme: vaihtoehto on aina olemassa, hinta kertoo todelliset kustannukset ja vastuu pysyy ihmisellä.
 
 Suomi on rakentanut kilpailuetunsa osaamiselle aikaisemminkin, ja sama tapa toimii nyt. Kun ohjelmiston tekeminen halpenee ja osaaminen kallistuu, Suomen kannattaa sijoittaa ensimmäisenä osaamiseen.

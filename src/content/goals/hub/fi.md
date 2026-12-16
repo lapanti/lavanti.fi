@@ -1,13 +1,13 @@
 ---
 title: "Tavoitteeni"
-description: "Lauri Lavannin tavoitteet eduskuntavaaleissa 2027: perusta, kolme pilaria ja digitaalisesti itsenäinen Suomi, joka käyttää teknologiaa omilla ehdoillaan."
+description: "Lauri Lavannin tavoitteet eduskuntavaaleissa 2027: perusta, kolme pilaria ja tavoite, digitaalisesti itsenäinen Suomi. Lue kannat, perustelut ja laskelma."
 emphasis: "Teknologiaa omilla ehdoillamme"
 lede: "Tekoälyn aikakaudella tarvitsemme toimivan talouden, saumattoman sivistyksen ja varman vapauden. Niiden varaan rakennamme digitaalisesti itsenäisen Suomen, jotta voimme käyttää teknologiaa omilla ehdoillamme."
-storyShort: "Suomi on kilpaillut osaamisella Vaisalasta Linuxiin ja Supercelliin, ja tekoäly on saman tarinan seuraava luku. Siinä pärjää maa, jonka talous toimii, jossa sivistys kantaa koko elämän ja jossa vapauteen voi luottaa. Sellainen maa pystyy rakentamaan digitaalisen itsenäisyytensä ja käyttämään teknologiaa omilla ehdoillaan."
+storyShort: "Suomi on kilpaillut osaamisella Vaisalasta Linuxiin ja Supercelliin, ja tekoäly on saman tarinan seuraava luku. Siinä pärjää maa, jonka talous toimii, jossa sivistys kantaa koko elämän ja jossa vapauteen voi luottaa."
 ---
 Tavoitteeni lähtevät siitä, mitä ihminen tarvitsee kukoistaakseen: turvallista arkea, työtä, osaamista ja vapautta, johon voi luottaa. Tekoäly muuttaa nyt talouden, koulutuksen ja vapauden, ja siksi niistä päätetään seuraavalla vaalikaudella.
 
-Tekoälyn aikakaudella tarvitsemme kolme pilaria: Talous toimivaksi, Sivistys saumattomaksi ja Vapaus varmaksi. Niiden varaan rakennamme tavoitteen, digitaalisesti itsenäisen Suomen. Silloin voimme käyttää teknologiaa omilla ehdoillamme: vaihtoehto on aina olemassa, hinta kertoo todelliset kustannukset ja vastuu pysyy ihmisellä.
+Kolme pilaria ovat Talous toimivaksi, Sivistys saumattomaksi ja Vapaus varmaksi. Omilla ehdoillamme tarkoittaa, että vaihtoehto on aina olemassa, hinta kertoo todelliset kustannukset ja vastuu pysyy ihmisellä.
 
 Ennen kaikkea tätä tulevat ilmasto ja luonto: elinkelpoinen planeetta on ehto sille, että mistään muusta voi päättää.
 
