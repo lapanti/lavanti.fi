@@ -40,8 +40,8 @@ interface GoalsLabels {
     /** Accessible name of the jump list on a theme page. */
     jumpList: string
     next: string
-    /** Heading of the goals list in a pillar block of the home and election pages. */
-    pillarGoals: string
+    /** Heading of the goals list in a pillar block of the home and election pages; Finnish names the pillar. */
+    pillarGoals: (pillar: GoalsPillar) => string
     /** Link from a pillar's theme page back to the pillar on the home page: "Pilari yksi etusivulla". */
     pillarHome: (tier: string) => string
     previous: string
@@ -74,6 +74,13 @@ const tierLabel =
     (tier, pillar) =>
         tier === 'pillar' ? pillars[pillar ?? 0] : tier === 'goal' ? goal : foundation
 
+/** The Finnish pillar lists are headed by the pillar's subject: economy, education, freedom. */
+const PILLAR_GOALS_FI: Record<GoalsPillar, string> = {
+    1: 'Tavoitteeni taloudessa',
+    2: 'Tavoitteeni sivistyksessä',
+    3: 'Tavoitteeni vapaudessa',
+}
+
 export const goalsLabels: Record<Lang, GoalsLabels> = {
     en: {
         aiGoals: 'AI in my goals',
@@ -91,7 +98,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         goalThemeGoals: 'My goals in this theme',
         jumpList: 'On this page',
         next: 'Next',
-        pillarGoals: 'My goals in this pillar',
+        pillarGoals: () => 'My goals in this pillar',
         pillarHome: (tier) => `${tier} on the front page`,
         previous: 'Previous',
         price: 'Cost',
@@ -122,7 +129,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         goalThemeGoals: 'Tavoitteeni tässä teemassa',
         jumpList: 'Tällä sivulla',
         next: 'Seuraava',
-        pillarGoals: 'Tavoitteeni tässä pilarissa',
+        pillarGoals: (pillar) => PILLAR_GOALS_FI[pillar],
         pillarHome: (tier) => `${tier} etusivulla`,
         previous: 'Edellinen',
         price: 'Hinta',
@@ -153,7 +160,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         goalThemeGoals: 'Mina mål i det här temat',
         jumpList: 'På den här sidan',
         next: 'Nästa',
-        pillarGoals: 'Mina mål i den här pelaren',
+        pillarGoals: () => 'Mina mål i den här pelaren',
         pillarHome: (tier) => `${tier} på startsidan`,
         previous: 'Föregående',
         price: 'Pris',

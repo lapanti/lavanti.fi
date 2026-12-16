@@ -47,6 +47,18 @@ describe('goalsLabels', () => {
         expect(goalsLabels.fi.tier('pillar', null)).toBe('Pilari')
     })
 
+    it('heads a pillar list by the pillar in Finnish and by one wording elsewhere', () => {
+        const headings = (lang: Lang): string[] => ([1, 2, 3] as const).map((n) => goalsLabels[lang].pillarGoals(n))
+
+        expect(headings('fi')).toEqual([
+            'Tavoitteeni taloudessa',
+            'Tavoitteeni sivistyksessä',
+            'Tavoitteeni vapaudessa',
+        ])
+        expect(new Set(headings('sv'))).toEqual(new Set(['Mina mål i den här pelaren']))
+        expect(new Set(headings('en'))).toEqual(new Set(['My goals in this pillar']))
+    })
+
     it('names the list of AI goals', () => {
         expect(LANGS.map((lang) => goalsLabels[lang].aiGoals)).toEqual([
             'Tekoäly tavoitteissani',
