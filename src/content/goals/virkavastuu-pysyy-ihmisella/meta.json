@@ -11,21 +11,36 @@
       "title": "Pieni kunta kokeili tekoälyä: kuukausien työ hoitui päivissä",
       "url": "https://yle.fi/a/74-20217687",
       "date": "21.4.2026"
+    },
+    {
+      "n": 2,
+      "publisher": "Finlex",
+      "title": "Hallintolaki 434/2003, 8 b luku (53 e–53 g §)",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2003/434",
+      "date": "2023"
+    },
+    {
+      "n": 3,
+      "publisher": "Finlex",
+      "title": "Laki julkisen hallinnon tiedonhallinnasta 906/2019, 6 a luku (28 a–28 g §)",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2019/906",
+      "date": "2023"
     }
   ],
   "relatedPosts": [],
   "fiscal": null,
   "group": "yksityisyys-ja-oikeusturva",
   "ai": true,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
-    "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai true as prescribed; text unchanged.",
-    "Adversarial review: the Konnevesi sentence was rewritten to match the wiki source summary (wiki/sources/konnevesi-tekoaly-kuntakokeilu: Konnevesi led an 8-municipality pilot on road grants, AI proposes and an official approves, processing time from about 2,5 months to days). The source text l. 164 says 'Konnevesi ja kahdeksan muuta kuntaa ... Sitran tuella'; per the wiki the pilot had 8 municipalities and Sitra's 600 000 euros fund the next phase with 9, so 'kahdeksan muuta' and 'Sitran tuella' were dropped. The same wording in docs/ohjelma/index.md l. 164 needs the same check.",
-    "Source 1 is the Yle article behind the wiki summary (URL from wiki/sources, not from wiki/positions or the source text); it is a news article, not a primary document. The article itself was not opened: verify the 2,5 months figure and the headline before publishing.",
-    "Merged duplicates from source l. 164, 197 (human review of automated decisions) and 227 (virkavastuu, staged rollout, 10-year log) into this one goal.",
-    "No new anchor existed in the main source text for this measure; anchor 'virkavastuu-pysyy-ihmisella' is new. Alias 'tekoaly-ja-demokratia' is the background-page anchor the source linked to. The legacy H2 anchor 'kuka-vastaa-tekoalysta' is not claimed here; confirm its owner with theme 1.",
-    "Body's last sentence (audit tools for the Parliamentary Ombudsman and the National Audit Office) comes from background perusoikeudet#tekoaly-ja-demokratia, not the main source text; it is not a commitment line.",
-    "No proof line: no record found of a Kirkkonummi council action by Lauri on AI accountability. Add one if it exists.",
-    "Wiki adds an asymmetry rule (decisions favourable to the citizen may be automated, negative and unclear ones go to a human); not in the source, not added."
+    "F6 17.12.2026 (Lauri: 'tämä on itse asiassa huono tavoite. En halua kieltää algoritmien ja tekoälyn käyttöä, päinvastoin, mutta negatiiviset päätökset pitää jättää ihmisille'): the unit is rewritten. Old title 'Viranomaisen päätöksestä vastaa aina ihminen, ei algoritmi'. New rule: a favourable decision may be automated, a decision negative for the applicant is made by a human before it is issued. This matches Lauri's own wording of 6.10.2026 (wiki tekoaly-julkishallinnossa-vastuu-virkamiehella) and his post 60 ('kone ei saa koskaan tehdä kielteistä päätöstä'). The unit id and anchor still say 'virkavastuu-pysyy-ihmisella' (kept so links hold; an alias 'kielteinen-paatos-ihmiselle' is not needed because that is now a commitment id).",
+    "F6 removed commitments: 'vastuu-lakiin' (responsibility is already law: perustuslaki 118 §, tiedonhallintalaki 28 a–28 g §, criminal liability in office under 28 g §), 'ihmisen-tarkastus' (would have banned the automation that hallintolaki 53 e § has allowed since 1.5.2023) and 'vaiheittainen-kayttoonotto' ('vasta lopuksi kapeasti rajattu automaatio' contradicts 'päinvastoin'; it is in the wiki's programme base, so restore it if wanted). The body sentences 'julkisella puolella vastuun rajat ovat auki' and the one on audit tools for the Ombudsman and the National Audit Office are gone: the first was wrong, the second had no source and was no commitment.",
+    "F6 legal claims, read from Finlex open data by the research run of 17.12.2026: hallintolaki 53 e § allows an automatic decision without human review where no case-by-case discretion is involved and does not separate favourable from negative decisions; under 53 e § 4 mom. a request for review may not be decided automatically, so a human enters a negative automatic decision only then; tiedonhallintalaki 6 a luku requires named responsible persons and traceability for at least five years. HE 145/2022 vp was not opened.",
+    "F6 DECISION NEEDED, scope of 'kielteinen päätös': the commitment says 'hakijalle kielteisen päätöksen', which covers benefits and permits applied for. Verohallinto already issues negative decisions automatically (late-filing penalty, adjustments to the taxpayer's detriment); the wording 'hakijalle' leaves those mass decisions out. Say so explicitly or widen it.",
+    "F6 DECISION NEEDED, 'tekee' or 'tarkastaa ja hyväksyy': title and commitment say the human makes the negative decision (Lauri's 'jättää ihmisille'). The Konnevesi model and hallintolaki 53 e § speak of a human who reviews and approves the machine's proposal; the wiki's counter-argument is that formal approval can become a rubber stamp.",
+    "F6 DECISION NEEDED: commitment 'myonteinen-automaattisesti' says 'automaatiota ja tekoälyä'. Present law lets an automatic decision rest only on rules a natural person wrote in advance (hallintolaki 53 e § 3 mom., tiedonhallintalaki 2 § 16 kohta), so a learning model deciding a favourable case would need a change in law. Tenhunen's roadmap (12.11.2026, wiki summary only) would let AI decide any clear case, negative ones included, with a human only at review; the body's only answer is 'Kone voi olla väärässä, ja kielteinen päätös voi viedä toimeentulon tai luvan'. The wiki also records Lauri's 28.11.2026 line that sets the limit by certainty rather than direction.",
+    "Commitment 'tarkastusloki' (10 years, immutable) is kept and now covers automatic decisions too; the law requires at least 5 years of traceability, so it is a real tightening.",
+    "Source 1 is the Yle article behind the wiki summary (wiki/sources/konnevesi-tekoaly-kuntakokeilu: Konnevesi led an 8-municipality pilot on road grants, AI proposes and an official approves, about 2,5 months to days). The article itself was still not opened on 17.12.2026: verify the 2,5 months figure and the headline before publishing, or drop the figure (the body then still has 'viisi vuotta', but in words, so noFigure would be needed).",
+    "No proof line: no record found of a Kirkkonummi council action by Lauri on AI in administration. Add one if it exists."
   ]
 }
