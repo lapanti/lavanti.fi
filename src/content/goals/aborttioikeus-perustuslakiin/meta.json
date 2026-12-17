@@ -9,8 +9,9 @@
   "fiscal": null,
   "group": "henkilokohtainen-vapaus",
   "ai": false,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F9 17.12.2026 (Lauri): 'Yksi eduskuntaenemmistö' is now 'Yhden eduskunnan enemmistö' in the summary. The body's first sentence used the same phrase and was changed the same way ('Oikeus, jonka yhden eduskunnan enemmistö voi perua, ei ole varma'); Lauri quoted only the summary, so confirm the body.",
     "Restructure 16.12.2026: new unit, split from 'yhdenvertaisuus-ja-palvelujen-vahimmaistaso' (the source item 'Yhdenvertaisuus perustuslain tasolle', l. 198). New anchor 'aborttioikeus-perustuslakiin'; alias 'yhdenvertaisuus' (the background-page anchor) moved here from the parent. The parent's id and anchor stay on the care-floor half. Commitment ids 'abortti-perustuslakiin' and 'translaki-loppuun' are unchanged.",
     "Title is the first half of the parent's approved-looking title ('Aborttioikeus kirjataan perustuslakiin, ja hoidolle säädetään vähimmäistaso'); the trans law reform is a commitment and a body sentence but not in the title. Heading-level change: confirm at the headings gate.",
     "No externally sourced figure and no footnote: the body's numbers are constitution sections (6 §, 7 §) and the amendment procedure, all from the source text and background page perusoikeudet. noFigure is NOT set because the body carries digits; set it if the waiver is meant for every body without a footnoted figure.",
