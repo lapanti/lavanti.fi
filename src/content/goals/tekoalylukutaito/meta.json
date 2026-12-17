@@ -13,8 +13,11 @@
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F3 17.12.2026 (Lauri: AI has probably already come into classrooms; take this more generally as further training of teachers for modern systems): the unit is reframed from 'train the teacher before AI enters the classroom' to continuing education for teachers in AI and the school's other digital systems. New title and summary. Commitment 'opettajat-ensin' now covers the training only (its id is kept so links hold); its rules half is the new commitment 'tekoalyn-saannot-kouluun'; 'lisaraha' says 'koulutus' instead of 'uusi tehtävä'; 'opetussuunnitelma' is unchanged. The unit id and anchor still say 'tekoalylukutaito'.",
+    "F3: 'Tekoäly on jo koulun arkea' follows Lauri's own post 94 ('Tekoäly koulussa: jo arkea, ei vielä opetussuunnitelmassa'); no external source. 'koulun muihin digitaalisiin järjestelmiin työajalla, eikä perehtyminen saa jäädä oman harrastuneisuuden varaan' is new wording for his 'moderneihin järjestelmiin'; which systems are meant (learning platforms, assessment tools) is not named. Confirm 'työajalla': it is a stand the source did not make.",
+    "F3: the title uses Lauri's words 'lisäkoulutusta' and 'moderneihin järjestelmiin'; the commitments use the sector's term 'täydennyskoulutus'. Still no cost estimate or fiscal row for teacher training, so no price line.",
     "No legacy anchor in index.md for this measure (it sat under #vieko-tekoaly-tyopaikat, which theme 4 owns); new anchor 'tekoalylukutaito', aliases taken from the background page koulutus-ja-tekoaly.",
     "Only figure is the OECD framework's four skills (käytä, luo, hallitse, muokkaa) from the background page; no primary URL for the OECD framework exists in the source, background or wiki, so sources is empty and the body has no footnote.",
     "Candidate figures in wiki/sources/hietanen-hirvonen-tekoalysopimukset-2026 (Cedefop 2025: 40-60 % of adult workers understand AI poorly; EY 2025: 56 % of Finnish employees got under 4 h of AI training) are second-hand citations without primary links; not used.",
