@@ -325,6 +325,15 @@ describe('editorialProblems', () => {
         expect(figure(goal({ body, noFigure: 'true', sources: [] }))).toHaveLength(1)
     })
 
+    it('limits a goal to three related posts, each named once', () => {
+        const related = (relatedPosts: number[]): string[] =>
+            editorialProblems([goal({ relatedPosts })]).filter((problem) => problem.includes('relatedPosts'))
+
+        expect(related([1, 2, 3])).toEqual([])
+        expect(related([1, 2, 3, 4])).toEqual(['goal-a/fi.md: relatedPosts has 4 posts (max 3)'])
+        expect(related([5, 5])).toEqual(['goal-a/fi.md: relatedPosts names post 5 twice'])
+    })
+
     it('checks the total length of a goal', () => {
         expect(editorialProblems([goal({ body: `Luku 42.[^1] ${words(60)}`, summary: 'Lyhyt.' })])).toContain(
             'goal-a/fi.md: unit is 115 words (expected 150–220)'

@@ -2,7 +2,7 @@
 /**
  * One goal as an anchored section (.agents/specs/goals/spec.md): the stand as the heading,
  * what changes for the reader, the reasons, the numbered commitments, the price, the track
- * record and the sources. Every part a link can point at carries a stable id.
+ * record, the related blog posts and the sources. Every part a link can point at carries a stable id.
  */
 import type { Lang } from '../../content/nav'
 import type { GoalsUnit } from '../../lib/goals'
@@ -185,6 +185,13 @@ const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
         overflow-wrap: anywhere;
     }
 
+    .goal-related {
+        list-style: disc;
+        margin: 0;
+        padding: 0 0 0 1.5rem;
+    }
+
+    .goal-related a,
     .goal-sources a {
         display: inline-block;
         min-height: 2.75rem;
@@ -258,6 +265,20 @@ const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
             <p class="goal-fact goal-proof">
                 <strong>{t.proof}</strong> {goal.proof}
             </p>
+        )
+    }
+    {
+        goal.related && goal.related.length > 0 && (
+            <Fragment>
+                <Label class="goal-label">{t.related}</Label>
+                <ul class="goal-related">
+                    {goal.related.map((post) => (
+                        <li>
+                            <a href={post.href}>{post.title}</a>
+                        </li>
+                    ))}
+                </ul>
+            </Fragment>
         )
     }
     {

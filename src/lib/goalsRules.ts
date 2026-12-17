@@ -38,6 +38,7 @@ const GOAL_WORDS: [number, number] = [150, 220]
 const GOAL_BODY_WORDS: [number, number] = [60, 120]
 const GOAL_COMMITMENTS: [number, number] = [2, 4]
 const GOAL_PARAGRAPH_WORDS_MAX = 120
+const GOAL_RELATED_POSTS_MAX = 3
 const THEME_WORDS: [number, number] = [120, 200]
 const THEME_ANSWER_WORDS: [number, number] = [60, 90]
 const PAGE_PARAGRAPH_WORDS_MAX = 140
@@ -306,6 +307,10 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
                 found.push(`a paragraph is ${countWords(paragraph)} words (max ${GOAL_PARAGRAPH_WORDS_MAX})`)
         }
         found.push(...footnoteProblems(unit))
+        const related = list<number>(unit.relatedPosts)
+        if (related.length > GOAL_RELATED_POSTS_MAX)
+            found.push(`relatedPosts has ${related.length} posts (max ${GOAL_RELATED_POSTS_MAX})`)
+        for (const id of duplicates(related.map(String))) found.push(`relatedPosts names post ${id} twice`)
     }
 
     if (kind === 'theme') {

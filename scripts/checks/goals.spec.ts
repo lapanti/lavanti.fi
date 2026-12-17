@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 
-import { checkGoals, missingFields, overflowProblems, parseFrontmatter, readUnits } from './goals'
+import { checkGoals, missingFields, overflowProblems, parseFrontmatter, readUnits, relatedPostProblems } from './goals'
 
 const root = mkdtempSync(join(tmpdir(), 'goals-check-'))
 afterAll(() => rmSync(root, { force: true, recursive: true }))
@@ -158,5 +158,18 @@ describe('checkGoals', () => {
         expect(problems).toContain('a-theme/fi.md: "standLine" is missing or empty')
         expect(problems).toContain('a-theme/fi.md: slug "kaikki" is taken by a fixed goals page')
         expect(problems.some((problem) => problem.includes('description length'))).toBe(true)
+    })
+})
+
+describe('relatedPostProblems', () => {
+    it('flags a related post id that has no Finnish post', () => {
+        const posts = join(root, 'posts')
+        mkdirSync(join(posts, '3'), { recursive: true })
+        writeFileSync(join(posts, '3', 'fi.mdx'), '')
+        const unit = (lang: string) => ({ body: '', kind: 'goal', lang, relatedPosts: [3, 8], unit: 'goal-a' })
+
+        expect(
+            relatedPostProblems([unit('fi'), unit('sv'), { ...unit('fi'), relatedPosts: undefined }], posts)
+        ).toEqual(['goal-a/meta.json: relatedPosts names post 8, which has no fi.mdx'])
     })
 })
