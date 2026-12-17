@@ -10,6 +10,6 @@ commitments:
     text: "Sitoudun siihen, ettei ruoan veroa koroteta ilman palautusta: molemmat tulisivat voimaan samana päivänä."
   - id: "loppumalli"
     text: "Tavoitteeni on, että 260 eurosta edetään myöhemmin Vihreiden 600 euron perustuloon."
-price: "Perustulo maksaisi julkiselle taloudelle noin 0,8 miljardia euroa vuodessa. Ruoan veron tuotto palautettaisiin kokonaan, joten valtiolle ei jäisi siitä mitään."
+price: "Perustulo maksaisi julkiselle taloudelle noin 0,8 miljardia euroa vuodessa. Ruoan veron tuotto palautettaisiin kokonaan, joten se olisi kustannusneutraali toimi."
 ---
 Perustulo on henkilökohtaisen vapauden perustaa, ja se on suorin keino varmistaa, että työn vastaanottaminen kannattaa aina. Eduskunnan tietopalvelun laskelman mukaan 260 euron perustulo kasvattaisi pienituloisimman kymmenyksen tuloja noin 8 prosenttia, ja pienituloisia olisi 55 000 vähemmän[^1]. Se rahoitettaisiin muuttamalla ansiotulojen perusvähennystä ja työtulovähennystä. Ruoan alennettu arvonlisävero taas tukee eniten sitä, joka ostaa eniten: Tilastokeskuksen kulutustutkimuksen (2022) mukaan suurituloisin viidennes saa siitä noin 37 euroa ja pienituloisin noin 21 euroa kuukaudessa. Kun tuotto maksettaisiin kaikille tasan, sama raha jakautuisi tasaisemmin. Maksu kulkisi Kelan nykyisiä järjestelmiä pitkin.
