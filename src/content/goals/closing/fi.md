@@ -10,7 +10,7 @@ Kasvuyritys saa pääomaa ja osaajia Suomesta, ja sen päätösvalta, palkat ja 
 
 Julkinen talous on vahvistunut niin, että velkajarrusta sovittu tavoite täyttyy, eikä peruspalveluista ole leikattu. Tehottomat tuet on purettu. Laskelman jokainen rivi on julkinen. Suurin niistä on työeläkeindeksin jäädytys, ja se on sanottu ääneen.
 
-Kummallakin vanhemmalla on kuusi kuukautta omaa vanhempainvapaata, eikä päiväkotien mitoituksesta ole tingitty. Opettaja on saanut koulutuksen, ennen kuin tekoäly tuli luokkaan.
+Kummallakin vanhemmalla on kuusi kuukautta omaa vanhempainvapaata, eikä päiväkotien mitoituksesta ole tingitty. Opettaja saa jatkuvasti koulutusta tekoälyyn ja koulun muihin järjestelmiin.
 
 Suomenkielistä tekoälyä saa käyttää kirjastossa ilman kuukausimaksua, samalla periaatteella kuin lainakorttia. Sitä käyttävät opiskelija, yrittäjä ja eläkeläinen, myös ruotsiksi.
 
