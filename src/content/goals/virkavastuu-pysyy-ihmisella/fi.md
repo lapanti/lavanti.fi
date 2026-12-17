@@ -1,14 +1,12 @@
 ---
-title: "Viranomaisen päätöksestä vastaa aina ihminen, ei algoritmi"
-summary: "Kun viranomainen käyttää tekoälyä, tietäisit, kuka päätöksestä vastaa, ja saisit ihmisen tarkastamaan sen."
+title: "Tekoäly saa nopeuttaa päätöksiä, mutta kielteisen päätöksen tekee ihminen"
+summary: "Saisit myönteisen päätöksen automaattisesti ja ilman jonoa. Jos hakemustasi oltaisiin hylkäämässä tai etuuttasi leikkaamassa, päätöksen tekisi ihminen."
 commitments:
-  - id: "vastuu-lakiin"
-    text: "Ajan lakiin kirjausta, ettei vastuuta julkishallinnon päätöksestä voi siirtää algoritmille."
-  - id: "ihmisen-tarkastus"
-    text: "Ajan sitä, ettei pelkkään automaattiseen käsittelyyn perustuva päätös ole lopullinen ilman ihmisen tarkastusta."
-  - id: "vaiheittainen-kayttoonotto"
-    text: "Tavoitteeni on, että tekoäly otetaan hallinnossa käyttöön vaiheittain: ensin neuvonta, sitten päätöksenteon tuki ja vasta lopuksi kapeasti rajattu automaatio."
+  - id: "myonteinen-automaattisesti"
+    text: "Ajan sitä, että viranomainen saa käyttää automaatiota ja tekoälyä päätöksenteossa ja tehdä hakijalle myönteisen päätöksen automaattisesti."
+  - id: "kielteinen-paatos-ihmiselle"
+    text: "Ajan hallintolakiin muutosta, jonka mukaan hakijalle kielteisen päätöksen tekee aina ihminen eikä kone."
   - id: "tarkastusloki"
-    text: "Ajan tekoälyn avulla tehdyille päätöksille muuttumatonta tarkastuslokia, joka säilytetään 10 vuotta."
+    text: "Ajan automaattisesti ja tekoälyn avulla tehdyille päätöksille muuttumatonta tarkastuslokia, joka säilytetään 10 vuotta."
 ---
-Tekoäly kannattaa ottaa julkishallinnossa käyttöön rohkeasti, mutta vastuu päätöksestä ei saa kadota koneeseen. Konneveden johtamassa kahdeksan kunnan kokeilussa tekoäly ehdotti päätöstä tieavustuksesta, ja viranhaltija tarkasti ja hyväksyi sen. Käsittelyaika lyheni noin 2,5 kuukaudesta päiviin[^1]. Sama työnjako sopii koko maahan. Yksityisellä puolella automaattiset päätökset on säädelty tarkasti, mutta julkisella puolella vastuun rajat ovat auki. Jos automaattinen sosiaaliturvapäätös on väärä, siitä vastaa viranhaltija eikä ohjelmisto. Tämä on kirjattava lakiin, ennen kuin tekoälyjärjestelmät leviävät hallinnossa laajemmin. Oikeusasiamies ja Valtiontalouden tarkastusvirasto saisivat välineet järjestelmien tarkastamiseen.
+Tekoälyä ja automaatiota kannattaa käyttää julkishallinnossa rohkeasti, koska ne lyhentävät jonoja. Konneveden johtamassa kahdeksan kunnan kokeilussa tekoäly ehdotti päätöstä tieavustuksesta, ja viranhaltija tarkasti ja hyväksyi sen. Käsittelyaika lyheni noin 2,5 kuukaudesta päiviin[^1]. Laki sallii jo nyt automaattisen päätöksen asiassa, jossa ei tarvita tapauskohtaista harkintaa, eikä se erota myönteistä päätöstä kielteisestä[^2]. Automaattiseen kielteiseen päätökseen ihminen tulee mukaan vasta, kun teet oikaisuvaatimuksen. Haluan kääntää järjestyksen: myönteisen päätöksen saa tehdä kone, mutta hylkäävän tai etuutta leikkaavan päätöksen tekee ihminen, ennen kuin se lähtee sinulle. Kone voi olla väärässä, ja kielteinen päätös voi viedä toimeentulon tai luvan. Vastuu päätöksestä on jo nyt viranomaisella ja sen nimeämillä ihmisillä, ja jäljet päätöksestä on säilytettävä vähintään viisi vuotta[^3].

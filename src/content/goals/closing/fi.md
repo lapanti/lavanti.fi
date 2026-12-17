@@ -14,7 +14,7 @@ Kummallakin vanhemmalla on kuusi kuukautta omaa vanhempainvapaata, eikä päivä
 
 Suomenkielistä tekoälyä saa käyttää kirjastossa ilman kuukausimaksua, samalla periaatteella kuin lainakorttia. Sitä käyttävät opiskelija, yrittäjä ja eläkeläinen, myös ruotsiksi.
 
-Viestien salaus on perusoikeus, jota ei avata uudelleen jokaisen hallituskauden alussa. Viranomaisen päätöksestä vastaa ihminen.
+Viestien salaus on perusoikeus, jota ei avata uudelleen jokaisen hallituskauden alussa. Viranomainen käyttää tekoälyä, ja kielteisen päätöksen tekee ihminen.
 
 Kunta vaihtaa tietojärjestelmänsä toimittajaa ilman miljoonalaskua, koska siirrettävyys kirjoitettiin jo tarjouspyyntöön. Kilpailutukseen osallistuu useampi tarjoaja kuin edellisellä kerralla, ja osa niistä on kotimaisia.
 
