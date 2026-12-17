@@ -9,6 +9,7 @@
   "fiscal": null,
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "17.12.2026, new goal varhaiskasvatuksen-mitoitus-nakyvaksi: the daycare picture 'eikä päiväkotien mitoituksesta ole tingitty' is replaced by 'Vanhempi näkee kerran kuussa, toteutuiko lapsen päiväkodissa lain vaatima mitoitus', which is something a reader can check in 2031. The child impact assessment has no picture here.",
     "Feedback 17.12.2026 (F6): 'Viranomaisen päätöksestä vastaa ihminen' is replaced by 'Viranomainen käyttää tekoälyä, ja kielteisen päätöksen tekee ihminen'. The closing triad '... ja vastuu pysyy ihmisellä' is unchanged: it speaks of responsibility and does not ban algorithms (Lauri 6.10.2026: 'ehdoton ei vastuun ulkoistamiselle tekoälyn käyttäjältä'). Alternative if it should change too: '... ja koneen työstä vastaa aina ihminen'. The same triad is in the hub.",
     "Feedback 17.12.2026 (F3): 'Opettaja on saanut koulutuksen, ennen kuin tekoäly tuli luokkaan' is replaced by 'Opettaja saa jatkuvasti koulutusta tekoälyyn ja koulun muihin järjestelmiin', because AI is already in classrooms.",
     "Feedback 17.12.2026 (F2): the daycare picture ('Päiväkotiryhmän aikuisten määrä ei riipu kunnan budjetista') is replaced by 'Kummallakin vanhemmalla on kuusi kuukautta omaa vanhempainvapaata, eikä päiväkotien mitoituksesta ole tingitty', following the redesigned goal perhe-varhaiskasvatus-ja-koulu. The older flag's note that fathers' share of parental leave was dropped for lack of a goal no longer holds: the goal now carries 6+6+6.",
