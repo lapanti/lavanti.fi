@@ -31,13 +31,14 @@
       "date": "2026-11-20"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [87, 22],
   "fiscal": {
     "mEur": -100,
     "note": "Fiskaalinen kehys rivi S5 'Aikuisen oikeus osaamisen päivittämiseen', −0,1 mrd €/v 2031; oma mitoitus, ei EVAn luku (EVA Analyysi 178 ei anna koulutustilille euromäärää). Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
   },
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [87,22] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "F4 17.12.2026 (Lauri: take as the practical tool the koulutustili that Soininvaara and Pyykkönen proposed for education at large, but do not mix it with studying for a first degree): new commitment 'koulutustili', adults only, with the limit written into the commitment and the body. Title, price and the other three commitments are unchanged; the summary now opens with the account.",
     "F4 sources: EVA Analyysi N:o 178 (Pyykkönen and Soininvaara, 17.11.2026) was read from EVA's publication page and EVA's press release; the PDF itself could not be read, so there are no page numbers. 'Tilille kertyisi yhteiskunnan rahaa tehtyjen työvuosien tahdissa' rests on Soininvaara's own blog of 20.11.2026 (source 3: 'Esitämme, että yhteiskunnan antama raha tulee koulutustilin kautta tehtyjen työvuosien tahdissa'); whether the PDF says the same was not checked. 'lyhyisiin täydentäviin opintoihin' follows EVA's page ('osaamisen ajokortit' and supplementary vocational studies).",
     "F4 DECISION NEEDED: the same paper replaces opintoraha and opintolaina with the account and adds an income-contingent own share to higher education. Lauri publicly rejected paid degrees on 17.11.2026; the unit therefore says 'Otan mallista vain aikuisia koskevan osan'. Decide whether naming the authors and EVA in the body is wanted, or the names only in the source list.",

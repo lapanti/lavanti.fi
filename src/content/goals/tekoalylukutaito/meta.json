@@ -11,10 +11,11 @@
     "opettajakoulutus"
   ],
   "sources": [],
-  "relatedPosts": [],
+  "relatedPosts": [94],
   "fiscal": null,
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [94] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "F3 17.12.2026 (Lauri: AI has probably already come into classrooms; take this more generally as further training of teachers for modern systems): the unit is reframed from 'train the teacher before AI enters the classroom' to continuing education for teachers in AI and the school's other digital systems. New title and summary. Commitment 'opettajat-ensin' now covers the training only (its id is kept so links hold); its rules half is the new commitment 'tekoalyn-saannot-kouluun'; 'lisaraha' says 'koulutus' instead of 'uusi tehtävä'; 'opetussuunnitelma' is unchanged. The unit id and anchor still say 'tekoalylukutaito'.",
     "F3: 'Tekoäly on jo koulun arkea' follows Lauri's own post 94 ('Tekoäly koulussa: jo arkea, ei vielä opetussuunnitelmassa'); no external source. 'koulun muihin digitaalisiin järjestelmiin työajalla, eikä perehtyminen saa jäädä oman harrastuneisuuden varaan' is new wording for his 'moderneihin järjestelmiin'; which systems are meant (learning platforms, assessment tools) is not named. Confirm 'työajalla': it is a stand the source did not make.",
     "F3: the title uses Lauri's words 'lisäkoulutusta' and 'moderneihin järjestelmiin'; the commitments use the sector's term 'täydennyskoulutus'. Still no cost estimate or fiscal row for teacher training, so no price line.",

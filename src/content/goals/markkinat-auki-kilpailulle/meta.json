@@ -9,10 +9,11 @@
     "saatio-omisteiset-yhtiot"
   ],
   "sources": [],
-  "relatedPosts": [],
+  "relatedPosts": [75, 62],
   "fiscal": null,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [75,62] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Neither post covers pharmacies or rail; they carry the principle.",
     "No primary source with a URL in the source text, background or wiki: the KKV and VATT recommendations on pharmacies are named without a link, so the body has no footnote. Add the KKV/VATT reports before publication.",
     "Thin wiki backing: pharmacies, rail competition, one-in-one-out and competitive neutrality have a single mention in the wiki (sosiaaliliberalismi-poliittinen-identiteetti, derived from the draft itself).",
     "The only figure is '10-20 vuotta' (development arc of the sectors the ownership form targets), from the source text; it has no external source.",

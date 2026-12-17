@@ -18,13 +18,14 @@
       "date": "2026-05-27"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [87, 57, 89],
   "fiscal": {
     "mEur": 200,
     "note": "Ansiosidonnaisen keston sitominen työhistoriaan (fiskaalinen kehys, rivi R8: +0,2 mrd €, oma mitoitus). Henkilöstökoulutuksen verokannustimella ei ole omaa riviä."
   },
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [87,57,89] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Source [1] is Yle's news report of the LähiTapiola survey, not the survey itself; the source title is descriptive because the article headline was not in the source text. Replace with the primary survey if available.",
     "Statistics Finland employment trend 75,8 % (September 2026) and the 80 % target come from the source text without a URL.",
     "Earnings-related unemployment benefit tied to work history (+0,2 bn) is placed here because the source puts it in this section; make sure theme 6 and the fiscal page do not also claim it as a commitment. The +0,2 bn is the document's own sizing; VM's survey only estimates a 300-day cap at 39 M EUR.",
