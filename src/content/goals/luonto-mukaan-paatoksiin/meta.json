@@ -20,8 +20,9 @@
     "mEur": -200,
     "note": "Fiscal row S13 Luonnonsuojelun ja ennallistamisen lisärahoitus METSO- ja Helmi-ohjelmien kautta (-0,2 mrd, own sizing), earmarked from rows R4 and R16."
   },
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026: relatedPosts left empty as doubtful: candidates 91 and 78 are Kirkkonummi forest posts, none is on national nature policy. Lauri's call.",
     "Simplified: the source's discount-rate detail (under 3 % or declining rate for multi-decade nature projects) and 'arvot, joita ei voi mitata rahassa' are left out of the commitment as jargon; no wiki note backs the discount rate.",
     "No wiki backing for the ditching measures (uudisojitusten kielto, kunnostusojitusten luvanvaraisuus); they rest on the Luontopaneeli recommendations in docs/ohjelma/tausta/luonnon-hyodyt.md, and making maintenance ditching permit-based is the document's own solution.",
     "Not costed: the source says protecting state old-growth forests lowers Metsähallitus' profit transfer to the state and that this loss has not been calculated. The price line does not mention it; add a sentence if Lauri wants it said.",

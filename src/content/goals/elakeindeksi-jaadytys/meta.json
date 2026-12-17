@@ -22,13 +22,14 @@
       "date": "2026"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [97],
   "fiscal": {
     "mEur": 2000,
     "note": "R1 +2,0 mrd € vuoden 2031 tasolla verojen jälkeen (VM: 2 040 M€). Vähimmäiseläkkeiden korotus on oma menorivinsä S8, −0,3 mrd €, eikä sisälly lukuun."
   },
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [97] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Cautious default applied: the 8 % level cut to pensions in payment (source l. 139, R26, +1,65 bn, about 160 €/month on the average pension) is left out, as are the 1 620 / 1 800 € limits. Protection uses the canonical wording 'pienimmät työeläkkeet suojautuisivat osittain' (consistency-guide:56).",
     "The theme headline 11,0 bn still includes the 8 % cut, while the staged fiscal unit removed that row (net +9,3); see the theme and 11 bn goal flags. Note the body's 'sanon sen ääneen' reads badly if the 8 % cut stays inside the headline number without being named.",
     "Proof line is from the wiki note elakeindeksin-jaadytys-saastokarki ('viisi faktaa työeläkkeistä' video, 22.11.2026, blog 97); the wiki itself says blog 97 is not in raw/published and its figures should be checked with ETK. Confirm or replace.",
