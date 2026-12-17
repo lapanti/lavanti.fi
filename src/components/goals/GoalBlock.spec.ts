@@ -80,6 +80,20 @@ describe('<GoalBlock />', () => {
         expect(result.querySelector('.goal-price')).toBeNull()
         expect(result.querySelector('.goal-proof')).toBeNull()
         expect(result.querySelector('.goal-sources')).toBeNull()
+        expect(result.querySelector('.goal-related')).toBeNull()
         expect(getByRole(result, 'heading', { name: 'Det här gör jag i riksdagen' })).toBeDefined()
+    })
+
+    it('should list the related blog posts between the track record and the sources', async () => {
+        const related = [{ href: '/fi/blog/3/kolmas/', title: 'Kolmas' }]
+        const result = await renderAstroComponent(GoalBlock, { props: { goal: { ...goal, related }, lang: 'fi' } })
+        const list = result.querySelector('ul.goal-related')
+
+        expect(getByRole(result, 'heading', { level: 3, name: 'Lue lisää' })).toBeDefined()
+        expect(getByRole(result, 'link', { name: 'Kolmas' })).toHaveAttribute('href', '/fi/blog/3/kolmas/')
+        expect(list?.querySelectorAll('li')).toHaveLength(1)
+        expect(
+            [...result.querySelectorAll('.goal-proof, .goal-related, .goal-sources')].map((each) => each.className)
+        ).toEqual(['goal-fact goal-proof', 'goal-related', 'goal-sources'])
     })
 })

@@ -16,6 +16,7 @@
  *     matching meta.json sources, no H1 in a body, no year in a slug, no vague quantifier,
  *     no hallintokieli
  *   - display headings that would overflow a phone screen (check-overflow.mjs metrics)
+ *   - every post id in a unit's `relatedPosts` has a Finnish post under src/content/posts
  *
  * Usage: node --experimental-strip-types scripts/checks/goals.ts [dir]
  * Exit 0 = clean (also when the directory holds no units). Exit 1 = one line per problem.
@@ -187,8 +188,22 @@ export function overflowProblems(units: RuleUnit[]): string[] {
     )
 }
 
+/**
+ * `relatedPosts` ids with no Finnish post under `postsRoot`. Finnish is written first, so a
+ * post without `fi.mdx` does not exist; a missing translation is no problem, because the
+ * page of that language leaves the link out.
+ */
+export const relatedPostProblems = (units: RuleUnit[], postsRoot: string): string[] =>
+    units
+        .filter((unit) => unit.lang === 'fi' && Array.isArray(unit.relatedPosts))
+        .flatMap((unit) =>
+            (unit.relatedPosts as unknown[])
+                .filter((id) => !existsSync(join(postsRoot, String(id), 'fi.mdx')))
+                .map((id) => `${unit.unit}/meta.json: relatedPosts names post ${String(id)}, which has no fi.mdx`)
+        )
+
 /** Every problem of the collection under `root`, one line each. */
-export function checkGoals(root: string): string[] {
+export function checkGoals(root: string, postsRoot = 'src/content/posts'): string[] {
     const { problems, units } = readUnits(root)
     const reserved = Object.fromEntries(
         LANGS.map((lang) => [
@@ -203,6 +218,7 @@ export function checkGoals(root: string): string[] {
         ...structureProblems(units, reserved),
         ...editorialProblems(units),
         ...overflowProblems(units),
+        ...relatedPostProblems(units, postsRoot),
     ]
 }
 

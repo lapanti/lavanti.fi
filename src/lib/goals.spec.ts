@@ -24,8 +24,31 @@ import {
     RESERVED_THEME_SLUGS,
     shiftHeadings,
     toGoalsUnit,
+    withRelatedPosts,
     wrapTables,
 } from './goals'
+
+describe('withRelatedPosts', () => {
+    const posts = [
+        { id: 7, lang: 'fi' as const, title: 'Seitsemäs', url: '/fi/blog/7/seitsemas/' },
+        { id: 3, lang: 'fi' as const, title: 'Kolmas', url: '/fi/blog/3/kolmas/' },
+        { id: 3, lang: 'sv' as const, title: 'Tredje', url: '/sv/blog/3/tredje/' },
+    ]
+    const related = (lang: 'fi' | 'sv', relatedPosts: number[]) =>
+        withRelatedPosts([{ ...goalUnit('goal-a', 'one', 1, lang), relatedPosts }], posts)[0].related
+
+    it('resolves the ids to the posts of the unit’s language, in the order given', () => {
+        expect(related('fi', [3, 7])).toEqual([
+            { href: '/fi/blog/3/kolmas/', title: 'Kolmas' },
+            { href: '/fi/blog/7/seitsemas/', title: 'Seitsemäs' },
+        ])
+    })
+
+    it('leaves out a post that is not published in that language', () => {
+        expect(related('sv', [7, 3])).toEqual([{ href: '/sv/blog/3/tredje/', title: 'Tredje' }])
+        expect(related('fi', [99])).toEqual([])
+    })
+})
 
 describe('toGoalsUnit', () => {
     it('flattens an entry into its data, Markdown source and rendered HTML', () => {

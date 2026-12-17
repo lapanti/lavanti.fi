@@ -14,6 +14,7 @@ import {
     goalsSubPath,
 } from './goalsRoutes'
 import { structureProblems } from './goalsRules'
+import { getAllPosts } from './posts'
 
 /*
  * The goals section (.agents/specs/goals/spec.md): the `goals` collection turned into
@@ -29,6 +30,8 @@ type GoalsKind = GoalsData['kind']
 export type GoalsUnit<K extends GoalsKind = GoalsKind> = Extract<GoalsData, { kind: K }> & {
     body: string
     html: string
+    /** The published posts its `relatedPosts` name, in the unit's language (withRelatedPosts). */
+    related?: GoalsLink[]
 }
 
 /** One in-page group of a theme with its goals in order. */
@@ -331,6 +334,29 @@ export function assertGoalsStructure(units: GoalsUnit[]): void {
     if (problems.length > 0) throw new Error(`goals collection:\n${problems.map((p) => `  - ${p}`).join('\n')}`)
 }
 
+/** What a goal's "read more" list needs of a published blog post. */
+export interface GoalsPostRef {
+    id: number
+    lang: Lang
+    title: string
+    url: string
+}
+
+/**
+ * Every unit with its `relatedPosts` ids resolved to the published posts of the unit's own
+ * language, in the order the ids are given. An id with no published post in that language
+ * is left out, so a post that is still scheduled or untranslated shows no dead link.
+ */
+export const withRelatedPosts = (units: GoalsUnit[], posts: GoalsPostRef[]): GoalsUnit[] =>
+    units.map((unit) => ({
+        ...unit,
+        related: unit.relatedPosts.flatMap((id) => {
+            const post = posts.find((each) => each.id === id && each.lang === unit.lang)
+
+            return post ? [{ href: post.url, title: post.title }] : []
+        }),
+    }))
+
 /** Fragment id of a goal's numbered source, e.g. `siirrettavat-hankinnat-source-1`. */
 export const goalSourceId = (anchor: string, n: number): string => `${anchor}-source-${n}`
 
@@ -364,7 +390,7 @@ let cache: Promise<GoalsSites> | undefined
  * store (see the same note in src/lib/posts.ts); exercised by `npm run build`.
  */
 async function loadGoalsSites(): Promise<GoalsSites> {
-    const units = (await getCollection('goals')).map(toGoalsUnit)
+    const units = withRelatedPosts((await getCollection('goals')).map(toGoalsUnit), await getAllPosts())
     assertGoalsStructure(units)
 
     return buildGoalsSites(units)
