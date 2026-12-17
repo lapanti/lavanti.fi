@@ -6,7 +6,7 @@ Suomi on kilpaillut osaamisella silloinkin, kun hinnalla kilpaileminen olisi oll
 
 Tekoäly on saman tarinan seuraava luku, ja nyt muuttuu kaksi asiaa samaan aikaan. Tekoäly tekee osan ohjelmistotyöstä, joten ohjelmiston tekeminen halpenee vauhdilla. Näen sen omassa työssäni: tekoäly kirjoittaa jo suurimman osan koodista, josta vastaan. Samalla laskentateho, tekoälymallit ja pilvipalvelut keskittyvät harvoille yrityksille Euroopan ulkopuolella.
 
-Tekoälyn aikakaudella tarvitsemme siksi kolme asiaa. Talouden on toimittava, jotta täällä luotu arvo, työpaikat ja omistus jäävät Suomeen. Sivistyksen on oltava saumatonta, jotta jokainen pysyy mukana, kun työ muuttuu. Vapauden on oltava varmaa, jotta jokainen voi luottaa siihen, että hänen oikeutensa pitävät ja päätöksestä vastaa ihminen.
+Tekoälyn aikakaudella tarvitsemme siksi kolme asiaa. Talouden on toimittava, jotta täällä luotu arvo, työpaikat ja omistus jäävät Suomeen. Sivistyksen on oltava saumatonta, jotta jokainen pysyy mukana, kun työ muuttuu. Vapauden on oltava varmaa, jotta jokainen voi luottaa siihen, että hänen oikeutensa pitävät ja kielteisen viranomaispäätöksen tekee ihminen.
 
 Näiden kolmen varaan rakennamme digitaalisesti itsenäisen Suomen. Mitä se tarkoittaa, näkyy kunnan laskussa. Kun kunta vaihtaa palkanmaksu- tai potilastietojärjestelmää, kallein rivi on harvoin itse ohjelmisto. Kalleinta on irrottaa tiedot ja kytkennät vanhasta järjestelmästä.
 
