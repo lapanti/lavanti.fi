@@ -31,7 +31,7 @@
       "publisher": "Riigi Infosüsteemi Amet",
       "title": "Privacy notice of the Data Tracker",
       "url": "https://www.eesti.ee/static/privaatsus/Data_Tracker.pdf",
-      "date": ""
+      "date": "2025-04-03"
     },
     {
       "n": 5,
@@ -48,6 +48,7 @@
   "ai": false,
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "Review round 2, 17.12.2026: title is now 'Näet itse heti, mitä viranomaisilla on sinusta ja kuka sitä on katsonut' ('katselijat' read as TV viewers). 'itse, heti ja mihin aikaan tahansa' stood in the title, summary, commitment and body; it is now said once in each of the first three in different words and dropped from the body's opening. The body is two paragraphs, split at 'Virossa'. The Estonia sentence no longer says the portal shows everyone every register: 'tietojäljitin näyttää siihen liitetyistä rekistereistä, kuka tietojasi on kysynyt ja milloin'. Checked: ERR 13.8.2025 reports that the tracker covered only 16 databases and that queries for covert investigative work stay hidden; e-estonia.com (2019) says it shows who accessed the data. RIA's privacy notice (source 4) could not be read as text in this round either; its date 3.4.2025 is the PDF's file date. The two-month sentence now says 'sote-tiedoistasi'. Sources 1, 2 and 5 are web pages without a publication date, so their date fields stay empty. Still open: the summary's 'kuka tietojasi on katsonut' promises more than OmaKanta (organisation only) or Estonia (covert queries hidden) deliver.",
     "F7 17.12.2026 (Lauri on 'Saisit tietosi viranomaisrekistereistä kuukaudessa ...': 'tämän pitäisi olla heti, koska vain, ilman odotusta, nykyteknologialla ei mitenkään mahdoton tavoite'): the one-month deadline is replaced everywhere by immediate self-service at any time. Old title 'Näet omat tietosi ja sen, kuka viranomainen on niitä katsonut'; commitment 'tiedot-kuukaudessa' is now 'tiedot-heti-itsepalveluna' (no other file referred to the old id). 'Nykytekniikalla se on mahdollista' is Lauri's claim; the Estonia and X-Road sentences are its evidence.",
     "F7 sources, opened by the research run of 17.12.2026: Suomi.fi (data fetched from the register on each view, not all registers connected yet, nothing about access logs), Kanta.fi (units and pharmacies shown, not the individuals), asiakastietolaki 703/2023 (log data on written request, 'viimeistään kahden kuukauden kuluessa'; the section number, probably 26 §, was not confirmed), RIA's Data Tracker privacy notice (database, date, who queried and the content of the query, back to 1.1.2018), Suomi.fi-palveluväylä (built on X-Road, originally Estonian). The sources carry no publication dates. Which registers Suomi.fi shows today (population data, vehicles) was seen in search results only, so the body names none.",
     "F7 DECISION NEEDED, what the log shows: the summary keeps Lauri's 'kuka tietojasi on katsonut'. OmaKanta shows only the organisation; Estonia's tracker shows who made the query. Estonia's tracker also covers only connected databases and hides queries by surveillance-authorised agencies. The unit names neither limit; without a carve-out for police and intelligence queries 'kuka' promises more than any existing system delivers.",
