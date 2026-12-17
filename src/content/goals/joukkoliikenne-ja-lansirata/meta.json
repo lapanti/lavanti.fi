@@ -12,8 +12,9 @@
     "mEur": 300,
     "note": "Part of fiscal row R6 Aluetuet, maakuntalennot ja liikennehankkeet (+0,7 mrd): the 0,3 mrd cut to the reservation for new transport projects, own sizing. The rest of R6 is not in this goal."
   },
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F13 17.12.2026: the title was to use Lauri's phrase 'HSL:n rahoitusmalli korjataan, ettei se nosta joukkoliikenteen hintaa keinotekoisesti'. That is 85 characters and the title cap is 80, so the title is 'HSL:n rahoitus korjataan, ettei se nosta joukkoliikenteen hintaa keinotekoisesti' (80): 'joukkoliikenteen hintaa' as he says it, 'rahoitus' for 'rahoitusmalli'. The body still says 'rahoitusmalli'. DECISION NEEDED: accept, or raise the cap for his exact phrase, or another cut (e.g. drop 'keinotekoisesti'). The flag below on 'lipun hintaa' is superseded.",
     "No sources and no footnote markers: the source text gives no URL for the HSL ticket price (121,80 €), the ~3 % yearly increases, the LVM officials' statement on infrakorvaus or the 905 M€ Länsirata share (fiscal background cites 'LVM:n taustamuistio Ratahankeyhtiöt 14.10.2026' without a link). Add primary links before publishing. Since 16.12.2026 the title and the opening state as fact that the funding model raises the price artificially; the unit's only support is the unsourced LVM attribution, so link it or word the claim as Lauri's view before the pages are indexed.",
     "The brief's working name for this goal uses 'reilu'; the style guide bans reilu/reiluus as an opponent-owned word, so the title avoids it.",
     "Title rewritten in review: the draft's 'Junalipun hinta korjataan rahoitusmallista, ei matkustajan kukkarosta' did not parse (a price is not fixed 'from a model'). The title names HSL but not Länsirata, which the anchor and the body cover. Review 16.12.2026: title is now 'HSL:n rahoitusmalli korjataan, ettei se nosta lipun hintaa keinotekoisesti'. Lauri's ruling says the price of public transport; the title says the ticket price, which the body ties to infrakorvaus. Confirm.",
