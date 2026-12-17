@@ -11,14 +11,39 @@
       "title": "Kansallinen riskiarvio 2026",
       "url": "https://urn.fi/URN:ISBN:978-952-324-888-5",
       "date": "2026"
+    },
+    {
+      "n": 2,
+      "publisher": "Euroopan unioni",
+      "title": "Asetus (EU) 2024/1689 (tekoälyasetus), 50 artikla",
+      "url": "https://eur-lex.europa.eu/legal-content/FI/TXT/HTML/?uri=OJ:L_202401689",
+      "date": "2024"
+    },
+    {
+      "n": 3,
+      "publisher": "Euroopan unioni",
+      "title": "Asetus (EU) 2024/900 poliittisen mainonnan avoimuudesta ja kohdentamisesta, 11 artikla",
+      "url": "https://eur-lex.europa.eu/legal-content/FI/TXT/HTML/?uri=OJ:L_202400900",
+      "date": "2024"
+    },
+    {
+      "n": 4,
+      "publisher": "Finlex",
+      "title": "Laki eräiden tekoälyjärjestelmien valvonnasta (1377/2025)",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377",
+      "date": "2025"
     }
   ],
   "relatedPosts": [],
   "fiscal": null,
   "group": "demokratia",
   "ai": false,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F10 17.12.2026 (Lauri on the provenance commitment: 'miten tämä osuu yhteen AI actin kanssa, eikö se vaadi jo tätä?'): yes. Machine-readable marking of AI output is the provider's duty under the AI Act art. 50(2), disclosure of a deepfake the deployer's under art. 50(4) (applied from 2.8.2026; the transition for older systems ended 2.12.2026), and regulation 2024/900 art. 11 requires the sponsor's name on every political ad (from 10.10.2025). The old commitment ('Ajan koneluettavaa alkuperämerkintää viranomaisviestintään, poliittiseen mainontaan ja julkisilla varoilla rahoitettuun viestintään, kun sisältö on tehty tekoälyllä ja näyttää aidolta') and the old summary ('Tietäisit, onko vaalimainos tehty tekoälyllä ja kuka sen on julkaissut, ...') promised what is already law. The body now says so in one sentence and the goal is narrowed to enforcement and to what EU law does not cover.",
+    "F10, DECISION NEEDED, new position: commitment 'alkuperamerkinta' (id kept) now asks authorities to sign their own authentic images, audio and video electronically. This is the research's proposal of what would go beyond EU law (EU law marks only synthetic content); it is in no wiki position and not in the source text. Lauri has not seen it. Alternatives: (B) a commitment only to enforce the AI Act duties in Finland and have authorities follow them; (C) delete the commitment, leaving 'vaalien-suoja' and 'alustojen-vaaliriskit'. The wording is technology-neutral (no C2PA).",
+    "F10, DECISION NEEDED: new commitment 'merkintojen-valvonta' asks that Traficom gets the resources to supervise AI content marking before the parliamentary election. No sum exists in any source, so none is given.",
+    "F10: the body sentence that an authority cannot be given a penalty payment rests on act 1377/2025 (read through Finlex open data; the section number was not checked). It is criticism of a law in force; keep or cut. Dropped from the body: the three limits of the old marking duty (political ads whoever publishes them, private persons' other posts, no identification of the user) and the sentence restating 'alustojen-vaaliriskit'. The flags below on the provenance commitment are superseded. The sources' EUR-Lex addresses are the legal-content ones the texts were read from.",
     "Restructure 16.12.2026: this unit keeps the legacy id and anchor 'demokratian-pelisaannot' but now holds only the election half (vaalien suoja l. 212 and provenance marking l. 226). The Yle funding law moved to the new unit 'ylen-rahoituksen-suoja' with its commitment 'ylen-rahoitus'. Old links to this anchor that meant Yle now land on the election goal, directly above it.",
     "Title is the first half of the parent's title: 'Vaalit suojataan vaikuttamiselta'; review 16.12.2026 made it 'Vaalit suojataan informaatiovaikuttamiselta', since voting is itself vaikuttaminen. Summary keeps the parent's first clause and replaces the Yle clause with the candidates' security check. Heading-level change: confirm at the headings gate.",
     "ai is false as prescribed (the goal is not on the ai-true list), although the body and the provenance commitment are about AI-made content. Decide whether this goal should carry the AI mark.",
