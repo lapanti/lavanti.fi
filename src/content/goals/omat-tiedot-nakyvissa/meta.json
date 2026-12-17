@@ -4,21 +4,58 @@
   "order": 3,
   "anchor": "omat-tiedot-nakyvissa",
   "aliases": ["gdpr-yksilonoikeudet-julkishallinnossa"],
-  "sources": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Suomi.fi",
+      "title": "Yleistä omista tiedoista rekistereissä",
+      "url": "https://www.suomi.fi/ohjeet-ja-tuki/omat-tiedot/yleista-omista-tiedoista-rekistereissa",
+      "date": ""
+    },
+    {
+      "n": 2,
+      "publisher": "Kanta.fi",
+      "title": "Näin tarkistat, missä tietojasi on käsitelty",
+      "url": "https://www.kanta.fi/nain-tarkistat-missa-tietojasi-on-kasitelty",
+      "date": ""
+    },
+    {
+      "n": 3,
+      "publisher": "Finlex",
+      "title": "Laki sosiaali- ja terveydenhuollon asiakastietojen käsittelystä (703/2023)",
+      "url": "https://www.finlex.fi/fi/lainsaadanto/2023/703",
+      "date": "2023"
+    },
+    {
+      "n": 4,
+      "publisher": "Riigi Infosüsteemi Amet",
+      "title": "Privacy notice of the Data Tracker",
+      "url": "https://www.eesti.ee/static/privaatsus/Data_Tracker.pdf",
+      "date": ""
+    },
+    {
+      "n": 5,
+      "publisher": "Suomi.fi kehittäjille",
+      "title": "Suomi.fi-palveluväylä: tekninen yleiskuvaus",
+      "url": "https://kehittajille.suomi.fi/palvelut/palveluvayla/mika-on-palveluvayla/tekninen-yleiskuvaus",
+      "date": ""
+    }
+  ],
   "relatedPosts": [],
   "fiscal": null,
   "noFigure": true,
   "group": "yksityisyys-ja-oikeusturva",
   "ai": false,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
-    "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai false as prescribed; text unchanged. 'noFigure': true was already set on this unit by the parallel site-code change (no sourced figure, see the next flag); kept.",
-    "No primary source URL and no footnote: the only figure is the goal's own one-month deadline (source l. 197, background perusoikeudet), which also is the GDPR's general time limit. The claim that the Finnish exceptions are wider than the GDPR requires is the source's own assessment (tietosuojalaki 1050/2018, GDPR art. 23); add a legal reference or soften.",
+    "F7 17.12.2026 (Lauri on 'Saisit tietosi viranomaisrekistereistä kuukaudessa ...': 'tämän pitäisi olla heti, koska vain, ilman odotusta, nykyteknologialla ei mitenkään mahdoton tavoite'): the one-month deadline is replaced everywhere by immediate self-service at any time. Old title 'Näet omat tietosi ja sen, kuka viranomainen on niitä katsonut'; commitment 'tiedot-kuukaudessa' is now 'tiedot-heti-itsepalveluna' (no other file referred to the old id). 'Nykytekniikalla se on mahdollista' is Lauri's claim; the Estonia and X-Road sentences are its evidence.",
+    "F7 sources, opened by the research run of 17.12.2026: Suomi.fi (data fetched from the register on each view, not all registers connected yet, nothing about access logs), Kanta.fi (units and pharmacies shown, not the individuals), asiakastietolaki 703/2023 (log data on written request, 'viimeistään kahden kuukauden kuluessa'; the section number, probably 26 §, was not confirmed), RIA's Data Tracker privacy notice (database, date, who queried and the content of the query, back to 1.1.2018), Suomi.fi-palveluväylä (built on X-Road, originally Estonian). The sources carry no publication dates. Which registers Suomi.fi shows today (population data, vehicles) was seen in search results only, so the body names none.",
+    "F7 DECISION NEEDED, what the log shows: the summary keeps Lauri's 'kuka tietojasi on katsonut'. OmaKanta shows only the organisation; Estonia's tracker shows who made the query. Estonia's tracker also covers only connected databases and hides queries by surveillance-authorised agencies. The unit names neither limit; without a carve-out for police and intelligence queries 'kuka' promises more than any existing system delivers.",
+    "F7: the 'two months' sentence is the health and social care rule and sits right after the OmaKanta sentence so that it reads that way; add 'sote-palvelusta' if it is moved. Example not used: the Data Protection Ombudsman's decision of 23.10.2026 on taxation data (logs asked for in 2022, handed over in 2023 and 2025); the decision does not name the controller outright.",
+    "F7 removed: 'Viranomaisrekisterissä sama oikeus on rajattu poikkeuksin, jotka on kirjoitettu laajemmiksi kuin EU:n tietosuoja-asetus edellyttää' (flagged as unsourced since the first review) and the sentence about narrowing the exceptions to a one-month deadline. Commitment 'oikeudet-paasaannoksi' still carries the rights-as-main-rule stand. The wiki's claim that Sweden's 1177 shows every access proactively was not checked and is not used.",
+    "noFigure stays true: the body's sourced figure ('kaksi kuukautta') is written in words.",
     "Anchor 'omat-tiedot-nakyvissa' is new; alias 'gdpr-yksilonoikeudet-julkishallinnossa' is the background-page anchor the source linked to.",
-    "The human-review rule for automated decisions (same source item) lives in goal 'virkavastuu-pysyy-ihmisella'; Gov.fi Fediverse and Matrix (same item) are in the theme's also list.",
-    "The digital-wallet sentence in the body (tell the authority only what the service needs) comes from background page koulutus-ja-tekoaly l. 35, not from the main source text. Check that theme 3 (sivistys) does not also carry the digilompakko measure.",
-    "Adversarial review: unenacted measures put in the conditional (summary and body); 'Periaate on yksinkertainen:' announcing prefix removed; a plain-language bridge added for 'koneluettava' (a file another service can read).",
-    "Title is an outcome more than a contested stand; kept because it is concrete and checkable. Confirm at the headings gate.",
+    "The digital-wallet sentence in the body (tell the authority only what the service needs) comes from background page koulutus-ja-tekoaly l. 35, not from the main source text.",
     "No proof line. Wiki rajapinnat-avoimilla-standardeilla backs the access-log idea; no council action found."
   ]
 }
