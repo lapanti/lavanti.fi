@@ -52,13 +52,14 @@
       "date": "2019"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [103],
   "fiscal": {
     "mEur": 0,
     "note": "Fiskaalinen kehys rivi S11. Luku 0 pätee vain porrastettuun ensiaskeleeseen: STM 2026:21 taulukko 4 arvioi, että kotihoidon tuen korvaaminen kolmen kuukauden kiinteäkorvauksisella lisäjaksolla kummallekin vanhemmalle lisää perhevapaakustannuksia nettona 15–26 M€/v (tuen poisto −164 M€). Täydelle ansiosidonnaiselle 6+6+6-mallille ei ole tuoretta arviota; ainoa löytynyt on eduskunnan tietopalvelun vuoden 2016 luku 154–252 M€/v netto silloiseen järjestelmään verrattuna. Rivi S11 taustasivulla sanoo yhä '137 M€ siirtyy samansuuruisena'; se on päivitettävä. Varhaiskasvatuksen mitoitus kuuluu riviin S4 (tavoite yhdenvertaisuus-ja-palvelujen-vahimmaistaso), eikä sitä lasketa tähän toiseen kertaan."
   },
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [103] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Left out pending his ruling: 19 and 6 (early education), because each links in its footer to post 1, the old text defending the home-care allowance supplement. Posts 1 and 2 are never linked. No post argues the 6+6+6 model.",
     "F2 17.12.2026 (Lauri: the staffing ratio is already law, what does the change seek, would 6+6+6 be better?): unit redesigned. Lead is now the 6+6+6 parental leave model (new commitment 'perhevapaat-6-6-6'). The old lead ask (staffing ratios and group sizes as a national minimum) restated law in force: asetus 753/2018 1 § as amended by 1586/2019 requires 1:7 for over-threes, varhaiskasvatuslaki 35 § caps a group at three adults' children. The commitment 'varhaiskasvatuksen-lattia' now says only that the ratio is not loosened. The old body had the VM figure backwards: 17,3 M€ is the saving from loosening 1:7 to 1:8 (VM 2026:44 p. 131), not the cost of a tightening.",
     "DECISION NEEDED: does 6+6+6 mean 18 months fully earnings-related, or is the length enough with the added months at a flat rate (the STM 2026:21 model)? The price line and fiscal 0 assume the staged flat-rate first step (3+3 months). A full earnings-related 6+6+6 has no current cost estimate (2016: 154–252 M€/y net against the pre-2022 system) and would break the 0 M€ fiscal line.",
     "DECISION NEEDED: the text ties abolishing kotihoidon tuki to the leave extension (Lauri's line of 2.–3.11.2026 and the STM report). On 7.10.2026 he presented the two as independent; then the 137 M€ is a saving and the extension needs its own funding.",

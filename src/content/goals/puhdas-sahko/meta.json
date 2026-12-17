@@ -24,10 +24,11 @@
       "date": "2026-04"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [93, 77, 65],
   "fiscal": null,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [93,77,65] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Source 1 (Korkia) is a consultancy article, not a primary source; the 50 000 MW / one-tenth figure comes from docs/ohjelma/tausta/tekoalytalous.md. Replace with Fingrid's own figure if one exists.",
     "Source 2: the background page links this Microsoft release for the campus description; that the 40 % figure is in the same release was not verified. Titles of both sources are inferred from the URLs.",
     "Proof line corrected in review: the July 2026 Helsingin Sanomat opinion piece is 'Vahva sähköverkko on Suomen kilpailuetu' (wiki/sources/2026-07-26-29-datakeskukset-energiaverkko-cluster, hs.fi/mielipide/art-2000012165448.html, published 26.-27.7.2026). Its subject is the power grid and its regulation, not data-centre rules as the draft said. Confirm the title wording.",

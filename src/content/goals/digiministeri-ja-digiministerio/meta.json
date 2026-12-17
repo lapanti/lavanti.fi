@@ -9,10 +9,11 @@
     "kuka-vastaa-tekoalysta"
   ],
   "sources": [],
-  "relatedPosts": [],
+  "relatedPosts": [81],
   "fiscal": null,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [81] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "No footnoted source: the source text and wiki give no URL for the German 2025 ministry or for the three-ministry split, so the figures (three ministries, 2025, 24 months) stand unlinked.",
     "Wiki drift: the wiki builds the ministry by splitting LVM (transport to the Ministry of the Environment, number of ministries unchanged, no new money). The source text omits the split and says only 'ilman uutta hallintokerrosta'. Cautious default: source wording kept, split left out. Decide whether to state it.",
     "No price line: the fiscal table has no row; the wiki says the ministry is built from existing parts without new money.",

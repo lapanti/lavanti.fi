@@ -15,13 +15,14 @@
       "date": "2024"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [80, 76, 85],
   "fiscal": {
     "mEur": 200,
     "note": "Public ICT frame cut enabled by portability and modular procurement, +0,2 mrd EUR at the 2031 level (fiscal table row R14). Positive = strengthens public finances."
   },
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [80,76,85] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Asti 32 M EUR and eVaka 9 M EUR are from the source text and wiki (STT Info / Espoo, vierityspalkki.fi) but no URL is recorded there, so they carry no footnote. Add primary URLs before publication.",
     "Kuntaliitto 561 M EUR (2023) comes from the fiscal background page row R14, not from the main text.",
     "Supplier-dependency assessment sits in the source under the critical-dependencies programme (l. 53); moved here because it is a procurement rule.",
