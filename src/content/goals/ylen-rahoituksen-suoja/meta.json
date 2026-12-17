@@ -18,8 +18,9 @@
   "group": "demokratia",
   "ai": false,
   "noFigure": true,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F11 17.12.2026 (Lauri: remove 'Vastustan Ylen rahoituksen leikkaamista yhden hallituksen yksipuolisella päätöksellä', the first commitment already covers it): commitment 'ylen-leikkaukset' is removed. DECISION NEEDED: the unit format requires at least two commitments (check:goals), so a second one stands in its place: 'ei-lisarahaa-ylelle', 'En aja Ylelle lisää rahaa: laki muuttaisi vain sitä, kuinka laaja enemmistö rahoituksen muuttamiseen tarvitaan.' It turns the body's existing sentences ('Laki ei toisi Ylelle lisää rahaa, eikä rahoituksen korotus kuulu tavoitteisiini. Suoja koskisi vain sitä ...') into a commitment and adds nothing new, but Lauri has not seen it as a commitment. Alternatives: merge this unit back into 'demokratian-pelisaannot' (split on 16.12.2026), or allow a one-commitment goal in the unit format. The flag below about 'ylen-leikkaukset' is superseded.",
     "Restructure 16.12.2026: new unit, split from 'demokratian-pelisaannot' (Yle 2/3 funding law, source l. 166 under #sivistys-saumattomaksi, background perusoikeudet l. 61). New anchor 'ylen-rahoituksen-suoja'; the parent's id and anchor stay on the election half. Commitment id 'ylen-rahoitus' is unchanged.",
     "Thin material: the source has one measure for Yle. noFigure set: no sourced figure exists. The body's only digit is the year in the report name 'riskiarvion 2026', and the measure's own two-thirds majority is written out. Remove the waiver if the check objects to it on a body with a digit. The unit reaches the 150-word minimum only with the reasoning sentences flagged below.",
     "Source 1 (Sisäministeriö, Kansallinen riskiarvio 2026) is carried over from the parent for the one sentence 'Venäjä on keskeisin informaatiovaikuttaja' (source l. 207); the same source and sentence also stay in goal 'demokratian-pelisaannot'. The report itself was not opened: verify.",
