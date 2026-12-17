@@ -29,7 +29,7 @@
     {
       "n": 4,
       "publisher": "Finlex",
-      "title": "Laki eräiden tekoälyjärjestelmien valvonnasta (1377/2025)",
+      "title": "Laki eräiden tekoälyjärjestelmien valvonnasta (1377/2025), 5 § ja 24 §",
       "url": "https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1377",
       "date": "2025"
     }
@@ -40,6 +40,7 @@
   "ai": false,
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "Review round 2, 17.12.2026: act 1377/2025 read from Finlex open data. 5 § 1 mom.: 'Liikenne- ja viestintävirasto valvoo markkinavalvontaviranomaisena tekoälyasetuksen 50 artiklan mukaisten avoimuusvelvoitteiden noudattamista'. 24 § 3 mom.: 'Seuraamusmaksua ei voida määrätä valtion viranomaiselle, valtion liikelaitokselle, kunnalliselle viranomaiselle, ...'. The body sentence had two readings; it now says 'viranomaiselle itselleen ei voi määrätä seuraamusmaksua', which is the one 24 § supports. NOT checked: government bill HE 270/2026, which a reviewer says would amend the act mainly from 1.2.2027; re-check the sentence before the pages are indexed. The body is two paragraphs, split at 'EU:n tekoälyasetus'. 'Tavoitteeni on siksi valvonta ja se, mitä säännöt eivät kata' is now 'Siksi haluan, että sääntöjen noudattamista valvotaan ja niiden aukot paikataan'. Still DECISION NEEDED (unchanged, see below): commitments 'alkuperamerkinta' and 'merkintojen-valvonta' are in no wiki position.",
     "F5 17.12.2026: relatedPosts left empty as doubtful: candidate 43 (October 2025, platforms and algorithms) is only loosely on the goal. Lauri's call.",
     "F10 17.12.2026 (Lauri on the provenance commitment: 'miten tämä osuu yhteen AI actin kanssa, eikö se vaadi jo tätä?'): yes. Machine-readable marking of AI output is the provider's duty under the AI Act art. 50(2), disclosure of a deepfake the deployer's under art. 50(4) (applied from 2.8.2026; the transition for older systems ended 2.12.2026), and regulation 2024/900 art. 11 requires the sponsor's name on every political ad (from 10.10.2025). The old commitment ('Ajan koneluettavaa alkuperämerkintää viranomaisviestintään, poliittiseen mainontaan ja julkisilla varoilla rahoitettuun viestintään, kun sisältö on tehty tekoälyllä ja näyttää aidolta') and the old summary ('Tietäisit, onko vaalimainos tehty tekoälyllä ja kuka sen on julkaissut, ...') promised what is already law. The body now says so in one sentence and the goal is narrowed to enforcement and to what EU law does not cover.",
     "F10, DECISION NEEDED, new position: commitment 'alkuperamerkinta' (id kept) now asks authorities to sign their own authentic images, audio and video electronically. This is the research's proposal of what would go beyond EU law (EU law marks only synthetic content); it is in no wiki position and not in the source text. Lauri has not seen it. Alternatives: (B) a commitment only to enforce the AI Act duties in Finland and have authorities follow them; (C) delete the commitment, leaving 'vaalien-suoja' and 'alustojen-vaaliriskit'. The wording is technology-neutral (no C2PA).",
