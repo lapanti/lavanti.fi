@@ -15,8 +15,9 @@ exports[`<GoalsJumpList /> > should render 1`] = `
     Tällä sivulla
   </p>
    
-  <ol
+  <ul
     data-astro-cid-ot6ogfj2=""
+    role="list"
   >
      
     <li
@@ -44,7 +45,7 @@ exports[`<GoalsJumpList /> > should render 1`] = `
        
     </li>
      
-  </ol>
+  </ul>
     
 </nav>
 `;
@@ -77,8 +78,9 @@ exports[`<GoalsJumpList /> > should render with groups 1`] = `
     </a>
      
   </p>
-  <ol
+  <ul
     data-astro-cid-ot6ogfj2=""
+    role="list"
   >
      
     <li
@@ -94,7 +96,7 @@ exports[`<GoalsJumpList /> > should render with groups 1`] = `
        
     </li>
      
-  </ol>
+  </ul>
    
   <p
     class="goals-jump-group"
@@ -109,8 +111,9 @@ exports[`<GoalsJumpList /> > should render with groups 1`] = `
     </a>
      
   </p>
-  <ol
+  <ul
     data-astro-cid-ot6ogfj2=""
+    role="list"
   >
      
     <li
@@ -126,7 +129,7 @@ exports[`<GoalsJumpList /> > should render with groups 1`] = `
        
     </li>
      
-  </ol>
+  </ul>
     
 </nav>
 `;
