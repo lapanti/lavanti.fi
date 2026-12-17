@@ -1,5 +1,5 @@
 ---
-title: "HSL:n rahoitusmalli korjataan, ettei se nosta lipun hintaa keinotekoisesti"
+title: "HSL:n rahoitus korjataan, ettei se nosta joukkoliikenteen hintaa keinotekoisesti"
 summary: "Kauimpana asuva ei maksa suurinta korotusta, ja uusista radoista päätetään tiedon perusteella."
 commitments:
   - id: "infrakorvauksen-purku"
