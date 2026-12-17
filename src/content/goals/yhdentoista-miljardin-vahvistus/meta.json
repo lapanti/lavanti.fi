@@ -15,10 +15,11 @@
       "date": ""
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [96, 61],
   "fiscal": null,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [96,61] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "BLOCKING, cross-unit: 11,0 bn kept per brief (title, first commitment, price, 'haarukan ylärajalle'), but the staged fiscal unit shows net +9,3 after removing the 8 % pension level cut row (+1,65). The 11,0 also includes state productivity (+0,5) and the long-term-care wealth fee (+0,2), both without wiki backing. If the headline becomes 9,3, the title, commitment 'vahvistus-2031', price and the sentence 'Tavoitteeni asettuu haarukan ylärajalle' must all change.",
     "fiscal is null on purpose: 11,0 bn is the net of the whole table, not a row; a number here would double count if the build sums goal rows. The figure is carried in 'price'.",
     "New anchor: the source has no anchor for this goal other than the theme's own 'julkinen-talous'.",

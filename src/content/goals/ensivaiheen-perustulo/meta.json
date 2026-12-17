@@ -17,13 +17,14 @@
       "date": "2026-03-13"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [102, 98],
   "fiscal": {
     "mEur": -800,
     "note": "S15 ensivaiheen perustulo −0,8 mrd € (staattinen −797 M€). R15 ruoan ALV ja ruokaperustulo 0,0: tuottoneutraali."
   },
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [102,98] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "F8 17.12.2026 (Lauri): the price line ends '..., joten se olisi kustannusneutraali toimi' instead of '..., joten valtiolle ei jäisi siitä mitään'.",
     "Two source measures merged into one goal per the brief; anchor 'ensivaiheen-perustulo', alias 'alv-palautus' (a PBI links to /ohjelma/#alv-palautus).",
     "Commitment 'loppumalli' (from 260 € later to the Greens' 600 € model) is in the source, but the wiki marks the relation between 25 / 260 / 600 € as open (perustulo-yhtenainen-sosiaaliturva:259–262). The end model is not funded this term. Reviewer reworded it away from 'ensiaskel kohti' (anglicism list in suomen-kieli 9.1). Keep or cut.",

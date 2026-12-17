@@ -27,12 +27,13 @@
       "date": "2023"
     }
   ],
-  "relatedPosts": [],
+  "relatedPosts": [60],
   "fiscal": null,
   "group": "yksityisyys-ja-oikeusturva",
   "ai": true,
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [60] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Left out: 44 ('Tekoäly ei pysty mihin tahansa', 2025), whose sceptical frame sits badly with the goal's welcome of automation.",
     "F6 17.12.2026 (Lauri: 'tämä on itse asiassa huono tavoite. En halua kieltää algoritmien ja tekoälyn käyttöä, päinvastoin, mutta negatiiviset päätökset pitää jättää ihmisille'): the unit is rewritten. Old title 'Viranomaisen päätöksestä vastaa aina ihminen, ei algoritmi'. New rule: a favourable decision may be automated, a decision negative for the applicant is made by a human before it is issued. This matches Lauri's own wording of 6.10.2026 (wiki tekoaly-julkishallinnossa-vastuu-virkamiehella) and his post 60 ('kone ei saa koskaan tehdä kielteistä päätöstä'). The unit id and anchor still say 'virkavastuu-pysyy-ihmisella' (kept so links hold; an alias 'kielteinen-paatos-ihmiselle' is not needed because that is now a commitment id).",
     "F6 removed commitments: 'vastuu-lakiin' (responsibility is already law: perustuslaki 118 §, tiedonhallintalaki 28 a–28 g §, criminal liability in office under 28 g §), 'ihmisen-tarkastus' (would have banned the automation that hallintolaki 53 e § has allowed since 1.5.2023) and 'vaiheittainen-kayttoonotto' ('vasta lopuksi kapeasti rajattu automaatio' contradicts 'päinvastoin'; it is in the wiki's programme base, so restore it if wanted). The body sentences 'julkisella puolella vastuun rajat ovat auki' and the one on audit tools for the Ombudsman and the National Audit Office are gone: the first was wrong, the second had no source and was no commitment.",
     "F6 legal claims, read from Finlex open data by the research run of 17.12.2026: hallintolaki 53 e § allows an automatic decision without human review where no case-by-case discretion is involved and does not separate favourable from negative decisions; under 53 e § 4 mom. a request for review may not be decided automatically, so a human enters a negative automatic decision only then; tiedonhallintalaki 6 a luku requires named responsible persons and traceability for at least five years. HE 145/2022 vp was not opened.",
