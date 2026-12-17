@@ -98,7 +98,7 @@ export function goalsFileMarkdown(site: GoalsSite, origin: string): string | und
     const t = goalsLabels[site.lang]
 
     return `${blocks([
-        heading(1, `${hub.title}: ${hub.emphasis}`),
+        heading(1, hub.pageTitle ?? `${hub.title}: ${hub.emphasis}`),
         `> ${hub.lede}`,
         [
             `<${new URL(goalsHubPath(site.lang), origin).href}>`,
