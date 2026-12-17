@@ -33,6 +33,7 @@ const blocks = (parts: Array<string | false | undefined>): string =>
 export function goalMarkdown(goal: GoalsUnit<'goal'>, level: number, pageUrl: string, site: GoalsSite): string {
     const t = goalsLabels[site.lang]
     const fiscal = site.fiscal && goal.price ? ` (${new URL(goalsFiscalPath(site.lang), pageUrl).href})` : ''
+    const related = goal.related ?? []
 
     return blocks([
         heading(level, goal.title),
@@ -43,6 +44,8 @@ export function goalMarkdown(goal: GoalsUnit<'goal'>, level: number, pageUrl: st
         goal.commitments.map((commitment, index) => `${index + 1}. ${commitment.text}`).join('\n'),
         goal.price && `**${t.price}:** ${goal.price}${fiscal}`,
         goal.proof && `**${t.proof}:** ${goal.proof}`,
+        related.length > 0 && `**${t.related}**`,
+        related.map((post) => `- [${post.title}](${new URL(post.href, pageUrl).href})`).join('\n'),
         goal.sources.map((source) => sourceLine(goal.anchor, source)).join('\n'),
     ])
 }

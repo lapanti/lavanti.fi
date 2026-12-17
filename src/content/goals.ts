@@ -49,6 +49,8 @@ interface GoalsLabels {
     price: string
     /** "Näyttö": what the candidate has already done. */
     proof: string
+    /** "Lue lisää": the blog posts a goal names as further reading. */
+    related: string
     /** Accessible name of a footnote link: "Lähde 2". */
     source: string
     /** "Lähteet" */
@@ -103,6 +105,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         previous: 'Previous',
         price: 'Cost',
         proof: 'Track record',
+        related: 'Read more',
         source: 'Source',
         sources: 'Sources',
         table: 'Table',
@@ -134,6 +137,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         previous: 'Edellinen',
         price: 'Hinta',
         proof: 'Näyttö',
+        related: 'Lue lisää',
         source: 'Lähde',
         sources: 'Lähteet',
         table: 'Taulukko',
@@ -165,6 +169,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         previous: 'Föregående',
         price: 'Pris',
         proof: 'Det här har jag gjort',
+        related: 'Läs mer',
         source: 'Källa',
         sources: 'Källor',
         table: 'Tabell',
