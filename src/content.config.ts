@@ -201,6 +201,8 @@ const goals = defineCollection({
         z.object({
             ...goalPageBase,
             emphasis: z.string().min(1),
+            /** The word the hero sets ahead of the emphasis when it differs from the short `title` used in links. */
+            heroTitle: z.string().min(1).optional(),
             kind: z.literal('hub'),
             /** The campaign story in two sentences, shown under the title. */
             lede: z.string().min(1),

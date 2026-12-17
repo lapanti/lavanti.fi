@@ -1,5 +1,7 @@
 ---
 title: "Tavoitteeni"
+heroTitle: "Tavoitteena"
+pageTitle: "Tavoitteena teknologiaa omilla ehdoillamme"
 description: "Lauri Lavannin tavoitteet eduskuntavaaleissa 2027: perusta, kolme pilaria ja tavoite, digitaalisesti itsenäinen Suomi. Lue kannat, perustelut ja laskelma."
 emphasis: "Teknologiaa omilla ehdoillamme"
 lede: "Tekoälyn aikakaudella tarvitsemme toimivan talouden, saumattoman sivistyksen ja varman vapauden. Niiden varaan rakennamme digitaalisesti itsenäisen Suomen, jotta voimme käyttää teknologiaa omilla ehdoillamme."
