@@ -96,7 +96,7 @@ describe('themeFileMarkdown', () => {
 
     it('opens the goal theme with its slogan line', () => {
         expect(themeFileMarkdown(sites.fi.themes[1], ORIGIN, sites.fi)).toContain(
-            '# Tavoite: Title of two\n\n*Omilla ehdoillamme tarkoittaa, että päätämme itse.*'
+            '# Määränpää: Title of two\n\n*Omilla ehdoillamme tarkoittaa, että päätämme itse.*'
         )
     })
 
@@ -152,7 +152,7 @@ describe('goalsFileMarkdown', () => {
             '### Section',
             '## Pilari yksi: Title of one',
             '### Title of goal-a',
-            '## Tavoite: Title of two',
+            '## Määränpää: Title of two',
             '## Title of the-fiscal',
             '## Title of the-closing',
         ].map((line) => markdown.indexOf(`\n${line}\n`))

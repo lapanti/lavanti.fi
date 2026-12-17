@@ -41,7 +41,7 @@ describe('goalsLabels', () => {
             goalsLabels[lang].tier('goal', null),
         ]
 
-        expect(tiers('fi')).toEqual(['Perusta', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme', 'Tavoite'])
+        expect(tiers('fi')).toEqual(['Perusta', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme', 'Määränpää'])
         expect(tiers('sv')).toEqual(['Grunden', 'Pelare ett', 'Pelare två', 'Pelare tre', 'Målet'])
         expect(tiers('en')).toEqual(['Foundation', 'Pillar one', 'Pillar two', 'Pillar three', 'The goal'])
         expect(goalsLabels.fi.tier('pillar', null)).toBe('Pilari')

@@ -26,7 +26,7 @@ describe('<GoalsThemeCards />', () => {
         expect(links[0]).toHaveTextContent('Stand of one.')
         expect(links[0]).toHaveTextContent('Ensimmäinen tavoite: Title of goal-a')
         expect(getByRole(links[0], 'heading', { level: 3, name: 'Title of one' })).toBeDefined()
-        expect(links[1]).toHaveTextContent('Tavoite')
+        expect(links[1]).toHaveTextContent('Määränpää')
     })
 
     it('should put the cards in one band per tier: the foundation, the pillars, the goal', async () => {
@@ -50,7 +50,7 @@ describe('<GoalsThemeCards />', () => {
             expect.stringContaining('goals-cards--pillar'),
             expect.stringContaining('goals-cards--goal'),
         ])
-        expect(labels).toEqual(['Perusta', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme', 'Tavoite'])
+        expect(labels).toEqual(['Perusta', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme', 'Määränpää'])
     })
 
     it('should mark a pillar’s card with the tone of that pillar on the home page', async () => {
