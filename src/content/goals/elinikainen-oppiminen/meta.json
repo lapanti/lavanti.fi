@@ -15,15 +15,34 @@
       "title": "Jatkuvaan oppimiseen avautuu uusia mahdollisuuksia, mutta uudistusta on jatkettava",
       "url": "https://valtioneuvosto.fi/-/1410845/jatkuvaan-oppimiseen-avautuu-uusia-mahdollisuuksia-mutta-uudistusta-on-jatkettava-",
       "date": "2023-03-01"
+    },
+    {
+      "n": 2,
+      "publisher": "Elinkeinoelämän valtuuskunta EVA",
+      "title": "Koulutuksen uusi valuutta: Koulutustili rahoittaisi oppimista läpi työuran (EVA Analyysi N:o 178, Jussi Pyykkönen ja Osmo Soininvaara)",
+      "url": "https://www.eva.fi/blog/2026/11/17/koulutuksen-uusi-valuutta/",
+      "date": "2026-11-17"
+    },
+    {
+      "n": 3,
+      "publisher": "Osmo Soininvaara",
+      "title": "Koulutuksen uusi valuutta",
+      "url": "https://www.soininvaara.fi/2026/11/20/koulutuksen-uusi-valuutta/",
+      "date": "2026-11-20"
     }
   ],
   "relatedPosts": [],
   "fiscal": {
     "mEur": -100,
-    "note": "Fiskaalinen kehys rivi S5 'Aikuisen oikeus osaamisen päivittämiseen', −0,1 mrd €/v 2031; oma mitoitus. Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
+    "note": "Fiskaalinen kehys rivi S5 'Aikuisen oikeus osaamisen päivittämiseen', −0,1 mrd €/v 2031; oma mitoitus, ei EVAn luku (EVA Analyysi 178 ei anna koulutustilille euromäärää). Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
   },
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "F4 17.12.2026 (Lauri: take as the practical tool the koulutustili that Soininvaara and Pyykkönen proposed for education at large, but do not mix it with studying for a first degree): new commitment 'koulutustili', adults only, with the limit written into the commitment and the body. Title, price and the other three commitments are unchanged; the summary now opens with the account.",
+    "F4 sources: EVA Analyysi N:o 178 (Pyykkönen and Soininvaara, 17.11.2026) was read from EVA's publication page and EVA's press release; the PDF itself could not be read, so there are no page numbers. 'Tilille kertyisi yhteiskunnan rahaa tehtyjen työvuosien tahdissa' rests on Soininvaara's own blog of 20.11.2026 (source 3: 'Esitämme, että yhteiskunnan antama raha tulee koulutustilin kautta tehtyjen työvuosien tahdissa'); whether the PDF says the same was not checked. 'lyhyisiin täydentäviin opintoihin' follows EVA's page ('osaamisen ajokortit' and supplementary vocational studies).",
+    "F4 DECISION NEEDED: the same paper replaces opintoraha and opintolaina with the account and adds an income-contingent own share to higher education. Lauri publicly rejected paid degrees on 17.11.2026; the unit therefore says 'Otan mallista vain aikuisia koskevan osan'. Decide whether naming the authors and EVA in the body is wanted, or the names only in the source list.",
+    "F4 DECISION NEEDED: the wiki (tekoaly-muuttaa-ei-korvaa-tyota, 29.10.2026) records that Lauri narrowed 'oikeus' to a necessity, not a statutory right, yet commitment 'oikeus-paivittaa-osaaminen' still says 'Ajan lakiin'. Left unchanged because the feedback did not touch it. EVA's model names the state, municipalities, Työllisyysrahasto, the employer and the student as funders; the unit says only 'yhteiskunnan rahaa'. How the account relates to basic income and studying on unemployment benefit (Lauri 31.10.2026) is not stated.",
+    "F4: 'aikuiskoulutustuki lakkautettiin 2024' was NOT written into the body: the year and the government press release were seen only as a search-result summary. EVA's page calls the benefit 'lakkautettu'. A verbatim Soininvaara quote candidate (blog 20.11.2026): 'Aikuiskoulutustuessa oli suuria vikoja, mutta oli kummallista vain lakkauttaa se ilman, että mitään parempaa tuli tilalle.' It does not fit the 120-word body.",
     "No legacy anchor in index.md (the measure sat under #vieko-tekoaly-tyopaikat, owned by theme 4); anchor and alias reuse the background page's ids 'elinikainen-oppiminen' and 'ammatillinen-koulutus'.",
     "Source 1 opened in review (press release dated 1.3.2023, title confirmed). The page does NOT mention osaamistili or a missing cost estimate, so the sentence 'kuvasi osaamistilin vaihtoehdot, mutta jätti hinnan laskematta' (from fiskaalinen-kehys S5) was removed; the footnote now backs only 'uudistusta on jatkettava'. Fix S5's citation in the background page or supply the report that does describe osaamistili.",
     "Second review, language only: commitments 'oikeus-paivittaa-osaaminen' and 'opintopolut' put in the partitive after 'Ajan' ('aikuiselle oikeutta', 'opintopolkuja').",
