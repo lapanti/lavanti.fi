@@ -63,7 +63,7 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
 
 ### Tiers on the pages
 
-- Tier label (`goalsLabels[lang].tier`): "Perusta", "Pilari yksi / kaksi / kolme", "Tavoite" (sv "Grunden", "Pelare ett / två / tre", "Målet"; en "Foundation", "Pillar one / two / three", "The goal"). The pillar wording is that of the home page's Pillar eyebrows.
+- Tier label (`goalsLabels[lang].tier`): "Perusta", "Pilari yksi / kaksi / kolme", "Määränpää" (sv "Grunden", "Pelare ett / två / tre", "Målet"; en "Foundation", "Pillar one / two / three", "The goal"). The pillar wording is that of the home page's Pillar eyebrows.
 - Hub: `lede` under the title, `storyShort` ahead of the body, then the theme cards in one band per run of a tier (`goalsBands`): foundation, the pillars side by side, goal. Each card carries its tier label. Under the cards "Tekoäly tavoitteissani" links every goal with `ai: true` to its anchor on its theme page (`goalsAiLinks`).
 - Theme page: the tier label is the eyebrow, the tier's line the intro. `GoalsTierBand` under the banner shows `standLine` on the ground of the tier (`goalsTone`): pillar 1 oat, 2 peach, 3 aqua, the tones of the home page's Pillar blocks; foundation sand; goal off-white with blue ink. A pillar's band links to the pillar's block on the home page (`goalsPillarHomePath`, `/fi/#pilari-1`). Previous and next follow `order`.
 - A theme with groups renders each group under a heading with the group's id and its goals one heading level down; the jump list shows the groups, each linked. The jump list is an unordered list: goal headings carry no numbers, so the links to them carry none either.

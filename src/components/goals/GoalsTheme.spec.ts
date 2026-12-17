@@ -120,7 +120,7 @@ describe('<GoalsTheme />', () => {
             props: { lang: 'fi', mode: 'section', theme: goalTheme },
         })
 
-        expect(result.querySelector('.goals-theme-tier')).toHaveTextContent('Tavoite')
+        expect(result.querySelector('.goals-theme-tier')).toHaveTextContent('Määränpää')
         expect(result.querySelector('.goals-theme-slogan')).toHaveTextContent('Omilla ehdoillamme tarkoittaa')
     })
 

@@ -88,7 +88,7 @@ exports[`<GoalsThemeCards /> > should render 1`] = `
           data-astro-cid-5ohcpegq=""
           style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
         >
-          Tavoite
+          Määränpää
         </span>
          
         <h3
