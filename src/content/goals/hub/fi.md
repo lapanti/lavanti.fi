@@ -2,7 +2,7 @@
 title: "Tavoitteeni"
 heroTitle: "Tavoitteena"
 pageTitle: "Tavoitteena teknologiaa omilla ehdoillamme"
-description: "Lauri Lavannin tavoitteet eduskuntavaaleissa 2027: perusta, kolme pilaria ja tavoite, digitaalisesti itsenäinen Suomi. Lue kannat, perustelut ja laskelma."
+description: "Lauri Lavannin tavoitteet eduskuntavaaleissa 2027: perusta, kolme pilaria ja määränpää, digitaalisesti itsenäinen Suomi. Lue kannat ja laskelma."
 emphasis: "Teknologiaa omilla ehdoillamme"
 lede: "Tekoälyn aikakaudella tarvitsemme toimivan talouden, saumattoman sivistyksen ja varman vapauden. Niiden varaan rakennamme digitaalisesti itsenäisen Suomen, jotta voimme käyttää teknologiaa omilla ehdoillamme."
 storyShort: "Suomi on kilpaillut osaamisella Vaisalasta Linuxiin ja Supercelliin, ja tekoäly on saman tarinan seuraava luku. Siinä pärjää maa, jonka talous toimii, jossa sivistys kantaa koko elämän ja jossa vapauteen voi luottaa."
@@ -15,4 +15,4 @@ Ennen kaikkea tätä tulevat ilmasto ja luonto: elinkelpoinen planeetta on ehto 
 
 Olen johtava ohjelmistokehittäjä ja Vihreiden eduskuntavaaliehdokas Uudenmaan vaalipiirissä. Olen rakentanut työkseni turvallisia ohjelmistoja ja pankkipalveluja yli vuosikymmenen ajan.
 
-Tavoitteeni on jaettu viiteen osaan: perusta, kolme pilaria ja tavoite. Jokaisen tavoitteen kohdalla kerron, miksi ajan sitä ja mitä tekisin eduskunnassa. Jos tavoitteella on hinta, se lukee samassa kohdassa, ja koko laskelma on julkinen rivi riviltä.
+Tavoitteeni on jaettu viiteen osaan: perusta, kolme pilaria ja määränpää. Jokaisen tavoitteen kohdalla kerron, miksi ajan sitä ja mitä tekisin eduskunnassa. Jos tavoitteella on hinta, se lukee samassa kohdassa, ja koko laskelma on julkinen rivi riviltä.
