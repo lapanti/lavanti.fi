@@ -48,6 +48,18 @@ describe('goalMarkdown', () => {
         expect(bare).not.toContain('**Hinta')
         expect(bare).not.toContain('**Näyttö')
         expect(bare).not.toContain('[^goal-a-1]:')
+        expect(bare).not.toContain('**Lue lisää')
+    })
+
+    it('lists the related posts with absolute addresses ahead of the sources', () => {
+        const related = goalMarkdown(
+            { ...sites.fi.themes[0].goals[0], related: [{ href: '/fi/blog/3/kolmas/', title: 'Kolmas' }] },
+            2,
+            'https://lavanti.fi/fi/tavoitteet/yksi/',
+            sites.fi
+        )
+
+        expect(related).toContain('**Lue lisää**\n\n- [Kolmas](https://lavanti.fi/fi/blog/3/kolmas/)\n\n[^goal-a-1]:')
     })
 })
 
