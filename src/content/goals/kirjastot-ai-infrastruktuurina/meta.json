@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "sivistys-saumattomaksi",
-  "order": 3,
+  "order": 4,
   "group": null,
   "ai": true,
   "anchor": "kirjastot-ai-infrastruktuurina",
@@ -12,7 +12,7 @@
     "mEur": -50,
     "note": "Fiskaalinen kehys rivi S6 'Kirjastolain päivitys ja kielimallien jakelu', −0,05 mrd €/v 2031; oma mitoitus, ei ulkopuolista arviota. Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
   },
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2026-12-17",
   "reviewFlags": [
     "The 50 M€/year figure is the programme's own sizing (fiskaalinen-kehys S6); it is not in index.md and has no external source, so sources is empty and the body has no footnote.",
     "Training the Finnish and Swedish models is theme 1's goal (#suomenkieliset-tekoalymallit); this goal covers only library distribution and guidance. Check the two blocks do not both commit to the same measure.",
