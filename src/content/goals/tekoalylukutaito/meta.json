@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "sivistys-saumattomaksi",
-  "order": 2,
+  "order": 3,
   "group": null,
   "ai": true,
   "noFigure": true,
@@ -35,6 +35,6 @@
     "No proof line: Lauri's public proposal of 20.11.2026 (social posts) is the only record; not a council act. The body uses his own work experience instead.",
     "Wiki wording scopes the curriculum demand to perusopetus; the source adds vocational and higher education. The source's wider scope is used, but the commitment was reworded in review so that 'opetussuunnitelma' applies only to perusopetus (universities have no national curriculum).",
     "The four OECD skills are rendered from the background page's 'käytä, luo, hallitse, muokkaa'; the framework's own wording was not checked against a primary source.",
-    "Restructure 16.12: 'neljä taitoa' restored in words (a checker had forced '4 taitoa'); noFigure waiver set because the body has no sourced figure. Order 2 in the theme."
+    "Restructure 16.12: 'neljä taitoa' restored in words (a checker had forced '4 taitoa'); noFigure waiver set because the body has no sourced figure. Order 2 in the theme (3 since 17.12.2026, when the new goal varhaiskasvatuksen-mitoitus-nakyvaksi took the second place)."
   ]
 }
