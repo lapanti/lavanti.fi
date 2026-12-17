@@ -2,7 +2,7 @@
 /**
  * The "on this page" list of a theme page: one link per goal, each a full-width 44 px tap
  * target. A theme with groups passes one section per group, whose heading links to the
- * group; the numbering runs through all sections.
+ * group. The links carry no numbers, because the goal headings they point at carry none.
  */
 interface JumpLink {
     href: string
@@ -35,10 +35,6 @@ const { label, sections } = Astro.props
         text-transform: uppercase;
     }
 
-    .goals-jump {
-        counter-reset: goal;
-    }
-
     .goals-jump-group {
         font-family: var(--textFontFamily);
         font-size: var(--textFontSize);
@@ -50,11 +46,7 @@ const { label, sections } = Astro.props
         color: var(--colorsDarkGreen);
     }
 
-    .goals-jump-group a::before {
-        content: none;
-    }
-
-    ol {
+    ul {
         list-style: none;
         margin: 0;
         padding: 0.5rem 0 0;
@@ -62,7 +54,6 @@ const { label, sections } = Astro.props
 
     li {
         border-top: 1px solid var(--colorsSand);
-        counter-increment: goal;
     }
 
     a {
@@ -72,20 +63,11 @@ const { label, sections } = Astro.props
         font-family: var(--textFontFamily);
         font-size: var(--textFontSize);
         font-weight: 700;
-        gap: 0.75rem;
         line-height: 1.35;
         min-height: 2.75rem;
         overflow-wrap: anywhere;
         padding-block: 0.625rem;
         text-decoration: none;
-    }
-
-    a::before {
-        color: var(--colorsDarkGreen);
-        content: counter(goal);
-        flex: none;
-        font-variant-numeric: tabular-nums;
-        width: 1.25rem;
     }
 
     a:hover {
@@ -110,13 +92,13 @@ const { label, sections } = Astro.props
                         <a href={section.heading.href}>{section.heading.label}</a>
                     </p>
                 )}
-                <ol>
+                <ul role="list">
                     {section.items.map((item) => (
                         <li>
                             <a href={item.href}>{item.label}</a>
                         </li>
                     ))}
-                </ol>
+                </ul>
             </Fragment>
         ))
     }
