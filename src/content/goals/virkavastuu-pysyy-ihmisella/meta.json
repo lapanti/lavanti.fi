@@ -8,9 +8,9 @@
     {
       "n": 1,
       "publisher": "Yle",
-      "title": "Pieni kunta kokeili tekoälyä: kuukausien työ hoitui päivissä",
+      "title": "Pieni kunta kokeili tekoälyä: kuukausien työ hoitui päivissä – miten ihme saataisiin käyttöön muuallakin?",
       "url": "https://yle.fi/a/74-20217687",
-      "date": "21.4.2026"
+      "date": "2026-04-21"
     },
     {
       "n": 2,
@@ -33,6 +33,8 @@
   "ai": true,
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "Review round 2, 17.12.2026: source 1 (Yle 21.4.2026) opened. It says 'avustusten käsittely kesti aiemmin useita kuukausia' and 'nyt sama prosessi hoitui päivissä', 'Konneveden vetämän hankkeen', 'mukaan lähti seitsemän muuta pientä kuntaa' and 'Työntekijä tarkasti ja kuittasi lopulta'. The figure 'noin 2,5 kuukaudesta' is not in the article and is removed: the body says 'useasta kuukaudesta päiviin', 'Konneveden ja seitsemän muun kunnan kokeilussa' and 'työntekijä' instead of 'viranhaltija'. The body's figure is now 'vähintään 5 vuotta' in digits (tiedonhallintalaki, source 3), which meets the figure rule. The flag below that asks to verify the 2,5 months is settled.",
+    "Review round 2, 17.12.2026, DECISION NEEDED: commitment 'myonteinen-automaattisesti' read as a promise of what hallintolaki 53 e § already allows. It is now a stand: 'Kannatan automaation ja tekoälyn käyttöä viranomaisten päätöksenteossa: myönteisen päätöksen voi tehdä kone.' The body adds 'Säännöt kirjoittaa kuitenkin ihminen etukäteen, joten oppivan tekoälyn päätös vaatisi lakimuutoksen' (hallintolaki 53 e § 3 mom. and tiedonhallintalaki 2 § 16 kohta, as read by the research run; not re-opened). The unit does not commit Lauri to that change in law: say so if he wants it. 'tulee mukaan vasta' is now 'tulee yleensä mukaan vasta', because Verohallinto may decide some review requests automatically (reviewer's note, not opened). The body is split into two paragraphs at 'Laki sallii'.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [60] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Left out: 44 ('Tekoäly ei pysty mihin tahansa', 2025), whose sceptical frame sits badly with the goal's welcome of automation.",
     "F6 17.12.2026 (Lauri: 'tämä on itse asiassa huono tavoite. En halua kieltää algoritmien ja tekoälyn käyttöä, päinvastoin, mutta negatiiviset päätökset pitää jättää ihmisille'): the unit is rewritten. Old title 'Viranomaisen päätöksestä vastaa aina ihminen, ei algoritmi'. New rule: a favourable decision may be automated, a decision negative for the applicant is made by a human before it is issued. This matches Lauri's own wording of 6.10.2026 (wiki tekoaly-julkishallinnossa-vastuu-virkamiehella) and his post 60 ('kone ei saa koskaan tehdä kielteistä päätöstä'). The unit id and anchor still say 'virkavastuu-pysyy-ihmisella' (kept so links hold; an alias 'kielteinen-paatos-ihmiselle' is not needed because that is now a commitment id).",
     "F6 removed commitments: 'vastuu-lakiin' (responsibility is already law: perustuslaki 118 §, tiedonhallintalaki 28 a–28 g §, criminal liability in office under 28 g §), 'ihmisen-tarkastus' (would have banned the automation that hallintolaki 53 e § has allowed since 1.5.2023) and 'vaiheittainen-kayttoonotto' ('vasta lopuksi kapeasti rajattu automaatio' contradicts 'päinvastoin'; it is in the wiki's programme base, so restore it if wanted). The body sentences 'julkisella puolella vastuun rajat ovat auki' and the one on audit tools for the Ombudsman and the National Audit Office are gone: the first was wrong, the second had no source and was no commitment.",
