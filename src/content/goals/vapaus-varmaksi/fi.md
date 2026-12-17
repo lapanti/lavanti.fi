@@ -15,7 +15,7 @@ description: "Lauri Lavannin tavoitteet vapaudesta: viestien salaus, kielteiset 
 also:
   - "Kohtuuhintaisia vuokra-asuntoja rakennettaisiin pääkaupunkiseudulle lisää, etenkin Länsimetron ja Rantaradan asemien lähelle."
   - "Hyvässä uskossa tehty tietoturvatutkimus, josta ilmoitetaan Kyberturvallisuuskeskukselle, ei olisi rangaistavaa."
-  - "Valtio viestisi kansalaisille omassa Gov.fi-palvelussaan avoimessa Fediverse-verkossa suomeksi ja ruotsiksi, ja viranomaisten keskinäinen viestintä siirtyisi avoimeen Matrix-verkkoon."
+  - "Valtio viestisi kansalaisille omassa Gov.fi-palvelussaan avoimessa Fediverse-verkossa suomeksi ja ruotsiksi, ja viranomaisten keskinäinen viestintä siirtyisi avoimen lähdekoodin Matrix-verkkoon."
   - "Oikeuskansleri tarkastaisi vuosittain, toteutuvatko kielelliset oikeudet digitaalisissa palveluissa."
   - "Länsi-Uudenmaan ruotsinkielinen päivystys saisi rahoituksessa oman rivinsä."
 ---
