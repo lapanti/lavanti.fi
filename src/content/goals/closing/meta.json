@@ -9,6 +9,7 @@
   "fiscal": null,
   "updatedDate": "2026-12-17",
   "reviewFlags": [
+    "Feedback 17.12.2026 (F3): 'Opettaja on saanut koulutuksen, ennen kuin tekoäly tuli luokkaan' is replaced by 'Opettaja saa jatkuvasti koulutusta tekoälyyn ja koulun muihin järjestelmiin', because AI is already in classrooms.",
     "Feedback 17.12.2026 (F2): the daycare picture ('Päiväkotiryhmän aikuisten määrä ei riipu kunnan budjetista') is replaced by 'Kummallakin vanhemmalla on kuusi kuukautta omaa vanhempainvapaata, eikä päiväkotien mitoituksesta ole tingitty', following the redesigned goal perhe-varhaiskasvatus-ja-koulu. The older flag's note that fathers' share of parental leave was dropped for lack of a goal no longer holds: the goal now carries 6+6+6.",
     "RESTRUCTURE 16.12.2026: the pictures now run foundation (emissions and nature loss priced), pillars (talous: growth company, public finances; sivistys: daycare and teacher, AI in the library; vapaus: encryption, a human answers) and goal (municipality changes supplier). The sentences themselves are unchanged except where flagged below.",
     "'tehottomat tuet on purettu' moved from the climate picture to the public-finance picture as its own sentence, because the goal tehottomat-tuet now sits under talous-toimivaksi (group julkinen-talous). The foundation picture is therefore one short sentence; a second foundation picture (clean electricity, public transport) would need new text from those goals.",
