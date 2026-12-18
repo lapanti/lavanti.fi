@@ -49,7 +49,8 @@ export const json = (body: unknown, status = 200): Response =>
         status,
     })
 
-const timingSafeEqual = (a: string, b: string): boolean => {
+/** Compares two strings in constant time. */
+export const timingSafeEqual = (a: string, b: string): boolean => {
     const enc = new TextEncoder()
     const x = enc.encode(a)
     const y = enc.encode(b)
