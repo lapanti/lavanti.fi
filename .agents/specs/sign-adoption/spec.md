@@ -31,8 +31,9 @@ All three locales (fi, sv, en) launch together. There is no "first 20" hook.
 - Landing pages `/fi/adoptoi/`, `/sv/adoptera/`, `/en/adopt/` with a live sign preview, quantity
   chips and a one-step form.
 - Payment pages `/fi/adoptoi/lahjoita/`, `/sv/adoptera/donera/`, `/en/adopt/donate/` (noindex):
-  MobilePay 46492, the ref and a bank transfer (or the invoice note for companies), then
-  "Lahjoitin" on to the thanks page.
+  the MobilePay online button or MobilePay 46492 with the ref, and a bank transfer (or the invoice
+  note for companies), then "Lahjoitin" on to the thanks page. With MobilePay online on, a private
+  donor skips this page on the way out and sees it only when MobilePay sends them back.
 - Thanks pages `/fi/adoptoi/kiitos/`, `/sv/adoptera/tack/`, `/en/adopt/thanks/` (noindex): only the
   thanks, a share text and one 3:4 share image, each copied or downloaded with one click.
 - D1 table `sign_adoptions` and the Pages Functions under `/api/adoptoi*`.
@@ -105,20 +106,33 @@ local  npm run adoptions:list | :approve | :reject | :approve-message | :reject-
 
 ### MobilePay online
 
-The payment step can open MobilePay with the amount already filled in, through the Vipps MobilePay
-[ePayment API](https://developer.vippsmobilepay.com/api/epayment/) directly (no payment service
-provider). It is off until all four API keys and `MOBILEPAY_WEBHOOK_SECRET` are set, so a donor who never returns
-from the app is still captured by the webhook; until then the page shows only number 46492, as before.
-Client: `src/lib/mobilePay.ts` (fetch and Web Crypto, no imports).
+The main payment path: the form opens MobilePay with the amount already filled in, through the
+Vipps MobilePay [ePayment API](https://developer.vippsmobilepay.com/api/epayment/) directly (no
+payment service provider). It is off until all four API keys and `MOBILEPAY_WEBHOOK_SECRET` are set, so a donor who never returns
+from the app is still captured by the webhook; until then the payment step shows only number 46492.
+Number 46492 with the ref as the message stays the fallback whenever online mode can't be used.
+Client: `src/lib/mobilePay.ts` (fetch and Web Crypto, no imports). Both starts below share
+`startPayment` and the switch `onlineConfig` in `src/lib/signAdoptions.ts`.
 
-- **Switch:** `GET /api/adoptoi/maksu` → `{enabled}`. The page asks on load. Online mode needs the edit
-  token in sessionStorage; without it (no script, another browser) the page keeps the number.
-- **Start:** the button "Lahjoita 100 € MobilePayllä" posts `{ref, token}`. The server checks the token,
+- **Switch:** `GET /api/adoptoi/maksu` → `{enabled}`. The payment step asks on load. Online mode needs
+  the edit token in sessionStorage; without it (no script, another browser) the page keeps the number.
+- **Start from the form:** when the switch is on and the row has no company, the JSON answer of
+  `POST /api/adoptoi` also creates the payment and carries `redirectUrl` next to `{ref, token}`. The
+  form stores the ref and token in sessionStorage first, then opens `redirectUrl` (an `https://` URL
+  only). Without `redirectUrl` (a company, online mode off, MobilePay failing: logged, the stored row
+  stays) the form goes to the payment step as before. A plain post (no script) always gets the 303
+  to the payment step, which needs script for the return check anyway. Starting the payment on the
+  payment step's load instead was rejected: back from MobilePay would reload the step, start again
+  and make a new reference each time.
+- **Start from the payment step:** the button "Lahjoita 100 € MobilePayllä" posts `{ref, token}`, for a
+  donor who comes back after an aborted try. The server checks the token,
   refuses a company, a paid or a handled row (409), creates a `WEB_REDIRECT` payment for the package
   price in euro cents with `profile.scope = "name"`, stores the reference in `mp_reference` and
   returns `redirectUrl`. Reference: `adoptoi-K-NNNNN-<time base36>`, new per attempt (the API wants
   8–64 characters, and an aborted or expired reference can't be reused). Description:
   `mobilePay.paymentDescription` per locale. On an error the page says so and shows the number again.
+  In online mode the number and the "Kirjoita viestiksi {ref}" note are hidden; the ref stays visible
+  in the bank-transfer line.
 - **Return:** MobilePay sends the donor to the payment step with `&mp=1`. The page polls
   `GET /api/adoptoi/maksu?ref=` every 2 s, 15 times: `paid` → the thanks page; `failed` → "Lahjoitus
   jäi kesken…" and the button again; still `pending` → "Emme ole vielä saaneet vahvistusta…" and the
@@ -391,7 +405,7 @@ julkinen, ja nimesi ja viestisi jäävät sivuston julkiseen muutoshistoriaan my
 poistetaan. Voit pyytää sivun poistamista milloin tahansa." · "Voit perua luvan milloin tahansa
 vastaamalla vahvistusviestiimme tai kirjoittamalla osoitteeseen lauri@lavanti.fi. Jos perut luvan
 nimen käyttöön, peitämme nimen kyltistä ja poistamme sen sivustolta." · Turnstile + honeypot ·
-"Seuraavaksi saat tunnisteen. Lahjoita 30 € MobilePayllä ja kirjoita tunniste viestiksi." (the package price;
+"Seuraavaksi lahjoitat 30 € MobilePayllä." (the package price; true for both the online button and 46492;
 with a company name: "Seuraavaksi lähetämme 30 euron laskun antamaasi laskutusosoitteeseen.") ·
 submit "Adoptoi kyltti" / "Adoptoi 2 kylttiä".
 
@@ -399,11 +413,12 @@ submit "Adoptoi kyltti" / "Adoptoi 2 kylttiä".
 `?ref=K-\d{5}&n=1|2|3|5|10&y=0|1[&u=1]`), H1 "Kylttisi odottaa lahjoitustasi", plate heading "Mitä
 seuraavaksi?", then in order:
 
-1. The MobilePay block: heading "Melkein valmis: lahjoita 30 € MobilePayllä" (the package price) · "Lahjoita
+1. The MobilePay block: heading "Melkein valmis: lahjoita 30 € MobilePayllä" (the package price) · in
+   online mode the button "Lahjoita 30 € MobilePayllä" (see MobilePay online), otherwise "Lahjoita
    30 euroa MobilePayllä numerolla 46492." · copy button · `/mp` button · QR on wide screens ·
    "Kirjoita viestiksi {ref}, niin löydämme lahjoituksesi." + copy · fallback "Eikö sinulla ole
    MobilePayta? Tee tilisiirto:" + Saaja Digitaalisen itsenäisyyden puolesta ry · IBAN
-   FI61 5780 3820 2478 06 + "Viesti: viitekoodisi, niin yhdistämme lahjoituksen kylttiisi."
+   FI61 5780 3820 2478 06 + "Viesti: {ref}, niin yhdistämme lahjoituksen kylttiisi."
    (owner, 2026-11-15; matched with `approve --via tilisiirto`). No payer-name field: the owner
    takes the payer from the MobilePay report with `approve --payer` (owner, 2026-12-14). No message here: "Miksi adoptoin?" is asked in the form.
 2. "Tarkistamme lahjoituksen ja lähetämme vahvistuksen sähköpostiisi." · "Lahjoitin", a link to the
@@ -577,3 +592,4 @@ interface AdoptionPage {
 | 2026-12-14 | "Miksi adoptoin?" moved into the adoption form; the payment-step message form and `POST /api/adoptoi/viesti` are gone                                                                                                                                                                                                 |
 | 2026-12-14 | `approve` also moderates the message, opens the page PR and opens the confirmation as a Thunderbird draft; mail subject "Onnea uudesta adoptiokyltistäsi", roadside sign wording, no round sticker, no name line; one npm script per command                                                                          |
 | 2026-12-18 | MobilePay online through the ePayment API (approved by Vipps MobilePay): a donate button, the return check, webhook and capture, `mp_reference` and `paid_at`; off until the keys are set                                                                                                                             |
+| 2026-12-18 | MobilePay online is the main path: the form opens MobilePay for a private donor; the payment step shows the ref note only with 46492 and the ref in the bank-transfer line; "Seuraavaksi lahjoitat 30 € MobilePayllä."                                                                                                |
