@@ -335,6 +335,25 @@ const startPayment = async (
     return redirectUrl
 }
 
+/**
+ * How long the form waits for MobilePay. The row is already stored, so a hang must not keep the
+ * donor on "Lähetetään…" and make them send the form again.
+ */
+const SUBMIT_PAYMENT_TIMEOUT_MS = 8000
+
+/** `promise`, or a rejection after `ms`; the slower one is left to finish on its own. */
+const withTimeout = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const timeout = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`no answer in ${ms} ms`)), ms)
+    })
+    try {
+        return await Promise.race([promise, timeout])
+    } finally {
+        clearTimeout(timer)
+    }
+}
+
 const INSERT_ATTEMPTS = 5
 
 /**
@@ -439,7 +458,10 @@ export const handleSubmit = async (
     const config = r.company_name ? null : onlineConfig(env)
     if (config && env.DB) {
         try {
-            const redirectUrl = await startPayment(env.DB, config, fetchFn, origin, ref, r, now)
+            const redirectUrl = await withTimeout(
+                startPayment(env.DB, config, fetchFn, origin, ref, r, now),
+                SUBMIT_PAYMENT_TIMEOUT_MS
+            )
 
             return json({ redirectUrl, ref, token })
         } catch (err) {
