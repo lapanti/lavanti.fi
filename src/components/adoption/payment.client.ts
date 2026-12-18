@@ -18,6 +18,7 @@ export interface AdoptionPaymentData {
     online: { checking: string; donate: Record<number, string>; failed: string; slow: string; unavailable: string }
     refNote: string
     thanksPath: string
+    transferMessage: string
 }
 
 type Query = <T extends Element = HTMLElement>(selector: string) => T
@@ -115,6 +116,7 @@ const initAdoptionPayment = async (): Promise<void> => {
     q('[data-almost]').textContent = data.almost[params.quantity]
     q('[data-donate]').textContent = data.donate[params.quantity]
     q('[data-ref-note]').textContent = data.refNote.replace('%s', () => params.ref)
+    q('[data-transfer-message]').textContent = data.transferMessage.replace('%s', () => params.ref)
     q<HTMLButtonElement>('[data-ref-copy]').dataset.copy = params.ref
 
     const stored = readStoredAdoption(() => window.sessionStorage)

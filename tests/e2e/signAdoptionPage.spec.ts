@@ -141,9 +141,7 @@ test.describe('Sign adoption page', () => {
         await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
         await page.getByText('2 kylttiä · 55 €').click()
 
-        await test
-            .expect(page.locator('[data-next-step]'))
-            .toHaveText('Seuraavaksi saat tunnisteen. Lahjoita 55 € MobilePayllä ja kirjoita tunniste viestiksi.')
+        await test.expect(page.locator('[data-next-step]')).toHaveText('Seuraavaksi lahjoitat 55 € MobilePayllä.')
         // One box carries both the print permission and the person statement.
         await test.expect(page.locator('[data-consent-print]')).toContainText('vaalikyltteihin')
         await test.expect(page.locator('[data-consent-person]')).toHaveText('Nimi on oma nimeni. Olen täysi-ikäinen.')
@@ -330,6 +328,9 @@ test.describe('Sign adoption payment step', () => {
             .toHaveText('Kirjoita viestiksi K-12345, niin löydämme lahjoituksesi.')
         await test.expect(page.locator('.transfer')).toContainText('Digitaalisen itsenäisyyden puolesta ry')
         await test.expect(page.locator('.transfer .iban')).toHaveText('FI61 5780 3820 2478 06')
+        await test
+            .expect(page.locator('[data-transfer-message]'))
+            .toHaveText('Viesti: K-12345, niin yhdistämme lahjoituksen kylttiisi.')
         // "Miksi adoptoin?" is asked only in the form.
         await test.expect(page.locator('textarea[name="message"]')).toHaveCount(0)
         // The payer's name comes only from the owner's approve, never from the page.
@@ -511,8 +512,9 @@ test.describe('Sign adoption payment step with MobilePay online', () => {
         const button = page.getByRole('button', { name: 'Lahjoita 100 € MobilePayllä' })
         await test.expect(button).toBeVisible()
         await test.expect(page.locator('[data-manual]')).toBeHidden()
-        // The ref stays for the bank transfer.
-        await test.expect(page.locator('[data-ref-note]')).toBeVisible()
+        // The ref is not typed into MobilePay any more; it stays for the bank transfer.
+        await test.expect(page.locator('[data-ref-note]')).toBeHidden()
+        await test.expect(page.locator('[data-transfer-message]')).toContainText('K-12345')
         const results = await new AxeBuilder({ page })
             .include('[data-payment]')
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

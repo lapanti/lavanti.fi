@@ -148,7 +148,7 @@ interface AdoptionLocale {
         continue: string
         donated: string
         /** For a donor without MobilePay: a bank transfer to the association, ref as the message. */
-        fallback: { lead: string; message: string; recipient: string }
+        fallback: { lead: string; message: (ref: string) => string; recipient: string }
         invalid: string
         invalidLink: string
         missingName: string
@@ -304,8 +304,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             municipalityOptions: { ...fiMunicipalities, 'ei-toivetta': 'No preference' },
             nameCounter: (used, max) => `${used}/${max}`,
             nameLabel: 'Name for the sign',
-            nextStep: (euros) =>
-                `Next, you get a reference code. Donate €${euros} with MobilePay and write the code as the message.`,
+            nextStep: (euros) => `Next, you donate €${euros} with MobilePay.`,
             nextStepCompany: (euros) => `Next, we send an invoice for €${euros} to the billing address you gave.`,
             price: '€30 = one sign with your name',
             privacyHref: '/en/privacy-policy/',
@@ -381,7 +380,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             donated: 'I donated',
             fallback: {
                 lead: 'No MobilePay? Make a bank transfer:',
-                message: 'Message: your reference code, so we can match the donation to your sign.',
+                message: (ref) => `Message: ${ref}, so we can match the donation to your sign.`,
                 recipient: 'Recipient',
             },
             invalid: 'This link is missing some details.',
@@ -486,8 +485,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             municipalityOptions: fiMunicipalities,
             nameCounter: (used, max) => `${used}/${max}`,
             nameLabel: 'Nimi kylttiin',
-            nextStep: (euros) =>
-                `Seuraavaksi saat tunnisteen. Lahjoita ${euros} € MobilePayllä ja kirjoita tunniste viestiksi.`,
+            nextStep: (euros) => `Seuraavaksi lahjoitat ${euros} € MobilePayllä.`,
             nextStepCompany: (euros) => `Seuraavaksi lähetämme ${euros} euron laskun antamaasi laskutusosoitteeseen.`,
             price: '30 € = yksi kyltti, jossa on nimesi',
             privacyHref: '/fi/tietosuoja/',
@@ -563,7 +561,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             donated: 'Lahjoitin',
             fallback: {
                 lead: 'Eikö sinulla ole MobilePayta? Tee tilisiirto:',
-                message: 'Viesti: tunnisteesi, niin yhdistämme lahjoituksen kylttiisi.',
+                message: (ref) => `Viesti: ${ref}, niin yhdistämme lahjoituksen kylttiisi.`,
                 recipient: 'Saaja',
             },
             invalid: 'Linkistä puuttuu tietoja.',
@@ -667,8 +665,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             municipalityOptions: svMunicipalities,
             nameCounter: (used, max) => `${used}/${max}`,
             nameLabel: 'Namn på skylten',
-            nextStep: (euros) =>
-                `Härnäst får du en referenskod. Ge ${euros} € med MobilePay och skriv koden som meddelande.`,
+            nextStep: (euros) => `Härnäst ger du ${euros} € med MobilePay.`,
             nextStepCompany: (euros) =>
                 `Härnäst skickar vi en faktura på ${euros} € till den faktureringsadress du angav.`,
             price: '30 € = en skylt med ditt namn',
@@ -745,7 +742,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             donated: 'Jag gav en gåva',
             fallback: {
                 lead: 'Har du inte MobilePay? Gör en banköverföring:',
-                message: 'Meddelande: din referenskod, så kopplar vi gåvan till din skylt.',
+                message: (ref) => `Meddelande: ${ref}, så kopplar vi gåvan till din skylt.`,
                 recipient: 'Mottagare',
             },
             invalid: 'Länken saknar uppgifter.',
