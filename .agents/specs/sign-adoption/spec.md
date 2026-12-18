@@ -2,7 +2,7 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-12-10
+> **Last updated**: 2026-12-18
 
 ---
 
@@ -27,6 +27,7 @@ All three locales (fi, sv, en) launch together. There is no "first 20" hook.
 ## Scope
 
 ### In scope
+
 - Landing pages `/fi/adoptoi/`, `/sv/adoptera/`, `/en/adopt/` with a live sign preview, quantity
   chips and a one-step form.
 - Payment pages `/fi/adoptoi/lahjoita/`, `/sv/adoptera/donera/`, `/en/adopt/donate/` (noindex):
@@ -41,6 +42,7 @@ All three locales (fi, sv, en) launch together. There is no "first 20" hook.
   election, join and campaign finance pages.
 
 ### Out of scope
+
 - Gift adoptions with a third party's name (v1.1, needs a recipient consent link).
 - `ADOPTION_CLOSES`, the closing date in the intro and a narrowed municipality list (phase B, once
   the print deadline is known).
@@ -59,13 +61,16 @@ All three locales (fi, sv, en) launch together. There is no "first 20" hook.
 
 POST   /api/adoptoi            Turnstile + validate (optional message ≤ 140) → pending row → JSON {ref, token}
                                (Accept: application/json) or 303 lahjoita?ref&n&y (no JS)
+GET    /api/adoptoi/maksu      {enabled}; ?ref=K-NNNNN → {state: paid|pending|failed} (settles too)
+POST   /api/adoptoi/maksu      ref + token → MobilePay online payment → {redirectUrl}
+POST   /api/adoptoi/mobilepay  Vipps MobilePay webhook (HMAC-signed) → settles the payment
 GET    /api/adoptoi/seina      public, Cache-Control: public, max-age=60 → the wall
 GET    /api/adoptoi/pending    Bearer ADOPTIONS_TOKEN [?status=approved] → rows
 POST   /api/adoptoi/:id        Bearer ADOPTIONS_TOKEN, JSON {action[, paid_via]}
 DELETE /api/adoptoi/:id        Bearer ADOPTIONS_TOKEN → revoke (row deleted)
 GET    /api/adoptoi/stats      Bearer LIITY_STATS_TOKEN [?since=YYYY-MM-DD] → counts
 local  npm run adoptions:list | :approve | :reject | :approve-message | :reject-message
-                            | :revoke | :print | :page-add | :page-remove
+                            | :revoke | :print | :page-add | :page-remove | :mobilepay-webhook
 ```
 
 - **Logic:** `src/lib/signAdoptions.ts`; the Functions in `functions/api/adoptoi*` are thin
@@ -94,23 +99,63 @@ local  npm run adoptions:list | :approve | :reject | :approve-message | :reject-
   sv shows a Swedish sign ("Riksdagsvalet 2027 · Nyland", "Annonsens betalare: …"), en the
   Finnish one. Amounts in new strings keep a no-break space before "€".
 - **Bindings:** D1 `DB`; secrets `TURNSTILE_SECRET`, `ADOPTIONS_TOKEN` (new) and `LIITY_STATS_TOKEN`.
+  MobilePay online (optional, see below): `MOBILEPAY_CLIENT_ID`, `MOBILEPAY_CLIENT_SECRET`,
+  `MOBILEPAY_SUBSCRIPTION_KEY`, `MOBILEPAY_MSN`, `MOBILEPAY_WEBHOOK_SECRET`, and `MOBILEPAY_API`
+  (`https://apitest.vipps.no` for the test environment; production when unset).
+
+### MobilePay online
+
+The payment step can open MobilePay with the amount already filled in, through the Vipps MobilePay
+[ePayment API](https://developer.vippsmobilepay.com/api/epayment/) directly (no payment service
+provider). It is off until all four API keys are set; until then the page shows only number 46492, as before.
+Client: `src/lib/mobilePay.ts` (fetch and Web Crypto, no imports).
+
+- **Switch:** `GET /api/adoptoi/maksu` → `{enabled}`. The page asks on load. Online mode needs the edit
+  token in sessionStorage; without it (no script, another browser) the page keeps the number.
+- **Start:** the button "Lahjoita 100 € MobilePayllä" posts `{ref, token}`. The server checks the token,
+  refuses a company, a paid or a handled row (409), creates a `WEB_REDIRECT` payment for the package
+  price in euro cents with `profile.scope = "name"`, stores the reference in `mp_reference` and
+  returns `redirectUrl`. Reference: `adoptoi-K-NNNNN-<time base36>`, new per attempt (the API wants
+  8–64 characters, and an aborted or expired reference can't be reused). Description:
+  `mobilePay.paymentDescription` per locale. On an error the page says so and shows the number again.
+- **Return:** MobilePay sends the donor to the payment step with `&mp=1`. The page polls
+  `GET /api/adoptoi/maksu?ref=` every 2 s, 15 times: `paid` → the thanks page; `failed` → "Lahjoitus
+  jäi kesken…" and the button again; still `pending` → "Emme ole vielä saaneet vahvistusta…" and the
+  number stays hidden, so nobody donates twice. The phone often opens the return URL in a new tab
+  without sessionStorage, so the status check takes the ref alone and answers only paid, pending or
+  failed (an unknown ref reads as failed).
+- **Settle:** the webhook (`epayments.payment.authorized.v1`, signature checked with
+  `MOBILEPAY_WEBHOOK_SECRET`) and the status check share one step. It finds the row from the ref inside
+  the reference, reads the payment from the API (never trusting a webhook body), captures what is
+  reserved and sets `paid_at`, `paid_via = 'mobilepay'` and `payer_name` from the shared name. A paid row
+  or a rejected row gets no capture; that reservation lapses.
+- **Owner:** the row stays `pending` until `approve`; names still need moderation. `list` shows
+  "MAKSETTU MobilePayllä"; `approve` keeps `paid_via`; `reject` on a paid row reminds to refund it in the
+  MobilePay portal. A donation without a name on the sign needs no `--payer`, because MobilePay shared the
+  name.
+- **Setup:** Vipps MobilePay approved online payments (Payment integration) for the association's
+  election fundraiser in December 2026. The Developer section of portal.vippsmobilepay.com gives the
+  keys per sales unit (test keys need `MOBILEPAY_API=https://apitest.vipps.no`). Apply migration 0006,
+  set the keys in Pages and `.env`, then run
+  `npm run adoptions:mobilepay-webhook https://<host>/api/adoptoi/mobilepay` once per environment and
+  store the printed secret as `MOBILEPAY_WEBHOOK_SECRET`. Pages picks up new secrets on the next deploy.
 
 ### Submit
 
-| Field | Rule |
-|---|---|
-| `lang` | `fi` · `sv` · `en` |
-| `unnamed` | optional `yes`: a donation for signs without the donor's name on them (see No name on the sign). `sign_name`, `consent_print`, `public` and `page` are then ignored and not required |
-| `sign_name` | NFC-normalised, whitespace collapsed, 2–24 characters. Letters (`\p{L}`), space, hyphen, apostrophe (`'` `’`), period. Digits and `&` only when `company_name` is set. |
-| `quantity` | a package sign count: 1, 2, 3, 5 or 10 (`src/lib/signPackages.ts`); anything else is `quantity` |
-| `municipality` | optional: one of the 25 municipalities of the Uusimaa electoral district (Uusimaa without Helsinki) or `ei-toivetta`; empty or missing is `ei-toivetta` |
-| `email` | same rule as the volunteer form |
-| `company_name` | optional, ≤ 100. When set: `business_id` (Y-tunnus, checksum-valid), `billing_address` (≤ 200, email or e-invoice address) and `consent_company=yes` are required |
-| `consent_print` | must be `yes`; the one box also carries the person statement (own name, 18 or older) |
-| `public` | optional `yes`: the name may appear in the adopters list |
-| `page` | optional `yes`: personal page; implies `public` |
-| `website` | honeypot, must be empty |
-| `utm_source`, `utm_campaign` | optional slugs, `utmSlug()` |
+| Field                        | Rule                                                                                                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `lang`                       | `fi` · `sv` · `en`                                                                                                                                                                   |
+| `unnamed`                    | optional `yes`: a donation for signs without the donor's name on them (see No name on the sign). `sign_name`, `consent_print`, `public` and `page` are then ignored and not required |
+| `sign_name`                  | NFC-normalised, whitespace collapsed, 2–24 characters. Letters (`\p{L}`), space, hyphen, apostrophe (`'` `’`), period. Digits and `&` only when `company_name` is set.               |
+| `quantity`                   | a package sign count: 1, 2, 3, 5 or 10 (`src/lib/signPackages.ts`); anything else is `quantity`                                                                                      |
+| `municipality`               | optional: one of the 25 municipalities of the Uusimaa electoral district (Uusimaa without Helsinki) or `ei-toivetta`; empty or missing is `ei-toivetta`                              |
+| `email`                      | same rule as the volunteer form                                                                                                                                                      |
+| `company_name`               | optional, ≤ 100. When set: `business_id` (Y-tunnus, checksum-valid), `billing_address` (≤ 200, email or e-invoice address) and `consent_company=yes` are required                    |
+| `consent_print`              | must be `yes`; the one box also carries the person statement (own name, 18 or older)                                                                                                 |
+| `public`                     | optional `yes`: the name may appear in the adopters list                                                                                                                             |
+| `page`                       | optional `yes`: personal page; implies `public`                                                                                                                                      |
+| `website`                    | honeypot, must be empty                                                                                                                                                              |
+| `utm_source`, `utm_campaign` | optional slugs, `utmSlug()`                                                                                                                                                          |
 
 - **Y-tunnus checksum:** `NNNNNNN-C`, weights 7, 9, 10, 5, 8, 4, 2; `r = sum mod 11`; `r = 0` → `C = 0`,
   `r = 1` → invalid, else `C = 11 − r`.
@@ -266,11 +311,12 @@ with ghost text "Sinun nimesi" in the sticker; fine print
 "Havainnekuva. Lopullinen kyltti voi poiketa kuvasta." · "30 € = yksi kyltti, jossa on nimesi" ·
 "Nimi kylttiin" (maxlength 24, counter; the sign renders the typed value directly, no animation) ·
 package cards "1 kyltti · 30 €" (preselected), "2 kylttiä · 55 €" + "27,50 €/kyltti", "3 kylttiä · 80 €"
-+ "26,67 €/kyltti", "5 kylttiä · 100 €" + "20 €/kyltti", "10 kylttiä · 190 €" + "19 €/kyltti" → "Lahjoituksesi: 30 €" · always visible "Digitaalisen itsenäisyyden puolesta ry on
-tukiyhdistykseni, joka järjestää vaalikeräyksen ja maksaa kyltit." + "Lue, miten kampanjani
-rahoitetaan." (link to the campaign finance page) · CTA "Adoptoi kyltti" / "Adoptoi 2 kylttiä" ·
-live line from `seina`: "Jo 14 kylttiä on adoptoitu." and "Viimeksi adoptoivat: A, B ja C." (each
-only at ≥ 3).
+
+- "26,67 €/kyltti", "5 kylttiä · 100 €" + "20 €/kyltti", "10 kylttiä · 190 €" + "19 €/kyltti" → "Lahjoituksesi: 30 €" · always visible "Digitaalisen itsenäisyyden puolesta ry on
+  tukiyhdistykseni, joka järjestää vaalikeräyksen ja maksaa kyltit." + "Lue, miten kampanjani
+  rahoitetaan." (link to the campaign finance page) · CTA "Adoptoi kyltti" / "Adoptoi 2 kylttiä" ·
+  live line from `seina`: "Jo 14 kylttiä on adoptoitu." and "Viimeksi adoptoivat: A, B ja C." (each
+  only at ≥ 3).
 
 **Below, in order:** intro → why → close + Liity → momentum (count, "Toivotut kunnat") → adopters
 list (approved names only; a visitor's own submission never shows before it is approved) →
@@ -285,26 +331,27 @@ list (approved names only; a visitor's own submission never shows before it is a
 - Every reader-facing message carries the value proposition (why back Lauri): the intro, the share
   text and the confirmation email name digital independence, not only what the donor gets.
 - Why (verbatim):
-  > Suomi on aina varautunut. Meillä on viljaa, lääkkeitä ja polttoainetta varastossa pahan päivän
-  > varalle, ja jäänmurtajat pitävät meret auki kovimpanakin talvena. Ennen kriisi katkaisi
-  > laivareitit. Nyt siihen voi riittää yksi päätös toisella mantereella.
-  >
-  > Kun Yhdysvallat asetti pakotteita Kansainvälisen rikostuomioistuimen pääsyyttäjälle, hän menetti
-  > pääsyn sähköpostiinsa. Oikeusministeriö ehti jo päättää vaalitietojärjestelmän siirtämisestä
-  > Amazonin pilvipalveluun ja perui päätöksen vasta maaliskuussa 2026.
-  >
-  > Olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä, ja yli 50 000
-  > suomalaista allekirjoitti sen. Aloite vaatii, että yhteiskunnalle kriittiset julkiset digipalvelut
-  > toimisivat EU:ssa sijaitsevilla suomalaisten ja eurooppalaisten toimijoiden palvelimilla ja ettei
-  > Suomi jäisi yhden toimittajan varaan. Viemme aloitteen eduskuntaan kevään vaalien jälkeen, ja
-  > haluan olla siellä viemässä sitä maaliin. Olen rakentanut yli vuosikymmenen ohjelmistoja ja
-  > pankkipalveluja, joihin miljoonien ihmisten on voitava luottaa joka päivä, myös kriisissä.
-  >
-  > Digitaalinen itsenäisyys on samaa varautumista, jolla Suomi on aina pärjännyt. Kyltti
-  > tienvarressa kertoo naapureillesi, että sinäkin haluat Suomen, joka käyttää teknologiaa omilla
-  > ehdoillaan.
 
-  + "Kuka olen: Lauri Lavanti" (link to /fi/laurista/).
+    > Suomi on aina varautunut. Meillä on viljaa, lääkkeitä ja polttoainetta varastossa pahan päivän
+    > varalle, ja jäänmurtajat pitävät meret auki kovimpanakin talvena. Ennen kriisi katkaisi
+    > laivareitit. Nyt siihen voi riittää yksi päätös toisella mantereella.
+    >
+    > Kun Yhdysvallat asetti pakotteita Kansainvälisen rikostuomioistuimen pääsyyttäjälle, hän menetti
+    > pääsyn sähköpostiinsa. Oikeusministeriö ehti jo päättää vaalitietojärjestelmän siirtämisestä
+    > Amazonin pilvipalveluun ja perui päätöksen vasta maaliskuussa 2026.
+    >
+    > Olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä, ja yli 50 000
+    > suomalaista allekirjoitti sen. Aloite vaatii, että yhteiskunnalle kriittiset julkiset digipalvelut
+    > toimisivat EU:ssa sijaitsevilla suomalaisten ja eurooppalaisten toimijoiden palvelimilla ja ettei
+    > Suomi jäisi yhden toimittajan varaan. Viemme aloitteen eduskuntaan kevään vaalien jälkeen, ja
+    > haluan olla siellä viemässä sitä maaliin. Olen rakentanut yli vuosikymmenen ohjelmistoja ja
+    > pankkipalveluja, joihin miljoonien ihmisten on voitava luottaa joka päivä, myös kriisissä.
+    >
+    > Digitaalinen itsenäisyys on samaa varautumista, jolla Suomi on aina pärjännyt. Kyltti
+    > tienvarressa kertoo naapureillesi, että sinäkin haluat Suomen, joka käyttää teknologiaa omilla
+    > ehdoillaan.
+    - "Kuka olen: Lauri Lavanti" (link to /fi/laurista/).
+
 - Close "Olen Vihreiden eduskuntavaaliehdokas Uudellamaalla. Auta minua viemään nämä asiat
   eduskuntaan." + "Liity mukaan: lavanti.fi/liity"
 - Visibility "Nimesi tulee kylttiin pyöreään tarraan, jossa lukee "Tämän kyltin adoptoi" ja
@@ -350,6 +397,7 @@ submit "Adoptoi kyltti" / "Adoptoi 2 kylttiä".
 **Payment step** (`/fi/adoptoi/lahjoita/`; the URL carries only validated
 `?ref=K-\d{5}&n=1|2|3|5|10&y=0|1[&u=1]`), H1 "Kylttisi odottaa lahjoitustasi", plate heading "Mitä
 seuraavaksi?", then in order:
+
 1. The MobilePay block: heading "Melkein valmis: lahjoita 30 € MobilePayllä" (the package price) · "Lahjoita
    30 euroa MobilePayllä numerolla 46492." · copy button · `/mp` button · QR on wide screens ·
    "Kirjoita viestiksi {ref}, niin löydämme lahjoituksesi." + copy · fallback "Eikö sinulla ole
@@ -365,6 +413,7 @@ seuraavaksi?", then in order:
 
 **Thanks** (same query), H1 "Kiitos lahjoituksesta", plate heading "Kerrotko kyltistäsi
 kavereillesi?", and nothing else but:
+
 1. When sessionStorage holds no name for this ref (and `u` is not set), the "Nimi kylttiin" field,
    so the image carries the name.
 2. The share text in a box + "Kopioi teksti" (`clipboard.writeText`, label turns "Kopioitu"). The
@@ -447,13 +496,14 @@ Feature: Adopt a campaign sign
 ```
 
 ### Definition of Done
+
 - [ ] Landing, payment, thanks and personal routes build for fi/sv/en; payment, thanks and personal
-  pages are noindex and absent from the sitemap; payment and thanks paths send `X-Robots-Tag: noindex`.
+      pages are noindex and absent from the sitemap; payment and thanks paths send `X-Robots-Tag: noindex`.
 - [ ] Unit tests cover the parser, every handler, the share-image layout and the CLI helpers;
-  coverage of the new `src/lib` files ≥ 80 %.
+      coverage of the new `src/lib` files ≥ 80 %.
 - [ ] Privacy notice (fi/sv/en) has the section, with `updatedDate` bumped.
 - [ ] E2E covers the steps, preview, chip → CTA label, payment and thanks parameter validation, the
-  "Lahjoitin" link, empty sessionStorage on thanks, both copy buttons and a mocked `seina`.
+      "Lahjoitin" link, empty sessionStorage on thanks, both copy buttons and a mocked `seina`.
 
 ---
 
@@ -465,6 +515,8 @@ Feature: Adopt a campaign sign
 `message?`, `message_at?`, `message_approved_at?`, `ref_code` UNIQUE, `edit_token_hash`,
 `consent_print_at`, `consent_public_at?`, `consent_page_at?`, `consent_company_at?`,
 `consent_version`, `utm_source?`, `utm_campaign?`, `approved_at?`, `paid_via?`, `printed_at?`.
+`migrations/0006_sign_adoptions_mobilepay.sql` adds `mp_reference?` (the latest online payment
+reference) and `paid_at?` (when an online payment was captured).
 
 ```typescript
 interface AdoptionPage {
@@ -500,26 +552,27 @@ interface AdoptionPage {
 ## Open Questions
 
 - [ ] Phase B: `ADOPTION_CLOSES`, the date in the intro and the municipality list narrowed to the
-  placement plan. The name length stays at 24 characters: the association buys the signs either
-  way and adoption only adds funding, so no printer quote gates it (owner, 2026-11-15).
+      placement plan. The name length stays at 24 characters: the association buys the signs either
+      way and adoption only adds funding, so no printer quote gates it (owner, 2026-11-15).
 
 ---
 
 ## Changelog
 
-| Date | Change |
-|------|--------|
-| 2026-11-14 | Initial spec |
-| 2026-11-14 | Synced with the implementation: quantity_other, client script pattern, H1/eyebrow layout, ogCard, check script |
-| 2026-11-14 | Donor review: direct-ask intro, association line under the total, next-step line and amount in the pinned summary, thanks page pays first with a no-MobilePay fallback, compact phone first screen, Swedish sign on sv, plain-language page consent, copy fixes |
-| 2026-11-20 | Sign packages 1/2/3/5/10 for 30/55/80/100/190 €, five featured; the free count is gone |
-| 2026-11-21 | Dropped the "Suosituin" badge: the featured package keeps only its heavier frame |
-| 2026-11-23 | Payment moved to its own step (`lahjoita`, `donera`, `donate`); the thanks page holds only the thanks, a copyable share text and one 3:4 share image (copy or download), with count-aware copy. The message form, story image and link-sticker hint are gone |
-| 2026-11-23 | "Miksi adoptoin?" moved to the payment step (owner) |
-| 2026-12-08 | Sign redrawn after the print draft (owner): 2:3, photo to the top edge, one skewed stripe run, skewed LAURI LAVANTI, green sticker with a curved label in the number circle's place, three-language logo; no number until 18.3.2027 |
-| 2026-12-09 | Copy pass (owner): "nousta tienvarteen" dropped everywhere; hero, intro, share text and confirmation email carry the value proposition (digital independence); share text names Lauri a lead developer |
+| Date       | Change                                                                                                                                                                                                                                                                                                                |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-11-14 | Initial spec                                                                                                                                                                                                                                                                                                          |
+| 2026-11-14 | Synced with the implementation: quantity_other, client script pattern, H1/eyebrow layout, ogCard, check script                                                                                                                                                                                                        |
+| 2026-11-14 | Donor review: direct-ask intro, association line under the total, next-step line and amount in the pinned summary, thanks page pays first with a no-MobilePay fallback, compact phone first screen, Swedish sign on sv, plain-language page consent, copy fixes                                                       |
+| 2026-11-20 | Sign packages 1/2/3/5/10 for 30/55/80/100/190 €, five featured; the free count is gone                                                                                                                                                                                                                                |
+| 2026-11-21 | Dropped the "Suosituin" badge: the featured package keeps only its heavier frame                                                                                                                                                                                                                                      |
+| 2026-11-23 | Payment moved to its own step (`lahjoita`, `donera`, `donate`); the thanks page holds only the thanks, a copyable share text and one 3:4 share image (copy or download), with count-aware copy. The message form, story image and link-sticker hint are gone                                                          |
+| 2026-11-23 | "Miksi adoptoin?" moved to the payment step (owner)                                                                                                                                                                                                                                                                   |
+| 2026-12-08 | Sign redrawn after the print draft (owner): 2:3, photo to the top edge, one skewed stripe run, skewed LAURI LAVANTI, green sticker with a curved label in the number circle's place, three-language logo; no number until 18.3.2027                                                                                   |
+| 2026-12-09 | Copy pass (owner): "nousta tienvarteen" dropped everywhere; hero, intro, share text and confirmation email carry the value proposition (digital independence); share text names Lauri a lead developer                                                                                                                |
 | 2026-12-10 | Shorter form (owner): one step instead of two (no "Jatka", no pinned summary), municipality optional with "Ei toivetta" preselected, the print and person consents merged into one box (`CONSENT_VERSION` 2026-12-09), "Lahjoitan yrityksenä" drawn as a framed toggle with a chevron and a line saying what it opens |
-| 2026-12-11 | Sticker back in the foot row, small, as on the print draft (donor feedback: the large circle over the photo read as an imposition); a zoom lens shows it closer on the page and rests on it in the share PNG |
-| 2026-12-14 | Owner's production test: the wall shows approved adopters only (no own pending tile); no payer-name field on the payment page (`approve --payer` instead); `approve` prints the confirmation email as text instead of a `mailto:` link |
-| 2026-12-14 | "Miksi adoptoin?" moved into the adoption form; the payment-step message form and `POST /api/adoptoi/viesti` are gone |
-| 2026-12-14 | `approve` also moderates the message, opens the page PR and opens the confirmation as a Thunderbird draft; mail subject "Onnea uudesta adoptiokyltistäsi", roadside sign wording, no round sticker, no name line; one npm script per command |
+| 2026-12-11 | Sticker back in the foot row, small, as on the print draft (donor feedback: the large circle over the photo read as an imposition); a zoom lens shows it closer on the page and rests on it in the share PNG                                                                                                          |
+| 2026-12-14 | Owner's production test: the wall shows approved adopters only (no own pending tile); no payer-name field on the payment page (`approve --payer` instead); `approve` prints the confirmation email as text instead of a `mailto:` link                                                                                |
+| 2026-12-14 | "Miksi adoptoin?" moved into the adoption form; the payment-step message form and `POST /api/adoptoi/viesti` are gone                                                                                                                                                                                                 |
+| 2026-12-14 | `approve` also moderates the message, opens the page PR and opens the confirmation as a Thunderbird draft; mail subject "Onnea uudesta adoptiokyltistäsi", roadside sign wording, no round sticker, no name line; one npm script per command                                                                          |
+| 2026-12-18 | MobilePay online through the ePayment API (approved by Vipps MobilePay): a donate button, the return check, webhook and capture, `mp_reference` and `paid_at`; off until the keys are set                                                                                                                             |
