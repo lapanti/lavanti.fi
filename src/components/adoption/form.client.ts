@@ -127,14 +127,25 @@ const initAdoptionForm = (): void => {
         body.set('quantity', String(n))
         try {
             const res = await fetch(form.action, { body, headers: { Accept: 'application/json' }, method: 'POST' })
-            const result = (await res.json()) as { error?: string; ref?: string; token?: string }
+            const result = (await res.json()) as {
+                error?: string
+                redirectUrl?: unknown
+                ref?: string
+                token?: string
+            }
             if (!res.ok || !result.ref) throw new Error(result.error ?? 'lomake')
+            // Stored first: the payment step needs the token to offer MobilePay again after a failed try.
             writeStoredAdoption(() => window.sessionStorage, {
                 name: unnamed() ? '' : name(),
                 quantity: n,
                 ref: result.ref,
                 token: result.token ?? '',
             })
+            // MobilePay online took the payment: straight to the app, back to the payment step with mp=1.
+            if (typeof result.redirectUrl === 'string' && result.redirectUrl.startsWith('https://')) {
+                window.location.assign(result.redirectUrl)
+                return
+            }
             window.location.assign(
                 thanksHref(data.payPath, { company: isCompany(), quantity: n, ref: result.ref, unnamed: unnamed() })
             )

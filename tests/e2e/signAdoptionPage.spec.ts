@@ -158,6 +158,7 @@ test.describe('Sign adoption page', () => {
         await page.getByLabel('Miksi adoptoin? (vapaaehtoinen)').fill('Kirkkonummi ansaitsee paremman.')
         await page.locator('button[type="submit"]').click()
 
+        // Without redirectUrl (MobilePay online off or failing) the form goes to the payment step.
         await page.waitForURL('**/fi/adoptoi/lahjoita/?ref=K-12345&n=2&y=0')
         test.expect(posted).toContain('Sjoerd')
         test.expect(posted).toContain('Kirkkonummi ansaitsee paremman.')
@@ -521,6 +522,23 @@ test.describe('Sign adoption payment step with MobilePay online', () => {
         await button.click()
         await page.waitForURL(LANDING)
         test.expect(started).toEqual([{ ref: 'K-12345', token: 't' }])
+    })
+
+    test('should go from the form straight to MobilePay and keep the edit token', async ({ page }) => {
+        await mockMobilePay(page)
+        await page.route('**/api/adoptoi', (route) =>
+            route.fulfill({ json: { redirectUrl: LANDING, ref: 'K-12345', token: 'tok' } })
+        )
+        await page.goto('/fi/adoptoi/')
+        await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
+        await page.getByRole('textbox', { name: 'Sähköposti' }).fill('sjoerd@example.fi')
+        await page.locator('input[name="consent_print"]').check()
+        await page.locator('button[type="submit"]').click()
+
+        await page.waitForURL(LANDING)
+        // Back from MobilePay, the payment step can offer the button again.
+        await page.goto('/fi/adoptoi/lahjoita/?ref=K-12345&n=1&y=0')
+        await test.expect(page.getByRole('button', { name: 'Lahjoita 30 € MobilePayllä' })).toBeVisible()
     })
 
     test('should keep the number when MobilePay online is off or there is no edit token', async ({ page }) => {

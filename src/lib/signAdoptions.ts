@@ -293,11 +293,54 @@ const payUrl = (
     row: { company_name: null | string; named: 0 | 1; quantity: number }
 ) => `${origin}${PAY_PATH[lang]}?ref=${ref}&n=${row.quantity}&y=${row.company_name ? 1 : 0}${row.named ? '' : '&u=1'}`
 
+/**
+ * MobilePay online, when it is switched on. Off until the webhook secret is set too: without the
+ * webhook, a donor who approves in the app and never returns is never captured, and the
+ * reservation lapses.
+ */
+const onlineConfig = (env: AdoptionEnv): MobilePayConfig | null =>
+    env.DB && env.MOBILEPAY_WEBHOOK_SECRET ? mobilePayConfig(env) : null
+
+/** Profile data asked for in the MobilePay app, so the giver is known without the payer-name field. */
+const PAYMENT_SCOPE = 'name'
+
+/**
+ * Creates a MobilePay payment for a row's package amount and returns the `redirectUrl` that opens
+ * MobilePay. Every call makes a new reference and stores it on the row; MobilePay sends the donor
+ * back to the payment step with `&mp=1`.
+ */
+const startPayment = async (
+    db: D1Like,
+    config: MobilePayConfig,
+    fetchFn: FetchLike,
+    origin: string,
+    ref: string,
+    row: { company_name: null | string; lang: Lang; named: 0 | 1; quantity: number },
+    now: Date
+): Promise<string> => {
+    const reference = paymentReference(ref, now)
+    const redirectUrl = await createPayment(config, fetchFn, {
+        cents: packageEuros(row.quantity) * 100,
+        description: adoptionContent[row.lang].mobilePay.paymentDescription,
+        reference,
+        returnUrl: `${payUrl(origin, row.lang, ref, row)}&mp=1`,
+        scope: PAYMENT_SCOPE,
+    })
+    /*
+     * The status check polls this reference. The webhook finds the row from the reference itself,
+     * so a payment is matched even if this write fails.
+     */
+    await db.prepare('UPDATE sign_adoptions SET mp_reference = ? WHERE ref_code = ?').bind(reference, ref).run()
+
+    return redirectUrl
+}
+
 const INSERT_ATTEMPTS = 5
 
 /**
- * POST /api/adoptoi. A fetch with `Accept: application/json` gets `{ref, token}` (or `{error}`);
- * a plain form post gets a 303 to the payment step (or back to the form with `?virhe=`).
+ * POST /api/adoptoi. A fetch with `Accept: application/json` gets `{ref, token}` (or `{error}`),
+ * plus `redirectUrl` when MobilePay online took a private donor's payment; a plain form post gets
+ * a 303 to the payment step (or back to the form with `?virhe=`).
  */
 export const handleSubmit = async (
     request: Request,
@@ -344,8 +387,9 @@ export const handleSubmit = async (
     const r = parsed.row
     const token = gen.token()
     const tokenHash = await hashToken(token)
+    let ref: string
     for (let attempt = 1; ; attempt++) {
-        const ref = gen.ref()
+        ref = gen.ref()
         try {
             await env.DB.prepare(
                 `INSERT INTO sign_adoptions (created_at, status, lang, named, sign_name, quantity, municipality, email, company_name, business_id, billing_address, public, message, ref_code, edit_token_hash, consent_print_at, consent_public_at, consent_page_at, consent_company_at, consent_version, utm_source, utm_campaign)
@@ -375,8 +419,7 @@ export const handleSubmit = async (
                     r.utm_campaign
                 )
                 .run()
-
-            return asJson ? json({ ref, token }) : redirect(payUrl(origin, lang, ref, r), 303)
+            break
         } catch (err) {
             const message = errorMessage(err)
             // A ref collision is retried with a fresh ref; anything else is a storage failure.
@@ -385,13 +428,31 @@ export const handleSubmit = async (
             return fail('palvelu', 503)
         }
     }
+    // A plain post has no script to come back from MobilePay with, so it keeps the payment step.
+    if (!asJson) return redirect(payUrl(origin, lang, ref, r), 303)
+
+    /*
+     * A private donor goes straight to MobilePay: the payment is created here and the page opens
+     * `redirectUrl`. The row is already stored, so a MobilePay failure only leaves the field out
+     * and the page falls back to the payment step. A company pays by invoice.
+     */
+    const config = r.company_name ? null : onlineConfig(env)
+    if (config && env.DB) {
+        try {
+            const redirectUrl = await startPayment(env.DB, config, fetchFn, origin, ref, r, now)
+
+            return json({ redirectUrl, ref, token })
+        } catch (err) {
+            console.error(`adoptoi: MobilePay payment failed: ${errorMessage(err)}`)
+        }
+    }
+
+    return json({ ref, token })
 }
 
 /** An adoption ref as the payment step carries it. */
 const REF = /^K-\d{5}$/
 
-/** Profile data asked for in the MobilePay app, so the giver is known without the payer-name field. */
-const PAYMENT_SCOPE = 'name'
 /** Final states in which nothing was reserved. */
 const FAILED_STATES = ['ABORTED', 'EXPIRED', 'TERMINATED']
 
@@ -451,13 +512,7 @@ export const handlePayStatus = async (
 ): Promise<Response> => {
     const config = mobilePayConfig(env)
     const ref = new URL(request.url).searchParams.get('ref')
-    /*
-     * Off until the webhook secret is set too: without the webhook, a donor who approves in the app
-     * and never returns is never captured, and the reservation lapses.
-     */
-    if (ref === null) {
-        return json({ enabled: config !== null && env.DB !== undefined && Boolean(env.MOBILEPAY_WEBHOOK_SECRET) })
-    }
+    if (ref === null) return json({ enabled: onlineConfig(env) !== null })
     if (!config || !env.DB) return json({ error: 'palvelu' }, 503)
     if (!REF.test(ref)) return json({ state: 'failed' })
 
@@ -487,9 +542,8 @@ interface PayRow {
 }
 
 /**
- * POST /api/adoptoi/maksu — `{ref, token}` from the payment step. Creates a MobilePay payment for
- * the package amount and returns `{redirectUrl}` for the page to open. Every call makes a new
- * reference and stores it on the row; MobilePay sends the donor back to the payment step with `&mp=1`.
+ * POST /api/adoptoi/maksu — `{ref, token}` from the payment step's button. Checks the token and
+ * returns `{redirectUrl}` from `startPayment` for the page to open.
  */
 export const handlePayStart = async (
     request: Request,
@@ -526,22 +580,10 @@ export const handlePayStart = async (
     // A company gets an invoice; a paid or handled row needs no new payment.
     if (row.company_name || row.paid_at || row.status !== 'pending') return json({ error: 'suljettu' }, 409)
 
-    const reference = paymentReference(ref, now)
     try {
-        const redirectUrl = await createPayment(config, fetchFn, {
-            cents: packageEuros(row.quantity) * 100,
-            description: adoptionContent[row.lang].mobilePay.paymentDescription,
-            reference,
-            returnUrl: `${payUrl(new URL(request.url).origin, row.lang, ref, row)}&mp=1`,
-            scope: PAYMENT_SCOPE,
+        return json({
+            redirectUrl: await startPayment(env.DB, config, fetchFn, new URL(request.url).origin, ref, row, now),
         })
-        /*
-         * The status check polls this reference. The webhook finds the row from the reference
-         * itself, so a payment is matched even if this write fails.
-         */
-        await env.DB.prepare('UPDATE sign_adoptions SET mp_reference = ? WHERE id = ?').bind(reference, row.id).run()
-
-        return json({ redirectUrl })
     } catch (err) {
         console.error(`adoptoi: MobilePay payment failed: ${errorMessage(err)}`)
         return json({ error: 'palvelu' }, 503)
