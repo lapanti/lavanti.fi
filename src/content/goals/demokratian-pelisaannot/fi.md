@@ -5,7 +5,7 @@ commitments:
   - id: "vaalien-suoja"
     text: "Ajan sitä, että Kyberturvallisuuskeskus tarjoaa ehdokkaille ja puolueille maksuttoman tietoturvatarkastuksen ja häiriöilmoituskanavan ennen eduskuntavaaleja."
   - id: "alustojen-vaaliriskit"
-    text: "Ajan sitä, että suurilta alustoilta vaaditaan EU:n digipalvelusäädöksen mukainen vaaliriskien arvio ja tutkijoille pääsy dataan."
+    text: "Ajan sitä, että Suomi vaatii komissiolta EU:n digipalvelusäädöksen valvontaa ennen eduskuntavaaleja: suurten alustojen riskiarvion pitää kattaa Suomen vaalit ja tutkijoiden pitää saada pääsy dataan."
   - id: "alkuperamerkinta"
     text: "Ajan sitä, että viranomaiset allekirjoittavat julkaisemansa kuvat, äänitteet ja videot sähköisesti, jotta aidon viranomaisviestin voi tarkistaa ja erottaa väärennöksestä."
   - id: "merkintojen-valvonta"

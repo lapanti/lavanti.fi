@@ -7,7 +7,7 @@ commitments:
   - id: "suojelu-30-lakiin"
     text: "Ajan Suomen sitoumuksen suojella 30 prosenttia maa- ja vesialueista lakiin välietappeineen ja lisää rahaa METSO- ja Helmi-ohjelmiin."
   - id: "vanhat-metsat-ja-ennallistaminen"
-    text: "Ajan valtion vanhojen metsien lisäsuojelua ja EU:n ennallistamisasetuksen toimeenpanoa niin, että se kattaa kaikki luontotyypit."
+    text: "Ajan valtion vanhojen metsien lisäsuojelua ja rahoitusta kansallisen ennallistamissuunnitelman toimeenpanoon."
   - id: "ojitukset"
     text: "Ajan metsien uudisojitusten kieltoa, kunnostusojitusten luvanvaraisuutta ja ojitustuen ohjaamista vesiensuojeluun ja ennallistamiseen."
 price: "Lisärahoitus olisi 0,2 miljardia euroa vuodessa, ja se rahoitettaisiin purkamalla dieselin, työkoneiden polttoöljyn ja turpeen verotukia."
