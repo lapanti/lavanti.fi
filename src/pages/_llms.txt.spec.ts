@@ -271,3 +271,21 @@ describe('buildLlmsTxt — multilingual section', () => {
         }
     })
 })
+
+describe('buildLlmsTxt goals section', () => {
+    it('lists the goals pages under "## Tavoitteet" once they are passed in', () => {
+        const content = buildLlmsTxt(
+            [],
+            SITE,
+            [],
+            [{ description: 'Kaikki tavoitteeni.', lang: 'fi', title: 'Tavoitteeni', url: '/fi/tavoitteet/' }]
+        )
+
+        expect(content).toContain('## Tavoitteet')
+        expect(content).toContain(`[Tavoitteeni](${new URL('/fi/tavoitteet/', SITE).href})`)
+    })
+
+    it('has no goals section while the pages are unpublished', () => {
+        expect(buildLlmsTxt([], SITE)).not.toContain('## Tavoitteet')
+    })
+})

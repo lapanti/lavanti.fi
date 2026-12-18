@@ -1,0 +1,43 @@
+{
+  "kind": "goal",
+  "theme": "ilmasto-ja-luonto",
+  "order": 2,
+  "group": null,
+  "ai": false,
+  "anchor": "puhdas-sahko",
+  "aliases": [
+    "datakeskukset-ja-hukkalampo"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Korkia",
+      "title": "Datakeskukset Suomessa: sähköjärjestelmän painolasti vai pelastaja",
+      "url": "https://korkia.fi/fi/datakeskukset-suomessa-sahkojarjestelman-painolasti-vai-pelastaja/",
+      "date": "2026"
+    },
+    {
+      "n": 2,
+      "publisher": "Microsoft",
+      "title": "Microsoft käynnistää pääkaupunkiseudun datakeskusalueen toisen vaiheen rakentamisen",
+      "url": "https://news.microsoft.com/source/emea/2026/04/microsoft-kaynnistaa-paakaupunkiseudun-datakeskusalueen-toisen-vaiheen-rakentamisen/",
+      "date": "2026-04"
+    }
+  ],
+  "relatedPosts": [93, 77, 65],
+  "fiscal": null,
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [93,77,65] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
+    "Source 1 (Korkia) is a consultancy article, not a primary source; the 50 000 MW / one-tenth figure comes from docs/ohjelma/tausta/tekoalytalous.md. Replace with Fingrid's own figure if one exists.",
+    "Source 2: the background page links this Microsoft release for the campus description; that the 40 % figure is in the same release was not verified. Titles of both sources are inferred from the URLs.",
+    "Proof line corrected in review: the July 2026 Helsingin Sanomat opinion piece is 'Vahva sähköverkko on Suomen kilpailuetu' (wiki/sources/2026-07-26-29-datakeskukset-energiaverkko-cluster, hs.fi/mielipide/art-2000012165448.html, published 26.-27.7.2026). Its subject is the power grid and its regulation, not data-centre rules as the draft said. Confirm the title wording.",
+    "The source's 'Kolme lupaprosessia yhdistettäisiin samaan aikatauluun' does not say which three; the commitment reads it as one project's permits being handled on one timetable.",
+    "SMR (pienydinvoima) licensing has no wiki note; nuclear in general is backed (uusiutuva-energia-ja-luontokato).",
+    "Left out per the brief's cautious default: compute reservation with 'etusija' for a domestic compute operator (source l. 81). It also conflicts with the auction principle in this goal and with the wiki's rejection of sector-specific obligations.",
+    "The 3-4 GW compute target named in the source measure is left to themes 1/4.",
+    "Merged duplicates: grid-capacity auction appeared in source measures 3 and 4 of this section; it is one commitment here.",
+    "Detail dropped for length: flexibility threshold 'vähintään 80 prosenttia huipputehosta' and the contrast with the government's draft bill on priority groups.",
+    "No price line: the source says auction revenue funds grid reinforcement and gives no fiscal row."
+  ]
+}

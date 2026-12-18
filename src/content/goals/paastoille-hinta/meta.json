@@ -1,0 +1,37 @@
+{
+  "kind": "goal",
+  "theme": "ilmasto-ja-luonto",
+  "order": 1,
+  "group": null,
+  "ai": false,
+  "anchor": "paastoille-hinta",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Kaivosmineraaliverotus",
+      "url": "https://vm.fi/kaivosmineraaliverotus",
+      "date": ""
+    }
+  ],
+  "relatedPosts": [75],
+  "fiscal": {
+    "mEur": 800,
+    "note": "Fiscal rows R10 Haittojen hinnoittelu (+0,5 mrd) and R13 Lentovero ja kaivosmineraaliveron korotus (+0,3 mrd), 2031 level."
+  },
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [75] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
+    "Cautious default: flight tax is worded 'ajan selvitystä' (wiki: 'voisi selvittää'), but the fiscal table still counts it inside the 0,3 mrd row R13. Either commit to the tax or lower the row.",
+    "The source sizes the flight tax 'Ruotsin mallin mukaan'; left out because the fiscal background notes Sweden abolished its flight tax on 1.7.2025.",
+    "Cautious default: mining tax uses the wiki wording 'moninkertaistaa'; the source text says 'korotettaisiin'. The fiscal background says a 0,1 percentage point rise yields only 5 M€, so 'moninkertaistaa' and the 0,3 mrd row are not reconciled. Wiki also mentions export fees on minerals ('harkittava'); not added.",
+    "Commitment 'päästökaupan laajentaminen maankäyttösektorille ja haittaverojen kiristäminen' comes from the fiscal background (row R10), not from the main text or the wiki stance paragraph; 'haittaverojen kiristys' is unspecified there.",
+    "Row R10 (0,5 mrd) also contains road-user charges for large city regions; the brief lists ruuhkamaksut as a candidate, not a goal, so the price line counts money from a measure the page does not name.",
+    "The 100 M€ figure is the target yield after the 2026 increase per the fiscal background; the URL is from the source text, the page content was not opened.",
+    "The sentence that statutory milestones tell a company a clean investment pays off under the next government is the draft's own inference; the source only says milestones must not slip from one term to the next.",
+    "'malmin voi louhia vain kerran' paraphrases the wiki's 'mineraalit ovat kertakäyttöisiä' (kaivosvero-moninkertaistettava); not in the source text.",
+    "No proof line: nothing found on what Lauri has already done on emissions pricing.",
+    "Removal of inefficient business subsidies and the peat tax subsidy (source measure 2 of this section) is left to theme 6."
+  ]
+}

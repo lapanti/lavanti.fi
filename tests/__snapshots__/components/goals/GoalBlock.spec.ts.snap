@@ -1,0 +1,199 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalBlock /> > should render 1`] = `
+<section
+  aria-labelledby="goal-a"
+  class="goal"
+  data-astro-cid-24oczfkv=""
+  style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+>
+   
+  <span
+    class="goal-alias"
+    data-astro-cid-24oczfkv=""
+    id="goal-a-old"
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  />
+   
+  <div
+    class="goal-head"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+     
+    <h2
+      class="goal-title"
+      data-astro-cid-24oczfkv="true"
+      id="goal-a"
+    >
+      Title of goal-a
+    </h2>
+     
+    <a
+      aria-label="Kopioi linkki tavoitteeseen: Title of goal-a"
+      class="goal-copy"
+      data-astro-cid-24oczfkv=""
+      data-copied="Linkki kopioitu"
+      data-goal-link=""
+      href="#goal-a"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      #
+    </a>
+     
+  </div>
+   
+  <p
+    aria-live="polite"
+    class="goal-copied"
+    data-astro-cid-24oczfkv=""
+    data-goal-link-status=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  />
+   
+  <p
+    class="goal-summary"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+    Summary of goal-a.
+  </p>
+   
+  <h3
+    class="goal-label"
+    data-astro-cid-24oczfkv="true"
+  >
+    Miksi
+  </h3>
+   
+  <div
+    class="goal-body"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+    <p>
+      Because of 42 percent.
+      <sup
+        class="goal-ref"
+      >
+        <a
+          aria-label="Lähde 1"
+          href="#goal-a-source-1"
+        >
+          1
+        </a>
+      </sup>
+    </p>
+  </div>
+   
+  <h3
+    class="goal-label"
+    data-astro-cid-24oczfkv="true"
+  >
+    Mitä teen eduskunnassa
+  </h3>
+   
+  <ol
+    class="goal-commitments"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+     
+    <li
+      data-astro-cid-24oczfkv=""
+      id="goal-a-first"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      I will do the first thing.
+    </li>
+    <li
+      data-astro-cid-24oczfkv=""
+      id="goal-a-second"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      I will do the second thing.
+    </li>
+     
+  </ol>
+   
+  <p
+    class="goal-fact goal-price"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+     
+    <strong
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      Hinta
+    </strong>
+     About 10 million euros a year. 
+    <a
+      data-astro-cid-24oczfkv=""
+      href="/fi/tavoitteet/laskelma/"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      Katso laskelma
+    </a>
+     
+  </p>
+   
+  <p
+    class="goal-fact goal-proof"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+     
+    <strong
+      data-astro-cid-24oczfkv=""
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+    >
+      Näyttö
+    </strong>
+     I have already proposed this. 
+  </p>
+     
+  <h3
+    class="goal-label"
+    data-astro-cid-24oczfkv="true"
+  >
+    Lähteet
+  </h3>
+   
+  <ol
+    class="goal-sources"
+    data-astro-cid-24oczfkv=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+  >
+     
+    <li
+      data-astro-cid-24oczfkv=""
+      id="goal-a-source-1"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      value="1"
+    >
+       
+      <a
+        data-astro-cid-24oczfkv=""
+        href="https://example.com/report"
+        rel="noopener"
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+         A report 
+      </a>
+       
+      <span
+        class="goal-source-meta"
+        data-astro-cid-24oczfkv=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
+      >
+         Statistics Office, 2026 
+      </span>
+       
+    </li>
+     
+  </ol>
+    
+</section>
+`;

@@ -1,0 +1,44 @@
+{
+  "kind": "goal",
+  "theme": "vapaus-varmaksi",
+  "group": "henkilokohtainen-vapaus",
+  "ai": false,
+  "order": 4,
+  "anchor": "ensivaiheen-perustulo",
+  "aliases": [
+    "alv-palautus"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Eduskunnan tietopalvelu",
+      "title": "Ensi vaiheen perustulo, muistio TAH 20260090",
+      "url": "https://www.vihreat.fi/wp-content/uploads/2026/06/Ensi-vaiheen-perustulo.pdf",
+      "date": "2026-03-13"
+    }
+  ],
+  "relatedPosts": [102, 98],
+  "fiscal": {
+    "mEur": -800,
+    "note": "S15 ensivaiheen perustulo −0,8 mrd € (staattinen −797 M€). R15 ruoan ALV ja ruokaperustulo 0,0: tuottoneutraali."
+  },
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [102,98] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
+    "F8 17.12.2026 (Lauri): the price line ends '..., joten se olisi kustannusneutraali toimi' instead of '..., joten valtiolle ei jäisi siitä mitään'.",
+    "Review round 2, 17.12.2026, DECISION NEEDED: Lauri's 'se' is now 'ruokaperustulo' ('..., joten ruokaperustulo olisi kustannusneutraali toimi'), because after the sentence on the 0,8 mrd € basic income 'se' could be read as the basic income. His words 'kustannusneutraali toimi' are kept. Restore 'se' if he wants his sentence verbatim. Neutrality holds only if the revenue estimate of the VAT change holds (fiscal row R15, no source in this unit).",
+    "Two source measures merged into one goal per the brief; anchor 'ensivaiheen-perustulo', alias 'alv-palautus' (a PBI links to /ohjelma/#alv-palautus).",
+    "Commitment 'loppumalli' (from 260 € later to the Greens' 600 € model) is in the source, but the wiki marks the relation between 25 / 260 / 600 € as open (perustulo-yhtenainen-sosiaaliturva:259–262). The end model is not funded this term. Reviewer reworded it away from 'ensiaskel kohti' (anglicism list in suomen-kieli 9.1). Keep or cut.",
+    "The Tilastokeskus 2022 figures (about 37 vs 21 €/month per consumption unit) have no primary URL in the source or background pages; the only link there is an HS article, so the body attributes them in text without a footnote. Add the Tilastokeskus reference or accept as is. The body drops 'kulutusyksikköä kohden' for plain language.",
+    "The +8 % figure for the lowest decile is read from a chart in the memo, not its text (sosiaaliturva.md l. 23). '55 000' rounds 55 514.",
+    "The memo is hosted on vihreat.fi, not on the Parliament's site.",
+    "Moving food to the general VAT rate (25,5 %) is a visible price rise at the till; the 'ehdoton kytkös' commitment is the safeguard. Confirm the 'ruokaperustulo' name next to 'perustulo' does not confuse.",
+    "Reviewer: summary softened from 'kannattaisi aina' (source l. 153) to 'kannattaisi nykyistä paremmin', because tausta/sosiaaliturva.md l. 25 says the first step narrows the incentive trap but does not remove it. Restore 'aina' only if you accept that gap.",
+    "Background text under tausta/sosiaaliturva#alv-palautus still describes an older, means-tested VAT refund; this goal follows the newer flat 'ruokaperustulo' form (R15).",
+    "Body says the basic income is funded by 'changing' the basic deduction (source l. 142); the background page says the deduction is removed for earned income and tax tightens slightly in the top deciles. Decide how plainly to say it.",
+    "'Sama raha jakautuisi tasaisemmin' is the reviewer's wording for the source's 'kohdistaa saman rahan uudelleen'; the 37 / 21 € figures are per consumption unit and the 25 € per person, so they are not directly comparable.",
+    "Restructure 16.12.2026: placed in group \"julkinen-talous\" (as a costed row of the fiscal frame); the alternative home is group \"kasvu-ja-tyo\" (work incentives). Decide.",
+    "Restructure 16.12.2026: theme changed from the deleted \"julkinen-talous\" to \"talous-toimivaksi\"; order renumbered to continue after the four kasvu-ja-tyo goals.",
+    "Decision 16.12.2026: moved from theme \"talous-toimivaksi\" (group \"julkinen-talous\") to theme \"vapaus-varmaksi\", group \"henkilokohtainen-vapaus\": basic income is the basis of personal freedom. This settles the two restructure flags above. Title shortened to the 260 € step; the food VAT refund stays in the summary, commitments and body. Figures, fiscal row and anchors unchanged."
+  ]
+}

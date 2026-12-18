@@ -1,0 +1,27 @@
+{
+  "kind": "closing",
+  "theme": null,
+  "order": 3,
+  "anchor": "suomi-2031",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "17.12.2026, new goal varhaiskasvatuksen-mitoitus-nakyvaksi: the daycare picture 'eikä päiväkotien mitoituksesta ole tingitty' is replaced by 'Vanhempi näkee kerran kuussa, toteutuiko lapsen päiväkodissa lain vaatima mitoitus', which is something a reader can check in 2031. The child impact assessment has no picture here.",
+    "Feedback 17.12.2026 (F6): 'Viranomaisen päätöksestä vastaa ihminen' is replaced by 'Viranomainen käyttää tekoälyä, ja kielteisen päätöksen tekee ihminen'. The closing triad '... ja vastuu pysyy ihmisellä' is unchanged: it speaks of responsibility and does not ban algorithms (Lauri 6.10.2026: 'ehdoton ei vastuun ulkoistamiselle tekoälyn käyttäjältä'). Alternative if it should change too: '... ja koneen työstä vastaa aina ihminen'. The same triad is in the hub.",
+    "Feedback 17.12.2026 (F3): 'Opettaja on saanut koulutuksen, ennen kuin tekoäly tuli luokkaan' is replaced by 'Opettaja saa jatkuvasti koulutusta tekoälyyn ja koulun muihin järjestelmiin', because AI is already in classrooms.",
+    "Feedback 17.12.2026 (F2): the daycare picture ('Päiväkotiryhmän aikuisten määrä ei riipu kunnan budjetista') is replaced by 'Kummallakin vanhemmalla on kuusi kuukautta omaa vanhempainvapaata, eikä päiväkotien mitoituksesta ole tingitty', following the redesigned goal perhe-varhaiskasvatus-ja-koulu. The older flag's note that fathers' share of parental leave was dropped for lack of a goal no longer holds: the goal now carries 6+6+6.",
+    "RESTRUCTURE 16.12.2026: the pictures now run foundation (emissions and nature loss priced), pillars (talous: growth company, public finances; sivistys: daycare and teacher, AI in the library; vapaus: encryption, a human answers) and goal (municipality changes supplier). The sentences themselves are unchanged except where flagged below.",
+    "'tehottomat tuet on purettu' moved from the climate picture to the public-finance picture as its own sentence, because the goal tehottomat-tuet now sits under talous-toimivaksi (group julkinen-talous). The foundation picture is therefore one short sentence; a second foundation picture (clean electricity, public transport) would need new text from those goals.",
+    "The library picture ('Suomenkielistä tekoälyä saa käyttää kirjastossa ...') is placed with sivistys (goal kirjastot-ai-infrastruktuurina), although the Finnish-language models themselves are a digital-independence goal (suomenkieliset-tekoalymallit). Move it next to the municipality picture if it should illustrate the goal instead.",
+    "The paragraph 'Kukoistaminen tarkoittaa minulle tätä ... Teknologia on keino' is replaced by 'Tältä näyttää Suomi, jossa ihmiset kukoistavat ... Se on digitaalisesti itsenäinen Suomi, joka käyttää teknologiaa omilla ehdoillaan: ...'. 'kukoistavat' describes the life; the chain ends at digital independence and our own terms. The inflected 'omilla ehdoillaan' is the body form with Suomi as subject, not the slogan. New wording, not a quote.",
+    "The source says 'Julkinen talous on 11 miljardia euroa vahvempi'. The figure is replaced by 'velkajarrusta sovittu tavoite täyttyy' because the fiscal table sums to +9,3 once the 8 % pension level cut is removed (brief default); both 9,3 and 11,0 lie inside the 8-11 mrd range. Restore the figure once the headline is decided.",
+    "Source wording 'ilman että summasta on leikattu lapsilta, köyhiltä tai sairailta' replaced by 'eikä peruspalveluista ole leikattu' (source l. 9 wording); the table still contains low-value-care cuts and the long-term-care wealth fee.",
+    "Encryption is stated only as 'perusoikeus' (source: 'perustuslain suojaama perusoikeus') and sits under freedom, not as a digital-independence measure.",
+    "Added beyond the source's five items, each from another source section: growth company keeps capital, talent and decision power in Finland (l. 21, 63),'Viranomaisen päätöksestä vastaa ihminen' (l. 227), teacher training before AI in class (l. 157/162), emissions and nature loss priced and ineffective subsidies removed (l. 246, 259).",
+    "Dropped from the source: 'isien osuus vanhempainvapaista on kasvanut' (no measure in the brief's goal list carries it by name).",
+    "The opening line no longer makes flourishing depend on checkability ('kukoistavat, jos nämä asiat voi tarkistaa'); it now reads 'Jos tavoitteeni toteutuvat, nämä asiat voi tarkistaa vuonna 2031', and 'kukoistaa' is carried by the second-to-last paragraph."
+  ]
+}

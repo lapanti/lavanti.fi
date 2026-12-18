@@ -1,10 +1,15 @@
 ---
+import type { GoalsPillar } from '../../content/goals'
 import type { Lang } from '../../content/nav'
 
+import { goalsLabels } from '../../content/goals'
 import { tags } from '../../content/tags'
+import { getGoalsSites, goalsThemeLinks } from '../../lib/goals'
+import { goalsPillarAnchor } from '../../lib/goalsRoutes'
 import { getExcerptPosts } from '../../lib/posts'
 import { colors, typographics } from '../../lib/styles'
 import Eyebrow from '../Eyebrow.astro'
+import GoalsLinkList from '../goals/GoalsLinkList.astro'
 import PlateHeading from '../PlateHeading.astro'
 
 interface Read {
@@ -22,6 +27,12 @@ interface BaseProps {
 
 /** A topic pillar: the reads are the first PILLAR_READS `featured` posts of its tag. */
 interface TagProps extends BaseProps {
+    /**
+     * Which pillar of the goals section this block is (.agents/specs/goals/spec.md). The
+     * block then carries the pillar's anchor, which the pillar's theme page links back to,
+     * and lists that theme's goals once this language has the theme's page.
+     */
+    goalsPillar?: GoalsPillar
     lang: Lang
     reads?: never
     tag: string
@@ -29,6 +40,7 @@ interface TagProps extends BaseProps {
 
 /** A pillar with hand-picked reads (the about page's biography sections). */
 interface ReadsProps extends BaseProps {
+    goalsPillar?: never
     lang?: never
     reads: Read[]
     tag?: never
@@ -53,6 +65,10 @@ const featuredReads = async (tag: string, lang: Lang): Promise<Read[]> => {
 const props = Astro.props
 const reads = props.tag === undefined ? props.reads : await featuredReads(props.tag, props.lang)
 
+const pillar = props.goalsPillar === undefined ? undefined : { lang: props.lang, n: props.goalsPillar }
+const pillarAnchor = pillar && goalsPillarAnchor(pillar.lang, pillar.n)
+const pillarGoals = pillar && goalsThemeLinks((await getGoalsSites())[pillar.lang], 'pillar', pillar.n)
+
 const toneColors = {
     aqua: { ground: colors.aquaBlue, ink: colors.aquaInk, inkSoft: colors.aquaInkSoft },
     oat: { ground: colors.oat, ink: colors.oatInk, inkSoft: colors.oatSoft },
@@ -73,6 +89,13 @@ const toneColors = {
 >
     .pillar {
         background: var(--ground);
+    }
+
+    /* Takes no room; clears the sticky header when a link lands on it. */
+    .pillar-anchor {
+        display: block;
+        height: 0;
+        scroll-margin-top: 6.5rem;
     }
 
     .pillar-body {
@@ -171,7 +194,9 @@ const toneColors = {
         }
     }
 </style>
-<section class="pillar section" id={id}>
+<section class="pillar section" id={id ?? pillarAnchor}>
+    {/* A block that has an id of its own still answers to the pillar's anchor. */}
+    {id && pillarAnchor && <span class="pillar-anchor" id={pillarAnchor} />}
     <div class="sheet">
         <div class="inner">
             <Eyebrow color={toneColors.inkSoft}>{eyebrow}</Eyebrow>
@@ -209,6 +234,16 @@ const toneColors = {
                     </ul>
                 </div>
             </div>
+            {
+                pillar && pillarGoals && (
+                    <GoalsLinkList
+                        heading={goalsLabels[pillar.lang].pillarGoals(pillar.n)}
+                        ink={toneColors.ink}
+                        lead={pillarGoals}
+                        links={pillarGoals.goals}
+                    />
+                )
+            }
         </div>
     </div>
 </section>

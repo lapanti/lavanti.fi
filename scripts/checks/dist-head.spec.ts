@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { checkJsonLdDomains, checkJsonLdGraph, checkPage, findTags, isSkippablePage, parseAttrs } from './dist-head'
+import {
+    checkGoalsPage,
+    checkJsonLdDomains,
+    checkJsonLdGraph,
+    checkPage,
+    findTags,
+    isSkippablePage,
+    parseAttrs,
+} from './dist-head'
 
 // ── shared test fixtures ──────────────────────────────────────────────────────
 
@@ -450,5 +458,53 @@ describe('checkJsonLdDomains', () => {
     it('flags WebPage-only properties on nested nodes', () => {
         const page = { '@type': 'CollectionPage', mainEntity: { '@type': 'ItemList', breadcrumb: 'x' } }
         expect(checkJsonLdDomains([page])).toEqual(['breadcrumb is a WebPage property, found on ItemList'])
+    })
+})
+
+describe('goals pages', () => {
+    const GOALS_PATH = '/sv/mal/ett/'
+    const link = (path: string, hreflang: string): string =>
+        `<link href="https://lavanti.fi${path}" hreflang="${hreflang}" rel="alternate">`
+    const goalsHtml = (hreflangs: string): string =>
+        pageHtml({
+            canonical: `<link href="https://lavanti.fi${GOALS_PATH}" rel="canonical">`,
+            hreflangs,
+        }).replace('<html>', '<html lang="sv">')
+    const built = new Set([...BUILT_PATHS, GOALS_PATH, '/fi/tavoitteet/yksi/'])
+    const hreflangProblems = (html: string): string[] =>
+        checkPage(html, GOALS_PATH, built).filter((problem) => /hreflang|x-default/.test(problem))
+
+    it('accepts a subset of languages on a goals page when fi, the page language and x-default are there', () => {
+        const html = goalsHtml(
+            [
+                link('/fi/tavoitteet/yksi/', 'fi'),
+                link(GOALS_PATH, 'sv'),
+                link('/fi/tavoitteet/yksi/', 'x-default'),
+            ].join('')
+        )
+
+        expect(hreflangProblems(html)).toEqual([])
+    })
+
+    it('still requires the page language and x-default on a goals page', () => {
+        const html = goalsHtml([link('/fi/tavoitteet/yksi/', 'fi'), link('/fi/tavoitteet/yksi/', 'x-default')].join(''))
+
+        expect(hreflangProblems(html)).toEqual(['expected hreflang set fi,sv,en,x-default, found fi,x-default'])
+    })
+
+    it('requires noindex while the section is unpublished', () => {
+        const noindex = '<html><head><meta content="noindex, nofollow" name="robots"></head><body></body></html>'
+
+        expect(checkGoalsPage(noindex, false)).toEqual([])
+        expect(checkGoalsPage('<html><head></head><body></body></html>', false)).toEqual([
+            'goals page without robots noindex while GOALS_INDEXABLE is false',
+        ])
+        expect(checkGoalsPage('<html><head></head><body></body></html>', true)).toEqual([])
+    })
+
+    it('flags a fragment id used twice on a page', () => {
+        const html = '<html><head></head><body><h2 id="goal-a">A</h2><li id="goal-a">B</li><p id="b"></p></body></html>'
+
+        expect(checkGoalsPage(html, true)).toEqual(['fragment id "goal-a" appears more than once'])
     })
 })

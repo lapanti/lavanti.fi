@@ -1,0 +1,29 @@
+{
+  "kind": "theme",
+  "theme": "digitaalinen-itsenaisyys",
+  "tier": "goal",
+  "pillar": null,
+  "order": 5,
+  "anchor": "digitaalinen-itsenaisyys",
+  "aliases": [
+    "mita-digitaalinen-itsenaisyys-tarkoittaa"
+  ],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "updatedDate": "2026-12-16",
+  "reviewFlags": [
+    "Lede figure 'noin kaksi kolmasosaa viranomaistoiminnoista yhdysvaltalaisilla pilvipalveluilla' is from the source text (l. 43) with no URL; the wiki also holds a newer measured figure, 56 % of national public-sector services (Aalto/ETLA GEOCLOUD, Nov 2026). Decide which to use.",
+    "Answer uses the wiki's short definition 'kykyä valita ja kykyä lähteä' (Happy Hacking Day 1.10.2026) and 'lainsäädännön piirissä' instead of the source's 'toimivallassa' (suomen-kieli 9.1).",
+    "Dropped: Nordplus/NordForsk funding and wider Swedish teaching and language immersion (source l. 49). No wiki backing and not a digital-independence measure; candidate for theme 3 or removal.",
+    "Dropped: 10-15 % of domestic compute operators' capacity reserved for open-model training (source l. 55). Brief: compute reservations have no wiki backing and the wiki rejects sector-specific obligations.",
+    "Background-only items not carried over: 3 000 open-stack professionals by 2030 (about 85 M EUR/yr), EU-level shield against third-country sanctions, frontier-model contingency plan with five negotiation cards, mid-term metrics 1.6.2029, Nordic 200-bn-parameter model family (250-400 M EUR).",
+    "Review: 'salausavaimet' removed from the answer (brief: encryption only in theme vapaus-varmaksi); the sentence now says 'palvelun tarjoaja ja sopimusehdot', following the wiki line that the deciding factor is whose law applies, not server location.",
+    "Review: the under-10 000-user exception (source l. 228) was removed from this also-list because theme vapaus-varmaksi lists the same measure; confirm it stays there.",
+    "Review: Nordic also-item reworded from 'yhteistä pohjoismaista hankintapöytää' to 'yhteisiä pohjoismaisia hankintoja' and put in first person; it has the source text (l. 47-49) behind it, no wiki note.",
+    "Restructure 16.12: tier 'goal' (eyebrow 'Tavoite'), order 5. Digital independence is what the three pillars build, not a pillar and not their foundation.",
+    "Title changed to 'Digitaalisesti itsenäinen Suomi'. Alternative: the earlier title 'Päätösvalta pysyy meillä'.",
+    "Lede: new opening sentence 'Toimivan talouden, saumattoman sivistyksen ja varman vapauden varaan rakennamme digitaalisesti itsenäisen Suomen.' It mirrors the hub lede; the rest of the lede is unchanged. Pillar order follows the hub lede (talous, sivistys, vapaus), not Lauri's spoken order (talous, vapaus, sivistys).",
+    "sloganLine kept as it was; the page order of the themes changed, so older flags that say 'theme 1' mean this theme and 'theme 3' means sivistys-saumattomaksi."
+  ]
+}

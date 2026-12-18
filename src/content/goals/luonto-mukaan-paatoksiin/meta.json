@@ -1,0 +1,34 @@
+{
+  "kind": "goal",
+  "theme": "ilmasto-ja-luonto",
+  "order": 3,
+  "group": null,
+  "ai": false,
+  "anchor": "luonto-mukaan-paatoksiin",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Suomen Luontopaneeli",
+      "title": "Luonnon tarjoamat hyödyt hyvinvoinnille ja yhteiskunnan kriisinkestävyydelle (Suomen Luontopaneelin julkaisuja 3/2026)",
+      "url": "https://luontopaneeli.fi/wp-content/uploads/2026/11/suomen-luontopaneelin-julkaisuja-3-2026-luonnon-tarjoamat-hyodyt.pdf",
+      "date": "2026-11-04"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": -200,
+    "note": "Fiscal row S13 Luonnonsuojelun ja ennallistamisen lisärahoitus METSO- ja Helmi-ohjelmien kautta (-0,2 mrd, own sizing), earmarked from rows R4 and R16."
+  },
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F5 17.12.2026: relatedPosts left empty as doubtful: candidates 91 and 78 are Kirkkonummi forest posts, none is on national nature policy. Lauri's call.",
+    "Simplified: the source's discount-rate detail (under 3 % or declining rate for multi-decade nature projects) and 'arvot, joita ei voi mitata rahassa' are left out of the commitment as jargon; no wiki note backs the discount rate.",
+    "No wiki backing for the ditching measures (uudisojitusten kielto, kunnostusojitusten luvanvaraisuus); they rest on the Luontopaneeli recommendations in docs/ohjelma/tausta/luonnon-hyodyt.md, and making maintenance ditching permit-based is the document's own solution.",
+    "Not costed: the source says protecting state old-growth forests lowers Metsähallitus' profit transfer to the state and that this loss has not been calculated. The price line does not mention it; add a sentence if Lauri wants it said.",
+    "The two benefit figures are from separate willingness-to-pay studies; the panel says they should not be compared or summed. The text does not sum them.",
+    "Review reworded 'uhanalaisten metsälajien väheneminen' to 'määrän pieneneminen' (the draft could be read as the species declining) and restored 'vuoteen 2040 mennessä' for the Baltic figure.",
+    "Continuous-cover forestry on peatland and METSO support for owners who give up ditching are in the theme's 'also' list, not here.",
+    "No proof line: nothing verified on what Lauri has already done for nature protection (the Kirkkonummi Keskusmetsä note exists in the wiki but was not read)."
+  ]
+}
