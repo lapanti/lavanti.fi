@@ -13,9 +13,9 @@ interface Props {
 }
 
 /*
- * The payment step between the form and the thanks page: the amount, MobilePay 46492 (or, when
- * MobilePay online is switched on, a button that opens MobilePay with the amount filled in), the ref,
- * the bank-transfer fallback, then "Lahjoitin", a link to the thanks page with
+ * The payment step between the form and the thanks page: the amount, MobilePay 46492 with the ref as
+ * the message (or, when MobilePay online is switched on, a button that opens MobilePay with the
+ * amount filled in), the bank-transfer fallback with the ref, then "Lahjoitin", a link to the thanks page with
  * the same query. A company (y=1) gets the invoice note and a plain continue link instead.
  * payment.client.ts fills in everything that depends on the validated query.
  */
@@ -35,6 +35,7 @@ const scriptData: AdoptionPaymentData = {
     },
     refNote: content.mobilePay.refNote('%s'),
     thanksPath: THANKS_PATH[lang],
+    transferMessage: t.fallback.message('%s'),
 }
 ---
 
@@ -109,16 +110,16 @@ const scriptData: AdoptionPaymentData = {
             <div class="online" data-online hidden>
                 <button class="btn btn--solid" data-online-donate type="button"></button>
             </div>
-            <div data-manual>
+            <div class="steps" data-manual>
                 <MobilePayBox lang={lang}>
                     <p class="donate" data-donate></p>
                 </MobilePayBox>
-            </div>
-            <div class="ref">
-                <p data-ref-note></p>
-                <button class="btn" data-copied={content.mobilePay.copied} data-ref-copy type="button"
-                    >{content.mobilePay.copyRef}</button
-                >
+                <div class="ref">
+                    <p data-ref-note></p>
+                    <button class="btn" data-copied={content.mobilePay.copied} data-ref-copy type="button"
+                        >{content.mobilePay.copyRef}</button
+                    >
+                </div>
             </div>
             <div class="transfer">
                 <p>{t.fallback.lead}</p>
@@ -128,7 +129,7 @@ const scriptData: AdoptionPaymentData = {
                     <dt>IBAN</dt>
                     <dd class="iban">{ASSOCIATION_IBAN}</dd>
                 </dl>
-                <p>{t.fallback.message}</p>
+                <p data-transfer-message></p>
             </div>
         </div>
 
