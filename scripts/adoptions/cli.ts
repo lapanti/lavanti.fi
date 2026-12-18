@@ -9,6 +9,7 @@
  *   npm run adoptions:revoke <id|ref>
  *   npm run adoptions:print
  *   npm run adoptions:page-add <id|ref> · npm run adoptions:page-remove <slug>
+ *   npm run adoptions:mobilepay-webhook <url>
  *
  * approve: after matching the MobilePay report by ref (or name, amount and date). Refuses a
  * company-form name without company details, warns when the payer differs from the sign name,
@@ -24,8 +25,13 @@
  * page-add|page-remove: changes one entry of src/content/adoptionPages.json in a commit of its own
  * (GPG-signed) on its own branch from origin/main, pushes it and opens the PR. It needs a clean
  * working tree.
+ * mobilepay-webhook: registers the MobilePay online webhook once per environment and prints its
+ * secret for the Pages secret MOBILEPAY_WEBHOOK_SECRET. `list` marks rows MobilePay online already
+ * confirmed; `reject` on one reminds to refund it in the MobilePay portal.
  *
  * Env (.env): ADOPTIONS_TOKEN. ADOPTIONS_URL overrides the site origin (default https://lavanti.fi).
+ * mobilepay-webhook needs MOBILEPAY_CLIENT_ID, MOBILEPAY_CLIENT_SECRET, MOBILEPAY_MSN and
+ * MOBILEPAY_SUBSCRIPTION_KEY instead and, for the test environment, MOBILEPAY_API=https://apitest.vipps.no.
  */
 
 /* eslint-disable import-x/extensions -- node --experimental-strip-types needs explicit extensions */
@@ -37,6 +43,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { INVOICE_TITLE } from '../../src/content/signAdoption.ts'
+import { mobilePayConfig, registerWebhook } from '../../src/lib/mobilePay.ts'
 import { helsinkiDateOf } from '../../src/lib/publishing.ts'
 import {
     type Adoption,
@@ -73,12 +80,13 @@ const fail = (message: string): never => {
     throw new Error(message)
 }
 
-const token = process.env.ADOPTIONS_TOKEN ?? exit('Missing ADOPTIONS_TOKEN (set it in .env).')
+// Read on first use: mobilepay-webhook talks to MobilePay only and needs no admin token.
+const token = (): string => process.env.ADOPTIONS_TOKEN ?? exit('Missing ADOPTIONS_TOKEN (set it in .env).')
 
 const api = async (path: string, init: RequestInit = {}): Promise<Response> => {
     const res = await fetch(`${ORIGIN}/api/adoptoi${path}`, {
         ...init,
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...init.headers },
+        headers: { Authorization: `Bearer ${token()}`, 'Content-Type': 'application/json', ...init.headers },
     })
     if (!res.ok) fail(`${init.method ?? 'GET'} ${path} failed: ${res.status} ${(await res.text()).slice(0, 200)}`)
 
@@ -101,6 +109,7 @@ const describe = (r: Adoption) =>
     `${r.id}  ${r.ref_code}  ${r.created_at.slice(0, 10)}  ${signLabel(r)} × ${r.quantity} (${donation(r)} €)  ${r.municipality}  ${r.lang}` +
     (r.company_name ? `\n    yritys: ${r.company_name} ${r.business_id} → ${r.billing_address}` : '') +
     (r.payer_name ? `\n    maksaja: ${r.payer_name}` : '') +
+    (r.paid_at ? `\n    MAKSETTU MobilePayllä ${r.paid_at.slice(0, 10)}` : '') +
     `\n    ${r.email}${r.public ? '  · listalla' : ''}${r.consent_page_at ? '  · oma sivu' : ''}`
 
 const list = async () => {
@@ -178,9 +187,23 @@ const simple = (action: string, done: string) => async (args: string[]) => {
     const { adoptions, messages } = await inbox()
     const rows = [...adoptions, ...messages, ...(action === 'reject' ? [] : await approvedRows())]
     for (const id of idsFrom(args, rows)) {
+        const r = rows.find((x) => x.id === id)
         await act(id, action)
-        console.log(`${done} ${rows.find((r) => r.id === id)?.ref_code ?? id}.`)
+        console.log(`${done} ${r?.ref_code ?? id}.`)
+        if (action === 'reject' && r?.paid_at) {
+            console.warn('  MobilePay online already took this donation: refund it in portal.vippsmobilepay.com.')
+        }
     }
+}
+
+/** Registers the MobilePay webhook once per environment and prints the secret for the Pages settings. */
+const mobilePayWebhook = async ([url]: string[]) => {
+    const config = mobilePayConfig(process.env) ?? fail('Set the MOBILEPAY_* keys in .env first.')
+    if (!url?.startsWith('https://'))
+        fail('Usage: npm run adoptions:mobilepay-webhook https://lavanti.fi/api/adoptoi/mobilepay')
+    const { id, secret } = await registerWebhook(config, fetch, url)
+    console.log(`Registered webhook ${id} for ${url} at ${config.api}.`)
+    console.log(`Set this as the Pages secret MOBILEPAY_WEBHOOK_SECRET (shown once): ${secret}`)
 }
 
 /** Approves the text printed here; the server refuses if the adopter has edited it since. */
@@ -329,6 +352,7 @@ const approve = async (args: string[]) => {
             console.warn(`${r.ref_code}: ${key} reaches ${total} € (≥ 2 000 €): tarkista myös muut kanavat.`)
 
         await act(r.id, 'approve', {
+            // A row MobilePay online already confirmed keeps paid_via 'mobilepay' on the server.
             paid_via: via ?? (r.company_name ? 'lasku' : 'mobilepay'),
             ...(payer === undefined ? {} : { payer_name: payer }),
         })
@@ -374,6 +398,7 @@ const commands: Record<string, (args: string[]) => Promise<void>> = {
     approve,
     'approve-message': approveMessage,
     list,
+    'mobilepay-webhook': mobilePayWebhook,
     page,
     print,
     reject: simple('reject', 'Rejected'),
@@ -385,7 +410,7 @@ try {
         commands[command ?? ''] ??
         (() =>
             fail(
-                'Usage: npm run adoptions:<list | approve | reject | approve-message | reject-message | revoke | print | page-add | page-remove> [<id|ref…>] [-- <flags>]; see scripts/adoptions/cli.ts'
+                'Usage: npm run adoptions:<list | approve | reject | approve-message | reject-message | revoke | print | page-add | page-remove | mobilepay-webhook> [<id|ref…>] [-- <flags>]; see scripts/adoptions/cli.ts'
             ))
     )(args)
 } catch (err) {
