@@ -451,7 +451,13 @@ export const handlePayStatus = async (
 ): Promise<Response> => {
     const config = mobilePayConfig(env)
     const ref = new URL(request.url).searchParams.get('ref')
-    if (ref === null) return json({ enabled: config !== null && env.DB !== undefined })
+    /*
+     * Off until the webhook secret is set too: without the webhook, a donor who approves in the app
+     * and never returns is never captured, and the reservation lapses.
+     */
+    if (ref === null) {
+        return json({ enabled: config !== null && env.DB !== undefined && Boolean(env.MOBILEPAY_WEBHOOK_SECRET) })
+    }
     if (!config || !env.DB) return json({ error: 'palvelu' }, 503)
     if (!REF.test(ref)) return json({ state: 'failed' })
 

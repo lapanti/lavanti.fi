@@ -107,7 +107,8 @@ local  npm run adoptions:list | :approve | :reject | :approve-message | :reject-
 
 The payment step can open MobilePay with the amount already filled in, through the Vipps MobilePay
 [ePayment API](https://developer.vippsmobilepay.com/api/epayment/) directly (no payment service
-provider). It is off until all four API keys are set; until then the page shows only number 46492, as before.
+provider). It is off until all four API keys and `MOBILEPAY_WEBHOOK_SECRET` are set, so a donor who never returns
+from the app is still captured by the webhook; until then the page shows only number 46492, as before.
 Client: `src/lib/mobilePay.ts` (fetch and Web Crypto, no imports).
 
 - **Switch:** `GET /api/adoptoi/maksu` → `{enabled}`. The page asks on load. Online mode needs the edit
