@@ -655,6 +655,10 @@ describe('MobilePay online', () => {
         const get = new Request('https://lavanti.fi/api/adoptoi/maksu')
         const off = await handlePayStatus(get, { DB: fakeDb().db }, fakeMobilePay().fetchFn)
         expect(await off.json()).toEqual({ enabled: false })
+        const noWebhook = { ...mpEnv().env, MOBILEPAY_WEBHOOK_SECRET: undefined }
+        expect(await (await handlePayStatus(get, noWebhook, fakeMobilePay().fetchFn)).json()).toEqual({
+            enabled: false,
+        })
         expect(await (await handlePayStatus(get, mpEnv().env, fakeMobilePay().fetchFn)).json()).toEqual({
             enabled: true,
         })
