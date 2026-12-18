@@ -678,8 +678,63 @@ describe('MobilePay online', () => {
             returnUrl: 'https://lavanti.fi/fi/adoptoi/lahjoita/?ref=K-12345&n=5&y=0&mp=1',
         })
         expect(calls[0]).toEqual({
-            args: [reference, 7],
-            sql: 'UPDATE sign_adoptions SET mp_reference = ? WHERE id = ?',
+            args: [reference, 'K-12345'],
+            sql: 'UPDATE sign_adoptions SET mp_reference = ? WHERE ref_code = ?',
+        })
+    })
+
+    describe('on submit', () => {
+        const submitEnv = (db = fakeDb().db) => ({
+            ...MOBILEPAY_ENV,
+            DB: db,
+            MOBILEPAY_WEBHOOK_SECRET: 'whsec',
+            TURNSTILE_SECRET: 's',
+        })
+        /** Turnstile passes; every MobilePay call goes to `mp`. */
+        const withTurnstile = (mp: ReturnType<typeof fakeMobilePay>) => async (url: string, init?: RequestInit) =>
+            url.includes('turnstile') ? turnstile(true)() : mp.fetchFn(url, init)
+
+        it('sends a private donor straight to MobilePay', async () => {
+            const { calls, db } = fakeDb()
+            const mp = fakeMobilePay({ redirectUrl: 'https://landing.vipps.no?token=x' })
+            const res = await handleSubmit(post(valid), submitEnv(db), withTurnstile(mp), T, gen)
+            expect(await res.json()).toEqual({
+                redirectUrl: 'https://landing.vipps.no?token=x',
+                ref: 'K-12345',
+                token: 'secret-token',
+            })
+            const reference = `adoptoi-K-12345-${T.getTime().toString(36)}`
+            expect(JSON.parse(mp.calls[1].init.body as string)).toMatchObject({
+                amount: { currency: 'EUR', value: 5500 },
+                reference,
+                returnUrl: 'https://lavanti.fi/fi/adoptoi/lahjoita/?ref=K-12345&n=2&y=0&mp=1',
+            })
+            expect(calls[1]).toEqual({
+                args: [reference, 'K-12345'],
+                sql: 'UPDATE sign_adoptions SET mp_reference = ? WHERE ref_code = ?',
+            })
+        })
+
+        it('keeps the payment step for a company, a plain post, MobilePay off or failing', async () => {
+            const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+            const mp = fakeMobilePay({ redirectUrl: 'https://landing.vipps.no' })
+            const companyRes = await handleSubmit(post(company), submitEnv(), withTurnstile(mp), T, gen)
+            expect(await companyRes.json()).toEqual({ ref: 'K-12345', token: 'secret-token' })
+            const plain = await handleSubmit(post(valid, 'text/html'), submitEnv(), withTurnstile(mp), T, gen)
+            expect(plain.headers.get('Location')).toBe('https://lavanti.fi/fi/adoptoi/lahjoita/?ref=K-12345&n=2&y=0')
+            const noWebhook = { ...submitEnv(), MOBILEPAY_WEBHOOK_SECRET: undefined }
+            expect(await (await handleSubmit(post(valid), noWebhook, withTurnstile(mp), T, gen)).json()).toEqual({
+                ref: 'K-12345',
+                token: 'secret-token',
+            })
+            expect(mp.calls).toHaveLength(0)
+
+            const down = fakeMobilePay({ error: 'down' }, 500)
+            const failing = await handleSubmit(post(valid), submitEnv(), withTurnstile(down), T, gen)
+            expect(failing.status).toBe(200)
+            expect(await failing.json()).toEqual({ ref: 'K-12345', token: 'secret-token' })
+            expect(errorLog).toHaveBeenCalledWith(expect.stringMatching(/^adoptoi: MobilePay payment failed/))
+            errorLog.mockRestore()
         })
     })
 
