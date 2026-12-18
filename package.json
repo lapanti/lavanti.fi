@@ -42,6 +42,7 @@
     "adoptions:print": "node --env-file-if-exists=.env --experimental-strip-types scripts/adoptions/cli.ts print",
     "adoptions:page-add": "node --env-file-if-exists=.env --experimental-strip-types scripts/adoptions/cli.ts page add",
     "adoptions:page-remove": "node --env-file-if-exists=.env --experimental-strip-types scripts/adoptions/cli.ts page remove",
+    "adoptions:mobilepay-webhook": "node --env-file-if-exists=.env --experimental-strip-types scripts/adoptions/cli.ts mobilepay-webhook",
     "suggest:faq": "node --env-file-if-exists=.env --experimental-strip-types scripts/suggest-faq.ts",
     "suggest:links": "node --env-file-if-exists=.env --experimental-strip-types scripts/suggest-links.ts",
     "suggest:tags": "node --env-file-if-exists=.env --experimental-strip-types scripts/suggest-tags.ts",
