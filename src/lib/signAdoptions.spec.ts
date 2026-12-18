@@ -736,6 +736,25 @@ describe('MobilePay online', () => {
             expect(errorLog).toHaveBeenCalledWith(expect.stringMatching(/^adoptoi: MobilePay payment failed/))
             errorLog.mockRestore()
         })
+
+        it('stops waiting for a MobilePay that does not answer', async () => {
+            const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+            vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+            const hang = async (url: string) =>
+                url.includes('turnstile') ? turnstile(true)() : new Promise<Response>(() => undefined)
+            let res: Response | undefined
+            void handleSubmit(post(valid), submitEnv(), hang, T, gen).then((r) => (res = r))
+            // Form parsing and hashing take real event-loop turns before the timer starts.
+            for (let waited = 0; !res && waited < 20_000; waited += 1000) {
+                await new Promise((resolve) => setImmediate(resolve))
+                await vi.advanceTimersByTimeAsync(1000)
+            }
+            vi.useRealTimers()
+            if (!res) throw new Error('handleSubmit did not answer')
+            expect(await res.json()).toEqual({ ref: 'K-12345', token: 'secret-token' })
+            expect(errorLog).toHaveBeenCalledWith('adoptoi: MobilePay payment failed: no answer in 8000 ms')
+            errorLog.mockRestore()
+        })
     })
 
     it('refuses a wrong token, a company, a paid row and a missing configuration', async () => {

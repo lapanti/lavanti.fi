@@ -119,7 +119,7 @@ Client: `src/lib/mobilePay.ts` (fetch and Web Crypto, no imports). Both starts b
 - **Start from the form:** when the switch is on and the row has no company, the JSON answer of
   `POST /api/adoptoi` also creates the payment and carries `redirectUrl` next to `{ref, token}`. The
   form stores the ref and token in sessionStorage first, then opens `redirectUrl` (an `https://` URL
-  only). Without `redirectUrl` (a company, online mode off, MobilePay failing: logged, the stored row
+  only). Without `redirectUrl` (a company, online mode off, MobilePay failing or silent for 8 s: logged, the stored row
   stays) the form goes to the payment step as before. A plain post (no script) always gets the 303
   to the payment step, which needs script for the return check anyway. Starting the payment on the
   payment step's load instead was rejected: back from MobilePay would reload the step, start again
