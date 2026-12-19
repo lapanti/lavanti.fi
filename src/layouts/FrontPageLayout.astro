@@ -5,7 +5,7 @@ import type { FaqItem, JsonLdType } from '../lib/jsonld'
 
 import HeroBanner from '../components/HeroBanner.astro'
 import HeroPreloadLinks from '../components/HeroPreloadLinks.astro'
-import { sloganContent } from '../content/slogan'
+import { frontPageMetaDescription, sloganContent } from '../content/slogan'
 import { getImage } from '../lib/images'
 import { ogId } from '../lib/og/id'
 import BaseLayout from './BaseLayout.astro'
@@ -32,12 +32,7 @@ const ogImage = slug
     : getImage('og-image-lauri-lavanti', 'ogFlat').src
 const resolvedLang = lang ?? 'fi'
 const slogan = sloganContent[resolvedLang]
-
-/*
- * Search and share snippets lead with the slogan. The hero paragraph keeps the bare
- * description, since the slogan is already the h1 right above it.
- */
-const metaDescription = description && `${slogan.prefix} ${slogan.restingWord}. ${description}`
+const metaDescription = description && frontPageMetaDescription(resolvedLang, description)
 ---
 
 <BaseLayout
