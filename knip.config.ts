@@ -9,6 +9,7 @@ const config: KnipConfig = {
         'scripts/generate-hero-treatments.mts',
         'scripts/upload-to-cf-images.mts',
         'scripts/lib/read-json-field.mjs',
+        'scripts/lib/front-page-meta-description.mjs',
         'scripts/gh-pr.mjs',
     ],
     ignoreBinaries: ['magick', 'scripts/mdx-validate.sh', 'thunderbird'],
