@@ -42,3 +42,14 @@ export const sloganContent: Record<Lang, Slogan> = {
         restingWord: 'på våra egna villkor',
     },
 }
+
+/**
+ * Front-page meta description: search and share snippets lead with the slogan. The
+ * frontmatter description alone stays the hero paragraph, under the slogan h1.
+ * scripts/checks/content.sh measures this composed string, not the bare description.
+ */
+export function frontPageMetaDescription(lang: Lang, description: string): string {
+    const { prefix, restingWord } = sloganContent[lang]
+
+    return `${prefix} ${restingWord}. ${description}`
+}
