@@ -53,8 +53,12 @@ if [[ -n "$title_val" ]]; then
 fi
 
 # ── description length ───────────────────────────────────────────────────────
-# All pages: 120–160 characters.
+# All pages: 120–160 characters of the rendered meta description. FrontPageLayout
+# puts the slogan before the frontmatter description, so measure that string.
 desc_val="$(fm_field "$file" description)"
+if [[ -n "$desc_val" ]] && grep -qP "FrontPageLayout" "$file"; then
+    desc_val="$(node "$SCRIPT_DIR/../lib/front-page-meta-description.mjs" "$(fm_field "$file" lang)" "$desc_val")"
+fi
 if [[ -n "$desc_val" ]]; then
     desc_len="$(printf '%s' "$desc_val" | wc -m)"
     if [[ "$desc_len" -lt 120 || "$desc_len" -gt 160 ]]; then
