@@ -50,7 +50,7 @@
     - term: Spent so far
     - definition: /€\d+ \+ €\d+,\d+ committed/
     - term: Still to raise
-    - definition: /€\d+,\d+ As of \d+ November \d+/
+    - definition: /€\d+,\d+ As of \d+ December \d+/
     - text: Why
     - heading "Why publish the figures at all?" [level=2]
     - paragraph: "Transparency and openness are essential to holding public power and public spending to account. In the same way, openness about how political actors are funded is an essential part of democracy. Yet the law only requires this information after the election. That is too late: voters should know who is funding the campaign of the candidate they choose. That is why I disclose my budget openly throughout the campaign, not only after it."
@@ -84,7 +84,7 @@
       - list:
         - listitem: /My own funds €0 \+ €\d+,\d+ pending \d+\.\d+%/
         - listitem: /Loans €\d+,\d+ \d+\.\d+%/
-        - listitem: /Private individuals €\d+,\d+ \+ €\d+ pending 2\.5%/
+        - listitem: /Private individuals €\d+,\d+ \+ €\d+ pending 2\.7%/
         - listitem: /Companies €0 \+ €\d+,\d+ pending 3\.3%/
         - listitem: The party and party associations €0 0.0%
         - listitem: Associations and other bodies €0 0.0%
@@ -94,6 +94,66 @@
     - paragraph:
       - link "Support the campaign":
         - /url: "#support"
+    - text: Support applied for
+    - heading "How did I answer the Pro Markkinatalous questionnaire?" [level=2]
+    - paragraph
+    - paragraph: /In autumn \d+ I applied for election support from Pro Markkinatalous ry \(Pro Market Economy\), an association that distributes support to candidates on the basis of their answers to \d+ pairs of economic policy statements\. The support was not granted, and the association did not give a reason\. I am publishing my answers anyway, because voters should be able to see what answers I gave when applying for funding\./
+    - paragraph
+    - paragraph
+    - paragraph: In each question you choose between two statements on a scale of 1 to 5. Option 1 is strongly agree with A, 3 is can’t say and 5 is strongly agree with B. The statements are the association’s own wording, originally in Finnish.
+    - paragraph
+    - table:
+      - rowgroup:
+        - row "Question My answer":
+          - columnheader "Question"
+          - columnheader "My answer"
+      - rowgroup:
+        - row "1 Economic growth 1 Strongly agree with A":
+          - cell "1 Economic growth"
+          - cell "1 Strongly agree with A"
+        - row "2 Operating environment, regulation and purchasing power 1 Strongly agree with A":
+          - cell "2 Operating environment, regulation and purchasing power"
+          - cell "1 Strongly agree with A"
+        - row "3 Size of the public sector and the service promise 2 Somewhat agree with A":
+          - cell "3 Size of the public sector and the service promise"
+          - cell "2 Somewhat agree with A"
+        - row "4 Companies owned by municipalities and wellbeing services counties 2 Somewhat agree with A":
+          - cell "4 Companies owned by municipalities and wellbeing services counties"
+          - cell "2 Somewhat agree with A"
+        - row "5 Balancing public finances 2 Somewhat agree with A":
+          - cell "5 Balancing public finances"
+          - cell "2 Somewhat agree with A"
+        - row "6 Inheritance and gift tax 4 Somewhat agree with B":
+          - cell "6 Inheritance and gift tax"
+          - cell "4 Somewhat agree with B"
+        - row "7 Earned income tax 1 Strongly agree with A":
+          - cell "7 Earned income tax"
+          - cell "1 Strongly agree with A"
+        - row "8 Corporate tax 3 Can’t say":
+          - cell "8 Corporate tax"
+          - cell "3 Can’t say"
+        - row "9 Work-based immigration 1 Strongly agree with A":
+          - cell "9 Work-based immigration"
+          - cell "1 Strongly agree with A"
+        - row /\d+ The EU and the single market 1 Strongly agree with A/:
+          - cell /\d+ The EU and the single market/
+          - cell "1 Strongly agree with A"
+        - row /\d+ Focus of public RDI funding 2 Somewhat agree with A/:
+          - cell /\d+ Focus of public RDI funding/
+          - cell "2 Somewhat agree with A"
+        - row /\d+ Artificial intelligence and productivity 2 Somewhat agree with A/:
+          - cell /\d+ Artificial intelligence and productivity/
+          - cell "2 Somewhat agree with A"
+        - row /\d+ Education 1 Strongly agree with A/:
+          - cell /\d+ Education/
+          - cell "1 Strongly agree with A"
+        - row /\d+ Working time legislation 2 Somewhat agree with A/:
+          - cell /\d+ Working time legislation/
+          - cell "2 Somewhat agree with A"
+        - row /\d+ Investment 2 Somewhat agree with A/:
+          - cell /\d+ Investment/
+          - cell "2 Somewhat agree with A"
+    - group: Show the statements
     - text: Spending
     - heading "What has the money been spent on?" [level=2]
     - figure "Spending paid and committed, against the money raised":
@@ -130,6 +190,8 @@
     - paragraph: /The campaign’s money comes from Lauri Lavanti’s own funds and from private individuals, companies and associations\. The amount for each source is shown separately, as is the date the figures were last checked\. Every contribution of \d+,\d+ euros or more is published with the supporter’s name\. Smaller supporters are not named\./
     - heading "Does Lauri Lavanti accept corporate funding?" [level=3]
     - paragraph: /Yes\. Lauri Lavanti accepts support from companies, private individuals and associations\. He publishes every contribution of \d+,\d+ euros or more with the supporter’s name\. He also files a voluntary advance disclosure for the campaign with the National Audit Office of Finland\. The law does not require candidates to file an advance disclosure\./
+    - heading "How does adopting a sign show up in the campaign finances?" [level=3]
+    - paragraph: /Adopting a sign at lavanti\.fi\/en\/adopt is a €\d+ donation to the election fundraiser of the support association Digitaalisen itsenäisyyden puolesta ry\. It is ordinary support under the Act on a Candidate’s Election Funding, and the name on the sign is a thank-you for the donation\. At most €\d+,\d+ is accepted from the same donor across all ways of donating, and support of at least €\d+,\d+ is disclosed under the donor’s name\./
     - heading "Where is the election funding disclosure published?" [level=3]
     - paragraph: The National Audit Office of Finland keeps the election funding register at vaalirahoitusvalvonta.fi. Elected members of parliament and their alternates must file a disclosure within two months of the result being confirmed. A candidate may also file a voluntary advance disclosure before the election.
     - heading "How much does a parliamentary election campaign cost?" [level=3]
