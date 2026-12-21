@@ -23,7 +23,7 @@ import { colors } from './styles'
  * Segment colours, all from the Signal Band palette: the five signal colours for the
  * funding sources, the grounds for the neutral rows. The palest of them would vanish
  * against the oat and off-white plates, so FinanceStack outlines every swatch and
- * segment rather than substituting an off-palette colour. `needed` is hatched whole.
+ * segment rather than substituting an off-palette colour. `needed` is a plain fill.
  */
 export type Tone = 'companies' | 'loans' | 'needed' | 'other' | 'own' | 'party' | 'private' | 'spent' | 'unspent'
 
