@@ -9,4 +9,6 @@ also:
   - "Ruotsin kielen opetusta ja kielikylpyä laajennettaisiin rannikon kaksikielisillä alueilla, kuten Kirkkonummella ja Pohjanmaalla."
   - "Pohjoismaista Nordplus- ja NordForsk-rahoitusta lisättäisiin, jotta opiskelijat ja tutkijat pääsisivät liikkumaan maiden välillä."
 ---
+Oppiminen katkeaa siellä, missä vastuu vaihtuu: kotoa päiväkotiin, koulusta työhön ja ammatista toiseen.
+
 Suomi on rakentanut kilpailuetunsa osaamiselle, ja sama tapa toimii tekoälyn aikakaudella. Kun ohjelmiston tekeminen halpenee, osaaminen kallistuu. Siksi oppimisen polun pitää kantaa päiväkodista työuran loppuun niin, ettei kukaan putoa matkalla.
