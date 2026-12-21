@@ -10,4 +10,6 @@ also:
   - "Valmisteverot alkoholi- ja tupakkaveroa lukuun ottamatta sekä ajoneuvovero tarkistettaisiin vuosittain kuluttajahintaindeksin mukaan vuodesta 2028."
   - "Ojituksesta luopuva tai metsänsä suojeleva metsänomistaja saisi METSO-tuen, ja suometsissä suosittaisiin jatkuvapeitteistä kasvatusta."
 ---
+Saastuttaminen on halvempaa kuin työnteko. Käännän sen toisin päin.
+
 Päästöjen ja luontokadon pysäyttäminen on ehto kaikelle muulle. Jos planeetta ei pysy elinkelpoisena, muutkaan tavoitteeni eivät toteudu. Markkinatalous on tähän väline, ja se toimii vain silloin, kun haitalla on hinta.

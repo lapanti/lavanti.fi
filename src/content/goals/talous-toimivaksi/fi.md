@@ -15,4 +15,6 @@ also:
   - "Suurten ja keskisuurten eläkkeiden verotus kiristyisi, ja osittainen varhennettu vanhuuseläke lakkautettaisiin."
   - "Hyvinvointialueiden menojen kasvua hidastettaisiin yhteisillä hankinnoilla ja teknologialla."
 ---
+Suomesta puuttuu tekijöitä, ja kasvuyritys myydään ulkomaille ennen kuin se ehtii kasvaa suureksi.
+
 Tekoäly muuttaa työn, kilpailukyvyn ja julkisten palveluiden perustan. Talous toimii, kun täällä luotu arvo myös jää tänne. Velka, jota otamme nyt, on lasku lapsillemme, joten kerron, mitä tavoitteeni maksavat. Silloin ihmiset ja yritykset voivat kukoistaa Suomessa myös tekoälyn aikakaudella.
