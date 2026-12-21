@@ -19,4 +19,6 @@ also:
   - "Oikeuskansleri tarkastaisi vuosittain, toteutuvatko kielelliset oikeudet digitaalisissa palveluissa."
   - "Länsi-Uudenmaan ruotsinkielinen päivystys saisi rahoituksessa oman rivinsä."
 ---
-Suomi toimii, koska ihmiset luottavat toisiinsa ja viranomaisiin. Luottamus säilyy vain, jos oikeudet eivät riipu siitä, kuka on vallassa. Tekoäly tekee massavalvonnasta helppoa ja halpaa. Siksi rajat kuuluvat lakiin ennen kuin valvontaa rakennetaan.
+Vapaus on varmaa, kun se ei riipu vallanpitäjästä eikä tilisi saldosta.
+
+Suomi toimii, koska ihmiset luottavat toisiinsa ja viranomaisiin. Tekoäly tekee massavalvonnasta helppoa ja halpaa. Siksi rajat kuuluvat lakiin ennen kuin valvontaa rakennetaan.
