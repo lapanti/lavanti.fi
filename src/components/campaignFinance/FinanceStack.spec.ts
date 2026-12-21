@@ -65,14 +65,14 @@ describe('<FinanceStack />', () => {
         expect(result.querySelectorAll('.seg')).toHaveLength(3)
     })
 
-    /* The shortfall is hatched whole, so the solid part of the bar is exactly what has arrived. */
-    it('should draw the shortfall hatched', async () => {
+    /* Only pending money is hatched; the shortfall still to be raised is a plain fill. */
+    it('should draw the shortfall solid', async () => {
         const result = await renderAstroComponent(FinanceStack, {
             props: { caption: 'Mistä rahat tulevat?', lang: 'fi', segments, total: 30000 },
         })
 
-        expect(result.querySelectorAll('.seg--hatched')).toHaveLength(1)
-        expect(result.querySelectorAll('.swatch--hatched')).toHaveLength(1)
+        expect(result.querySelectorAll('.seg--hatched')).toHaveLength(0)
+        expect(result.querySelectorAll('.swatch--hatched')).toHaveLength(0)
     })
 
     describe('with pending money', () => {
@@ -94,7 +94,7 @@ describe('<FinanceStack />', () => {
             const result = await renderAstroComponent(FinanceStack, { props })
             const segs = [...result.querySelectorAll('.seg')]
 
-            expect(segs.map((seg) => seg.classList.contains('seg--hatched'))).toEqual([false, true, true, true])
+            expect(segs.map((seg) => seg.classList.contains('seg--hatched'))).toEqual([false, true, true, false])
             expect(segs[0].getAttribute('style')).toContain('flex: 3000 1 0%')
             expect(segs[1].getAttribute('style')).toContain('flex: 7000 1 0%')
             expect(segs[0].getAttribute('style')?.split(';')[0]).toBe(segs[1].getAttribute('style')?.split(';')[0])
