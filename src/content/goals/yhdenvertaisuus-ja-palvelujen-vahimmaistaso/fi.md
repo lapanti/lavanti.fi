@@ -3,7 +3,7 @@ title: "Hoidolle säädetään koko maahan sama vähimmäistaso"
 summary: "Terapian, päivystyksen ja vanhustenhoidon saatavuus ei putoaisi sovitun tason alle missään päin maata."
 commitments:
   - id: "sote-vahimmaisstandardi"
-    text: "Ajan terapian, päivystyksen, vanhustenhoidon ja vammaispalvelujen saatavuudelle kansallista vähimmäistasoa, joka kaksikielisillä alueilla koskee myös ruotsinkielistä palvelua."
+    text: "Ajan sitä, että sosiaali- ja terveyspalvelujen vähimmäistaso säädetään laissa mitattavina määritelminä, jotka koskevat kaksikielisillä alueilla yhtä lailla ruotsinkielistä palvelua."
   - id: "henkilokohtainen-apu"
     text: "Ajan vammaisten henkilökohtaisen avun säätämistä subjektiiviseksi oikeudeksi."
 price: "Henkilökohtainen apu on mitoitettu 0,2 miljardiin euroon vuodessa ja vähimmäistason ensimmäinen vaihe 0,1 miljardiin euroon vuodessa."

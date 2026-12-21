@@ -7,7 +7,7 @@ commitments:
   - id: "avoin-lahdekoodi-oletukseksi"
     text: "Ajan avointa lähdekoodia oletukseksi kriittisiin julkisiin järjestelmiin ja julkisella rahalla tehdyn koodin julkaisemista avoimella lisenssillä."
   - id: "toimittajariippuvuusarvio"
-    text: "Ajan sitä, että kriittisen julkisen tietojärjestelmän hankinnasta tehdään ennen hankintapäätöstä kirjallinen ja julkinen arvio siitä, miten toimittajan voi vaihtaa ja mitä vaihto maksaa."
+    text: "Ajan jokaiseen kriittiseen hankintaan arviota toimittajariippuvuudesta ennen hankintapäätöstä."
 price: "Siirrettävyys ja modulaarinen hankinta mahdollistaisivat julkisten ICT-menojen leikkaamisen 0,2 miljardilla eurolla vuoden 2031 tasolla."
 proof: "Olen rakentanut työkseni turvallisia ohjelmistoja ja pankkipalveluja yli vuosikymmenen, ja tämän sivuston lähdekoodi on avointa."
 ---
