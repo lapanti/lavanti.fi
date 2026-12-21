@@ -8,8 +8,6 @@ commitments:
     text: "Ajan ansiosidonnaisen työttömyysturvan keston sitomista työhistorian pituuteen."
   - id: "koulutuksen-verokannustin"
     text: "Ajan henkilöstökoulutukselle verokannustinta, jota pienikin yritys pystyy käyttämään."
-  - id: "tekoalysta-neuvotellaan-tyopaikalla"
-    text: "Ajan yhteistoimintalakiin selkeitä ehtoja sille, miten tekoälyn käyttöönotosta neuvotellaan työpaikalla työntekijöiden kanssa."
 price: "Ansiosidonnaisen keston muutos vahvistaa julkista taloutta noin 0,2 miljardia euroa vuodessa."
 proof: "Tekoäly kirjoittaa jo suurimman osan koodista, josta vastaan työssäni, ja vastuu sen toimivuudesta on edelleen minun."
 ---
