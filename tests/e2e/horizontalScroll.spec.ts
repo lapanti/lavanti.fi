@@ -33,6 +33,11 @@ import { TagPage } from './pages/tagPage'
 import { TagSwePage } from './pages/tagSwePage'
 
 test.describe('Horizontal scroll on mobile', () => {
+    test.beforeEach(async ({ isMobile, page }) => {
+        // Keep the 360px phone and use the desktop project for 320px reflow.
+        if (!isMobile) await page.setViewportSize({ height: 568, width: 320 })
+    })
+
     test('home page (fi)', async ({ page }) => {
         const p = new HomePage(page)
         await p.goHome()
@@ -102,6 +107,13 @@ test.describe('Horizontal scroll on mobile', () => {
     test('blog post (sv)', async ({ page }) => {
         const p = new BlogPostPage(page, '/sv/blog/10/sote-ar-valfardssallets-hordsten/')
         await p.goTo()
+        await p.checkNoHorizontalScroll()
+    })
+
+    test('blog post with a long compound word in a heading (sv)', async ({ page }) => {
+        const p = new BlogPostPage(page, '/sv/blog/41/kollektivtrafiken-kan-inte-bli-dyrare-i-all-oandlighet/')
+        await p.goTo()
+        await test.expect(page.locator('main .prose h2').first()).toBeVisible()
         await p.checkNoHorizontalScroll()
     })
 

@@ -309,6 +309,8 @@ const rootTokenRule = `:root{${Object.entries(rootTokens)
         --dur-fast: 0.12s;
         --dur-menu: 0.28s;
         --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        /* Reduce display type by up to 10px as the viewport narrows from 360px to 320px. */
+        --heading-reduction: clamp(0rem, (22.5rem - 100vw) / 4, 0.625rem);
         --measure: 72rem;
         --pad-x: 3.5rem;
         --press: 2px;
@@ -324,6 +326,10 @@ const rootTokenRule = `:root{${Object.entries(rootTokens)
         :root {
             --pad-x: 1.5rem;
             --sec-y: 3.75rem;
+        }
+
+        main :where(.prose, h3, p, caption) {
+            overflow-wrap: anywhere;
         }
     }
     @media (prefers-reduced-motion: reduce) {

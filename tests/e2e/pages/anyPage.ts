@@ -121,9 +121,12 @@ export class AnyPage {
     }
 
     async checkNoHorizontalScroll() {
-        if (!this.isMobile) return
-        const scrollWidth = await this.page.evaluate(() => document.documentElement.scrollWidth)
-        const clientWidth = await this.page.evaluate(() => document.documentElement.clientWidth)
+        const { clientWidth, scrollWidth } = await this.page.evaluate(async () => {
+            await document.fonts.ready
+            const { clientWidth, scrollWidth } = document.documentElement
+
+            return { clientWidth, scrollWidth }
+        })
         /*
          * Some Chromium builds reserve a 1px scrollbar gutter on scrollable pages instead of
          * overlaying it, which pads scrollWidth by 1px with no visible layout change.
