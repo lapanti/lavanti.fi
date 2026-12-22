@@ -117,6 +117,26 @@ test.describe('Horizontal scroll on mobile', () => {
         await p.checkNoHorizontalScroll()
     })
 
+    for (const path of [
+        '/fi/blog/96/julkinen-sektori-mista-rahat-tulevat-mihin-menevat/',
+        '/sv/blog/96/offentlig-sektor-varifran-kommer-pengarna-och-vart-gar-de/',
+        '/en/blog/96/public-sector-where-the-money-comes-from-and-where-it-goes/',
+        '/fi/blog/97/tyoelakkeiden-rahoitus-indeksin-jaadytys/',
+        '/sv/blog/97/finansiering-av-arbetspensioner-indexfrysning/',
+        '/en/blog/97/pension-funding-and-the-index-freeze/',
+    ]) {
+        test(`chart years stay whole and separate on ${path}`, async ({ page }) => {
+            const post = new BlogPostPage(page, path)
+            await post.goTo()
+            await post.checkNoHorizontalScroll()
+            await post.checkChartYears()
+
+            // At 390px even the ten-label cohort chart has room for every tick.
+            await page.setViewportSize({ height: 844, width: 390 })
+            await post.checkChartYears()
+        })
+    }
+
     test('election page (fi)', async ({ page }) => {
         const p = new ElectionPage(page)
         await p.goTo()

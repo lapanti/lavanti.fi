@@ -405,18 +405,45 @@ const rootTokenRule = `:root{${Object.entries(rootTokens)
             line-height: 1.125;
         }
 
-        /* Only the endpoints fit on the axis. The slider and table still carry every year. */
-        figure .x-axis {
-            white-space: nowrap;
-        }
-        figure .x-axis span:not(:first-child, :last-child) {
-            display: none;
-        }
-
         /* Scroll a chart's expanded data table locally rather than stacking digits in a cell. */
         figure > details {
             overflow-wrap: normal;
             overflow-x: auto;
+        }
+    }
+
+    /* The three chart types share the same four-digit years. Measure space in the
+       axis font, not the viewport: two plots on the same page can fit different ticks. */
+    figure .x-axis {
+        container: chart-years / inline-size;
+        font-family: var(--axisFontFamily);
+        font-size: var(--axisFontSize);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    /* Keep the queries inside their feature check: Siteimprove Alfa discards a
+       whole stylesheet when it encounters an unsupported top-level rule. */
+    @supports (container-type: inline-size) {
+        /* Ten and eight years need 40ch and 32ch respectively. Skip alternate ticks
+           and the penultimate one so the last year never has an adjacent label. */
+        @container chart-years (width < 40ch) {
+            .x-axis:has(> :nth-child(10)) > :is(:nth-child(even), :nth-last-child(2)):not(:last-child) {
+                display: none;
+            }
+        }
+        @container chart-years (width < 32ch) {
+            .x-axis:has(> :nth-child(8)) > :is(:nth-child(even), :nth-last-child(2)):not(:last-child) {
+                display: none;
+            }
+        }
+
+        /* Even the line charts' first two ticks collide below 22ch: the first year is
+           flush left, the second centred about 27% along the axis. Keep both endpoints. */
+        @container chart-years (width < 22ch) {
+            .x-axis > :not(:first-child, :last-child) {
+                display: none;
+            }
         }
     }
 
