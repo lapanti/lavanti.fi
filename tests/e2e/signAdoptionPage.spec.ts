@@ -1,6 +1,9 @@
 import AxeBuilder from '@axe-core/playwright' /* eslint-disable-line import-x/no-named-as-default */
 import test, { type Page } from '@playwright/test'
 
+import { adoptionContent } from '../../src/content/signAdoption'
+import { SIGN_PACKAGES } from '../../src/lib/signPackages'
+
 /*
  * Adoptoi kyltti (spec: .agents/specs/sign-adoption/spec.md). Behavioural checks plus inline aria
  * snapshots scoped to the hero and the form, so no file goldens are needed. The Turnstile script
@@ -266,6 +269,38 @@ test.describe('Sign adoption page', () => {
         })
     }
 })
+
+for (const javaScriptEnabled of [false, true]) {
+    test.describe(`Sign adoption prices ${javaScriptEnabled ? 'with' : 'without'} JavaScript`, () => {
+        test.use({ javaScriptEnabled })
+
+        for (const { base, form } of Object.values(adoptionContent)) {
+            test(`should match the selected package and payment method at ${base}`, async ({ page }) => {
+                await mockApi(page)
+                await page.goto(base)
+                const visible = { useInnerText: true }
+                const checkPackages = async (nextStep: typeof form.nextStep) => {
+                    for (const { euros, signs } of SIGN_PACKAGES) {
+                        await page.getByText(form.chip(signs, euros), { exact: true }).click()
+                        await test.expect(page.locator('[data-total]')).toHaveText(form.total(euros), visible)
+                        await test.expect(page.locator('[data-next-step]')).toHaveText(nextStep(euros), visible)
+                    }
+                }
+
+                await checkPackages(form.nextStep)
+                await page.locator('[data-company] summary').click()
+                const companyName = page.getByRole('textbox', { name: form.companyName })
+                await companyName.fill('Esimerkki Oy')
+                await checkPackages(form.nextStepCompany)
+
+                await page.getByLabel(form.unnamed.label).check()
+                await checkPackages(form.nextStepCompany)
+                await companyName.clear()
+                await checkPackages(form.nextStep)
+            })
+        }
+    })
+}
 
 test.describe('Sign adoption page without JavaScript', () => {
     test.use({ javaScriptEnabled: false })
