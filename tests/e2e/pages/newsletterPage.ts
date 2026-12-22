@@ -13,7 +13,7 @@ export class NewsletterPage extends AnyPage {
         super(page)
         this.pageTitle = page.getByRole('heading', { level: 1 })
         this.emailInput = page.locator('input[type="email"]')
-        this.submitButton = page.getByRole('button', { name: 'Tilaa' }).first()
+        this.submitButton = page.getByRole('button', { exact: true, name: 'Tilaa' })
     }
 
     async goTo() {

@@ -53,7 +53,7 @@ A newsletter subscription form powered by MailerLite is embedded on home pages a
   - Scoped using `.ml-form-embedContainer` class (present on root element) rather than per-ID repetition
   - Per-ID selectors are only used where MailerLite JavaScript looks up the specific element; the CSS does not need them
   - Single breakpoint at `1200px` (matches site-wide `CONTENT_SIZE`)
-  - Mobile breakpoint at `400px` for mobile button toggle (MailerLite-specific behaviour)
+  - At `400px` and below, only the spacing and button sizing change. Both layouts use one submit button at every width.
 
 - **Discovery:** The landing page is linked from the contact pages of all three locales. It is not added to the main nav.
 
@@ -102,6 +102,11 @@ A newsletter subscription form powered by MailerLite is embedded on home pages a
 - The `<script is:inline set:html={...}>` pattern must be kept for the success callback — changing to a normal `<script>` block or TypeScript will break the build
 
 ### Scenarios
+
+**Scenario: Keyboard navigation across the mobile breakpoint**
+- Given: The email field has focus in any locale
+- When: The reader presses Tab at 390px, 400px or 401px
+- Then: Focus moves to the visible, accessible submit button and the next Tab reaches the privacy policy link
 
 **Scenario: Form renders in Finnish**
 - Given: `<NewsletterSubscribe lang="fi" />` is rendered
