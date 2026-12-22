@@ -41,10 +41,17 @@ test.describe('Newsletter Page', () => {
         await test.expect(page).toHaveScreenshot()
     })
 
-    test('should render the newsletter form', async ({ page }) => {
+    test('keeps the submit button in the tab order across the mobile breakpoint', async ({ page }) => {
         const newsletterPage = new NewsletterPage(page)
         await newsletterPage.goTo()
 
-        await test.expect(newsletterPage.emailInput).toBeVisible()
+        const privacy = page.getByRole('main').getByRole('link', { name: 'tietosuojaseloste' })
+        for (const width of [390, 400, 401]) {
+            await page.setViewportSize({ height: 844, width })
+            await newsletterPage.emailInput.press('Tab')
+            await test.expect(newsletterPage.submitButton).toBeFocused()
+            await page.keyboard.press('Tab')
+            await test.expect(privacy).toBeFocused()
+        }
     })
 })

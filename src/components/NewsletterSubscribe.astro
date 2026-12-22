@@ -244,45 +244,15 @@ const privacyHref = footerPrivacyPolicyHref[lang]
             width: 100% !important;
         }
     }
-    .ml-mobileButton-horizontal {
-        display: none;
-    }
-
-    .ml-mobileButton-horizontal button {
-        background-color: var(--colorsDeepForest) !important;
-        border: 0 !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        color: var(--colorsOat) !important;
-        cursor: pointer;
-        font-family: var(--fontFamiliesHeading) !important;
-        font-size: 1.125rem !important;
-        font-weight: 800 !important;
-        letter-spacing: 0.08em !important;
-        line-height: 1.4 !important;
-        padding: 0.75rem 1.25rem !important;
-        text-transform: uppercase !important;
-        width: 100% !important;
-    }
 
     @media only screen and (max-width: 400px) {
-        .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent.horozintalForm {
-            padding: 0 0 0.625rem 0 !important;
-        }
-        .ml-form-formContent.horozintalForm .ml-button-horizontal {
-            display: none !important;
-        }
-        .ml-mobileButton-horizontal {
-            display: inline-block !important;
-            margin-bottom: var(--sizes125);
-            width: 100%;
-        }
         .ml-form-formContent.horozintalForm .ml-form-horizontalRow .ml-input-horizontal > div {
-            padding-bottom: 0 !important;
+            padding-bottom: var(--sizes125);
         }
-        .ml-form-formContent.horozintalForm .ml-form-horizontalRow .horizontal-fields {
-            margin-bottom: 0.625rem !important;
-            width: 100% !important;
+        .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-horizontalRow button {
+            font-size: 1.125rem !important;
+            min-height: calc(1.4em + 1.5rem);
+            padding: 0.75rem 1.25rem !important;
         }
     }
 
@@ -437,14 +407,6 @@ const privacyHref = footerPrivacyPolicyHref[lang]
                                 </button>
                             </div>
                         </div>
-                    </div>
-
-                    <div aria-hidden="true" class="ml-mobileButton-horizontal">
-                        <button class="primary" tabindex="-1" type="submit">{content.submitButton}</button>
-                        <button class="loading" disabled="disabled" style="display: none;" tabindex="-1" type="button">
-                            <div class="ml-form-embedSubmitLoad"></div>
-                            <span class="sr-only">{content.loadingLabel}</span>
-                        </button>
                     </div>
 
                     <!-- Privacy policy -->
