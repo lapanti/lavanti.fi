@@ -15,6 +15,7 @@
 
 import { type Lang, LANGS } from '../content/nav'
 import { adoptionContent } from '../content/signAdoption'
+import { isDonationReference, settleDonation } from './donations'
 import {
     backToForm,
     type D1Like,
@@ -607,7 +608,8 @@ export const handlePayStart = async (
 
 /**
  * POST /api/adoptoi/mobilepay — the Vipps MobilePay webhook. Checks the signature, then settles
- * the payment an AUTHORIZED event names. A 5xx makes MobilePay retry.
+ * the payment an AUTHORIZED event names: an adoption, or a donation from /lahjoita
+ * (`settleDonation`). A 5xx makes MobilePay retry.
  */
 export const handleMobilePayWebhook = async (
     request: Request,
@@ -628,8 +630,10 @@ export const handleMobilePayWebhook = async (
         return json({ error: 'bad request' }, 400)
     }
     if (event.name !== 'AUTHORIZED' || typeof event.reference !== 'string') return json({ ignored: true })
+    // One webhook serves the sales unit: a lahjoitus- reference is a /lahjoita donation.
+    const settle = isDonationReference(event.reference) ? settleDonation : settlePayment
     try {
-        return json({ state: await settlePayment(env.DB, config, fetchFn, event.reference, now) })
+        return json({ state: await settle(env.DB, config, fetchFn, event.reference, now) })
     } catch (err) {
         console.error(`adoptoi: MobilePay webhook failed: ${errorMessage(err)}`)
         return json({ error: 'palvelu' }, 503)
