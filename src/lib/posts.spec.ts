@@ -1,3 +1,4 @@
+import { Window } from 'happy-dom'
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -6,6 +7,7 @@ import {
     byPublishDateThenId,
     byRankedIds,
     filterExcerptPosts,
+    getPostHtml,
     type Post,
     sortByRelatedTags,
     stripImportsExports,
@@ -50,6 +52,84 @@ describe('stripImportsExports', () => {
 
     it('leaves body prose untouched', () => {
         expect(stripImportsExports('Just a paragraph with no imports.')).toBe('Just a paragraph with no imports.')
+    })
+})
+
+describe('getPostHtml for RSS', () => {
+    const read = async (body: string) => {
+        const post = makePost({})
+        post.entry.body = body
+        const { document } = new Window()
+        document.body.innerHTML = await getPostHtml(post)
+
+        return document.body
+    }
+
+    it('keeps chart captions in place without module declarations, expressions or editorial comments', async () => {
+        const article = await read(`import LineChart from './LineChart.astro'
+import {
+    contributions,
+    revenue,
+} from './data'
+
+export const components = { h2: H2 }
+
+## Figures
+
+{/* @SEOReviewer: FAQ schema recommended */}
+
+<LineChart
+    caption="Contributions > 20% & rising"
+    data={contributions.map((row) => row.value)}
+    lang="en"
+/>
+
+Details.
+
+<WaffleChart data={revenue} caption='One square = €1bn.' lang="en" />
+<InterestChart caption="Interest spending" data={figures} />`)
+
+        expect(Array.from(article.children, (child) => child.textContent)).toEqual([
+            'Figures',
+            'Contributions > 20% & rising',
+            'Details.',
+            'One square = €1bn.',
+            'Interest spending',
+        ])
+    })
+
+    it('links the image caption and video title without embedding components', async () => {
+        const article = await read(`<ImageWithCaption
+    alt="Street view"
+    caption="Town <square>"
+    image="town"
+/>
+
+<VideoEmbed lang="en" title="Watch the debate" videoId="IpUvpkl-WfQ" />`)
+
+        const links = article.querySelectorAll('a')
+        expect(links).toHaveLength(2)
+        expect(links[0].textContent).toBe('Town <square>')
+        expect(links[0].href).toMatch(/^https:\/\/lavanti\.fi\/images\/town\//)
+        expect(links[1].textContent).toBe('Watch the debate')
+        expect(links[1].href).toBe('https://www.youtube.com/watch?v=IpUvpkl-WfQ')
+    })
+
+    it('preserves Markdown, URLs and literal MDX in code examples', async () => {
+        const example = `import Chart from './Chart.astro'\n<Chart data={values} />\n{/* example */}`
+        const article = await read(`**See** {/* internal */}[source](/en/blog/1/slug/?x=1&y=2) and \`<Chart />\`.
+
+<ColumnChart caption="First" data={a} /> and <ColumnChart caption="second" data={b} />
+
+\`\`\`mdx
+${example}
+\`\`\``)
+
+        expect(article.querySelector('strong')?.textContent).toBe('See')
+        expect(article.querySelector('a')?.getAttribute('href')).toBe('/en/blog/1/slug/?x=1&y=2')
+        expect(article.querySelector('p')?.textContent).toBe('See source and <Chart />.')
+        expect(article.querySelector('p + p')?.textContent).toBe('First and second')
+        expect(article.querySelector('pre code')?.textContent).toBe(`${example}\n`)
     })
 })
 
