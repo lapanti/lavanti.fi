@@ -259,6 +259,22 @@ export const categoryRows = (finance: CampaignFinance, lang: Lang): BarRow[] => 
     }))
 }
 
+/** The reserve reconciles the planned amounts with the budget, not with the money raised or spent. */
+export const categoryBudgetTiles = (finance: CampaignFinance, lang: Lang): { label: string; value: string }[] => {
+    const labels = financeLabels[lang]
+    const { budgeted } = totalSpent(finance)
+    const difference = finance.budget - budgeted
+
+    return [
+        { label: labels.categoryTotal, value: formatEuro(budgeted, lang) },
+        {
+            label: difference < 0 ? labels.overBudget : labels.reserve,
+            value: formatEuro(Math.abs(difference), lang),
+        },
+        { label: labels.budget, value: formatEuro(finance.budget, lang) },
+    ]
+}
+
 /**
  * Our budget against what the 2023 campaigns cost: our own figure first, then the
  * median of each comparison set.

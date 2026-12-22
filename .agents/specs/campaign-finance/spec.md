@@ -2,7 +2,7 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-10-05
+> **Last updated**: 2026-12-22
 > **Issue**: [#1507](https://github.com/lapanti/lavanti.fi/issues/1507)
 
 ---
@@ -83,6 +83,13 @@ Feature: Campaign finance transparency page
     When the category bars render
     Then seven rows appear in statutory order: media, outdoor, print, design, events, supportCosts, other
     And each prints "0 € / B" in its locale's format
+
+  Scenario: Planned spending reconciles with the campaign budget
+    Given the seven categories have a budgeted subtotal
+    When the spending section renders in any locale
+    Then the subtotal, the reserve (budget minus subtotal) and the campaign budget appear below the category bars
+    And a zero reserve stays visible, but an excess is shown as a positive amount over budget instead of a negative reserve
+    And the reserve is not an expense category and does not affect paid or committed spending or the funding gap
 
   Scenario: No spending yet means no spending stack
     Given Σ spent.banked + Σ spent.committed is 0
@@ -313,6 +320,7 @@ export interface FinanceLabels {
     budget: string
     budgetRow: string                       // benchmark row label for the campaign budget
     categories: Record<ExpenseCategory, string>
+    categoryTotal: string
     committed: string                       // suffix after a committed amount: "sitouduttu"
     donate: { cta: string; pending: string }
     donationMethods: {                      // DonationMethods block, MobilePay → bank transfer → party
@@ -330,8 +338,10 @@ export interface FinanceLabels {
     mean: string
     median: string
     needed: string
+    overBudget: string
     pending: string                         // suffix after a pending amount: "tilittämättä"
     raised: string
+    reserve: string
     sets: Record<BenchmarkSet['id'], string>
     source: (retrieved: string) => string  // "Lähde: VTV:n vaalirahoitusilmoitukset 2023, haettu 25.9.2026"
     sources: Record<DisplaySource, string>
@@ -367,6 +377,7 @@ Helper signatures (`src/lib/campaignFinance.ts`):
 | `budgetSegments(f, lang)` | six display sources (value = banked, pending = pending) + `needed`, each `{ id, label, tone, value, pending?, pendingLabel? }`; stack total = `max(budget, banked + pending)` |
 | `spendingSegments(f, lang)` | undefined when Σ banked + committed is 0; else `spent` (value = banked, pending = committed) + `unspent` (`max(0, raised − banked − committed)`, raised = banked + pending); total = `max(raised, banked + committed)` |
 | `categoryRows(f, lang)` | seven `BarRow`s in `EXPENSE_CATEGORY_ORDER`: value = banked, pending = committed, target = budgeted |
+| `categoryBudgetTiles(f, lang)` | category subtotal (`totalSpent(f).budgeted`), reserve or amount over budget, campaign budget |
 | `summaryTiles(f, lang)` | budget; raised (banked, note = pending, detail = donor count when `donors ≥ donorCountMinimum`); spent (banked, note = committed); gap (note = as-of date) |
 
 Component props:
@@ -458,3 +469,4 @@ The sender needs a fine-grained PAT scoped to this repo with Contents read/write
 | 2026-10-05 | Both sides of the budget: `ownCommitment` removed (no pledge figure); income split into banked/pending and spending into budgeted/banked/committed per the seven statutory expense categories, pending and committed hatched; category bars with budget markers; the summary tiles now carry spending, reversing the 2026-09-25 rule, since every figure comes from the budget sheet and a zero there is confirmed; automation-owned figures moved to `campaignFinanceFigures.json`, written whole in Prettier-identical canonical order; payload reshaped accordingly |
 | 2026-10-22 | Donor count: optional `donors` in the payload and figures file, shown as a second line under the raised figure (`detail`) once it reaches the manual `donorCountMinimum` (25) |
 | 2026-11-20 | Donation methods block below the hero on election and finance pages: MobilePay `/mp` and bank transfer to the support association first, with copy buttons for number, recipient and IBAN; party link last; `mobilePayUrl` and `supportAssociation` added |
+| 2026-12-22 | Show the budgeted category subtotal and the reserve separately from the seven statutory expense categories. |

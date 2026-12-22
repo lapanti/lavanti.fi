@@ -209,6 +209,7 @@ export interface FinanceLabels {
     /** Row label for our own budget in the benchmark comparison. */
     budgetRow: string
     categories: Record<ExpenseCategory, string>
+    categoryTotal: string
     /** Follows a committed amount: "+ 4 000 € sitouduttu". */
     committed: string
     /** Donation call to action, and what to say while `donationsOpen` is false. */
@@ -245,9 +246,11 @@ export interface FinanceLabels {
     mean: string
     median: string
     needed: string
+    overBudget: string
     /** Follows a pending amount: "+ 7 000 € tilittämättä". */
     pending: string
     raised: string
+    reserve: string
     sets: Record<BenchmarkSet['id'], string>
     /** Receives `formatDate(retrievedDate, lang)` output. */
     source: (retrieved: string) => string
@@ -279,6 +282,7 @@ export const financeLabels: Record<Lang, FinanceLabels> = {
             print: 'Campaign newsletters, brochures and other printed matter',
             supportCosts: 'Costs of fundraising that gives something in return',
         },
+        categoryTotal: 'Budgeted across all categories',
         committed: 'committed',
         donate: {
             cta: 'Support the campaign',
@@ -307,8 +311,10 @@ export const financeLabels: Record<Lang, FinanceLabels> = {
         mean: 'average',
         median: 'median',
         needed: 'Still to raise',
+        overBudget: 'Planned spending over budget',
         pending: 'pending',
         raised: 'Raised so far',
+        reserve: 'Reserve',
         sets: { all: 'All of Finland', uusimaa: 'Uusimaa district' },
         source: (retrieved) =>
             `Source: campaign finance disclosures for the 2023 election, National Audit Office of Finland. Retrieved ${retrieved}.`,
@@ -344,6 +350,7 @@ export const financeLabels: Record<Lang, FinanceLabels> = {
             print: 'Vaalilehdet, esitteet ja muu painettu materiaali',
             supportCosts: 'Vastikkeellisen tuen hankintakulut',
         },
+        categoryTotal: 'Kululajeihin budjetoitu yhteensä',
         committed: 'sitouduttu',
         donate: {
             cta: 'Tue kampanjaa',
@@ -372,8 +379,10 @@ export const financeLabels: Record<Lang, FinanceLabels> = {
         mean: 'keskiarvo',
         median: 'mediaani',
         needed: 'Vielä kerättävä',
+        overBudget: 'Suunnitelma ylittää budjetin',
         pending: 'tilittämättä',
         raised: 'Kerätty',
+        reserve: 'Varaus',
         sets: { all: 'Koko Suomi', uusimaa: 'Uudenmaan vaalipiiri' },
         source: (retrieved) =>
             `Lähde: vuoden 2023 eduskuntavaalien vaalirahoitusilmoitukset, VTV. Haettu ${retrieved}.`,
@@ -408,6 +417,7 @@ export const financeLabels: Record<Lang, FinanceLabels> = {
             print: 'Valtidningar, broschyrer och andra tryckalster',
             supportCosts: 'Kostnader för anskaffning av bidrag mot vederlag',
         },
+        categoryTotal: 'Budgeterat för alla kategorier',
         committed: 'bundet',
         donate: {
             cta: 'Stöd kampanjen',
@@ -436,8 +446,10 @@ export const financeLabels: Record<Lang, FinanceLabels> = {
         mean: 'medeltal',
         median: 'median',
         needed: 'Kvar att samla in',
+        overBudget: 'Planen överskrider budgeten',
         pending: 'ej inbetalt',
         raised: 'Insamlat hittills',
+        reserve: 'Reserv',
         sets: { all: 'Hela Finland', uusimaa: 'Nylands valkrets' },
         source: (retrieved) =>
             `Källa: redovisningarna av valfinansieringen för riksdagsvalet 2023, Statens revisionsverk. Hämtat ${retrieved}.`,

@@ -1,7 +1,6 @@
 ---
 /**
- * The headline figures of the campaign's finances, two per row on a phone and four
- * across from tablet up.
+ * Campaign finance figures in two columns on a phone and four from tablet up.
  */
 import { sizes } from '../../lib/styles'
 import FinanceStat from './FinanceStat.astro'
@@ -20,6 +19,11 @@ const { items } = Astro.props
         grid-template-columns: repeat(2, minmax(0, 1fr));
         margin: 0;
         padding-top: var(--sectionPad);
+    }
+
+    /* In the three-tile budget breakdown, give the longer subtotal label two columns. */
+    .stats > :global(:first-child:nth-last-child(3)) {
+        grid-column: span 2;
     }
 
     @media (min-width: 769px) {

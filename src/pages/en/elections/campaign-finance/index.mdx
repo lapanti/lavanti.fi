@@ -7,7 +7,7 @@ emphasis: 'finances'
 intro: 'I accept support from private individuals, companies and associations. This page always has up-to-date figures on how much has been raised, where it came from and what it has been spent on.'
 description: 'I publish my campaign funding before the election, though the law does not require it. The budget is 45,000 euros, with sources and spending shown.'
 slug: 'en/elections/campaign-finance'
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-22'
 type: 'WebPage'
 breadcrumbParent: 'elections'
 breadcrumbName: 'Campaign finance'
@@ -50,6 +50,7 @@ import {
     benchmarkSet,
     benchmarkShareRows,
     budgetSegments,
+    categoryBudgetTiles,
     categoryRows,
     formatDate,
     formatDecimal,
@@ -356,6 +357,7 @@ export const spending = spendingSegments(campaignFinance, 'en')
 <Plate eyebrow="Spending" ground="offWhite" heading="What has the money been spent on?" id="spending">
     {spending && <FinanceStack caption="Spending paid and committed, against the money raised" lang="en" segments={spending.segments} showShares={false} total={spending.total} />}
     <FinanceBars caption="Spending by category: paid, committed and budgeted" lang="en" rows={categoryRows(campaignFinance, 'en')} unit="eur" />
+    <FinanceStats items={categoryBudgetTiles(campaignFinance, 'en')} />
     <Prose>
         {!spending && <p>{labels.spentPending}</p>}
         <p>I break spending down into the same categories as the statutory disclosure. The solid bar is already paid, the striped part is ordered or agreed, and the vertical line marks the category’s budget.</p>
