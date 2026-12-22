@@ -93,6 +93,11 @@ const breadcrumbs: BreadcrumbItem[] = [
 ---
 
 <style>
+    /* ArtHead also renders newsletter titles. Only break a blog title mid-word if it cannot fit. */
+    :global(.art-head h1) {
+        overflow-wrap: anywhere;
+    }
+
     .prose-section {
         background: var(--colorsWhite);
         padding-bottom: 1.5rem;
