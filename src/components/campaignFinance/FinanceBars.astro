@@ -151,6 +151,18 @@ const isLong = (row: BarRow): boolean => (row.pending ?? 0) > 0 || row.target !=
         padding-top: var(--captionPad);
     }
 
+    @media (width < 20em) {
+        .row {
+            grid-template-columns: 1fr;
+        }
+
+        .amount {
+            justify-self: start;
+            overflow-wrap: normal;
+            text-align: start;
+        }
+    }
+
     /*
      * The columns belong to the list, not to each row: rows share them through subgrid,
      * so the widest amount sizes one column for all and every track is the same length.
