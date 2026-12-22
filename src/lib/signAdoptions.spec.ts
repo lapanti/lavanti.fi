@@ -900,6 +900,23 @@ describe('MobilePay online', () => {
         )
         expect(await res.json()).toEqual({ state: 'paid' })
         expect(calls[0].args).toEqual([T.toISOString(), 'Åsa Ødegaard', 7])
+        expect(calls[0].sql).toContain('UPDATE sign_adoptions')
+    })
+
+    it('settles a /lahjoita donation as a donation, never as an adoption', async () => {
+        const { calls, env: x } = mpEnv(pendingRow)
+        const reference = 'lahjoitus-sv-abcdefghij0123456789'
+        const body = JSON.stringify({ msn: '123456', name: 'AUTHORIZED', reference, success: true })
+        const res = await handleMobilePayWebhook(
+            await signedWebhook(body, 'whsec'),
+            x,
+            mobilePayWithCapture().fetchFn,
+            T
+        )
+        expect(await res.json()).toEqual({ state: 'paid' })
+        expect(calls).toHaveLength(1)
+        expect(calls[0].sql).toContain('INSERT OR IGNORE INTO donations')
+        expect(calls[0].args).toEqual([reference, 10000, 'sv', 'Åsa Ødegaard', T.toISOString()])
     })
 
     it('refuses an unsigned webhook, ignores other events and needs the secret', async () => {
