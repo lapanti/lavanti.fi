@@ -115,11 +115,45 @@ Details.
         expect(links[1].href).toBe('https://www.youtube.com/watch?v=IpUvpkl-WfQ')
     })
 
+    it('renders adjacent Markdown and skips comments even without blank lines after a chart', async () => {
+        const article = await read(`<LineChart caption="Trend" data={figures} lang="en" />
+**Details** about [the figures](/source/).
+
+  <ColumnChart caption="1. [Totals](/literal/)" data={values} />
+{/* editor only */}
+More text.`)
+
+        expect(Array.from(article.children, (child) => child.textContent)).toEqual([
+            'Trend',
+            'Details about the figures.',
+            '1. [Totals](/literal/)',
+            'More text.',
+        ])
+        expect(article.querySelector('strong')?.textContent).toBe('Details')
+        expect(Array.from(article.querySelectorAll('a'), (a) => a.getAttribute('href'))).toEqual(['/source/'])
+    })
+
+    it('omits the entire inline comment including its Markdown links, except inside code', async () => {
+        const note = '{/* **check** [source](/editorial/) */}'
+        const article = await read(`Before \`{/*\` ${note}after [public link](/public/).
+
+Example: \`${note}\`
+
+\`\`\`mdx
+${note}
+\`\`\``)
+
+        expect(article.querySelector('p')?.textContent).toBe('Before {/* after public link.')
+        expect(Array.from(article.querySelectorAll('a'), (a) => a.getAttribute('href'))).toEqual(['/public/'])
+        expect(article.querySelector('p + p code')?.textContent).toBe(note)
+        expect(article.querySelector('pre code')?.textContent).toBe(`${note}\n`)
+    })
+
     it('preserves Markdown, URLs and literal MDX in code examples', async () => {
         const example = `import Chart from './Chart.astro'\n<Chart data={values} />\n{/* example */}`
         const article = await read(`**See** {/* internal */}[source](/en/blog/1/slug/?x=1&y=2) and \`<Chart />\`.
 
-<ColumnChart caption="First" data={a} /> and <ColumnChart caption="second" data={b} />
+<ColumnChart caption="First" data={a} /> and <ColumnChart caption="second" data={b.filter(row => row.visible)} />
 
 \`\`\`mdx
 ${example}
