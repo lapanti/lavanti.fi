@@ -2,15 +2,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { fakeDb } from '../../tests/formFakes'
 import { fakeMobilePay, MOBILEPAY_ENV } from '../../tests/mobilePayFakes'
+import { isValidEuros, parseSumma } from './donationAmounts'
 import {
     donationReference,
     handleDonateLink,
     handleDonationList,
     handleDonationStart,
     handleDonationStatus,
-    isValidEuros,
     langOfReference,
-    parseSumma,
 } from './donations'
 import { resetTokenCache } from './mobilePay'
 
