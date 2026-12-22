@@ -1,7 +1,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content'
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
-import remarkRehype, { defaultHandlers } from 'remark-rehype'
+import remarkRehype from 'remark-rehype'
 import { unified } from 'unified'
 
 import { getImage } from './images'
@@ -134,70 +134,82 @@ export const filterExcerptPosts = (posts: Post[], q: ExcerptQuery): Post[] => {
 
 export const getExcerptPosts = async (q: ExcerptQuery): Promise<Post[]> => filterExcerptPosts(await getAllPosts(), q)
 
-const MDX_COMMENT = /\{\/\*.*?\*\/\}/gs
 const MDX_DECLARATION = /^(?:import\s+(?:[^'"]+\sfrom\s*)?['"]|export\s+const\s+components\s*=)/
-const MDX_COMPONENT = /<([A-Z]\w*)(?:\s.*?)?\/>/gs
+const MDX_COMMENT = /^\{\s*\/\*.*?\*\/\s*\}/s
+const MDX_COMPONENT = /^<([A-Z]\w*)(?:\s(?:[^"'<>{}]|"[^"]*"|'[^']*'|\{.*?\})*)?\/>/s
+
+// A standalone JSX tag must not swallow subsequent Markdown as a single HTML block.
+const sourceParser = unified()
+    .use(remarkParse)
+    .data('micromarkExtensions', [{ disable: { null: ['htmlFlow'] } }])
+const processor = unified().use(remarkParse).use(remarkRehype, { allowDangerousHtml: true }).use(rehypeStringify)
 
 /** Only literal labels and media identifiers belong in RSS. Never evaluate MDX props. */
-function rssComponent(name: string, markup: string) {
+function rssComponent(name: string, markup: string): string {
     const attrs: Record<string, string> = {}
     for (const match of markup.matchAll(/\s+(\w+)\s*=\s*(["'])(.*?)\2/gs)) {
         attrs[match[1]] = match[3]
     }
 
     const label = attrs.caption || attrs.title || attrs.alt
-    if (!label) return []
+    if (!label) return ''
 
-    const text = { type: 'text' as const, value: label }
-    let url: string | undefined
-    if (name === 'ImageWithCaption' && attrs.image) url = getImage(attrs.image, 'body').src
+    const text = label.replace(/[\\`*_[\]()<>.!#+&~-]/g, '\\$&')
+    if (name === 'ImageWithCaption' && attrs.image) return `[${text}](<${getImage(attrs.image, 'body').src}>)`
     if (name === 'VideoEmbed' && attrs.videoId)
-        url = `https://www.youtube.com/watch?v=${encodeURIComponent(attrs.videoId)}`
+        return `[${text}](<https://www.youtube.com/watch?v=${encodeURIComponent(attrs.videoId)}>)`
 
-    const children = url ? [{ children: [text], type: 'link' as const, url }] : [text]
-
-    return [{ children, type: 'paragraph' as const }]
+    return text
 }
 
-/** Leave mixed prose to Remark, which handles inline tags separately. */
-function rssComponents(block: string) {
-    if (!block.startsWith('<') || block.replace(MDX_COMPONENT, '').trim()) return
+/*
+ * Replace complete source spans before rendering: a comment containing a link
+ * spans several Markdown nodes. Only start matches in prose or tags, never in
+ * inline code, fenced code or a link destination.
+ */
+function rssMarkdown(body: string): string {
+    if (!body.includes('/*') && !body.includes('<')) return body
+    const { children } = sourceParser.parse(body)
+    const candidates: number[] = []
+    const visit = (node: (typeof children)[number]) => {
+        if ('children' in node) node.children.forEach(visit)
+        if (node.type !== 'text' && node.type !== 'html') return
+        const start = node.position?.start.offset
+        const end = node.position?.end.offset
+        if (start === undefined || end === undefined) return
+        for (const token of body.slice(start, end).matchAll(/[<{]/g)) candidates.push(start + token.index)
+    }
+    children.forEach(visit)
 
-    return [...block.matchAll(MDX_COMPONENT)].flatMap(([markup, name]) => rssComponent(name, markup))
+    let result = ''
+    let cursor = 0
+    for (const offset of candidates) {
+        if (offset < cursor) continue
+        const rest = body.slice(offset)
+        const match = MDX_COMMENT.exec(rest) ?? MDX_COMPONENT.exec(rest)
+        if (!match) continue
+
+        result += body.slice(cursor, offset)
+        cursor = offset + match[0].length
+        if (!match[1]) continue
+
+        const label = rssComponent(match[1], match[0])
+        const startsLine = !body.slice(body.lastIndexOf('\n', offset - 1) + 1, offset).trim()
+        const endsLine = /^[ \t]*(?:\r?\n|$)/.test(body.slice(cursor))
+        result += startsLine && endsLine ? `\n\n${label}\n\n` : label
+    }
+
+    return result + body.slice(cursor)
 }
-
-const processor = unified()
-    .use(remarkParse)
-    .use(remarkRehype, {
-        allowDangerousHtml: true,
-        handlers: {
-            html(state, node) {
-                const components = rssComponents(node.value)
-
-                return components ? components.flatMap(state.all) : defaultHandlers.html(state, node)
-            },
-            text(state, node) {
-                return defaultHandlers.text(state, { ...node, value: node.value.replace(MDX_COMMENT, '') })
-            },
-        },
-    })
-    .use(rehypeStringify)
 
 /** Render Markdown for RSS without running Astro components or rewriting code examples. */
 export const getPostHtml = async (post: Post): Promise<string> => {
-    const body = post.entry.body ?? ''
+    const body = rssMarkdown(post.entry.body ?? '')
     const tree = processor.parse(body)
+    tree.children = tree.children.filter((node) => {
+        if (node.type !== 'paragraph' || !node.position) return true
 
-    /*
-     * Remark sees the posts' standalone JSX as HTML or as a paragraph split across
-     * several nodes. Inspect the original block, not individual lines of a tag or import.
-     */
-    tree.children = tree.children.flatMap((node): typeof tree.children => {
-        if ((node.type !== 'paragraph' && node.type !== 'html') || !node.position) return [node]
-        const block = body.slice(node.position.start.offset, node.position.end.offset)
-        if (MDX_DECLARATION.test(block) || !block.replace(MDX_COMMENT, '').trim()) return []
-
-        return rssComponents(block) ?? [node]
+        return !MDX_DECLARATION.test(body.slice(node.position.start.offset, node.position.end.offset))
     })
 
     return processor.stringify(await processor.run(tree))
