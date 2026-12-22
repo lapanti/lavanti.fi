@@ -34,6 +34,7 @@ import {
     type MobilePayConfig,
     mobilePayConfig,
     type MobilePayEnv,
+    onlineConfig,
     paymentReference,
     refOfPayment,
     verifyWebhook,
@@ -292,14 +293,6 @@ const payUrl = (
     ref: string,
     row: { company_name: null | string; named: 0 | 1; quantity: number }
 ) => `${origin}${PAY_PATH[lang]}?ref=${ref}&n=${row.quantity}&y=${row.company_name ? 1 : 0}${row.named ? '' : '&u=1'}`
-
-/**
- * MobilePay online, when it is switched on. Off until the webhook secret is set too: without the
- * webhook, a donor who approves in the app and never returns is never captured, and the
- * reservation lapses.
- */
-const onlineConfig = (env: AdoptionEnv): MobilePayConfig | null =>
-    env.DB && env.MOBILEPAY_WEBHOOK_SECRET ? mobilePayConfig(env) : null
 
 /** Profile data asked for in the MobilePay app, so the giver is known without the payer-name field. */
 const PAYMENT_SCOPE = 'name'

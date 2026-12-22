@@ -40,6 +40,14 @@ export const mobilePayConfig = (env: MobilePayEnv): MobilePayConfig | null => {
     return { api: env.MOBILEPAY_API || PRODUCTION_API, clientId, clientSecret, msn, subscriptionKey }
 }
 
+/**
+ * MobilePay online, when it is switched on: the keys, the database and the webhook secret. Off
+ * until the secret is set too: without the webhook, a donor who approves in the app and never
+ * returns is never captured, and the reservation lapses.
+ */
+export const onlineConfig = (env: MobilePayEnv & { DB?: unknown; MOBILEPAY_WEBHOOK_SECRET?: string }) =>
+    env.DB && env.MOBILEPAY_WEBHOOK_SECRET ? mobilePayConfig(env) : null
+
 let cachedToken: undefined | { expires: number; key: string; token: string }
 
 /** Forgets the cached access token (tests). */
