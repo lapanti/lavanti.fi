@@ -88,6 +88,31 @@ test.describe('Horizontal scroll on mobile with enlarged text', () => {
         })
     }
 
+    for (const path of [
+        '/fi/blog/41/joukkoliikenne-ei-voi-kallistua-loputtomiin/',
+        '/fi/blog/97/tyoelakkeiden-rahoitus-indeksin-jaadytys/',
+    ]) {
+        test(`the post title fits its column at and above 20em on ${path}`, async ({ page }) => {
+            const post = new BlogPostPage(page, path)
+            await post.goTo()
+            for (const { fontSize, widths } of [
+                { fontSize: 20, widths: [400, 412, 428, 430, 440] },
+                { fontSize: 24, widths: [480] },
+                { fontSize: 32, widths: [640] },
+            ]) {
+                await setDefaultFont(page, fontSize)
+                for (const width of widths) {
+                    await page.setViewportSize({ height: 844, width })
+                    await post.checkNoHorizontalScroll()
+
+                    // At 440px a long word can spill into the gutter without widening the page.
+                    const overflow = await post.titleLocator.evaluate((title) => title.scrollWidth - title.clientWidth)
+                    expect(overflow, `${width}px viewport, ${fontSize}px default`).toBeLessThanOrEqual(1)
+                }
+            }
+        })
+    }
+
     test('chart legend entries and axis years do not stack letters or digits', async ({ page }) => {
         const post = new BlogPostPage(page, '/fi/blog/96/julkinen-sektori-mista-rahat-tulevat-mihin-menevat/')
         await post.goTo()
