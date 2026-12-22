@@ -146,6 +146,19 @@ const drawn = segments.filter((segment) => size(segment) > 0)
         padding-left: 0.375rem;
     }
 
+    @media (width < 20em) {
+        .item {
+            grid-template-columns: var(--swatchSize) 1fr;
+        }
+
+        .figures {
+            grid-column: 1 / -1;
+            justify-self: start;
+            overflow-wrap: normal;
+            text-align: start;
+        }
+    }
+
     /*
      * One sweep across the whole bar rather than a per-segment reveal: the segments are
      * parts of a single amount, and staggering them would imply an order the data does

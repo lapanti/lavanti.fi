@@ -389,6 +389,37 @@ const rootTokenRule = `:root{${Object.entries(rootTokens)
         padding-block: var(--sec-y);
     }
 
+    /* Below 320px at the default 16px, or the same space at larger browser defaults.
+       Prefer the page language's hyphenation; not every browser has its dictionary. */
+    @media (width < 20em) {
+        main,
+        footer,
+        header nav {
+            hyphenate-limit-chars: 6 3 2;
+            hyphens: auto;
+            overflow-wrap: anywhere;
+        }
+
+        /* Leave room above capitals such as Å when the display type wraps. */
+        main .hero h1 {
+            line-height: 1.125;
+        }
+
+        /* Only the endpoints fit on the axis. The slider and table still carry every year. */
+        figure .x-axis {
+            white-space: nowrap;
+        }
+        figure .x-axis span:not(:first-child, :last-child) {
+            display: none;
+        }
+
+        /* Scroll a chart's expanded data table locally rather than stacking digits in a cell. */
+        figure > details {
+            overflow-wrap: normal;
+            overflow-x: auto;
+        }
+    }
+
     /* eyebrow — the tracked-uppercase label above a plate's heading */
     .eyebrow {
         color: var(--colorsEyebrowNeutral);
@@ -462,6 +493,11 @@ const rootTokenRule = `:root{${Object.entries(rootTokens)
         .btn {
             font-size: 1.125rem;
             padding: 0.75rem 1.25rem;
+        }
+    }
+    @media (width <= 17em) {
+        .btn {
+            padding-inline: var(--sizes05);
         }
     }
 

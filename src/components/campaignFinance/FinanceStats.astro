@@ -32,6 +32,14 @@ const { items } = Astro.props
             grid-template-columns: repeat(4, minmax(0, 1fr));
         }
     }
+
+    /* A spanning tile would create an implicit second track in a one-column grid. */
+    @media (width < 20em) {
+        .stats {
+            display: flex;
+            flex-direction: column;
+        }
+    }
 </style>
 
 <dl class="stats">

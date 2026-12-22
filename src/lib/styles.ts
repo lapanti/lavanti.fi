@@ -26,6 +26,7 @@ export const sizes = {
     [7]: '7rem' as const, // 112px
     [8]: '8rem' as const, // 128px
     [9]: '9rem' as const, // 144px
+    [9.75]: '9.75rem' as const, // 156px
     [14]: '14rem' as const, // 224px
     [24]: '24rem' as const, // 384px
     [35]: '35rem' as const, // 560px
@@ -40,9 +41,10 @@ export const zIndices = {
 } as const
 
 /**
- * Sanctioned `@media` breakpoints (px). CSS custom properties are invalid in media
+ * Sanctioned `@media` breakpoints. CSS custom properties are invalid in media
  * query conditions, so components keep the literals — this map is the source of
- * truth and `mediaQueries.spec.ts` fails any `@media` px value outside it.
+ * truth and `mediaQueries.spec.ts` checks them. Layout breakpoints are in px;
+ * reflow queries use em so they follow the reader's browser default font size.
  * Boundaries pair up: 768/769 (tablet), 999/1000 (wide), 1199/1200 (desktop);
  * 380 and 400 are legacy small-phone tweaks (TopicPlate, ArtHead, MailerLite embed).
  */
@@ -51,6 +53,8 @@ export const breakpoints = {
     desktopMax: 1199,
     phoneSmall: 380,
     phoneSmallLegacy: 400,
+    reflow: '20em',
+    reflowTight: '17em',
     tablet: 769,
     tabletMax: 768,
     wide: 1000,

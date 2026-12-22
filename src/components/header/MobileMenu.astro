@@ -166,6 +166,24 @@ const label = menuLabel[lang]
         padding-top: 1.5rem;
     }
 
+    @media (width < 20em) {
+        /* The panel scrolls vertically. A wrapped link needs its full height. */
+        .links > :global(*:not(.menu-stripe)) {
+            flex-shrink: 0;
+            max-inline-size: 100%;
+        }
+
+        .langs {
+            flex-wrap: wrap;
+        }
+    }
+
+    @media (width <= 17em) {
+        .links {
+            --pad-x: 4vw;
+        }
+    }
+
     /* the panel's closing edge — the five signal bands at menu scale, static */
     .menu-stripe {
         align-self: stretch;

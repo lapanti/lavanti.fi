@@ -23,7 +23,7 @@ import {
 import { navLinks } from '../content/nav'
 import { personEmail } from '../content/person'
 import { archivePath } from '../lib/newsletterRoutes'
-import { colors, gridAreas, typographics } from '../lib/styles'
+import { colors, gridAreas, sizes, typographics } from '../lib/styles'
 import AnalyticsCredit from './AnalyticsCredit.astro'
 import InstagramLink from './footer/InstagramLink.astro'
 import Link from './footer/Link.astro'
@@ -57,6 +57,7 @@ const licenseText: Record<Lang, string> = {
         headingFontWeight: typographics.eyebrow.fontWeight,
         headingLetterSpacing: typographics.eyebrow.letterSpacing,
         headingLineHeight: typographics.eyebrow.lineHeight,
+        socialRowWidth: sizes[9.75],
     }}
 >
     footer {
@@ -177,6 +178,18 @@ const licenseText: Record<Lang, string> = {
             gap: 1rem;
             justify-content: flex-start;
             padding-top: 0.5rem;
+        }
+    }
+
+    @media (width < 20em) {
+        .footer-mark {
+            white-space: nowrap;
+        }
+
+        /* At most three 2.75rem targets and two 0.75rem gaps; wrap whole targets. */
+        .foot-grid ul.social {
+            display: flex;
+            inline-size: min(100%, var(--socialRowWidth));
         }
     }
 </style>

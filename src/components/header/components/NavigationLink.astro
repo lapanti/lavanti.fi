@@ -105,6 +105,12 @@ const isLang = Boolean(switchToLang)
         color: var(--colorsWhite);
     }
 
+    @media (width <= 17em) {
+        .mobile.nav-link {
+            padding-inline-start: var(--sizes05);
+        }
+    }
+
     /* mobile dropdown lang chip — active language gets a pine green chip */
     .mobile.lang-link {
         color: var(--colorsAquaBlue);

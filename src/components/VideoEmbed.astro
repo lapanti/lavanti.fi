@@ -178,6 +178,17 @@ const videoEmbedScript = `(function(){
         padding: var(--sizes025) var(--sizes05);
         text-transform: uppercase;
     }
+
+    @media (width < 20em) {
+        /* A tall play label must not make the poster widen the shared grid cell. */
+        .frame {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .facade {
+            padding: var(--sizes05);
+        }
+    }
 </style>
 <div class="video-embed">
     <div class="frame" data-video-frame={videoId}>
