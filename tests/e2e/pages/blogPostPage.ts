@@ -27,6 +27,39 @@ export class BlogPostPage extends AnyPage {
         await expect(this.titleLocator).toBeVisible()
     }
 
+    async checkChartYears() {
+        const axes = await this.page.locator('figure .x-axis').evaluateAll((axes) =>
+            axes.map((axis) => {
+                const ticks = [...axis.children]
+                const shown = ticks.filter((tick) => tick.getClientRects().length)
+                const range = document.createRange()
+                let right = 0
+                const crowded = shown.filter((tick) => {
+                    range.selectNodeContents(tick)
+                    const box = range.getBoundingClientRect()
+                    const overlaps = box.left < right
+                    right = box.right
+
+                    return overlaps || range.getClientRects().length !== 1
+                })
+
+                return {
+                    allFit: ticks.length * ticks[0].getBoundingClientRect().width <= axis.clientWidth,
+                    crowded: crowded.map((tick) => tick.textContent),
+                    endpoints: shown[0] === ticks[0] && shown.at(-1) === ticks.at(-1),
+                    shown: shown.length,
+                    total: ticks.length,
+                }
+            })
+        )
+        expect(axes.length).toBeGreaterThan(0)
+        for (const axis of axes) {
+            expect(axis.endpoints).toBe(true)
+            expect(axis.crowded).toEqual([])
+            if (axis.allFit) expect(axis.shown).toBe(axis.total)
+        }
+    }
+
     async checkContent() {
         expect(await this.tagLinks.count()).toBeGreaterThanOrEqual(1)
 
