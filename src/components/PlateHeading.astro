@@ -32,7 +32,7 @@ const [sizeBase, sizeTablet, sizeDesktop] = sizes
     h2 {
         color: var(--color);
         font-family: var(--fontFamily);
-        font-size: var(--sizeBase);
+        font-size: min(var(--sizeBase), calc(3rem - var(--heading-reduction)));
         font-weight: var(--fontWeight);
         letter-spacing: var(--letterSpacing);
         line-height: 1;
