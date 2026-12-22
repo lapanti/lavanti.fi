@@ -16,6 +16,7 @@ import {
     benchmarkSet,
     benchmarkShareRows,
     budgetSegments,
+    categoryBudgetTiles,
     categoryRows,
     formatDate,
     formatDecimal,
@@ -500,6 +501,32 @@ describe('categoryRows', () => {
             pendingLabel: 'committed',
             target: 3000,
             value: 200,
+        })
+    })
+})
+
+describe('categoryBudgetTiles', () => {
+    it('should reconcile planned category amounts with the budget, regardless of payments and commitments', () => {
+        const spent = spentWith({ media: expense(11500, 5000, 2000) })
+
+        expect(categoryBudgetTiles(finance({ spent }), 'fi')).toEqual([
+            { label: 'Kululajeihin budjetoitu yhteensä', value: `28${NBSP}500${NBSP}€` },
+            { label: 'Varaus', value: `1${NBSP}500${NBSP}€` },
+            { label: 'Kampanjabudjetti', value: `30${NBSP}000${NBSP}€` },
+        ])
+    })
+
+    it('should show a zero reserve when the full budget is allocated', () => {
+        expect(categoryBudgetTiles(finance({ budget: 27000 }), 'sv')[1]).toEqual({
+            label: 'Reserv',
+            value: `0${NBSP}€`,
+        })
+    })
+
+    it('should label an excess as planned spending over budget, never as a negative reserve', () => {
+        expect(categoryBudgetTiles(finance({ budget: 25000 }), 'en')[1]).toEqual({
+            label: 'Planned spending over budget',
+            value: '€2,000',
         })
     })
 })

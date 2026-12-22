@@ -7,7 +7,7 @@ emphasis: 'rahoitus'
 intro: 'Otan vastaan tukea yksityishenkilöiltä, yrityksiltä ja yhdistyksiltä. Tältä sivulta löydät aina ajantasaisen tiedon siitä, paljonko rahaa on kerätty, mistä se on tullut ja mihin se on käytetty.'
 description: 'Kerron kampanjani rahoituksesta jo ennen vaaleja, vaikka laki ei sitä vaadi. Budjetti on 45 000 euroa, ja sivulta näet, mistä rahat tulevat ja mihin ne menevät.'
 slug: 'fi/eduskuntavaalit/vaalirahoitus'
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-22'
 type: 'WebPage'
 breadcrumbParent: 'elections'
 breadcrumbName: 'Vaalirahoitus'
@@ -50,6 +50,7 @@ import {
     benchmarkSet,
     benchmarkShareRows,
     budgetSegments,
+    categoryBudgetTiles,
     categoryRows,
     formatDate,
     formatDecimal,
@@ -421,6 +422,7 @@ export const spending = spendingSegments(campaignFinance, 'fi')
 <Plate eyebrow="Kulut" ground="offWhite" heading="Mihin rahaa on käytetty?" id="kulut">
     {spending && <FinanceStack caption="Maksetut menot ja menot, joihin on sitouduttu, suhteessa kerättyyn rahaan" lang="fi" segments={spending.segments} showShares={false} total={spending.total} />}
     <FinanceBars caption="Menot luokittain: maksettu, sitouduttu ja budjetoitu" lang="fi" rows={categoryRows(campaignFinance, 'fi')} unit="eur" />
+    <FinanceStats items={categoryBudgetTiles(campaignFinance, 'fi')} />
     <Prose>
         {!spending && <p>{labels.spentPending}</p>}
         <p>Erittelen kulut samoihin luokkiin kuin vaalirahoitusilmoituksessa. Umpinainen palkki on jo maksettu, raidoitettu osa on tilattu tai sovittu, ja pystyviiva näyttää luokan budjetin.</p>
