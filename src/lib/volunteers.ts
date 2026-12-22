@@ -1,6 +1,7 @@
 /**
  * Server logic for the volunteer sign-up (`POST /api/liity`), the counted donation
- * shortcut (`GET /lahjoita`) and the aggregate stats endpoint (`GET /api/liity/stats`).
+ * shortcuts (`GET /lahjoita/puolue`, `GET /mp`; `GET /lahjoita` is in donations.ts) and the
+ * aggregate stats endpoint (`GET /api/liity/stats`).
  * The Pages Functions in `functions/` are thin wrappers around these handlers so the
  * logic is unit-tested here (spec: lapanti/lavanti-2027 specs/conversion-tracking).
  *
@@ -204,7 +205,7 @@ export const handleSignup = async (
  * Safari, `fetch()` (mode `cors`); a followed link is always mode `navigate`. Browsers that send
  * no fetch metadata are counted.
  */
-const isPrefetch = (request: Request): boolean => {
+export const isPrefetch = (request: Request): boolean => {
     const mode = request.headers.get('Sec-Fetch-Mode')
 
     return /prefetch/i.test(request.headers.get('Sec-Purpose') ?? '') || (mode !== null && mode !== 'navigate')
@@ -215,15 +216,24 @@ const isPrefetch = (request: Request): boolean => {
  * A link in a Facebook or LinkedIn post body is fetched once per share by these.
  */
 const CRAWLER =
-    /facebookexternalhit|facebot|linkedinbot|twitterbot|slackbot|discordbot|telegrambot|whatsapp|bot\b|crawler|spider/i
+    /facebookexternalhit|facebot|meta-externalagent|linkedinbot|twitterbot|slackbot|discordbot|telegrambot|whatsapp|skypeuripreview|bot\b|crawler|spider|preview/i
 
-const isCrawler = (request: Request): boolean => CRAWLER.test(request.headers.get('User-Agent') ?? '')
+export const isCrawler = (request: Request): boolean => CRAWLER.test(request.headers.get('User-Agent') ?? '')
 
-/** Where a donate click went: the party's card/bank form (/lahjoita) or the MobilePay box (/mp). */
-type DonateTarget = 'form' | 'mobilepay'
+/**
+ * Where a donate click went: the donation page (`form`, /lahjoita), straight to MobilePay with an
+ * amount (`direct`, /lahjoita?summa=N), the party's card/bank form (`party`, /lahjoita/puolue) or
+ * the MobilePay box (`mobilepay`, /mp). Rows before the donation page have `form` for the party form.
+ */
+export type DonateTarget = 'direct' | 'form' | 'mobilepay' | 'party'
 
 /** Logs one click (hour + campaign link + target only); best-effort, never blocks the redirect. */
-const countClick = async (request: Request, env: VolunteerEnv, now: Date, target: DonateTarget): Promise<void> => {
+export const countClick = async (
+    request: Request,
+    env: VolunteerEnv,
+    now: Date,
+    target: DonateTarget
+): Promise<void> => {
     if (!env.DB || isPrefetch(request) || isCrawler(request)) return
     const url = new URL(request.url)
     const hour = `${now.toISOString().slice(0, 13)}:00:00Z`
@@ -241,9 +251,9 @@ const countClick = async (request: Request, env: VolunteerEnv, now: Date, target
     }
 }
 
-/** GET /lahjoita — count the click, then 302 to the party form. */
-export const handleDonate = async (request: Request, env: VolunteerEnv, now = new Date()): Promise<Response> => {
-    await countClick(request, env, now, 'form')
+/** GET /lahjoita/puolue — count the click, then 302 to the party's card and bank form. */
+export const handlePartyDonate = async (request: Request, env: VolunteerEnv, now = new Date()): Promise<Response> => {
+    await countClick(request, env, now, 'party')
 
     return redirect(env.DONATE_URL || DONATE_URL, 302)
 }

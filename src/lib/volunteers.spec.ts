@@ -6,8 +6,8 @@ import { onRequestPost } from '../../functions/api/liity'
 import { fakeDb, localPages, turnstile } from '../../tests/formFakes'
 import {
     DONATE_URL,
-    handleDonate,
     handleMobilePay,
+    handlePartyDonate,
     handleSignup,
     handleStats,
     MOBILEPAY_URL,
@@ -191,17 +191,17 @@ it('POST /api/liity stores only the consenting, verified sign-up in the form lan
     ])
 })
 
-describe('handleDonate', () => {
+describe('handlePartyDonate', () => {
     it('logs the hour and campaign link, then redirects to the party form', async () => {
         const { calls, db } = fakeDb()
-        const res = await handleDonate(
-            new Request('https://lavanti.fi/lahjoita?utm_source=Bluesky&utm_campaign=sote&x=1'),
+        const res = await handlePartyDonate(
+            new Request('https://lavanti.fi/lahjoita/puolue?utm_source=Bluesky&utm_campaign=sote&x=1'),
             { DB: db },
             NOW
         )
         expect(res.status).toBe(302)
         expect(res.headers.get('Location')).toBe(DONATE_URL)
-        expect(calls[0].args).toEqual(['2026-10-02T12:00:00Z', 'bluesky', 'sote', 'form'])
+        expect(calls[0].args).toEqual(['2026-10-02T12:00:00Z', 'bluesky', 'sote', 'party'])
     })
 
     it.each([
@@ -210,7 +210,7 @@ describe('handleDonate', () => {
         ['a generic crawler', 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'],
     ])('redirects without counting the %s link-preview crawler', async (_, ua) => {
         const { calls, db } = fakeDb()
-        const res = await handleDonate(
+        const res = await handlePartyDonate(
             new Request('https://lavanti.fi/lahjoita', { headers: { 'User-Agent': ua } }),
             { DB: db },
             NOW
@@ -224,7 +224,7 @@ describe('handleDonate', () => {
         ['a Safari fetch() prefetch', { 'Sec-Fetch-Mode': 'cors' }],
     ])('redirects without counting %s', async (_, headers) => {
         const { calls, db } = fakeDb()
-        const res = await handleDonate(new Request('https://lavanti.fi/lahjoita', { headers }), { DB: db }, NOW)
+        const res = await handlePartyDonate(new Request('https://lavanti.fi/lahjoita', { headers }), { DB: db }, NOW)
         expect(res.status).toBe(302)
         expect(calls).toHaveLength(0)
     })
@@ -232,14 +232,14 @@ describe('handleDonate', () => {
     it('counts a followed link', async () => {
         const { calls, db } = fakeDb()
         const headers = { 'Sec-Fetch-Mode': 'navigate' }
-        await handleDonate(new Request('https://lavanti.fi/lahjoita', { headers }), { DB: db }, NOW)
+        await handlePartyDonate(new Request('https://lavanti.fi/lahjoita', { headers }), { DB: db }, NOW)
         expect(calls).toHaveLength(1)
     })
 
     it('still redirects when the database fails or is missing', async () => {
         const { db } = fakeDb({}, true)
-        expect((await handleDonate(new Request('https://lavanti.fi/lahjoita'), { DB: db }, NOW)).status).toBe(302)
-        expect((await handleDonate(new Request('https://lavanti.fi/lahjoita'), {}, NOW)).status).toBe(302)
+        expect((await handlePartyDonate(new Request('https://lavanti.fi/lahjoita'), { DB: db }, NOW)).status).toBe(302)
+        expect((await handlePartyDonate(new Request('https://lavanti.fi/lahjoita'), {}, NOW)).status).toBe(302)
     })
 })
 
