@@ -1,9 +1,10 @@
 import { type CollectionEntry, getCollection } from 'astro:content'
 import rehypeStringify from 'rehype-stringify'
 import remarkParse from 'remark-parse'
-import remarkRehype from 'remark-rehype'
+import remarkRehype, { defaultHandlers } from 'remark-rehype'
 import { unified } from 'unified'
 
+import { getImage } from './images'
 import { isPublishedBy } from './publishing'
 import { siteToday } from './siteToday'
 
@@ -133,20 +134,71 @@ export const filterExcerptPosts = (posts: Post[], q: ExcerptQuery): Post[] => {
 
 export const getExcerptPosts = async (q: ExcerptQuery): Promise<Post[]> => filterExcerptPosts(await getAllPosts(), q)
 
-const processor = unified().use(remarkParse).use(remarkRehype, { allowDangerousHtml: true }).use(rehypeStringify)
+const MDX_COMMENT = /\{\/\*.*?\*\/\}/gs
+const MDX_DECLARATION = /^(?:import\s+(?:[^'"]+\sfrom\s*)?['"]|export\s+const\s+components\s*=)/
+const MDX_COMPONENT = /<([A-Z]\w*)(?:\s.*?)?\/>/gs
 
-/**
- * Plain markdown-to-HTML render for RSS — deliberately not the real Astro/MDX render
- *  path (astro:content's render()), since RSS never rendered actual Astro components
- *  even under the old page-routed setup; this preserves that same behavior.
- */
-/*
- * v8 ignore start -- post.entry.body requires a real CollectionEntry from
- * getCollection(), see the ignore note on loadAllPosts above
- */
-export const getPostHtml = async (post: Post): Promise<string> => {
-    const body = stripImportsExports(post.entry.body ?? '')
+/** Only literal labels and media identifiers belong in RSS. Never evaluate MDX props. */
+function rssComponent(name: string, markup: string) {
+    const attrs: Record<string, string> = {}
+    for (const match of markup.matchAll(/\s+(\w+)\s*=\s*(["'])(.*?)\2/gs)) {
+        attrs[match[1]] = match[3]
+    }
 
-    return String(await processor.process(body))
+    const label = attrs.caption || attrs.title || attrs.alt
+    if (!label) return []
+
+    const text = { type: 'text' as const, value: label }
+    let url: string | undefined
+    if (name === 'ImageWithCaption' && attrs.image) url = getImage(attrs.image, 'body').src
+    if (name === 'VideoEmbed' && attrs.videoId)
+        url = `https://www.youtube.com/watch?v=${encodeURIComponent(attrs.videoId)}`
+
+    const children = url ? [{ children: [text], type: 'link' as const, url }] : [text]
+
+    return [{ children, type: 'paragraph' as const }]
 }
-/* v8 ignore stop */
+
+/** Leave mixed prose to Remark, which handles inline tags separately. */
+function rssComponents(block: string) {
+    if (!block.startsWith('<') || block.replace(MDX_COMPONENT, '').trim()) return
+
+    return [...block.matchAll(MDX_COMPONENT)].flatMap(([markup, name]) => rssComponent(name, markup))
+}
+
+const processor = unified()
+    .use(remarkParse)
+    .use(remarkRehype, {
+        allowDangerousHtml: true,
+        handlers: {
+            html(state, node) {
+                const components = rssComponents(node.value)
+
+                return components ? components.flatMap(state.all) : defaultHandlers.html(state, node)
+            },
+            text(state, node) {
+                return defaultHandlers.text(state, { ...node, value: node.value.replace(MDX_COMMENT, '') })
+            },
+        },
+    })
+    .use(rehypeStringify)
+
+/** Render Markdown for RSS without running Astro components or rewriting code examples. */
+export const getPostHtml = async (post: Post): Promise<string> => {
+    const body = post.entry.body ?? ''
+    const tree = processor.parse(body)
+
+    /*
+     * Remark sees the posts' standalone JSX as HTML or as a paragraph split across
+     * several nodes. Inspect the original block, not individual lines of a tag or import.
+     */
+    tree.children = tree.children.flatMap((node): typeof tree.children => {
+        if ((node.type !== 'paragraph' && node.type !== 'html') || !node.position) return [node]
+        const block = body.slice(node.position.start.offset, node.position.end.offset)
+        if (MDX_DECLARATION.test(block) || !block.replace(MDX_COMMENT, '').trim()) return []
+
+        return rssComponents(block) ?? [node]
+    })
+
+    return processor.stringify(await processor.run(tree))
+}
