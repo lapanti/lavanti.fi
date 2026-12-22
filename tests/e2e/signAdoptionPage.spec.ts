@@ -290,11 +290,15 @@ for (const javaScriptEnabled of [false, true]) {
                 await checkPackages(form.nextStep)
                 await page.locator('[data-company] summary').click()
                 const companyName = page.getByRole('textbox', { name: form.companyName })
+                const companyStep = javaScriptEnabled ? form.nextStepCompany : form.nextStepCompanyFallback
                 await companyName.fill('Esimerkki Oy')
-                await checkPackages(form.nextStepCompany)
+                await checkPackages(companyStep)
 
                 await page.getByLabel(form.unnamed.label).check()
-                await checkPackages(form.nextStepCompany)
+                await checkPackages(companyStep)
+                await companyName.fill(' ')
+                await checkPackages(javaScriptEnabled ? form.nextStep : form.nextStepCompanyFallback)
+                await test.expect(page.locator('[data-next-step]')).toContainText('MobilePay', visible)
                 await companyName.clear()
                 await checkPackages(form.nextStep)
             })

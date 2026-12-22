@@ -98,6 +98,7 @@ interface AdoptionLocale {
         /** Above the submit button: what happens after sending. */
         nextStep: (euros: number) => string
         nextStepCompany: (euros: number) => string
+        nextStepCompanyFallback: (euros: number) => string
         price: string
         privacyHref: string
         privacyLink: string
@@ -306,6 +307,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             nameLabel: 'Name for the sign',
             nextStep: (euros) => `Next, you donate €${euros} with MobilePay.`,
             nextStepCompany: (euros) => `Next, we send an invoice for €${euros} to the billing address you gave.`,
+            nextStepCompanyFallback: (euros) =>
+                `Your donation is €${euros}. If you entered a company name, we send an invoice to your billing address. Otherwise, you donate with MobilePay.`,
             price: '€30 = one sign with your name',
             privacyHref: '/en/privacy-policy/',
             privacyLink: 'Read the privacy policy.',
@@ -487,6 +490,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             nameLabel: 'Nimi kylttiin',
             nextStep: (euros) => `Seuraavaksi lahjoitat ${euros} € MobilePayllä.`,
             nextStepCompany: (euros) => `Seuraavaksi lähetämme ${euros} euron laskun antamaasi laskutusosoitteeseen.`,
+            nextStepCompanyFallback: (euros) =>
+                `Lahjoituksesi on ${euros} €. Jos annoit yrityksen nimen, lähetämme laskun antamaasi laskutusosoitteeseen. Muuten lahjoitat MobilePayllä.`,
             price: '30 € = yksi kyltti, jossa on nimesi',
             privacyHref: '/fi/tietosuoja/',
             privacyLink: 'Lue tietosuojaseloste.',
@@ -668,6 +673,8 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
             nextStep: (euros) => `Härnäst ger du ${euros} € med MobilePay.`,
             nextStepCompany: (euros) =>
                 `Härnäst skickar vi en faktura på ${euros} € till den faktureringsadress du angav.`,
+            nextStepCompanyFallback: (euros) =>
+                `Din gåva är ${euros} €. Om du har angett ett företagsnamn skickar vi en faktura till din faktureringsadress. Annars ger du gåvan med MobilePay.`,
             price: '30 € = en skylt med ditt namn',
             privacyHref: '/sv/dataskydd/',
             privacyLink: 'Läs integritetspolicyn.',

@@ -45,7 +45,7 @@ const scriptData: AdoptionFormData = {
 }
 const pagePath = `${content.base}<${lang === 'fi' ? 'nimi' : lang === 'sv' ? 'namn' : 'name'}>/`
 
-// Until the script replaces the two lines with text, the checked radio selects the same copy in CSS.
+// Until the script replaces the two lines with text, the checked radio selects the package in CSS.
 const selectedPackage = PACKAGE_SIGNS.map(
     (n) => `.adoption:has([name="quantity"][value="${n}"]:checked) [data-package="${n}"]`
 ).join(',')
@@ -113,8 +113,8 @@ const selectedPackage = PACKAGE_SIGNS.map(
     [data-package] {
         display: none;
     }
-    /* The blank placeholder distinguishes an empty company name from a filled one, even with the panel closed. */
-    .adoption:has(#adoption-company-name:placeholder-shown) [data-invoice],
+    /* CSS sees spaces as input, so only the script can trim the name and promise an invoice. */
+    .adoption:has(#adoption-company-name:placeholder-shown) [data-payment-options],
     .adoption:has(#adoption-company-name:not(:placeholder-shown)) [data-mobilepay] {
         display: none;
     }
@@ -440,10 +440,10 @@ const selectedPackage = PACKAGE_SIGNS.map(
 
             <p class="next-step" data-next-step>
                 {
-                    PACKAGE_SIGNS.map((n) => (
-                        <span data-package={n}>
-                            <span data-mobilepay>{scriptData.nextStep[n]}</span>
-                            <span data-invoice>{scriptData.nextStepCompany[n]}</span>
+                    SIGN_PACKAGES.map(({ euros, signs }) => (
+                        <span data-package={signs}>
+                            <span data-mobilepay>{scriptData.nextStep[signs]}</span>
+                            <span data-payment-options>{t.nextStepCompanyFallback(euros)}</span>
                         </span>
                     ))
                 }
