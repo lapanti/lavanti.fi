@@ -80,7 +80,7 @@ export const components = { h2: H2 }
 
 <LineChart
     caption="Contributions > 20% & rising"
-    data={contributions.map((row) => row.value)}
+    data={contributions.filter(({ value }) => value > 0)}
     lang="en"
 />
 

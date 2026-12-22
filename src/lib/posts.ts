@@ -136,7 +136,8 @@ export const getExcerptPosts = async (q: ExcerptQuery): Promise<Post[]> => filte
 
 const MDX_DECLARATION = /^(?:import\s+(?:[^'"]+\sfrom\s*)?['"]|export\s+const\s+components\s*=)/
 const MDX_COMMENT = /^\{\s*\/\*.*?\*\/\s*\}/s
-const MDX_COMPONENT = /^<([A-Z]\w*)(?:\s(?:[^"'<>{}]|"[^"]*"|'[^']*'|\{.*?\})*)?\/>/s
+const MDX_COMPONENT_START = /^<([A-Z]\w*)(?=\s|\/>)/
+const MDX_TAG_TOKEN = /(?:\s(\w+)\s*=\s*)?("[^"]*"|'[^']*')|`[^`]*`|[{}>]/g
 
 // A standalone JSX tag must not swallow subsequent Markdown as a single HTML block.
 const sourceParser = unified()
@@ -144,13 +145,7 @@ const sourceParser = unified()
     .data('micromarkExtensions', [{ disable: { null: ['htmlFlow'] } }])
 const processor = unified().use(remarkParse).use(remarkRehype, { allowDangerousHtml: true }).use(rehypeStringify)
 
-/** Only literal labels and media identifiers belong in RSS. Never evaluate MDX props. */
-function rssComponent(name: string, markup: string): string {
-    const attrs: Record<string, string> = {}
-    for (const match of markup.matchAll(/\s+(\w+)\s*=\s*(["'])(.*?)\2/gs)) {
-        attrs[match[1]] = match[3]
-    }
-
+function rssLabel(name: string, attrs: Record<string, string>): string {
     const label = attrs.caption || attrs.title || attrs.alt
     if (!label) return ''
 
@@ -160,6 +155,28 @@ function rssComponent(name: string, markup: string): string {
         return `[${text}](<https://www.youtube.com/watch?v=${encodeURIComponent(attrs.videoId)}>)`
 
     return text
+}
+
+/** Read quoted strings as units and skip expressions, whose `>` may be an arrow, not the end of a tag. */
+function rssMarkup(source: string): { label: string; length: number } | undefined {
+    const comment = MDX_COMMENT.exec(source)
+    if (comment) return { label: '', length: comment[0].length }
+    const name = MDX_COMPONENT_START.exec(source)?.[1]
+    if (!name) return
+
+    const attrs: Record<string, string> = {}
+    let depth = 0
+    for (const token of source.matchAll(MDX_TAG_TOKEN)) {
+        const [value, key, literal] = token
+        if (value === '{') depth++
+        if (value === '}') depth--
+        if (depth !== 0) continue
+        if (key) attrs[key] = literal.slice(1, -1)
+        if (value !== '>') continue
+        if (source[token.index - 1] !== '/') return
+
+        return { label: rssLabel(name, attrs), length: token.index + 1 }
+    }
 }
 
 /*
@@ -185,18 +202,16 @@ function rssMarkdown(body: string): string {
     let cursor = 0
     for (const offset of candidates) {
         if (offset < cursor) continue
-        const rest = body.slice(offset)
-        const match = MDX_COMMENT.exec(rest) ?? MDX_COMPONENT.exec(rest)
-        if (!match) continue
+        const markup = rssMarkup(body.slice(offset))
+        if (!markup) continue
 
         result += body.slice(cursor, offset)
-        cursor = offset + match[0].length
-        if (!match[1]) continue
+        cursor = offset + markup.length
+        if (!markup.label) continue
 
-        const label = rssComponent(match[1], match[0])
         const startsLine = !body.slice(body.lastIndexOf('\n', offset - 1) + 1, offset).trim()
         const endsLine = /^[ \t]*(?:\r?\n|$)/.test(body.slice(cursor))
-        result += startsLine && endsLine ? `\n\n${label}\n\n` : label
+        result += startsLine && endsLine ? `\n\n${markup.label}\n\n` : markup.label
     }
 
     return result + body.slice(cursor)
