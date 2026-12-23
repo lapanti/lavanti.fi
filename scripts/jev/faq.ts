@@ -38,8 +38,8 @@ const CATEGORY_USEFULNESS_INSTRUCTION =
     'How likely is a voter browsing this category to ask this? (1 = never, 5 = almost always):'
 
 /*
- * The same word lists as scripts/checks/aeo.sh:33-35; keep them in step. JS \b is
- * ASCII-only, so "word followed by a non-letter or the end" is spelled out.
+ * Shared with the AEO validator. JS \b is ASCII-only, so "word followed by a
+ * non-letter or the end" is spelled out.
  */
 const QUESTION_WORDS = [
     'How|What|Why|When|Who|Can|Is|Are|Does|Should|Which|Will|Has|Have',

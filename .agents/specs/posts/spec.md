@@ -26,7 +26,7 @@ This spec covers collapsing that duplication to one dynamic route per route type
 - `src/lib/mdxPosts.ts` replaced by `src/lib/posts.ts` (async, collection-backed)
 - `src/pages/404.astro`'s wrong-slug redirect (`window.__postIndex`) updated for the async loader
 - One-off migration script converting all 65 posts, verifying shared fields are byte-identical across each fi/sv/en triplet before collapsing them into `meta.json`
-- Check-script updates (`cross-file.mjs`, `mdx-deep.ts`, `seo.sh`, `content.sh`, `aeo.sh`, `style-fi.sh`, `redirects.mjs`) and a new `scripts/lib/read-json-field.mjs` helper so bash checks can read `meta.json` fields
+- Check-script updates (`cross-file.mjs`, `mdx-deep.ts`, `redirects.mjs`). The `seo.sh`, `content.sh`, `aeo.sh` and `style-fi.sh` entry points run `scripts/checks/mdx-file.mjs`, which reads sibling `meta.json` directly. The checks and `test-bash-checks.sh` fixtures run with Node alone, without `npm ci`.
 - `src/lib/sitemapLastmod.ts` dedicated branch for the new layout
 - `.lintstagedrc.mjs`, `.github/workflows/main.yml`, `package.json` glob/find updates for the new file location
 

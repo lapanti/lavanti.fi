@@ -55,7 +55,7 @@ Feature: FAQ candidates for one document
   Scenario: Question-form headings
     Given the headings of a document
     When candidates are harvested
-    Then a heading counts when it starts with an EN, FI or SV question word from aeo.sh:33-35 followed by the end or a non-letter, ends with "?", or its first word (letters only) ends in -ko/-kö followed by the end or a non-letter — in Unicode terms, because JS \b treats ä and ö as non-word characters
+    Then a heading counts when it starts with an EN, FI or SV question word from QUESTION_WORDS in faq.ts followed by the end or a non-letter, ends with "?", or its first word (letters only) ends in -ko/-kö followed by the end or a non-letter — in Unicode terms, because JS \b treats ä and ö as non-word characters
     And "Mitä käy…", "Mikä on…", "Pitäisikö…", "Är det…" and "Koko kuva" (the -ko rule, as aeo.sh) count; "Mitään…" and "Kokoomus…" do not
     And H2 and H3 both count, in document order
 
@@ -220,7 +220,7 @@ State: `stateFor` (title, description, headings, bounded lead) is enough for the
 - [Jev decision pipeline](./spec.md) — client, corpus, exit-code and notice conventions
 - [Related ranking](./related.md) — `related.json` entries and `readRelatedFile`; a document without an entry falls back to its own headings
 - [Link suggestions](./links.md) — CLI conventions (positional `kind id` pairs, `--out`, failure output)
-- `scripts/checks/aeo.sh:33-35` — the question-word lists; `faq.ts` must keep the same words
+- `scripts/checks/aeo.sh` — the AEO validator and FAQ harvester share `isQuestionHeading` from `scripts/jev/faq.ts`
 - `src/components/Head.astro:231` — the two-entry `FAQPage` threshold quoted in the output
 
 ---

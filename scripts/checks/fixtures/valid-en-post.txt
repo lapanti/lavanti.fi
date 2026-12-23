@@ -3,6 +3,7 @@ layout: '../../../../../layouts/PostLayout.astro'
 id: 99
 slug: 'valid-fixture-post'
 lang: 'en'
+pageTitle: 'A Valid Fixture Post for Pre-Commit Testing'
 title: 'A Valid Fixture Post for Pre-Commit Testing'
 description: 'This fixture post exercises the full pre-commit validation pipeline and should pass all checks without any errors or warnings from the system.'
 publishDate: '2026-04-22'

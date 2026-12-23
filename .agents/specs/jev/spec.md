@@ -284,8 +284,8 @@ Cost and time expectations (OpenRouter, 2026-09-23 smoke call: 579 tokens = $0.0
 ## Dependencies
 
 - `scripts/checks/mdx-deep.ts` — reuse `splitMdx`, `fmField`, `stripMarkup`, `proseParagraphs` (CLI-guarded by `isMain`, safe to import); relative imports need the `.ts` extension under `--experimental-strip-types`; do not re-implement MDX parsing
-- `scripts/lib/read-json-field.mjs` / `meta.json` — post id, tags, publishDate
-- `src/content/tags/*.ts` — English names and descriptions for tag questions; pillar set is the five ids checked in `scripts/checks/content.sh:181-200`
+- `meta.json` — post id, tags, publishDate
+- `src/content/tags/*.ts` — English names and descriptions for tag questions; `scripts/jev/tags.ts` exports the five `PILLAR_TAGS` used by `scripts/checks/content.sh`
 - `src/lib/newsletterRoutes.ts` `NEWSLETTER_SEGMENTS` — link ground truth for newsletter URLs
 - [Tag taxonomy](../tags/spec.md) — tag ids are the ground truth labels
 - [Newsletter archive](../newsletter/archive.md) — newsletters are tagless and a separate collection; they are corpus members but excluded from the tag eval

@@ -191,7 +191,7 @@ Feature: Common behaviour
 //   loadTagLabels, tagQuestions, predictedAt, TagLabel
 export const CONSIDER_THRESHOLD = 0.7      // provisional; in the eval log precision rose and recall fell from 0.5 to 0.7, and a suggestion list wants precision
 export const DOUBTFUL_THRESHOLD = 0.2      // provisional
-export const PILLAR_TAGS = ['artificial-intelligence', 'digital-independence', 'economy', 'culture-and-education', 'freedom']  // as content.sh:183
+export const PILLAR_TAGS = ['artificial-intelligence', 'digital-independence', 'economy', 'culture-and-education', 'freedom']  // shared with content.sh
 // Measured (eval recall 0.08–0.28): municipal-elections-2025, parliamentary-elections-2027, regional-elections-2025.
 // By judgment (same nature, too few posts to measure): coop-elections, council-motion, green-party, marketgreen, regional-elections-2022, speech.
 export const EDITORIAL_TAGS = ['coop-elections', 'council-motion', 'green-party', 'marketgreen', 'municipal-elections-2025', 'parliamentary-elections-2027', 'regional-elections-2022', 'regional-elections-2025', 'speech']
@@ -238,7 +238,7 @@ Migration (2026-10-02): receipts written under the whole-file hash were re-stamp
 - [Jev decision pipeline](./spec.md) — client, corpus, the eval whose tag helpers move to `tags.ts`; eval per-tag rows behind the thresholds and the editorial list
 - [Link suggestions](./links.md) — receipts, the suggestions gate, CLI conventions (exit codes, `--changed-since`, `--out`, failure output)
 - [Tag taxonomy](../tags/spec.md) — `src/content/tags/*.ts` shape (`names.en`, `descriptions.en[0]`), ids never change
-- `scripts/checks/content.sh:142-201` — tag validity and the pillar rule, unchanged
+- `scripts/checks/content.sh` — tag validity and the pillar rule, unchanged
 - [Newsletter archive](../newsletter/archive.md) — newsletters are tagless; the script only ever considers posts
 
 ---
