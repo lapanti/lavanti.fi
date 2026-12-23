@@ -15,14 +15,15 @@ POST   /api/suosittele             Turnstile + validate → D1 row + R2 photo �
 GET    /api/suosittele/pending     Bearer RECOMMENDATIONS_TOKEN → pending rows (JSON, no photo bytes)
 GET    /api/suosittele/photo/:id   Bearer RECOMMENDATIONS_TOKEN → photo bytes
 DELETE /api/suosittele/:id         Bearer RECOMMENDATIONS_TOKEN → delete row + R2 object
+POST   /api/suosittele/cleanup     Bearer RECOMMENDATIONS_TOKEN → retry interrupted cleanup, counts only
 GET    /api/suosittele/stats       Bearer LIITY_STATS_TOKEN [?since=YYYY-MM-DD] → { pending, since, since_count, published, total }  (morning brief)
-local  npm run recommendations -- list | approve <id> | reject <id>
+local  npm run recommendations -- list | approve <id> | reject <id> | cleanup
 ```
 
-- **Stats:** the same shape as the volunteer and donate-click counts in `/api/liity/stats`, so the morning brief (`scripts/ingest/campaign.py` in obsidian-notes) can show "new since yesterday" and "total" for recommendations too. `pending` is the row count of `recommendation_submissions`; `since` is the query value when it is a real calendar day, else `null`; `since_count` is the pending rows with `created_at >= helsinkiDayStartUtc(since)`, or `null` when `since` is absent or invalid (same `isCalendarDay` and `helsinkiDayStartUtc` helpers as `/api/liity/stats`); `published` is the number of entries in `src/content/recommendations.json`, bundled into the Function at build time; `total` is `published + pending`. Accepted gap: a submission approved on the day it arrived has already left the table, so `since_count` does not count it.
+- **Stats:** the same shape as the volunteer and donate-click counts in `/api/liity/stats`, so the morning brief (`scripts/ingest/campaign.py` in obsidian-notes) can show "new since yesterday" and "total" for recommendations too. `pending` counts only rows with `status = 'pending'`; `since` is the query value when it is a real calendar day, else `null`; `since_count` is the pending rows with `created_at >= helsinkiDayStartUtc(since)`, or `null` when `since` is absent or invalid (same `isCalendarDay` and `helsinkiDayStartUtc` helpers as `/api/liity/stats`); `published` is the number of entries in `src/content/recommendations.json`, bundled into the Function at build time; `total` is `published + pending`. Accepted gap: a submission approved on the day it arrived has already left the table, so `since_count` does not count it.
 
 - **Logic:** `src/lib/recommendationSubmissions.ts`. The Pages Functions in `functions/api/suosittele*` are thin wrappers, like `functions/api/liity.ts`. The form helpers shared with `src/lib/volunteers.ts` (`text`, `redirect`, `json`, `timingSafeEqual`, `verifyTurnstile`) live in `src/lib/formHandling.ts`.
-- **Bindings:** the existing D1 `DB` (table `recommendation_submissions`, `migrations/0002_recommendation_submissions.sql`), R2 `RECOMMENDATION_PHOTOS`, and the secrets `TURNSTILE_SECRET`, `RECOMMENDATIONS_TOKEN` and `LIITY_STATS_TOKEN`.
+- **Bindings:** the existing D1 `DB` (table `recommendation_submissions`, migrations `0002` and `0007`), R2 `RECOMMENDATION_PHOTOS`, and the secrets `TURNSTILE_SECRET`, `RECOMMENDATIONS_TOKEN` and `LIITY_STATS_TOKEN`.
 - **Fields**, the same as the old Google Form plus a photo:
 
   | Field | Rule |
@@ -35,7 +36,9 @@ local  npm run recommendations -- list | approve <id> | reject <id>
   | `consent` | must equal `yes` |
   | `website` | honeypot, must be empty |
 
-- **Stored per row:** the fields above, plus `photo_key`, `photo_type`, `created_at`, `consent_at` and `consent_version`. No IP, user agent or email is stored.
+- **Stored per row:** the submitted text, `id`, `status`, `photo_type`, `created_at`, `consent_at` and `consent_version`. The R2 key is `submissions/<id>`. No IP, user agent or email is stored.
+- **Storage states:** insert `uploading` before writing R2. Only a successful upload can move that row to `pending`, the only state visible in the inbox, photo endpoint and stats. On failure, cancel only an uncommitted upload. Approve and reject mark a pending row `deleting` before deleting the object, then the row. DELETE can resume a deletion or succeed again after both are gone.
+- **Recovery:** `cleanup` claims up to ten `deleting` rows and `uploading` rows older than one hour, never pending rows. It returns `{ cleaned, failed }` and status 503 if any deletion failed. See [rollout and recovery](../../../ARCHITECTURE.md#recommendation-storage-rollout-and-recovery).
 - **Error flow:** same as the volunteer form. A rejected field produces `303 /fi/suosittele/?virhe=<code>#lomake`. A filled honeypot produces `303` to the thank-you page and nothing is stored. A missing binding or failed storage produces `virhe=palvelu`, and the log line names the cause, not the form data.
 - **Data file:** `src/content/recommendations.json` holds the array. `src/content/recommendations.ts` keeps the types and re-exports it typed. The CLI appends to the JSON without touching TS source.
 - **Approve (`npm run recommendations -- approve <id>`):**
