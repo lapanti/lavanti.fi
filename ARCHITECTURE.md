@@ -1,13 +1,13 @@
 # Architecture
 
 Personal homepage of Lauri Lavanti (https://lavanti.fi).
-Built with **Astro + TypeScript + MDX**. All content is local — no CMS or external content API. Hosted on **Cloudflare Pages**.
+Built with **Astro + TypeScript + MDX**. Astro generates static pages from content in the repository, without a CMS or SSR. **Cloudflare Pages** serves the build and runs separate request handlers.
 
 Feature-specific specs (blueprint, contracts, scenarios) live at `.agents/specs/{feature}/spec.md`. Current specs:
 
 - [`.agents/specs/posts/spec.md`](./.agents/specs/posts/spec.md) — blog posts
 - [`.agents/specs/pages/spec.md`](./.agents/specs/pages/spec.md) — pages (home, about, contact, blog index, category, 404)
-- [`.agents/specs/navigation/spec.md`](./.agents/specs/navigation/spec.md) — header nav, mobile/desktop split, language-switch script, skip links
+- [`.agents/specs/navigation/spec.md`](./.agents/specs/navigation/spec.md) — header nav, mobile/desktop split, language links, skip links
 - [`.agents/specs/seo/spec.md`](./.agents/specs/seo/spec.md) — JSON-LD, Open Graph, hreflang, canonical URLs, Twitter cards
 - [`.agents/specs/images/spec.md`](./.agents/specs/images/spec.md) — Cloudflare Images URL builder, crop variants, alt text rules
 - [`.agents/specs/cv/spec.md`](./.agents/specs/cv/spec.md) — curriculum vitae data files, CvRow type, component hierarchy
@@ -26,14 +26,14 @@ Feature-specific specs (blueprint, contracts, scenarios) live at `.agents/specs/
 | Layer      | Technology                                                                     |
 | ---------- | ------------------------------------------------------------------------------ |
 | Framework  | Astro (static output)                                                          |
-| Content    | MDX files (local, no CMS)                                                      |
+| Content    | Local MDX pages and collections, JSON and TypeScript data                      |
 | Language   | TypeScript                                                                     |
 | Styling    | CSS (scoped in components)                                                     |
 | Images     | Cloudflare Images (flexible resizing via CF rewrite rule, `src/lib/images.ts`) |
 | Icons      | `astro-icon` + `@iconify-json/fa7-brands`                                      |
 | Hosting    | Cloudflare Pages                                                               |
-| Functions  | Cloudflare Pages Functions (`functions/`) + D1, three routes only (below)      |
-| Unit tests | Vitest + happy-dom                                                             |
+| Functions  | Cloudflare Pages Functions (`functions/`), D1 and R2                           |
+| Unit tests | Vitest in Node.js, with happy-dom for DOM tests                                |
 | E2E tests  | Playwright                                                                     |
 | Linting    | ESLint + Prettier                                                              |
 
@@ -41,23 +41,35 @@ Feature-specific specs (blueprint, contracts, scenarios) live at `.agents/specs/
 
 ## Pages Functions and D1
 
-The site stays static. `functions/` holds the only server code, four thin wrappers around `src/lib/volunteers.ts` and `src/lib/signal.ts` (logic and unit tests live there; `astro preview` and the e2e suite do not run functions):
+The files in [`functions/`](functions/) map requests to handlers in `src/lib/`. Astro dev and preview serve the site without these handlers. D1 stores form submissions and donation clicks; R2 stores submitted recommendation photos, not the site's published images.
 
-| Route                  | Does                                                                                                                                                                                                                                                                               |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/liity`      | Volunteer sign-up from `/fi/liity/`: validation, honeypot, Turnstile, insert into D1 `volunteers`, 303 to the thank-you page. Fails closed without `DB` or `TURNSTILE_SECRET`.                                                                                                     |
-| `GET /lahjoita`        | Logs hour + campaign link into `donate_clicks`, then 302 to the party's donation form (`DONATE_URL` env overrides the constant).                                                                                                                                                   |
-| `GET /signal`          | `no-store` 302 to the campaign team's Signal group invite (`SIGNAL_GROUP_URL`). Not in `_redirects`: the target is external and carries a `#` fragment.                                                                                                                            |
-| `GET /api/liity/stats` | Bearer `LIITY_STATS_TOKEN`; aggregate counts only, cells under 3 merged into `muu`. `?since=YYYY-MM-DD` adds `since_count` and limits the per-link (`campaign / source`) breakdowns to that window. Read by the lavanti-2027 analytics fetch and the obsidian-notes morning brief. |
+| Request                                                        | Behavior                                                                                                                  | Handler in `src/lib/`          |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `/` (all methods)                                              | Redirect to `/sv/` or `/fi/` based on `Accept-Language` (302).                                                            | `rootRedirect.ts`              |
+| `GET /signal`                                                  | Redirect to the Signal invite (302, `no-store`).                                                                          | `signal.ts`                    |
+| `GET /lahjoita`, `GET /mp`                                     | Count clicks when possible, then redirect to the donation form or MobilePay box (302).                                    | `volunteers.ts`                |
+| `POST /api/liity`                                              | Validate a volunteer signup, store it and redirect to the localized thank-you page (303).                                 | `volunteers.ts`                |
+| `GET /api/liity/stats`                                         | Aggregate signups and donation clicks. `?since=YYYY-MM-DD` limits the per-link breakdowns and adds counts for the period. | `volunteers.ts`                |
+| `POST /api/suosittele`                                         | Accept a recommendation and its required photo for moderation.                                                            | `recommendationSubmissions.ts` |
+| `GET /api/suosittele/pending`, `GET /api/suosittele/photo/:id` | List pending recommendations or fetch a submitted photo.                                                                  | `recommendationSubmissions.ts` |
+| `DELETE /api/suosittele/:id`, `POST /api/suosittele/cleanup`   | Remove a submission or retry interrupted storage operations.                                                              | `recommendationSubmissions.ts` |
+| `GET /api/suosittele/stats`                                    | Return recommendation counts.                                                                                             | `recommendationSubmissions.ts` |
+| `POST /api/adoptoi`, `GET /api/adoptoi/seina`                  | Submit a sign adoption or read the public adopters' wall.                                                                 | `signAdoptions.ts`             |
+| `GET /api/adoptoi/pending`, `GET /api/adoptoi/stats`           | Read the moderation inbox or adoption counts.                                                                             | `signAdoptions.ts`             |
+| `POST /api/adoptoi/:id`, `DELETE /api/adoptoi/:id`             | Moderate an adoption or message, record printing, or revoke an adoption.                                                  | `signAdoptions.ts`             |
+| `GET /api/adoptoi/maksu`, `POST /api/adoptoi/maksu`            | Check online payment availability or status, or start a MobilePay payment when configured.                                | `signAdoptions.ts`             |
+| `POST /api/adoptoi/mobilepay`                                  | Handle the signed MobilePay webhook.                                                                                      | `signAdoptions.ts`             |
+
+The three submission forms use a honeypot and Turnstile. Statistics and moderation endpoints require bearer tokens. Volunteer statistics group counts below three under `muu` and omit that group if it still has fewer than three entries.
 
 - **Configuration:** no `wrangler.toml` (one would take over the dashboard settings). In the `laurilavanti` Pages project: D1 binding `DB` → database `lavanti-fi` (EU jurisdiction), R2 binding `RECOMMENDATION_PHOTOS` → bucket `recommendation-photos` (EU jurisdiction), secrets `TURNSTILE_SECRET`, `LIITY_STATS_TOKEN`, `RECOMMENDATIONS_TOKEN` and `ADOPTIONS_TOKEN`. The Turnstile site key is public and lives in `src/content/volunteer.ts`. The preview environment has only the R2 binding and `RECOMMENDATIONS_TOKEN`, so preview functions that need `DB` fail closed.
 - **Runtime compatibility:** both environments run compatibility date `2021-11-02` with flag `formdata_parser_supports_files`. Without the flag (a date before 2021-11-03), Workers parses multipart file fields as strings and `/api/suosittele` rejects every photo with `virhe=photo`. This happened until 10.12.2026. `handleSubmit` logs the case. Recreating the project or moving to a wrangler file must keep the flag or a later date.
 - **Recommendation photos:** the form waits for the browser to decode the selected photo. Direct clients can skip this check: `/api/suosittele` checks photo size and signature, not decodability. If sharp cannot read the photo, `npm run recommendations -- approve <id>` leaves the submission pending. Ask the sender to resubmit with another photo. To discard the original, run `npm run recommendations -- reject <id>` with the original ID.
 - **Deployment smoke test:** after publishing, `main.yml` runs `scripts/ci/smoke-suosittele.ts` against the unique deployment URL in parallel with browser checks. The JPEG probe omits the Turnstile token so it cannot store a submission. It retries transient failures (including a fresh 404) up to four times, but fails immediately on an unexpected redirect or `virhe=photo`. The required `Deploy` check passes only when publishing and the smoke test both succeed.
 - **Schema:** `migrations/*.sql`, applied by hand with `npx wrangler d1 execute lavanti-fi --remote --file=<file>`.
-- **Retention:** `.github/workflows/volunteer-purge.yml` runs monthly: all volunteer rows after 2027-07-31, click rows after 13 months. It authenticates with the GitHub secret `CLOUDFLARE_D1_TOKEN` (Account · D1 · Edit only, expires 2027-09-01), separate from the deploy token.
+- **Retention:** The [daily purge](.github/workflows/volunteer-purge.yml) removes volunteer rows after 2027-07-31, clicks after 13 months, recommendation submissions and pending or rejected adoptions after 50 days, and all adoptions after 2027-08-30.
 - **Deleting one person on request:** `npx wrangler d1 execute lavanti-fi --remote --command "DELETE FROM volunteers WHERE email = '<address>'"`, then reply to confirm. D1 Time Travel keeps a restorable history for 30 days; the row is gone from it after that, which the privacy notice states.
-- **Who reads the rows:** Lauri in the D1 console; Lauri, the campaign manager and the volunteer coordinator on 2027.lavanti.fi behind Cloudflare Access (lavanti-2027 repo). Nothing else reads personal rows.
+- **Volunteer records:** Only the site owner, campaign manager and volunteer coordinator have access to individual records. The statistics endpoint returns aggregates only.
 
 ### Recommendation storage rollout and recovery
 
@@ -73,19 +85,18 @@ For rollback, pause new submissions and moderation, wait out the upload grace pe
 
 ## Content structure
 
-All content lives as MDX files under `src/pages/` in locale subdirectories.
+Standalone pages are organized by locale (`fi`, `sv`, `en`). Posts and newsletter issues are organized by numeric ID, with one shared metadata file and one MDX file per locale.
 
 ```
-src/pages/
-  fi/
-    index.mdx                        # home page
-    {page}/index.mdx                 # about, contact, blog index, newsletter, recommendations, privacy-policy, topics, ...
-    blog/{id}/{slug}/index.mdx       # blog posts
-  sv/  (same structure)
-  en/  (same structure)
+src/pages/{lang}/index.mdx                                     # Home
+src/pages/{lang}/{path}/index.mdx                              # Standalone pages, including indexes and signup pages
+src/content/posts/{id}/{meta.json,fi.mdx,sv.mdx,en.mdx}        # Blog post
+src/content/newsletters/{id}/{meta.json,fi.mdx,sv.mdx,en.mdx}  # Newsletter issue
 ```
 
-Blog posts use a two-segment URL: a stable numeric `id` and a human-readable `slug`. The `id` never changes; the `slug` can.
+Both collections in [`src/content.config.ts`](src/content.config.ts) use `localizedCollectionLoader` in [`src/content/lib/postsLoader.ts`](src/content/lib/postsLoader.ts). It merges `meta.json` with each translation's frontmatter before schema validation. The `.astro` routes use `getStaticPaths()` to select entries and `render()` to render their MDX.
+
+The last two segments of a blog URL are a stable numeric `id` and a human-readable `slug`. The `id` never changes; the `slug` can.
 
 **Translation and sitemap checks.** After `npm run build`, run `node --experimental-strip-types scripts/checks/dist-sitemap.ts dist`. CI runs this check without installing dependencies. Each translation must list the same fi/sv/en URLs, including itself, with `x-default` pointing to Finnish. Post and newsletter translations must retain their collection and ID. Across the child sitemaps listed in `sitemap-index.xml`, URLs and alternates must match the canonical, indexable HTML pages. Checking built pages rather than source files keeps scheduled content out until publication.
 
@@ -93,14 +104,15 @@ Blog posts use a two-segment URL: a stable numeric `id` and a human-readable `sl
 
 ## Layouts
 
-Every MDX file declares a `layout:` in its frontmatter. There are three layouts plus a shared base.
+MDX pages under `src/pages/` declare `layout:` in frontmatter. Collection entries do not: their routes wrap the rendered content in a layout.
 
-| Layout                  | Used by                                                                   | Props source                                                                |
-| ----------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `FrontPageLayout.astro` | `{lang}/index.mdx`                                                        | `MDXLayoutProps<Frontmatter>` only                                          |
-| `PostLayout.astro`      | All blog post MDX                                                         | `MDXLayoutProps<Frontmatter>` only                                          |
-| `PageLayout.astro`      | About/contact/blog-index MDX **and** `.astro` files (404, category pages) | Dual-mode: `(Astro.props.frontmatter as Props \| undefined) ?? Astro.props` |
-| `BaseLayout.astro`      | Used by the three layouts above                                           | Direct `.astro` props                                                       |
+| Layout                   | Used by                                                  | Props source                    |
+| ------------------------ | -------------------------------------------------------- | ------------------------------- |
+| `FrontPageLayout.astro`  | `src/pages/{lang}/index.mdx`                             | MDX frontmatter                 |
+| `PageLayout.astro`       | Other standalone pages, category pages and 404s          | MDX frontmatter or direct props |
+| `PostLayout.astro`       | `src/pages/[lang]/blog/[id]/[slug]/index.astro`          | `post` and `langAlternates`     |
+| `NewsletterLayout.astro` | `src/pages/[lang]/[newsletters]/[id]/[slug]/index.astro` | `issue` and `langAlternates`    |
+| `BaseLayout.astro`       | All four layouts above                                   | Direct props                    |
 
 **Why dual-mode for PageLayout?** It is called both from MDX (where Astro injects props under `frontmatter`) and directly from `.astro` files (where props are at the top level). The pattern `(Astro.props.frontmatter as Props | undefined) ?? Astro.props` handles both cases.
 
@@ -110,16 +122,12 @@ Every MDX file declares a `layout:` in its frontmatter. There are three layouts 
 
 ## Images
 
-Images are stored in **Cloudflare Images**, served via a rewrite rule: `images/* → cdn-cgi/imagedelivery/iOe5UJ6bvcdboiEsn9unNQ/${1}`. No image files are committed to the repo.
+Hero and article photos use **Cloudflare Images** IDs, not local filenames. `getImage()` and `getImageSrcset()` in [`src/lib/images.ts`](src/lib/images.ts) build `https://lavanti.fi/images/{id}/…` URLs. Cloudflare handles resizing, cropping and format selection at request time.
 
-- MDX frontmatter references images by slug (no extension, no path), e.g.:
-    ```yaml
-    heroImage: Lauri-Lavanti-nojaamassa-kasiin
-    backgroundImage: Kirkkonummen-keskusta
-    ```
-- `src/lib/images.ts` builds CF Images flexible-resizing URLs: `getImage(slug, variant)` and `getImageSrcset(slug, variant, widths[])`.
-- Cropping, format conversion, and responsive sizing are handled by CF at request time — no build-time processing.
-- **Add a new image:** drop original into `src/images/originals/{slug}.jpg` (gitignored, kept locally), then run `CF_ACCOUNT_ID=xxx CF_API_TOKEN=xxx npx tsx scripts/upload-to-cf-images.mts`.
+- **Posts:** `meta.json` holds `heroImage` and, when needed, `heroImageCredit`. Each translation supplies its own `alt`. Newsletter issues have no hero.
+- **Pages:** MDX frontmatter can specify `heroImage`, `mobileHeroImage` for a separate mobile crop, and `alt`.
+- **Local assets:** `public/` contains assets such as logos and icons. The build generates `/og/{id}.jpg` cards from committed portraits and a font in `src/lib/og/assets/`.
+- **Upload photos (authors only):** put originals in `src/images/originals/` (gitignored). With `CF_ACCOUNT_ID` and `CF_API_TOKEN` set in the environment, run `node scripts/upload-to-cf-images.mts`. It uploads JPEG, PNG and WebP files from that directory using each filename without its extension as the image ID. Neither the originals nor upload credentials are needed for the build.
 - Background/decorative images: `alt=""`. Hero/portrait images: require descriptive `alt` text.
 - **Critical:** use `fit=crop`, not `fit=scale-crop` — `scale-crop` is invalid and causes CF to return the unresized original.
 
@@ -137,13 +145,15 @@ One file per tag in `src/content/tags/<id>.ts` (`LocalTag` in `types.ts`), aggre
 
 ## Blog posts content collection
 
-Posts live at `src/content/posts/{id}/{meta.json,fi.mdx,sv.mdx,en.mdx}` — a single Astro Content Collection defined in `src/content.config.ts`, backed by a custom loader (`src/content/lib/postsLoader.ts`) that merges each post's shared `meta.json` (id, dates, tags, heroImage, authors) with its per-language MDX frontmatter (slug, title, description, alt, faq, externalPublications) before schema validation.
+For each `posts` entry, `meta.json` supplies the ID, dates, tags, hero image and any authors or external publications. The MDX files supply the language, slug, titles, description, alt text, optional FAQ and body. The canonical URL is `/{lang}/blog/{id}/{slug}/`.
 
 The post and newsletter schemas use `isCalendarDay` to validate `publishDate` and `updatedDate` as real `YYYY-MM-DD` dates. Newsletters also validate `sent` before calculating the 42-day embargo. Future dates are valid; the build filter controls visibility.
 
 `src/lib/posts.ts` wraps `getCollection('posts')` and exports `getAllPosts()` sorted newest-first, plus `getExcerptPosts()`, `getPostAlternates()`, and `getPostHtml()`. Use these whenever you need to list, filter, or link posts at build time. `getCollection()` cannot be exercised directly in Vitest (no prior `astro build`/`sync` in-process), so the filtering/sorting logic is kept in pure, fixture-tested functions (`filterExcerptPosts`, `sortByRelatedTags`, `buildAlternatesMap`) separate from the thin `astro:content`-touching wrappers.
 
-**Scheduled publishing**: `getAllPosts()` excludes posts whose `publishDate` is in the future (Europe/Helsinki, helpers in `src/lib/publishing.ts`) except under `astro dev`. Because every consumer flows through it, one filter gates routes, RSS, sitemap, `llms.txt`, OG cards, and `dist/_redirects`. The nightly `scheduled-publish.yml` workflow (22:00 UTC = Helsinki midnight) compares due posts against the live sitemap (`scripts/checks/publish-due.ts`), regenerates snapshot baselines via `.github/actions/regen-baselines`, and opens an auto-merge PR whose merge deploys production; its `await-merge` job fails the run if that PR does not merge. The build's "today" comes from `siteToday()` (`src/lib/siteToday.ts`, overridable with `SITE_TODAY`), which `publish-rehearsal.yml` uses to build and E2E-test tomorrow's site every morning and on each push to `main`. See the "Scheduled publishing" section in `CLAUDE.md`.
+**Scheduled publishing**: `getAllPosts()` excludes future-dated posts outside `astro dev`. This keeps them out of routes, RSS, the sitemap, `llms.txt`, OG cards and `dist/_redirects`. `siteToday()` in `src/lib/siteToday.ts` uses the Helsinki date unless `SITE_TODAY` overrides it, as in the [publish rehearsal](.github/workflows/publish-rehearsal.yml) for tomorrow's site.
+
+At 22:00 UTC, [scheduled publishing](.github/workflows/scheduled-publish.yml) compares due posts and newsletter issues against the live sitemap. When publication is due, it regenerates snapshot baselines and opens an auto-merge PR if they changed. If they did not, it dispatches the main pipeline directly.
 
 ---
 
@@ -161,11 +171,11 @@ Routes are localized and nested under the subscribe landing page: `/fi/uutiskirj
 
 - **Keys**: `TYPESAFE_API_KEY` (direct, model `jev-1.13.0`) or `OPENROUTER_API_KEY` (OpenRouter route, `jev-1.13`) in `.env`; the direct key wins when both are set. The scripts load `.env` with `--env-file-if-exists` and exit 0 with a notice when neither key is set — except `generate:related`, which exits 1 because it was asked to produce committed data.
 - **Never at build time**: the build, pre-commit and CI do not call Jev. Its output reaches the site only as committed data.
-- **Related posts** (`src/content/related.json`, spec `.agents/specs/jev/related.md`): `npm run generate:related` asks Jev once per post and newsletter which other document of the same kind is the best next read and stores the top 10 with probabilities (incremental by content hash; a changed candidate set or `--force` rewrites everything). `src/lib/related.ts` reads the file at build; `filterExcerptPosts` and `filterNewsletters` put the ranked ids first and fall back to tag overlap or recency for the rest. `npm run check:related` (lint-staged on content changes, CI Validate content) fails when the file is stale, so every content edit is followed by a regeneration — which needs a key on the committing machine.
+- **Related posts** (`src/content/related.json`, spec `.agents/specs/jev/related.md`): `npm run generate:related` asks Jev once per post and newsletter which other document of the same kind is the best next read and stores the top 10 with probabilities (incremental by content hash; a changed candidate set or `--force` rewrites everything). `src/lib/related.ts` reads the file at build; `filterExcerptPosts` and `filterNewsletters` put the ranked ids first and fall back to tag overlap or recency for the rest. Regenerate after changing a post or issue, including a `meta.json`-only edit. `npm run check:related` checks the committed data without a key; regeneration requires one.
 - **One-way dependency**: the scripts import pure helpers from `src/` (`newsletterRoutes.ts`, the per-tag files) and read the content directories with `fs`, because Astro's content layer is unavailable in a plain Node process. Nothing under `src/` imports `scripts/jev/`.
 
 - **Link suggestions** (`npm run suggest:links`, spec `.agents/specs/jev/links.md`): advisory. Per document, one choice question per paragraph over every other post and issue plus "none", printed as a Markdown table with canonical URLs, the none probability, a ★ above the provisional 0.5 threshold, doubtful existing links and the `content.sh` link count. `--backlinks newsletter <id>` sends the issue as state with one yes/no question per post paragraph and lists the paragraphs that should link to it. `--changed-since <ref>` runs per-document mode for the documents a branch touched. Every completed run writes a receipt (hash of the three locale files, so an `updatedDate` bump does not invalidate it) to `src/content/suggestions.json`; `npm run check:suggestions` (lint-staged on changed post and newsletter files, CI Validate content with `--base`) fails when a changed document has no matching receipt, or a newsletter no backlinks receipt. CI never calls Jev and holds no key. `/write` and `/review-content` run the script; anchor text stays human-written.
-- **Tag suggestions** (`npm run suggest:tags`, spec `.agents/specs/jev/tags.md`): advisory, never writes `meta.json` (eval F1 0.46 en). `post <id>` sends one request with a yes/no question per tag file in `src/content/tags/` (English name and description as the label, `--lang` picks the state) and prints the assigned tags, a "consider" table (unassigned, p ≥ 0.7), a "doubtful" table (assigned, p < 0.2) and the five pillar tags with their scores; editorial tags (election cycles, motions, party networks) are listed once as not suggested. `--tag <id>` retro-scans every post lacking the tag with the single question and lists candidates newest first, then writes a `tags` receipt (hash of the label Jev sees: id, `names.en`, `descriptions.en[0]`) to `src/content/suggestions.json`; `check:suggestions` requires it for every changed tag file (lint-staged on `src/content/tags/*.ts`, CI with `--base`), so a new or reworded category is always scanned against the existing posts, while an edit outside the label (FAQ, featured posts, later paragraphs, other locales) needs no rescan. `--intro <id>` scores every post carrying the tag as a first read on the topic (a five-level score shown as its 0–4 expected index; Jev keys score levels by index) and marks the tag's current `featured`, the advisory input for the category page's start-here posts (no receipt). A tag file that `src/content/tags.ts` does not import is refused. Shared helpers live in `scripts/jev/tags.ts`; the eval imports them.
+- **Tag suggestions** (`npm run suggest:tags`, spec `.agents/specs/jev/tags.md`): advisory, never writes `meta.json` (eval F1 0.46 en). `post <id>` sends one request with a yes/no question per tag file in `src/content/tags/` (English name and description as the label, `--lang` picks the state) and prints the assigned tags, a "consider" table (unassigned, p ≥ 0.7), a "doubtful" table (assigned, p < 0.2) and the five pillar tags with their scores; editorial tags (election cycles, motions, party networks) are listed once as not suggested. `--tag <id>` retro-scans every post lacking the tag with the single question and lists candidates newest first, then writes a `tags` receipt (hash of the label Jev sees: id, `names.en`, `descriptions.en[0]`) to `src/content/suggestions.json`; `check:suggestions` requires it for every changed tag file (lint-staged on `src/content/tags/*.ts`, CI with `--base`), so a new or reworded category is always scanned against the existing posts, while an edit outside the label (FAQ, featured posts, later paragraphs, other locales) needs no rescan. `--intro <id>` scores every post carrying the tag as a first read on the topic (a five-level score shown as its 0–4 expected index; Jev keys score levels by index) and marks the tag's current `featured`. It writes an `intro` receipt for the tag's set of post IDs. `check:suggestions` checks this receipt for featured tags on changed posts. A tag file that `src/content/tags.ts` does not import is refused. Shared helpers live in `scripts/jev/tags.ts`; the eval imports them.
 - **FAQ candidates** (`npm run suggest:faq`, spec `.agents/specs/jev/faq.md`): advisory, no receipt, never writes frontmatter. For a post or issue it harvests the question-form headings (the `aeo.sh` rule, H2 and H3) of the document and of its top-10 neighbours in `related.json`, drops questions already in the locale's `faq`, and sends the prose as state with a yes/no "answers this directly" and a 1–5 "a voter would ask this" per candidate, plus the yes/no per existing `faq` question, in chunks of 40 questions. Prints candidates above 0.7 by usefulness, existing entries answered below 0.3 as doubtful, and the entry count against the two-entry `FAQPage` threshold in `Head.astro`. `tag <id>` does the same for a category page: it harvests the `faq` questions and question headings of every post carrying the tag and asks, against the tag's name, description and post titles, whether each is about the topic as a whole and whether a voter on the category page would ask it; the source post is listed so the answer written into the tag file's `faq` can be grounded in it. `/write`, `/review-content` and `/aeo-check` run it; answers stay human-written. Helpers in `scripts/jev/faq.ts`; `corpus.ts` exposes `faq`, `h3s` and `bodyStateFor`.
 
 Spec: `.agents/specs/jev/spec.md`.
@@ -174,9 +184,11 @@ Spec: `.agents/specs/jev/spec.md`.
 
 ## i18n / language switching
 
-- Three locales: `fi`, `sv`, `en`.
-- Nav links that switch language have `switchToLang?: Lang` in `src/content/nav.ts` → rendered with `data-switch-to-lang` attribute.
-- An **inline script in `BaseLayout.astro`** rewrites those hrefs on page load by replacing the locale prefix in `window.location.pathname`. This is intentionally simple — no i18n library.
+`BaseLayout.astro` calls [`languageSwitchHrefs()`](src/lib/languageSwitch.ts) at build time. `Header.astro` uses the result for the `switchToLang` links from `src/content/nav.ts`, so the HTML already contains the target URLs.
+
+1. Explicit `langAlternates` take precedence. Posts and newsletter issues match translations by ID. Pages with different paths can declare them in frontmatter, for example `/fi/laurista/`, `/sv/om-lauri/` and `/en/about/`.
+2. Otherwise, on indexable paths with a locale prefix, the helper replaces only the prefix (`fi`, `sv` or `en`).
+3. Without alternates, `noindex` pages and paths without a locale prefix keep the links to each language's home page.
 
 ---
 
@@ -199,12 +211,7 @@ stubs are bypassed in production and remain only as a local `astro preview` fall
 
 ## ExcerptList
 
-`src/components/ExcerptList.astro` — renders a list of post excerpts.
-
-- Merges MDX posts (from `getExcerptPosts()`, `src/lib/posts.ts`) with any Contentful entries (legacy/future).
-- Filters by `lang`, `tag`, and `currentSlug`.
-- Accepts optional `limit` prop.
-- Data flow: layout → `FrontPageExcerptList` → `ExcerptList` → `Excerpt` → `Meta`.
+`src/components/ExcerptList.astro` calls `getExcerptPosts()` in `src/lib/posts.ts` and renders one `Excerpt` per result. It filters the local `posts` collection by language, optional tag and ID lists, omits `currentSlug`, and applies any related-tag or ID ranking before `limit`.
 
 ---
 
@@ -256,11 +263,13 @@ const dataJson = JSON.stringify(someData)
 
 ### Unit tests (Vitest)
 
-- Files: `*.spec.ts` alongside source files in `src/`.
-- Environment: `happy-dom`.
+- `npm run test -- --run` runs Vitest once. Specs live alongside code in `src/` and `scripts/` (`*.spec.ts` and `*.spec.mjs`) and in `tests/` for configuration. `tests/e2e/` is excluded.
+- [`vitest.config.ts`](vitest.config.ts) uses Node.js. DOM tests create happy-dom windows as needed, including the Astro component renderer in `tests/helpers.ts`. Handler tests exercise `src/lib/` without starting Cloudflare Pages.
+- `npm run test:coverage` enforces 80% line and function coverage for `src/lib/` (excluding tests and `og/assets/`). `npm run test:coverage:areas` [reports other TypeScript, scripts and Pages Functions](README.md#unit-coverage) separately, without percentage thresholds. Neither report includes Playwright or deployment smoke tests.
 
 ### E2E tests (Playwright)
 
+- **Setup**: Run `npm run test:e2e:setup` for Playwright browsers and dependencies. `npm run test:e2e` runs Mobile Chrome (Galaxy S24 emulation) and Google Chrome (installed `chrome` channel).
 - Files: `tests/e2e/`.
 - Pattern: **Page Object Model** — base class `AnyPage`, extended per page.
 - `isMobile` flag: selects `nth(0)` (mobile nav) vs `nth(1)` (desktop nav) elements.
@@ -268,7 +277,5 @@ const dataJson = JSON.stringify(someData)
 - **Target**: `playwright.config.ts` selects the server from `E2E_URL` both locally and in CI.
     - **Existing deployment**: Set `E2E_URL` to the deployment URL. Playwright uses it directly without building the site or starting a local server.
     - **Local preview**: Leave `E2E_URL` unset or empty. Playwright runs `npm run build && npm run preview` automatically at `http://localhost:4321` with a 180-second startup timeout. It reuses an existing server locally but requires a free port in CI.
-- **Snapshots**: aria snapshots + screenshot snapshots. After any DOM or visual change, update snapshots before committing:
-    ```bash
-    npm run test:e2e -- --update-snapshots
-    ```
+- **CI**: The [pipeline](.github/workflows/main.yml) targets the unique preview deployment for pull requests and the production site for `main`. It splits ARIA snapshots, screenshots, axe, Siteimprove, horizontal scrolling and other browser checks into separate jobs. The multipart upload smoke test for `POST /api/suosittele` runs separately from Playwright.
+- **Snapshots**: Use `npm run test:e2e:update` for local iteration. For changes to committed screenshots or ARIA snapshots, run [Update baselines](.github/workflows/update-screenshots.yml) on the feature branch and review the `ci-screenshot-baselines` artifact before committing it. Local rendering can differ from CI.
