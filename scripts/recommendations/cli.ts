@@ -7,8 +7,9 @@
  *   npm run recommendations -- reject <id>
  *   npm run recommendations -- cleanup
  *
- * approve: asks for any missing sv/en title, normalises the photo to
- * src/images/originals/<slug>.jpg (the local, gitignored archive), appends the entry to
+ * approve: decodes the photo first. An unreadable photo stays pending for resubmission or
+ * explicit rejection. Otherwise asks for any missing sv/en title, saves the normalised photo
+ * to src/images/originals/<slug>.jpg (the local, gitignored archive), appends the entry to
  * src/content/recommendations.json, bumps updatedDate on the three recommendations pages,
  * commits (GPG-signed, so the key must be unlocked) on feat/recommendation-<slug> from
  * origin/main, uploads the photo to Cloudflare Images, pushes, opens the PR, deletes the
@@ -54,10 +55,9 @@ const fail = (message: string): never => {
     throw new Error(message)
 }
 
-const token = process.env.RECOMMENDATIONS_TOKEN ?? exit('Missing RECOMMENDATIONS_TOKEN (set it in .env).')
-const auth = { Authorization: `Bearer ${token}` }
-
 const api = async (path: string, init: RequestInit = {}): Promise<Response> => {
+    const token = process.env.RECOMMENDATIONS_TOKEN ?? fail('Missing RECOMMENDATIONS_TOKEN (set it in .env).')
+    const auth = { Authorization: `Bearer ${token}` }
     const res = await fetch(`${ORIGIN}/api/suosittele${path}`, { ...init, headers: { ...auth, ...init.headers } })
     // A 404 from Pages is the whole site's not-found page; the status and its first line are enough.
     if (!res.ok) fail(`${init.method ?? 'GET'} ${path} failed: ${res.status} ${(await res.text()).slice(0, 200)}`)
@@ -124,9 +124,30 @@ const uploadToCfImages = async (slug: string, jpeg: Buffer) => {
     fail(`Cloudflare Images upload failed: ${JSON.stringify(body.errors)}`)
 }
 
-const approve = async (id: string | undefined) => {
+export const readPhoto = async (id: string): Promise<Buffer> => {
+    const photo = Buffer.from(await (await api(`/photo/${id}`)).arrayBuffer())
+    try {
+        return await sharp(photo)
+            .rotate()
+            .resize({ fit: 'inside', height: MAX_EDGE, width: MAX_EDGE, withoutEnlargement: true })
+            .jpeg({ mozjpeg: true, quality: 90 })
+            .toBuffer()
+    } catch (err) {
+        return fail(
+            [
+                `Could not decode the photo for submission ${id}. It is still pending; nothing was published or deleted.`,
+                'Ask the sender to resubmit at /suosittele/ with a new or re-saved photo.',
+                `To delete the damaged submission, run: npm run recommendations -- reject ${id}`,
+                `sharp: ${errorText(err)}`,
+            ].join('\n')
+        )
+    }
+}
+
+export const approve = async (id: string | undefined) => {
     if (git('status', '--porcelain') !== '') fail('Working tree is not clean; commit or stash first.')
     const s = await find(id)
+    const jpeg = await readPhoto(s.id)
     const titles = await askTitles(s)
     const entry: Entry = buildEntry(s, titles)
     const slug = entry.image
@@ -146,13 +167,6 @@ const approve = async (id: string | undefined) => {
     if (git('branch', '--list', branch) !== '' || git('ls-remote', '--heads', 'origin', branch) !== '') {
         fail(`${branch} already exists, probably from an earlier approve that stopped; finish or delete it first.`)
     }
-
-    const photo = Buffer.from(await (await api(`/photo/${s.id}`)).arrayBuffer())
-    const jpeg = await sharp(photo)
-        .rotate()
-        .resize({ fit: 'inside', height: MAX_EDGE, width: MAX_EDGE, withoutEnlargement: true })
-        .jpeg({ mozjpeg: true, quality: 90 })
-        .toBuffer()
 
     const title = `feat(recommendations): add ${s.name}`
     const body = `Adds the recommendation from ${s.name} (${s.title_fi}), sent through /suosittele on ${s.created_at.slice(0, 10)}.\n\nAlt text is the default template; refine it here if the photo needs a description.`
@@ -249,18 +263,20 @@ const cleanup = async () => {
     console.log(`Cleaned ${cleaned} interrupted submissions.${cleaned ? ' Repeat until the count is zero.' : ''}`)
 }
 
-const [command, id] = process.argv.slice(2)
-const commands: Record<string, () => Promise<void>> = {
-    approve: () => approve(id),
-    cleanup,
-    list,
-    reject: () => reject(id),
-}
-try {
-    await (
-        commands[command ?? ''] ??
-        (() => fail('Usage: npm run recommendations -- list | approve <id> | reject <id> | cleanup'))
-    )()
-} catch (err) {
-    exit(errorText(err))
+if (import.meta.filename === process.argv[1]) {
+    const [command, id] = process.argv.slice(2)
+    const commands: Record<string, () => Promise<void>> = {
+        approve: () => approve(id),
+        cleanup,
+        list,
+        reject: () => reject(id),
+    }
+    try {
+        await (
+            commands[command ?? ''] ??
+            (() => fail('Usage: npm run recommendations -- list | approve <id> | reject <id> | cleanup'))
+        )()
+    } catch (err) {
+        exit(errorText(err))
+    }
 }

@@ -29,8 +29,11 @@ export const recommendationFormContent = {
     name: 'Nimi',
     photo: 'Kuva itsestäsi',
     photoButton: 'Valitse kuva',
+    photoChecking: 'Tarkistetaan kuvaa…',
     photoHint: 'Kasvokuva toimii parhaiten. Se rajataan neliöksi kasvojen mukaan. JPEG, PNG tai WebP, enintään 10 Mt.',
     photoNone: 'Ei kuvaa valittuna',
+    photoUnreadable:
+        'Kuvaa ei voitu avata. Valitse toinen kuva tai tallenna kuva uudelleen JPEG-, PNG- tai WebP-muodossa.',
     privacyHref: '/fi/tietosuoja/',
     recommendation: 'Suositus',
     recommendationHint: 'Muutama lause omin sanoin, 20–800 merkkiä.',

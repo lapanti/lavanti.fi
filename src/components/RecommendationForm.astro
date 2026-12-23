@@ -12,8 +12,8 @@ import Link from './Link.astro'
  *   a browser cannot refill a file input, so the photo error message asks for it again.
  * - Load with ?virhe=<code>: restores the text, shows the message from the fixed list in the
  *   content file (nothing from the URL is written into the page) and focuses the field.
- * - Photo: previewed from an object URL (CSP img-src blob:); a file over the size limit is
- *   cleared at once instead of failing after the upload.
+ * - Photo: only preview and submit the current selection after the browser has decoded its
+ *   object URL (CSP img-src blob:). An oversized or unreadable file is cleared for a retry.
  * Storage may throw (private mode, blocked site data); the form then works without restore.
  */
 const errorScript = `(function () {
@@ -24,6 +24,7 @@ const errorScript = `(function () {
     var form = document.getElementById('lomake')
     var box = document.getElementById('recommendation-error')
     var photo = form.elements.namedItem('photo')
+    var photoDescription = photo.getAttribute('aria-describedby')
     var preview = document.getElementById('recommendation-preview')
     var details = form.querySelector('details')
     var store = function (fn) { try { return fn(window.sessionStorage) } catch (e) { return null } }
@@ -31,68 +32,106 @@ const errorScript = `(function () {
         if (code === 'consent') return form.querySelector('input[name="consent"]')
         return code === 'photo' || FIELDS.indexOf(code) >= 0 ? form.elements.namedItem(code) : null
     }
-    var show = function (code) {
-        box.textContent = messages[code]
+    var show = function (code, message) {
+        box.textContent = message || messages[code]
         box.hidden = false
         var field = target(code)
         if (field) {
             if (code === 'title_sv' || code === 'title_en') details.open = true
             field.setAttribute('aria-invalid', 'true')
-            field.setAttribute('aria-describedby', 'recommendation-error')
+            field.setAttribute('aria-describedby', field === photo ? box.id + ' ' + photoDescription : box.id)
         }
         box.scrollIntoView({ block: 'center' })
         ;(field || box).focus({ preventScroll: true })
     }
     var showAfterLoad = function (code) {
-        var run = function () { window.requestAnimationFrame(function () { show(code) }) }
+        var run = function () {
+            window.requestAnimationFrame(function () {
+                if (box.hidden && (code !== 'photo' || !photo.files.length)) show(code)
+            })
+        }
         if (document.readyState === 'complete') run()
         else window.addEventListener('load', run)
     }
 
     var button = form.querySelector('button[type="submit"]')
     var hint = document.getElementById('recommendation-submit-hint')
+    var selection = null
+    var photoReady = function () { return selection && selection.file === photo.files[0] && selection.ready }
+    var sent = false
     var updateReady = function () {
         var value = function (n) { return form.elements.namedItem(n).value.trim() }
         var ready = value('name').length >= 2 && value('title_fi').length >= 2 &&
-            value('recommendation').length >= 20 && photo.files.length === 1 &&
+            value('recommendation').length >= 20 && photoReady() &&
             form.querySelector('input[name="consent"]').checked
-        button.setAttribute('aria-disabled', ready ? 'false' : 'true')
+        button.setAttribute('aria-disabled', ready && !sent ? 'false' : 'true')
         hint.hidden = ready
     }
     form.addEventListener('input', updateReady)
 
-    var objectUrl = null
     var fileName = document.getElementById('recommendation-photo-name')
-    photo.addEventListener('change', function () {
-        if (objectUrl) URL.revokeObjectURL(objectUrl)
-        objectUrl = null
+    var clearPreview = function () {
+        if (selection) URL.revokeObjectURL(selection.url)
+        selection = null
         preview.hidden = true
+        preview.removeAttribute('src')
+        fileName.textContent = ${JSON.stringify(t.photoNone)}
+    }
+    var checkPhoto = async function () {
+        clearPreview()
         var file = photo.files[0]
-        fileName.textContent = file && file.size <= MAX ? file.name : ${JSON.stringify(t.photoNone)}
-        if (file && file.size > MAX) {
+        if (!file) return
+        if (file.size > MAX) {
             photo.value = ''
             show('photo')
-        } else if (file) {
-            objectUrl = URL.createObjectURL(file)
-            preview.src = objectUrl
+            return
+        }
+        var check = { file: file, url: URL.createObjectURL(file), ready: false, submitWhenReady: false }
+        selection = check
+        fileName.textContent = ${JSON.stringify(t.photoChecking)}
+        preview.src = check.url
+        try {
+            await preview.decode()
+            check.ready = true
+        } catch (e) {
+            check.ready = false
+        }
+        // A replacement can reject the old decode. Never apply its result or queued submit to a new file.
+        if (selection !== check || photo.files[0] !== file) return
+        if (!check.ready) {
+            clearPreview()
+            photo.value = ''
+            show('photo', ${JSON.stringify(t.photoUnreadable)})
+        } else {
+            fileName.textContent = file.name
             preview.hidden = false
         }
-    })
+        updateReady()
+        if (check.ready && check.submitWhenReady) form.requestSubmit(button)
+    }
 
     form.addEventListener('change', function (event) {
-        var name = event.target.name
-        form.querySelectorAll('[aria-invalid="true"]').forEach(function (el) {
-            if (el.name === name) el.removeAttribute('aria-invalid')
-        })
+        var field = event.target
+        if (field === photo && photo.hasAttribute('aria-invalid')) {
+            box.hidden = true
+            box.textContent = ''
+            photo.setAttribute('aria-describedby', photoDescription)
+        }
+        field.removeAttribute('aria-invalid')
+        if (field === photo) checkPhoto()
         updateReady()
     })
 
     // A Turnstile token verifies once, so a second post fails as 'varmistus' after the first was
     // stored. Ignore repeat submits until the page is shown again, or after 30 s in case the
     // visitor stopped the load and is left on this page.
-    var sent = false
     form.addEventListener('submit', function (event) {
         if (sent) { event.preventDefault(); return }
+        if (!photoReady()) {
+            event.preventDefault()
+            if (selection) selection.submitWhenReady = true
+            return
+        }
         sent = true
         button.setAttribute('aria-disabled', 'true')
         window.setTimeout(function () { sent = false; updateReady() }, 30000)
@@ -104,7 +143,11 @@ const errorScript = `(function () {
     var code = new URLSearchParams(window.location.search).get('virhe')
     var saved = store(function (s) { var v = s.getItem(KEY); s.removeItem(KEY); return v })
     updateReady()
-    window.addEventListener('pageshow', function () { sent = false; updateReady() })
+    window.addEventListener('pageshow', function () {
+        sent = false
+        if (photo.files[0] !== selection?.file) checkPhoto()
+        updateReady()
+    })
     if (!code || !Object.prototype.hasOwnProperty.call(messages, code)) return
     if (saved) {
         try {
