@@ -12,7 +12,7 @@
     "npm": "12"
   },
   "scripts": {
-    "lint": "eslint src tests scripts",
+    "lint": "eslint src tests scripts functions",
     "lint:fix": "npm run lint -- --fix",
     "check": "astro check",
     "dev": "astro dev",
