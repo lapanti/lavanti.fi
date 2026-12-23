@@ -42,12 +42,12 @@ const FLAG = { ok: '', stop: '  YLI RAJAN (yli 6 000 €)', warn: '  ILMOITETTAV
 const list = async () => {
     const { donations } = await get<{ donations: DonationRow[] }>('/api/lahjoita/lista')
     const { adoptions } = await get<{ adoptions: Adoption[] }>('/api/adoptoi/pending?status=approved')
+    if (!Array.isArray(donations) || !Array.isArray(adoptions)) exit('Unexpected response from the server.')
 
-    console.log(`Lahjoitukset MobilePay onlinella (${donations.length})`)
+    console.log(`Lahjoitukset MobilePay onlinella (${Number(donations.length)})`)
     for (const d of donations) {
-        console.log(
-            `  ${d.paid_at.slice(0, 16).replace('T', ' ')}  ${euro(d.cents / 100).padStart(9)}  ${clean(d.payer_name ?? '–')}`
-        )
+        const paid = clean(String(d.paid_at).slice(0, 16).replace('T', ' '))
+        console.log(`  ${paid}  ${euro(Number(d.cents) / 100).padStart(9)}  ${clean(d.payer_name ?? '–')}`)
     }
 
     console.log('\nYhteensä lahjoittajittain (lahjoitukset + hyväksytyt kylttiadoptiot)')
@@ -57,8 +57,10 @@ const list = async () => {
 
     const missing = unnamed(donations)
     if (missing.length > 0) {
-        console.log(`\nNimi puuttuu (${missing.length}): etsi lahjoittaja MobilePayn raportista`)
-        for (const d of missing) console.log(`  #${d.id}  ${d.paid_at.slice(0, 10)}  ${euro(d.cents / 100)}`)
+        console.log(`\nNimi puuttuu (${Number(missing.length)}): etsi lahjoittaja MobilePayn raportista`)
+        for (const d of missing) {
+            console.log(`  #${Number(d.id)}  ${clean(String(d.paid_at).slice(0, 10))}  ${euro(Number(d.cents) / 100)}`)
+        }
     }
 }
 
