@@ -181,6 +181,8 @@ jobs:
           path: dist
       - name: Run built-HTML head guardrail
         run: node --experimental-strip-types scripts/checks/dist-head.ts dist
+      - name: Check reciprocal translations and sitemap parity
+        run: node --experimental-strip-types scripts/checks/dist-sitemap.ts dist
       - name: Run built-output crawl guardrail
         run: node --experimental-strip-types scripts/checks/dist-crawl.ts dist
 

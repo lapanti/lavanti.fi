@@ -27,7 +27,7 @@ export const SITE_ORIGIN = 'https://lavanti.fi'
 /** Public by design: IndexNow verifies ownership by fetching /<key>.txt (public/). */
 export const INDEXNOW_KEY = 'e083322b3e36a6fb7cb28d2b771e69cc'
 const ENDPOINT = 'https://api.indexnow.org/indexnow'
-const SITEMAP_INDEX = 'sitemap-index.xml'
+export const SITEMAP_INDEX = 'sitemap-index.xml'
 /** The protocol's per-request limit. */
 const MAX_URLS_PER_REQUEST = 10_000
 
@@ -43,7 +43,7 @@ interface IndexNowRequest {
 
 type Log = (line: string) => void
 
-const decodeXml = (text: string): string =>
+export const decodeXml = (text: string): string =>
     text
         .replaceAll('&lt;', '<')
         .replaceAll('&gt;', '>')
@@ -56,13 +56,21 @@ export function parseSitemapIndex(xml: string): string[] {
     return [...xml.matchAll(/<sitemap>[\s\S]*?<loc>([^<]+)<\/loc>/g)].map((match) => decodeXml(match[1].trim()))
 }
 
+/** Keep each block with its location: the dist guard also needs duplicates and per-URL alternates. */
+export function* sitemapUrls(xml: string) {
+    for (const [block] of xml.matchAll(/<url>[\s\S]*?<\/url>/g)) {
+        const loc = /<loc>([^<]+)<\/loc>/.exec(block)?.[1]
+
+        yield { block, loc: loc && decodeXml(loc.trim()) }
+    }
+}
+
 /** Every <url> entry of a urlset, keyed by <loc>. */
 export function parseSitemapEntries(xml: string): SitemapEntries {
     const entries: SitemapEntries = new Map()
-    for (const [block] of xml.matchAll(/<url>[\s\S]*?<\/url>/g)) {
-        const loc = /<loc>([^<]+)<\/loc>/.exec(block)?.[1]
+    for (const { block, loc } of sitemapUrls(xml)) {
         if (!loc) continue
-        entries.set(decodeXml(loc.trim()), /<lastmod>([^<]+)<\/lastmod>/.exec(block)?.[1].trim() ?? '')
+        entries.set(loc, /<lastmod>([^<]+)<\/lastmod>/.exec(block)?.[1].trim() ?? '')
     }
 
     return entries
