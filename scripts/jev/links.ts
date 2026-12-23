@@ -101,8 +101,20 @@ export const alreadyLinked = (doc: Document, known: ReadonlySet<DocKey>): Set<Do
     new Set(linkTargets(doc.body, known))
 
 /** Shared [text](/path) count for the content validator and link suggestions. */
-export const linkCount = ({ body }: Pick<Document, 'body'>): number =>
-    (body.match(/\[[^\]]*\]\(\/[^)]*\)/g) ?? []).length
+export function linkCount({ body }: Pick<Document, 'body'>): number {
+    let count = 0
+    let end = 0
+    // Finding the closing parenthesis outside the regex keeps the scan linear on unclosed links.
+    for (const match of body.matchAll(/\[[^[\]]*\]\(\//g)) {
+        if (match.index < end) continue
+        const close = body.indexOf(')', match.index + match[0].length)
+        if (close === -1) break
+        count++
+        end = close + 1
+    }
+
+    return count
+}
 
 export interface SuggestionRow {
     index: number
