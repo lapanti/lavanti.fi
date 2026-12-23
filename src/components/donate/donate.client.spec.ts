@@ -154,7 +154,7 @@ describe('donate.client', () => {
         $<HTMLButtonElement>('[data-pay]').disabled = false
         $('[data-pay]').click()
         await settle()
-        expect(fetchFn.mock.calls.length).toBe(calls)
+        expect(fetchFn.mock.calls).toHaveLength(calls)
         expect($<HTMLButtonElement>('[data-pay]').disabled).toBe(true)
     })
 

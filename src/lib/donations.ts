@@ -82,7 +82,7 @@ const startDonation = (
 }
 
 /** Final states in which nothing was reserved. */
-const FAILED_STATES = ['ABORTED', 'EXPIRED', 'TERMINATED']
+const FAILED_STATES = new Set(['ABORTED', 'EXPIRED', 'TERMINATED'])
 
 export type DonationState = 'failed' | 'paid' | 'pending'
 
@@ -103,7 +103,7 @@ export const settleDonation = async (
     if (!lang) return 'failed'
 
     const payment = await getPayment(config, fetchFn, reference)
-    if (FAILED_STATES.includes(payment.state)) return 'failed'
+    if (FAILED_STATES.has(payment.state)) return 'failed'
     if (payment.state !== 'AUTHORIZED' || payment.authorized === 0) return 'pending'
     if (payment.captured < payment.authorized) {
         await capturePayment(config, fetchFn, reference, payment.authorized - payment.captured)
