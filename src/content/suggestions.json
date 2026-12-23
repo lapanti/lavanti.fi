@@ -39,12 +39,12 @@
     },
     "digitalisation": {
       "checkedAt": "2026-12-24",
-      "contentHash": "a74f6365e1ce83a394bf3e7b38a0a902662e82aeafa1ea3ec084af076a89c3ef",
+      "contentHash": "0a59024f392d53483799fa9052164ca0493a29856dd9e97d5547cc54672ce47d",
       "model": "typesafe/jev-1.13-20260917"
     },
     "economy": {
       "checkedAt": "2026-12-24",
-      "contentHash": "9b437e807d629c7377fdf2abfdb2ca01a6a02f7a080ee89a928373359542986e",
+      "contentHash": "51494bdd93de35135990c7d82a337910a533fe1ad25311dfb2c215fece04d924",
       "model": "typesafe/jev-1.13-20260917"
     },
     "enlightenment": {
@@ -74,12 +74,12 @@
     },
     "national-politics": {
       "checkedAt": "2026-12-24",
-      "contentHash": "eaa31c86fa4cd3a007d7cc130bca62456d55d66d41d3815a129e494325a28089",
+      "contentHash": "8e00f6741ff3530165094a56d7554b104f8978f8a76a329069d82af0168058da",
       "model": "typesafe/jev-1.13-20260917"
     },
     "parliamentary-elections-2027": {
       "checkedAt": "2026-12-24",
-      "contentHash": "0864308383032d6ceebc1b4dc9fd530058abe7a447da947fb04516d01321ecfc",
+      "contentHash": "f043769f2ac4243739cb3fc1cf12484cfa426adc237861d40f49cf4af8d7aaab",
       "model": "typesafe/jev-1.13-20260917"
     }
   },
@@ -157,6 +157,11 @@
     "post:108": {
       "checkedAt": "2026-12-24",
       "contentHash": "2ab41d5a1ee9f3bc53f4564a0cd8452f52be0f644169311e23a1bf6c35292b13",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:109": {
+      "checkedAt": "2026-12-24",
+      "contentHash": "c3106eb8c3bcd21a5c3ccaf4dfae1a61beab57581ce805c0c63311268163a7aa",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:11": {
