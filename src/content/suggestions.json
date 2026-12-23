@@ -43,8 +43,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "economy": {
-      "checkedAt": "2026-11-17",
-      "contentHash": "5d0bfbb92b9f433ca7286af6643f262eaa2f79aac3c308737b3ee33fa6991b7e",
+      "checkedAt": "2026-12-24",
+      "contentHash": "55b558b6c6b425e43bfa58cf6efd05c2276a673805536bc37c6e0f9ff0ec1450",
       "model": "typesafe/jev-1.13-20260917"
     },
     "enlightenment": {
@@ -74,12 +74,12 @@
     },
     "national-politics": {
       "checkedAt": "2026-12-24",
-      "contentHash": "5ebcff40f4834240231df7a79a4edffcbd272cb297c9ab66773886df71a5a5a7",
+      "contentHash": "5528f6f8663d4912a06caf72a5efe851d1f6fcba1f3fb07ecd1b91f0bef41142",
       "model": "typesafe/jev-1.13-20260917"
     },
     "parliamentary-elections-2027": {
       "checkedAt": "2026-12-24",
-      "contentHash": "f017678849073235a6cd9d5c1999f41f260be5947f492a7bf06b24df1dcc55da",
+      "contentHash": "3f70b8f03f8771ee000cb35b9d11e0cc0e5f1af1a05e49df3d58e59c66ca708a",
       "model": "typesafe/jev-1.13-20260917"
     }
   },
@@ -162,6 +162,11 @@
     "post:11": {
       "checkedAt": "2026-09-30",
       "contentHash": "f45247da11c354d29a641b7dfc6ce0b30dda05254f12f7984c0ff94a46998bee",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:110": {
+      "checkedAt": "2026-12-24",
+      "contentHash": "eaa93e281d26282b95657132d34a496eaa5917aacb91d0c3a4bea167fbbb380f",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:12": {
