@@ -2,7 +2,7 @@
 
 # Homepage of Lauri Lavanti
 
-This is the repository containing the code for my homepage https://lavanti.fi, which I use mainly for politics. At the same time this repository works as a proof-of-concept for different technical things (such as maintaining a 100% test coverage and a high pagespeed score) as well as a place for me to test the latest and greatest technologies frontend development has to offer.
+This is the repository containing the code for my homepage https://lavanti.fi, which I use mainly for politics. At the same time this repository works as a proof-of-concept for different technical things (such as measuring test coverage and maintaining a high pagespeed score) as well as a place for me to test the latest and greatest technologies frontend development has to offer.
 
 ## Technologies
 
@@ -27,6 +27,12 @@ No environment variables are required — all content is local. You can run the 
 - `npm run test:e2e` - Run end-to-end tests
 - `npm run lint` - Lint the code
 - `npm run check` - Check TypeScript types
+
+### Unit coverage
+
+`npm run test:coverage` enforces 80% line and function coverage for `src/lib`. `npm run test:coverage:areas` runs the same suite separately and reports other `src/**/*.ts`, `scripts/**/*.{ts,mjs,mts}` and `functions/**/*.ts` in the CI job summary. It includes files Vitest never executes and writes per-file counts to `coverage/areas/coverage-summary.json`.
+
+The area percentages are informational; test and measurement errors still fail the job. Vitest does not measure Playwright or deployment smoke tests, so zero hits do not imply a feature is untested.
 
 ## Deployment and quality checks
 
