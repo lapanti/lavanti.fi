@@ -6,7 +6,7 @@
 Every page emits structured metadata for search engines and social platforms: JSON-LD schema, Open Graph tags, hreflang alternate links, canonical URLs, and Twitter/X card tags. All of this is generated in `Head.astro` at build time.
 
 ### Architecture
-- **Entry point:** `src/components/Head.astro` — consumes props from `BaseLayout`, generates all `<head>` content
+- **Entry point:** `src/components/Head.astro` — consumes props from `BaseLayout` and emits the page metadata. `BaseLayout` renders `Head` before `GlobalStyle` so the single `<meta charset="utf-8">` precedes styles and ends within the first 1024 bytes of the built HTML. `scripts/checks/dist-head.ts` enforces this on indexable pages.
 - **JSON-LD types:** defined in `src/lib/jsonld.ts` as typed constants:
   ```ts
   BLOGPOSTING    = 'BlogPosting'
