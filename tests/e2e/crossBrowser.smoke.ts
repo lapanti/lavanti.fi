@@ -115,6 +115,6 @@ test('the donation pay button is on the first screen, upright and on its side', 
         const chips = (await page.locator('.chips').boundingBox())!
         const own = (await page.locator('[data-own]').boundingBox())!
         expect(own.x).toBeGreaterThanOrEqual(chips.x + chips.width)
-        expect(Math.abs(own.y - chips.y)).toBeLessThanOrEqual(4)
+        expect(Math.abs(own.y + own.height - chips.y - chips.height)).toBeLessThanOrEqual(4)
     }
 })
