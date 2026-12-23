@@ -1,0 +1,44 @@
+---
+lang: fi
+slug: tyoelakemaksu-on-korvamerkitty-vero
+pageTitle: 'Onko työeläkemaksu vero? Eläkkeiden rahoitus'
+title: Työeläkemaksu on korvamerkitty vero
+description: 'Työeläkemaksu lähtee palkasta kysymättä, kuten tulovero, ja sen tason päättää valtio. Siksi työeläkkeet kuuluvat julkiseen talouteen.'
+alt: 'Laskin ja kymmenen euron seteleitä pöydällä. Työeläkemaksu lähtee palkasta kuin vero.'
+---
+
+import BlockQuote from '../../../components/body/BlockQuote.astro'
+import SmartLink from '../../../components/SmartLink.astro'
+import H2 from '../../../components/H2.astro'
+import LI from '../../../components/LI.astro'
+import Paragraph from '../../../components/Paragraph.astro'
+import UL from '../../../components/UL.astro'
+
+export const components = { blockquote: BlockQuote, a: SmartLink, h2: H2, li: LI, p: Paragraph, ul: UL }
+
+import ColumnChart from '../../../components/charts/ColumnChart.astro'
+import { pensionReturnByCohort } from '../../pensionFunding'
+
+Helsingin Sanomat kysyi 18.12., kuka eläkkeet oikeasti maksaa. Vastaus on palkansaaja ja työnantaja. Työeläkkeet tulee kuitenkin laskea osaksi julkista taloutta.
+
+Tilastointimuutoksesta artikkeli toteaa: "Pahanilkisesti asiaa voisi kutsua tilastokikkailuksi." Väite jää kumoamatta. Artikkelin mukaan maksut ovat "veroluonteisia" mutta eivät veroja, koska ne on korvamerkitty eläkkeisiin.
+
+Palkkalaskelmassa työeläkemaksu lähtee palkasta kysymättä, kuten tulovero. Maksu on nyt keskimäärin 24,4 prosenttia palkasta. Se kasvattaa työn hinnan ja käteen jäävän rahan eroa eli verokiilaa.
+
+## Onko työeläkemaksu vero?
+
+Moni sanoo maksaneensa eläkkeensä itse. Toisin kuin vero, maksu kerryttää eläkettä. Maksun suuruus ei silti vaikuta eläkkeeseen. Laki määrää, että [eläkettä karttuu](/fi/blog/73/yel-ei-saa-nostaa-yrittajyyden-kynnysta/) 1,5 prosenttia vuoden palkasta.
+
+[Eläketurvakeskuksen laskelman mukaan](/fi/blog/97/tyoelakkeiden-rahoitus-indeksin-jaadytys/) vuonna 1945 syntyneet saavat maksunsa takaisin eläkkeinä 3,4-kertaisina ja vuonna 1955 syntyneet 2,3-kertaisina. Kun heidän työuransa alkoivat 1960-luvulla, maksu oli noin neljä prosenttia palkkasummasta.
+
+<ColumnChart
+    caption="Minkälaisen tuoton eläkemaksuille saa? Työeläkkeet koko elinkaarelta suhteessa maksuihin, syntymävuoden mukaan. Lähde: ETK, PAL 2026, kuvio 5.17."
+    data={pensionReturnByCohort}
+    lang="fi"
+/>
+
+Työeläkemaksu ei siis ole tavallinen vakuutusmaksu. Pakollisenkin liikennevakuutuksen hinnan ratkaisee kilpailu. Työeläkemaksun tason päättää valtio. Siksi maksu on luonteeltaan vero.
+
+Artikkelin oma esimerkki näyttää saman. Kun [eläkemenoja leikataan](/fi/blog/97/tyoelakkeiden-rahoitus-indeksin-jaadytys/), eläkemaksua voi laskea. Silloin palkkaveroa voi nostaa niin, että [kokonaisveroaste](/fi/blog/96/julkinen-sektori-mista-rahat-tulevat-mihin-menevat/) pysyy samana. Veron ja maksun raja on siis kirjanpidollinen.
+
+Lakisääteisesti palkasta perittävä raha kuuluu yhteiseen kirjanpitoon. Ei ole väliä, kutsutaanko sitä veroksi vai maksuksi.
