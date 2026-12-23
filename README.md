@@ -6,33 +6,39 @@ This is the repository containing the code for my homepage https://lavanti.fi, w
 
 ## Technologies
 
-The site is built with Astro, TypeScript, MDX, and modern web standards. All content is stored as local MDX files in the repository. The site is hosted on Cloudflare Pages. Quality is checked with Vitest, ESLint, Prettier, Playwright, GitHub Actions, and SonarCloud.
+Astro builds a static site from local MDX, TypeScript and JSON. Cloudflare Pages serves the output. Separate [Pages Functions](ARCHITECTURE.md#pages-functions-and-d1) handle redirects, forms, moderation, payments and statistics without Astro SSR. Quality is checked with Vitest, ESLint, Prettier, Playwright, GitHub Actions, and SonarCloud.
 
 ## Architecture
 
-- **Content**: Blog posts and pages are written in MDX (`src/pages/`), organised by locale (`fi/`, `sv/`, `en/`).
-- **Images**: Local images live in `src/images/` and are resolved at build time via `import.meta.glob`. Hero images for blog posts are referenced by filename in MDX frontmatter (`localHeroImage`, `localCroppedHeroImage`).
-- **Layouts**: Three specialised layouts — `FrontPageLayout.astro`, `PageLayout.astro`, and `PostLayout.astro` — are referenced directly in MDX `layout:` frontmatter.
-- **Tags**: Defined locally in `src/content/tags.ts` with Finnish, Swedish, and English names.
-- **i18n**: Three locales (fi/sv/en). Language-switching links use a client-side prefix-swap script. Blog posts use `/{lang}/blog/{id}/{slug}/` URLs; bare `/{lang}/blog/{id}/` paths redirect to the canonical slug URL (true HTTP 301 in production via the generated Cloudflare Pages `_redirects` file — see `src/lib/redirectsIntegration.ts`).
+- **Pages**: Standalone MDX pages under `src/pages/{lang}/` select `FrontPageLayout` or `PageLayout` in frontmatter. These include the blog index, newsletter signup and newsletter archive.
+- **Collections**: Each post in `src/content/posts/{id}/` and newsletter issue in `src/content/newsletters/{id}/` has a shared `meta.json` and three localized files: `fi.mdx`, `sv.mdx` and `en.mdx`. Astro routes render them with `PostLayout` and `NewsletterLayout` respectively. See [collection schemas](src/content.config.ts).
+- **URLs**: Cloudflare Pages redirects `/{lang}/blog/{id}/` to `/{lang}/blog/{id}/{slug}/` with a 301. [Newsletter issues](ARCHITECTURE.md#newsletters-content-collection-public-archive) use `{id}/{slug}/` under `/fi/uutiskirje/`, `/sv/nyhetsbrev/` or `/en/newsletter/`. Their publish date is 42 days after sending.
+- **Images**: A post's `heroImage` is a Cloudflare Images ID in `meta.json`; each translation supplies its own `alt`. [Image helpers](src/lib/images.ts) build responsive URLs, so no local photo originals are needed.
+- **Tags**: `src/content/tags.ts` collects the per-tag files in `src/content/tags/` with Finnish, Swedish and English names and slugs.
+- **Languages**: [Header links](src/lib/languageSwitch.ts) point to translated URLs at build time, including pages whose slugs differ. Switching languages needs no JavaScript.
 
 ## Development
 
-Run `nvm use` to select the Node.js version pinned in `.nvmrc`, then `npm ci` to install dependencies. The bundled npm satisfies the supported range (`>=11.20.0 <13`).
+Use the Node.js version in [`.nvmrc`](.nvmrc) (`nvm install` on first use, `nvm use` thereafter). Check `npm --version` against `engines.npm` in [`package.json`](package.json), then run `npm ci` from the repository root.
 
-No environment variables are required — all content is local. You can run the following commands right away:
+Local development, static builds and unit tests need no `.env` file or service credentials. Astro dev and preview do not run Pages Functions.
 
-- `npm run dev` - Start the development server
-- `npm run build` - Build the site for production
-- `npm run preview` - Preview the production build locally
-- `npm run test` - Run unit tests
+- `npm run dev` - Start the development server, including future-dated posts and newsletter issues
+- `npm run build` - Build the static site in `dist/`, excluding future-dated entries
+- `npm run preview` - Serve the last build locally
+- `npm run test` - Run Vitest (use `npm run test -- --run` for a single run)
+- `npm run test:e2e:setup` - Install Playwright browsers and system dependencies. The desktop project also requires Google Chrome.
 - `npm run test:e2e` - Run end-to-end tests against the automatic local preview, or set `E2E_URL` to test an existing deployment without a local build
 - `npm run lint` - Lint the code
 - `npm run check` - Check TypeScript types
 
+**Authoring only:** [Uploading photos](ARCHITECTURE.md#images) requires Cloudflare credentials. Changes to posts, newsletters or tags can require a Jev API key to refresh [related content and suggestion receipts](ARCHITECTURE.md#jev-decision-pipeline-author-run-tooling). The build reads the committed data; it does not call Jev.
+
 ### Unit coverage
 
-`npm run test:coverage` enforces 80% line and function coverage for `src/lib`. `npm run test:coverage:areas` runs the same suite separately and reports other `src/**/*.ts`, `scripts/**/*.{ts,mjs,mts}` and `functions/**/*.ts` in the CI job summary. It includes files Vitest never executes and writes per-file counts to `coverage/areas/coverage-summary.json`.
+`npm run test:coverage` enforces 80% aggregate line and function coverage for `src/lib/**`, excluding tests and `src/lib/og/assets/**`.
+
+`npm run test:coverage:areas` runs the same suite separately and reports other `src/**/*.ts`, `scripts/**/*.{ts,mjs,mts}` and `functions/**/*.ts` in the CI job summary. It excludes tests and type declarations, includes files Vitest never executes and writes per-file counts to `coverage/areas/coverage-summary.json`.
 
 The area percentages are informational; test and measurement errors still fail the job. Vitest does not measure Playwright or deployment smoke tests, so zero hits do not imply a feature is untested.
 
@@ -40,7 +46,7 @@ SonarCloud imports `coverage/lcov.info` for `src/lib` and `coverage/areas/lcov.i
 
 ## Deployment and quality checks
 
-Everything is automated using GitHub Actions:
+The [GitHub Actions pipeline](.github/workflows/main.yml) includes:
 
 1. **Build**: Creates a production build of the site
 2. **Lint**: Checks code style with ESLint and Prettier
