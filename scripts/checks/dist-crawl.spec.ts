@@ -1,4 +1,7 @@
-import { join } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -50,15 +53,17 @@ describe('extractOgImage', () => {
 })
 
 describe('extractLlmsLinks', () => {
-    it('collects site-origin and root-relative links, ignoring external ones', () => {
+    it('resolves local links relative to llms.txt and ignores external ones', () => {
         const md = [
             '- [Home](https://lavanti.fi/fi/)',
             '- [About](/fi/about/)',
+            '- [Blog](fi/about/../blog/)',
             '- [External](https://example.com/x/)',
+            '- [CDN](//cdn.example.com/file.pdf)',
             '- [Mastodon](https://mastodon.social/@laurilavanti)',
         ].join('\n')
 
-        expect(extractLlmsLinks(md)).toEqual(['/fi/', '/fi/about/'])
+        expect(extractLlmsLinks(md)).toEqual(['/fi/', '/fi/about/', '/fi/blog/'])
     })
 })
 
@@ -149,7 +154,7 @@ describe('checkRedirectsOutput', () => {
 })
 
 describe('extractPageLinks', () => {
-    it('keeps root-relative and site-origin links and skips external, protocol-relative and /images/ ones', () => {
+    it('keeps internal anchors but skips external links, other schemes and Cloudflare Images', () => {
         const html = [
             '<a href="/fi/blog/1/a/">a</a>',
             '<a class="x" href="https://lavanti.fi/sv/media/">b</a>',
@@ -157,34 +162,130 @@ describe('extractPageLinks', () => {
             '<a href="//cdn.example.com/x">d</a>',
             '<a href="mailto:lauri@example.com">e</a>',
             '<a download href="/images/kuva/w=3000">f</a>',
+            '<a href="../images/kuva/w=3000">g</a>',
+            '<a href="tel:+123">h</a>',
+            '<a data-href="/not-a-link/">i</a>',
             '<link href="/fi/rss.xml">',
         ].join('')
-        expect(extractPageLinks(html)).toEqual(['/fi/blog/1/a/', '/sv/media/'])
+        expect(extractPageLinks(html, '/fi/').links).toEqual(['/fi/blog/1/a/', '/sv/media/'])
+    })
+
+    it('does not treat example markup or unrelated attributes as links or targets', () => {
+        const html = [
+            '<!-- <a href="/gone/" id="gone"> -->',
+            '<script>const sample = `<a href="#missing">`</script>',
+            '<input name="field" data-id="field">',
+            `<a title="example href='/wrong/'" href="#right">link</a>`,
+            '<h2 id=right>Heading</h2>',
+        ].join('')
+
+        expect(extractPageLinks(html, '/fi/')).toEqual({ links: ['/fi/#right'], targets: new Set(['right']) })
+    })
+
+    it('resolves fragments, queries and relative paths against the document, not the site root', () => {
+        const html = [
+            '<a href="#main">skip</a>',
+            '<a href="?a=1&amp;b=2#team">team</a>',
+            "<a href='../blog/./1/../'>posts</a>",
+            '<a href="contact">contact</a>',
+            '<a href="https://lavanti.fi/fi/about/../rss.xml">feed</a>',
+        ].join('')
+
+        expect(extractPageLinks(html, '/fi/about/').links).toEqual([
+            '/fi/about/#main',
+            '/fi/about/?a=1&b=2#team',
+            '/fi/blog/',
+            '/fi/about/contact',
+            '/fi/rss.xml',
+        ])
     })
 })
 
 describe('checkPageLinks', () => {
-    const servable = new Set(['/fi/', '/fi/blog/80/kuka-omistaa/', '/fi/rss.xml'])
-    const redirectSources = new Set(['/fi/blog/80/'])
-    const functionRoutes = new Set(['/lahjoita/'])
+    const post = '/fi/blog/80/kuka-omistaa/'
+    const servable = new Set(['/fi/', '/fi/blog/1/', post, '/fi/rss.xml', '/fi/file.pdf'])
+    const redirectSources = new Set(['/', '/fi/blog/1/', '/fi/blog/80/'])
+    const functionRoutes = new Set(['/', '/lahjoita/'])
+    const documents = new Map([
+        ['/fi/', extractPageLinks('<main id="main"><a name="old"></a></main>', '/fi/')],
+        [post, extractPageLinks(`<h2 id='pää&amp;asia'>Text</h2><div data-id="main">`, post)],
+    ])
+    const check = (links: string[]) => checkPageLinks(links, servable, redirectSources, functionRoutes, documents)
 
-    it('passes built pages, assets, fragments and Pages Function routes', () => {
-        const links = ['/fi/', '/fi/blog/80/kuka-omistaa/#otsikko', '/fi/rss.xml', '/lahjoita']
-        expect(checkPageLinks(links, servable, redirectSources, functionRoutes)).toEqual([])
+    it('checks decoded IDs on the destination document and accepts named anchors and the empty fragment', () => {
+        const html = [
+            '<a href="#main">main</a>',
+            '<a href="#old">legacy</a>',
+            '<a href="#">top</a>',
+            '<a href="#top">top</a>',
+            '<a href="#:~:text=hello">text</a>',
+            '<a href="blog/80/kuka-omistaa?ref=1#p%C3%A4%C3%A4%26asia">heading</a>',
+            '<a href="rss.xml">feed</a>',
+            '<a href="file.pdf#page=2">page 2</a>',
+            '<a href="/lahjoita?amount=10#form">donate</a>',
+        ].join('')
+        expect(check(extractPageLinks(html, '/fi/').links)).toEqual([])
+    })
+
+    it('reports missing local and cross-page fragments once, without matching another page or a data-id', () => {
+        const html = [
+            '<a href="#missing">here</a>',
+            '<a href="#missing">again</a>',
+            '<a href="blog/80/kuka-omistaa/#main">there</a>',
+            '<a href="./gone/?ref=1#main">missing page</a>',
+        ].join('')
+        expect(check(extractPageLinks(html, '/fi/').links)).toEqual([
+            'links a missing fragment "/fi/#missing"',
+            'links a missing fragment "/fi/blog/80/kuka-omistaa/#main"',
+            'links a missing page "/fi/gone/?ref=1#main"',
+        ])
     })
 
     it('flags a link to an unbuilt (scheduled) post once per page', () => {
         const links = ['/fi/blog/72/koodari-vastaan-kone/', '/fi/blog/72/koodari-vastaan-kone/']
-        expect(checkPageLinks(links, servable, redirectSources, functionRoutes)).toEqual([
-            'links a missing page "/fi/blog/72/koodari-vastaan-kone/"',
-        ])
+        expect(check(links)).toEqual(['links a missing page "/fi/blog/72/koodari-vastaan-kone/"'])
     })
 
-    it('flags a link to a redirect source', () => {
-        expect(checkPageLinks(['/fi/blog/80/'], servable, redirectSources, functionRoutes)[0]).toContain(
-            'redirect source'
-        )
+    it('reports redirects before considering built stubs, Functions or fragments', () => {
+        expect(check(['/fi/blog/80/', '/fi/blog/1?ref=2#missing', '/'])).toEqual([
+            'links a redirect source "/fi/blog/80/" — link the canonical target instead',
+            'links a redirect source "/fi/blog/1?ref=2#missing" — link the canonical target instead',
+            'links a redirect source "/" — link the canonical target instead',
+        ])
     })
+})
+
+it('crawls across HTML files and rejects an on-disk redirect stub in both HTML and llms.txt', () => {
+    const dist = mkdtempSync(join(tmpdir(), 'dist-crawl-'))
+    const write = (path: string, text: string) => {
+        mkdirSync(dirname(join(dist, path)), { recursive: true })
+        writeFileSync(join(dist, path), text)
+    }
+    const crawl = () =>
+        spawnSync(process.execPath, ['--experimental-strip-types', join(import.meta.dirname, 'dist-crawl.ts'), dist], {
+            encoding: 'utf8',
+        })
+
+    try {
+        write('fi/index.html', '<a href="../sv/?lang=sv#r%C3%A4tt">SV</a>')
+        write('sv/index.html', '<h2 id="rätt">SV</h2>')
+        write('fi/blog/1/index.html', '<meta http-equiv="refresh" content="0;url=/fi/blog/1/post/">')
+        write('fi/blog/1/post/index.html', '<main id="post"></main>')
+        write('_redirects', '/fi/blog/1/ /fi/blog/1/post/ 301')
+        write('llms.txt', '[Post](/fi/blog/1/post/)')
+        const clean = crawl()
+        expect(clean.status, clean.stderr).toBe(0)
+
+        write('404.html', '<a href="fi/blog/1/">Post</a><a href="sv/index.html#missing">SV</a>')
+        write('llms.txt', '[Post](https://lavanti.fi/fi/blog/1/)')
+        const broken = crawl()
+        expect(broken.status).toBe(1)
+        expect(broken.stderr).toContain('llms.txt: links a redirect source "/fi/blog/1/"')
+        expect(broken.stderr).toContain('/404.html: links a redirect source "/fi/blog/1/"')
+        expect(broken.stderr).toContain('/404.html: links a missing fragment "/sv/index.html#missing"')
+    } finally {
+        rmSync(dist, { force: true, recursive: true })
+    }
 })
 
 describe('collectFunctionRoutes', () => {
