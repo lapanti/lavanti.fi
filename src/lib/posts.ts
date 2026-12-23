@@ -218,7 +218,7 @@ function rssMarkdown(body: string): string {
 }
 
 /** Render Markdown for RSS without running Astro components or rewriting code examples. */
-export const getPostHtml = async (post: Post): Promise<string> => {
+export const getPostHtml = async (post: Post, absolutePostUrl: string): Promise<string> => {
     const body = rssMarkdown(post.entry.body ?? '')
     const tree = processor.parse(body)
     tree.children = tree.children.filter((node) => {
@@ -226,6 +226,13 @@ export const getPostHtml = async (post: Post): Promise<string> => {
 
         return !MDX_DECLARATION.test(body.slice(node.position.start.offset, node.position.end.offset))
     })
+
+    // Links, images and reference definitions share the Markdown `url` field.
+    const resolveUrls = (node: (typeof tree.children)[number]) => {
+        if ('url' in node && !URL.canParse(node.url)) node.url = new URL(node.url, absolutePostUrl).href
+        if ('children' in node) node.children.forEach(resolveUrls)
+    }
+    tree.children.forEach(resolveUrls)
 
     return processor.stringify(await processor.run(tree))
 }

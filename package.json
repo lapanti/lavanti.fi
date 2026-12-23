@@ -50,6 +50,7 @@
     "astro": "astro",
     "test": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:coverage:areas": "vitest run --config vitest.areas.config.ts && node --experimental-strip-types scripts/ci/coverage-areas.ts",
     "test:e2e:setup": "playwright install --with-deps",
     "test:e2e:snapshots": "playwright test --grep \"should match aria snapshot\"",
     "test:e2e:screenshots": "playwright test --grep \"should match screenshot\"",
