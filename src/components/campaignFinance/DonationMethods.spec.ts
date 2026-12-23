@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { renderAstroComponent } from '../../../tests/helpers'
 import { campaignFinance, financeLabels, supportAssociation } from '../../content/campaignFinance'
+import { DONATE_PATH } from '../../lib/donationAmounts'
 import DonationMethods from './DonationMethods.astro'
 
 const LANGS = ['en', 'fi', 'sv'] as const
@@ -35,7 +36,16 @@ describe('<DonationMethods />', () => {
         const result = await render(lang)
         const hrefs = getAllByRole(result, 'link').map((node) => node.getAttribute('href'))
 
-        expect(hrefs).toEqual(['https://lavanti.fi/mp', BANK_TERMS[lang], 'https://lavanti.fi/lahjoita'])
+        expect(hrefs).toEqual([DONATE_PATH[lang], BANK_TERMS[lang], 'https://lavanti.fi/lahjoita/puolue'])
+    })
+
+    it('should send MobilePay to the box on the donation page itself', async () => {
+        const result = await renderAstroComponent(DonationMethods, {
+            props: { id: 'tavat', lang: 'fi', mobilePayHref: '/mp' },
+        })
+        const hrefs = getAllByRole(result, 'link').map((node) => node.getAttribute('href'))
+
+        expect(hrefs[0]).toBe('/mp')
     })
 
     it('should offer the MobilePay number, recipient and IBAN for copying', async () => {
@@ -75,8 +85,8 @@ describe('<DonationMethods />', () => {
         const result = await render('fi')
         const hrefs = getAllByRole(result, 'link').map((node) => node.getAttribute('href'))
 
-        expect(hrefs).not.toContain('https://lavanti.fi/lahjoita')
-        expect(hrefs).toContain('https://lavanti.fi/mp')
+        expect(hrefs).not.toContain('https://lavanti.fi/lahjoita/puolue')
+        expect(hrefs).toContain(DONATE_PATH.fi)
         expect(result.textContent).toContain(financeLabels.fi.donate.pending)
     })
 

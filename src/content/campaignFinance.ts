@@ -90,10 +90,10 @@ export interface CampaignFinance extends FinanceFigures {
      */
     donationsOpen: boolean
     /**
-     * Public donation link: always the short URL, never the party's donation page
-     * itself. A Cloudflare redirect rule on the lavanti.fi zone (outside this repo)
-     * holds the real destination, so the page, print and social share one address
-     * that stays the same when the destination moves.
+     * Link to the party's card and bank donation form: always the short URL, never the
+     * party's page itself. `functions/lahjoita/puolue.ts` counts the click and holds the
+     * real destination, so the address stays the same when the destination moves.
+     * `/lahjoita` itself is the MobilePay donation page.
      */
     donationUrl: string
     /**
@@ -159,7 +159,7 @@ export interface Benchmark {
 export const campaignFinance: CampaignFinance = {
     ...figures,
     budget: 45000,
-    donationUrl: 'https://lavanti.fi/lahjoita',
+    donationUrl: 'https://lavanti.fi/lahjoita/puolue',
     donationsOpen: true,
     donorCountMinimum: 25,
     mobilePayUrl: 'https://lavanti.fi/mp',
