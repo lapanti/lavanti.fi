@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -57,10 +57,19 @@ describe('withoutUpdatedDate', () => {
         expect(withoutUpdatedDate('page.mdx', a)).not.toBe(withoutUpdatedDate('page.mdx', b))
     })
 
-    it('ignores key order and the date in meta.json', () => {
-        const a = JSON.stringify({ id: 1, publishDate: '2026-01-01', updatedDate: '2026-01-01' })
-        const b = JSON.stringify({ id: 1, publishDate: '2026-01-01', updatedDate: '2026-09-11' })
-        expect(withoutUpdatedDate('meta.json', a)).toBe(withoutUpdatedDate('meta.json', b))
+    it('ignores object key order at every level and the root date in meta.json', () => {
+        const a = '{"authors":[{"name":"A","role":"writer"}],"updatedDate":"2026-01-01"}'
+        const b = '{"updatedDate":"2026-09-11","authors":[{"role":"writer","name":"A"}]}'
+        expect(withoutUpdatedDate('meta.json', a)).toStrictEqual(withoutUpdatedDate('meta.json', b))
+    })
+
+    it('keeps nested dates and dates in data files whose pages carry the revision date', () => {
+        const a = '{"updatedDate":"2026-01-01"}'
+        const b = '{"updatedDate":"2026-01-02"}'
+        expect(withoutUpdatedDate('meta.json', `{"credit":${a}}`)).not.toStrictEqual(
+            withoutUpdatedDate('meta.json', `{"credit":${b}}`)
+        )
+        expect(withoutUpdatedDate(FIGURES_PATH, a)).not.toStrictEqual(withoutUpdatedDate(FIGURES_PATH, b))
     })
 })
 
@@ -85,6 +94,23 @@ describe('findOffenders', () => {
         writeFileSync(join(repo, path), content)
     }
     const page = (date: string, body: string): string => `---\nlang: fi\nupdatedDate: '${date}'\n---\n${body}\n`
+    const commit = (message: string): void => {
+        git('add', '-A')
+        git('commit', '-qm', message)
+    }
+    const head = () => git('rev-parse', 'HEAD').trim()
+    const check = (...args: string[]) =>
+        spawnSync(process.execPath, [join(import.meta.dirname, 'updated-date.ts'), ...args], {
+            cwd: repo,
+            encoding: 'utf8',
+        })
+    const metadata = {
+        authors: [{ name: 'A', role: 'writer' }, { name: 'B' }],
+        externalPublications: [{ date: '2026-01-01', name: 'Paper' }],
+        heroImageCredit: { creator: 'A' },
+        id: 77,
+        updatedDate: '2026-01-01',
+    }
 
     /*
      * The pre-commit hook runs this spec with git's hook env set. GIT_INDEX_FILE in
@@ -99,10 +125,9 @@ describe('findOffenders', () => {
         git('config', 'user.name', 'Test')
         write('src/pages/fi/sivu/index.mdx', page('2026-01-01', 'Alkuperäinen'))
         mkdirSync(join(repo, 'src/content/posts/77'), { recursive: true })
-        write('src/content/posts/77/meta.json', JSON.stringify({ id: 77, updatedDate: '2026-01-01' }))
+        write('src/content/posts/77/meta.json', JSON.stringify(metadata))
         write('src/content/posts/77/fi.mdx', '---\nslug: x\n---\nTeksti\n')
-        git('add', '-A')
-        git('commit', '-qm', 'seed')
+        commit('seed')
     })
     afterAll(() => {
         rmSync(repo, { force: true, recursive: true })
@@ -131,6 +156,18 @@ describe('findOffenders', () => {
         expect(staged(['src/pages/fi/sivu/index.mdx'])).toEqual([])
     })
 
+    it.each([
+        ['publication date', { externalPublications: [{ date: '2026-01-02', name: 'Paper' }] }],
+        ['author role', { authors: [{ name: 'A', role: 'editor' }, { name: 'B' }] }],
+        ['author order', { authors: metadata.authors.toReversed() }],
+        ['image credit', { heroImageCredit: { creator: 'B' } }],
+    ])('flags a changed %s in otherwise unchanged metadata', (label, change) => {
+        const field = 'src/content/posts/77/meta.json'
+        write(field, JSON.stringify({ ...metadata, ...change }))
+        git('add', field)
+        expect(staged([field]), label).toEqual([{ field, unit: 'src/content/posts/77' }])
+    })
+
     it("flags a post whose locale file changed, pointing at the post's meta.json", () => {
         write('src/content/posts/77/fi.mdx', '---\nslug: x\n---\nToinen teksti\n')
         git('add', '-A')
@@ -140,15 +177,14 @@ describe('findOffenders', () => {
     })
 
     it('passes when the post bumps meta.json alongside the locale file', () => {
-        write('src/content/posts/77/meta.json', JSON.stringify({ id: 77, updatedDate: '2026-09-11' }))
+        write('src/content/posts/77/meta.json', JSON.stringify({ ...metadata, updatedDate: '2026-09-11' }))
         git('add', '-A')
         expect(staged(['src/content/posts/77/fi.mdx', 'src/content/posts/77/meta.json'])).toEqual([])
     })
 
     it('accepts a second edit on a day the page was already dated', () => {
         write('src/pages/fi/samapaiva/index.mdx', page('2026-09-11', 'Ensimmäinen'))
-        git('add', '-A')
-        git('commit', '-qm', 'same-day seed')
+        commit('same-day seed')
         write('src/pages/fi/samapaiva/index.mdx', page('2026-09-11', 'Toinen muokkaus'))
         git('add', '-A')
         expect(staged(['src/pages/fi/samapaiva/index.mdx'])).toEqual([])
@@ -156,8 +192,7 @@ describe('findOffenders', () => {
 
     it('still flags a stale date that merely is not today', () => {
         write('src/pages/fi/vanha/index.mdx', page('2026-01-01', 'Ensin'))
-        git('add', '-A')
-        git('commit', '-qm', 'stale seed')
+        commit('stale seed')
         write('src/pages/fi/vanha/index.mdx', page('2026-01-01', 'Muutettu'))
         git('add', '-A')
         expect(staged(['src/pages/fi/vanha/index.mdx'])).toEqual([
@@ -167,8 +202,7 @@ describe('findOffenders', () => {
 
     it('flags a date moved backwards, which describes no fresh revision', () => {
         write('src/pages/fi/taakse/index.mdx', page('2026-05-05', 'Ensin'))
-        git('add', '-A')
-        git('commit', '-qm', 'backwards seed')
+        commit('backwards seed')
         write('src/pages/fi/taakse/index.mdx', page('2026-01-01', 'Muutettu'))
         git('add', '-A')
         expect(staged(['src/pages/fi/taakse/index.mdx'])).toEqual([
@@ -186,8 +220,7 @@ describe('findOffenders', () => {
         const module = 'src/content/campaignFinance.ts'
         write(module, 'export const campaignFinance = { spent: 1 }\n')
         for (const financePage of FINANCE_PAGES) write(financePage, page('2026-01-01', 'Rahoitus'))
-        git('add', '-A')
-        git('commit', '-qm', 'finance seed')
+        commit('finance seed')
 
         write(module, 'export const campaignFinance = { spent: 2 }\n')
         git('add', '-A')
@@ -201,8 +234,7 @@ describe('findOffenders', () => {
     it('requires the finance pages to bump when only the figures file changed', () => {
         write(FIGURES_PATH, '{ "asOf": "2026-01-01" }\n')
         for (const financePage of FINANCE_PAGES) write(financePage, page('2026-01-01', 'Rahoitus'))
-        git('add', '-A')
-        git('commit', '-qm', 'figures seed')
+        commit('figures seed')
 
         write(FIGURES_PATH, '{ "asOf": "2026-01-02" }\n')
         git('add', '-A')
@@ -210,18 +242,108 @@ describe('findOffenders', () => {
     })
 
     it('requires the pledges pages to bump when only the pledges file changed', () => {
-        write(PLEDGES_PATH, '[]\n')
+        write(PLEDGES_PATH, '[{"locales":{"fi":{"answer":"No"}}}]\n')
         for (const pledgePage of PLEDGE_PAGES) write(pledgePage, page('2026-01-01', 'Sitoumukset'))
-        git('add', '-A')
-        git('commit', '-qm', 'pledges seed')
+        commit('pledges seed')
 
-        write(PLEDGES_PATH, '[{ "id": "new" }]\n')
+        write(PLEDGES_PATH, '[{"locales":{"fi":{"answer":"Yes"}}}]\n')
         git('add', '-A')
         expect(staged([PLEDGES_PATH])).toEqual(PLEDGE_PAGES.map((p) => ({ field: p, unit: p })))
 
         for (const pledgePage of PLEDGE_PAGES) write(pledgePage, page('2026-09-11', 'Sitoumukset'))
         git('add', '-A')
         expect(staged([PLEDGES_PATH, ...PLEDGE_PAGES])).toEqual([])
+    })
+
+    it('exempts only the marked edit and accepts a later shared date bump for another edit', () => {
+        const exempt = 'src/pages/fi/typography/index.mdx'
+        const field = 'src/content/newsletters/1/meta.json'
+        const locale = 'src/content/newsletters/1/sv.mdx'
+        write(exempt, page('2026-01-01', 'Text'))
+        write(field, '{"updatedDate":"2026-01-01"}')
+        write(locale, 'Original')
+        commit('seed pages')
+        const base = head()
+
+        const message = 'adjust punctuation\n\n[skip-updated-date]'
+        write(exempt, page('2026-01-01', 'Text.'))
+        write('.git/message', message)
+        git('add', exempt)
+        expect(check('--message', '.git/message').status).toBe(0)
+        commit(message)
+
+        write(locale, 'Revision')
+        git('add', locale)
+        expect(check().status).toBe(1)
+        commit('revise translation')
+        const result = check('--base', base)
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain(field)
+        expect(result.stderr).not.toContain(exempt)
+
+        write(field, '{"updatedDate":"2026-01-02"}')
+        commit('bump the shared date')
+        expect(check('--base', base).status).toBe(0)
+    })
+
+    it('distinguishes reordering from a later unmarked edit to the same metadata', () => {
+        const field = 'src/content/posts/78/meta.json'
+        write(field, '{"updatedDate":"2026-01-01","authors":[{"name":"A","role":"writer"}]}')
+        commit('seed author')
+        const base = head()
+        write(field, '{"updatedDate":"2026-01-01","authors":[{"name":"A.","role":"writer"}]}')
+        commit('punctuation [skip-updated-date]')
+        write(field, '{"authors":[{"role":"writer","name":"A."}],"updatedDate":"2026-01-01"}')
+        commit('reorder keys')
+        const tip = head()
+        // Actions checks out a merge commit, not the PR tip.
+        git('switch', '-q', '--detach', base)
+        git('merge', '--no-ff', '-qm', 'Merge PR', tip)
+        expect(check('--base', base).status).toBe(0)
+
+        write(field, '{"authors":[{"role":"editor","name":"A."}],"updatedDate":"2026-01-01"}')
+        commit('correct role')
+        const result = check('--base', base)
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain(field)
+    })
+
+    it('checks an existing page replaced across commits, but ignores a fully reverted edit', () => {
+        const replaced = 'src/pages/fi/replaced/index.mdx'
+        const reverted = 'src/pages/fi/reverted/index.mdx'
+        const original = page('2026-01-01', 'Original')
+        write(replaced, original)
+        write(reverted, original)
+        commit('seed pages')
+        const base = head()
+        write(replaced, page('2026-01-01', 'Original.'))
+        commit('punctuation [skip-updated-date]')
+        git('rm', '-q', replaced)
+        write(reverted, page('2026-01-01', 'Temporary'))
+        commit('remove old page and edit another')
+        write(replaced, page('2026-01-01', 'Replacement'))
+        write(reverted, original)
+        commit('replace page and undo the other edit')
+
+        const result = check('--base', base)
+        expect(result.status).toBe(1)
+        expect(result.stderr).toContain(replaced)
+        expect(result.stderr).not.toContain(reverted)
+    })
+
+    it('does not let a later opt-out hide a change to the same data behind three pages', () => {
+        for (const path of FINANCE_PAGES) write(path, page('2026-01-01', 'Finance'))
+        write(FIGURES_PATH, '{"raised":{"own":{"banked":1}}}')
+        commit('seed figures')
+        const base = head()
+        write(FIGURES_PATH, '{"raised":{"own":{"banked":2}}}')
+        commit('revise figures')
+        write(FIGURES_PATH, '{"raised":{"own":{"banked":2}},"asOf":"2026-01-02"}')
+        commit('update timestamp [skip-updated-date]')
+
+        const result = check('--base', base)
+        expect(result.status).toBe(1)
+        for (const path of FINANCE_PAGES) expect(result.stderr).toContain(path)
     })
 })
 
