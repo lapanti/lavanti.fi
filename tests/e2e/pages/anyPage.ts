@@ -2,6 +2,8 @@ import type { Locator, Page } from '@playwright/test'
 
 import { expect } from '@playwright/test'
 
+import { horizontalOverflow, OVERFLOW_TOLERANCE } from '../helpers/horizontalOverflow'
+
 export class AnyPage {
     readonly page: Page
     readonly isMobile: boolean
@@ -121,16 +123,6 @@ export class AnyPage {
     }
 
     async checkNoHorizontalScroll() {
-        const { clientWidth, scrollWidth } = await this.page.evaluate(async () => {
-            await document.fonts.ready
-            const { clientWidth, scrollWidth } = document.documentElement
-
-            return { clientWidth, scrollWidth }
-        })
-        /*
-         * Some Chromium builds reserve a 1px scrollbar gutter on scrollable pages instead of
-         * overlaying it, which pads scrollWidth by 1px with no visible layout change.
-         */
-        expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 1)
+        expect(await horizontalOverflow(this.page)).toBeLessThanOrEqual(OVERFLOW_TOLERANCE)
     }
 }
