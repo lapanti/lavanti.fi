@@ -71,6 +71,7 @@ GET  /api/lahjoita                   → {enabled}
 POST /api/lahjoita {euros, lang}     → {redirectUrl} | 400 {error:'summa'} | 503 {error:'palvelu'}
 GET  /api/lahjoita?maksu=<reference> → {state: paid|pending|failed}, settles a paid payment
 POST /api/adoptoi/mobilepay          webhook: lahjoitus-… → settleDonation, adoptoi-… → adoption
+GET  /api/lahjoita/lista             Bearer ADOPTIONS_TOKEN → {donations}, for npm run donations:list
 ```
 
 - **Stateless start:** creating a payment writes nothing to D1. The reference carries what the

@@ -143,7 +143,8 @@ Client: `src/lib/mobilePay.ts` (fetch and Web Crypto, no imports). Both starts b
   `MOBILEPAY_WEBHOOK_SECRET`) and the status check share one step. It finds the row from the ref inside
   the reference, reads the payment from the API (never trusting a webhook body), captures what is
   reserved and sets `paid_at`, `paid_via = 'mobilepay'` and `payer_name` from the shared name. A paid row
-  or a rejected row gets no capture; that reservation lapses.
+  or a rejected row gets no capture; that reservation lapses. The same webhook serves the
+  [donation page](../donate/spec.md): a `lahjoitus-` reference goes to `settleDonation` instead.
 - **Owner:** the row stays `pending` until `approve`; names still need moderation. `list` shows
   "MAKSETTU MobilePayllä"; `approve` keeps `paid_via`; `reject` on a paid row reminds to refund it in the
   MobilePay portal. A donation without a name on the sign needs no `--payer`, because MobilePay shared the
