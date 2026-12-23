@@ -11,18 +11,21 @@ export const ROOT_TARGETS = ['/fi/', '/sv/'] as const
 
 type RootTarget = (typeof ROOT_TARGETS)[number]
 
+// RFC 9110: a basic language range or wildcard, optionally weighted from 0 to 1 with up to three decimals.
+const PREFERENCE = /^([a-z]{1,8}(?:-[a-z0-9]{1,8})*|\*)(?:[ \t]*;[ \t]*q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i
+
 /**
- * Pick the root target from an `Accept-Language` header: the primary subtag of the highest-weighted
- * language, `sv` → /sv/, anything else (or no header) → /fi/. Ties keep header order.
+ * Pick the highest-weighted acceptable language, ignoring malformed entries and q=0.
+ * Ties keep header order. Only a winning `sv` primary subtag overrides the Finnish default.
  */
 export const rootTarget = (acceptLanguage: string | null): RootTarget => {
-    let best = { lang: 'fi', q: -1 }
+    let best = { lang: 'fi', q: 0 }
     for (const part of (acceptLanguage ?? '').split(',')) {
-        const [tag, ...params] = part.trim().split(';')
-        if (!tag) continue
-        const qParam = params.map((p) => p.trim()).find((p) => p.startsWith('q='))
-        const q = qParam ? Number(qParam.slice(2)) : 1
-        if (Number.isNaN(q) || q <= best.q) continue
+        const match = PREFERENCE.exec(part.trim())
+        if (!match) continue
+        const [, tag, weight] = match
+        const q = Number(weight ?? 1)
+        if (q <= best.q) continue
         best = { lang: tag.toLowerCase().split('-')[0], q }
     }
 
