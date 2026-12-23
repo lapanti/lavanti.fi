@@ -18,6 +18,8 @@ The site is built with Astro, TypeScript, MDX, and modern web standards. All con
 
 ## Development
 
+Run `nvm use` to select the Node.js version pinned in `.nvmrc`, then `npm ci` to install dependencies. The bundled npm satisfies the supported range (`>=11.20.0 <13`).
+
 No environment variables are required — all content is local. You can run the following commands right away:
 
 - `npm run dev` - Start the development server
