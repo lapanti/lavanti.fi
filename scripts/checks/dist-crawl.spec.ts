@@ -9,6 +9,7 @@ import {
     checkPageLinks,
     checkRedirectsOutput,
     collectFunctionRoutes,
+    collectServable,
     extractLlmsLinks,
     extractOgImage,
     extractPageLinks,
@@ -33,6 +34,26 @@ describe('normalizePath', () => {
         expect(normalizePath('/sv/blog/38/en-kall-skord-for-kyrksl%C3%A4tt/')).toBe(
             '/sv/blog/38/en-kall-skord-for-kyrkslätt/'
         )
+    })
+
+    it('keeps a malformed percent escape as written, so the link is reported instead of crashing the crawl', () => {
+        expect(normalizePath('/fi/100%/')).toBe('/fi/100%/')
+    })
+})
+
+describe('collectServable', () => {
+    it.each(['', '/'])('maps index.html to its directory and keeps other files (dist path suffix "%s")', (suffix) => {
+        const dist = mkdtempSync(join(tmpdir(), 'dist-servable-'))
+        try {
+            mkdirSync(join(dist, 'fi'))
+            for (const file of ['fi/index.html', 'fi/rss.xml', '404.html']) writeFileSync(join(dist, file), '')
+
+            const { pages, servable } = collectServable(`${dist}${suffix}`)
+            expect(pages).toEqual(new Set(['/fi/', '/404.html']))
+            expect(servable).toEqual(new Set(['/fi/', '/fi/index.html', '/fi/rss.xml', '/404.html']))
+        } finally {
+            rmSync(dist, { force: true, recursive: true })
+        }
     })
 })
 
