@@ -5,6 +5,10 @@
 ### Context
 Each locale has a dedicated RSS feed for blog post subscribers. Feeds are generated at build time from the posts content collection and served as static XML. They are a public API surface — subscribers break if the feed URL or item structure changes.
 
+### Article body URLs
+- **In scope:** Resolve relative links and image sources against the post's canonical URL so they work in feed readers outside the site.
+- **Out of scope:** Rewriting absolute destinations, code examples or the source MDX.
+
 ### Architecture
 - **Feed endpoint:** single dynamic route `src/pages/[lang]/rss.xml.ts` — `getStaticPaths()` returns one path per locale (`fi`, `sv`, `en`), replacing what used to be three separate per-locale files.
 
@@ -19,7 +23,8 @@ Each locale has a dedicated RSS feed for blog post subscribers. Feeds are genera
       const lang = context.params.lang as Lang
       const posts = (await getAllPosts()).filter((p) => p.lang === lang)
       const items = await Promise.all(posts.map(async (post) => ({
-          content: (await getPostHtml(post)) + `<p><a href="...">${t.permalinkLabel}</a></p>`,
+          content: (await getPostHtml(post, new URL(post.url, context.site!).href)) +
+              `<p><a href="...">${t.permalinkLabel}</a></p>`,
           description: post.description,
           link: post.url,
           pubDate: new Date(post.publishDate),
@@ -59,6 +64,7 @@ Each locale has a dedicated RSS feed for blog post subscribers. Feeds are genera
 - [ ] Feed at `/{lang}/rss.xml` returns valid RSS XML for each locale
 - [ ] Items include `title`, `description`, `link`, and `pubDate`
 - [ ] `link` is a fully-qualified URL using `context.site` as base
+- [ ] All `a[href]` and `img[src]` in decoded `content:encoded` HTML use absolute URLs
 - [ ] Posts are filtered to the correct locale (no cross-locale bleed)
 - [ ] Items are ordered newest-first (inherited from `getAllPosts()` sort order)
 - [ ] `npm run build` generates all three feed paths from the single `[lang]/rss.xml.ts` route
@@ -84,6 +90,11 @@ Each locale has a dedicated RSS feed for blog post subscribers. Feeds are genera
 - Given: A post has `url: '/fi/blog/10/sote-on-hyvinvointiyhteiskunnan-kulmakivi/'`
 - When: The RSS item is generated
 - Then: The `<link>` element is `https://lavanti.fi/fi/blog/10/sote-on-hyvinvointiyhteiskunnan-kulmakivi/` (full URL using `context.site`)
+
+**Scenario: Relative destinations in an article**
+- Given: A post at `https://lavanti.fi/en/blog/1/slug/` links to `/en/`, `?year=2026` and `#details` and includes `![Chart](./chart.png)`
+- When: A reader decodes the item's `content:encoded` HTML
+- Then: The links point to `https://lavanti.fi/en/`, `https://lavanti.fi/en/blog/1/slug/?year=2026` and `https://lavanti.fi/en/blog/1/slug/#details`, and the image source is `https://lavanti.fi/en/blog/1/slug/chart.png`
 
 **Scenario: New locale added**
 - Given: A new locale `de` is added to the site with German blog posts
