@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content'
 
 import { localizedCollectionLoader } from './content/lib/postsLoader'
 import { LANGS } from './content/nav'
-import { embargoLiftDate } from './lib/publishing'
+import { embargoLiftDate, isCalendarDay } from './lib/publishing'
 
 const authorEntry = z.union([
     z.literal('lauri'),
@@ -17,7 +17,14 @@ const authorEntry = z.union([
     }),
 ])
 
-const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'must be an ISO date (YYYY-MM-DD)')
+/*
+ * Keep the pattern in Astro's generated JSON schema. Abort on either error so the
+ * newsletter embargo check never passes an invalid send date to Date.UTC.
+ */
+const isoDate = z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, { abort: true, error: 'must be an ISO date (YYYY-MM-DD)' })
+    .refine(isCalendarDay, { abort: true, error: 'must be a valid calendar date (YYYY-MM-DD)' })
 
 const externalPublication = z.object({
     date: z.string(),
@@ -90,8 +97,6 @@ const newsletters = defineCollection({
             updatedDate: isoDate,
         })
         .superRefine((data, ctx) => {
-            // A malformed `sent` is already reported by isoDate; don't compound it with a RangeError.
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(data.sent)) return
             const expected = embargoLiftDate(data.sent)
             if (data.publishDate !== expected) {
                 ctx.addIssue({
