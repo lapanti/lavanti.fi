@@ -7,6 +7,7 @@
  * layout silently dropping a prop, which no unit test can see.
  *
  * Checks per indexable page (redirect stubs and noindex pages are skipped):
+ *   - exactly one UTF-8 declaration, before styles and wholly within the first 1024 bytes
  *   - exactly one non-empty <title>
  *   - non-empty meta description
  *   - canonical present, absolute on the site origin, trailing slash, and
@@ -174,6 +175,19 @@ export function checkPage(html: string, pagePath: string, builtPaths: Set<string
     const problems: string[] = []
     const isPost = POST_PATH_RE.test(pagePath) || NEWSLETTER_PATH_RE.test(pagePath)
     const lang = pagePath.split('/')[1]
+
+    const charsets = [...html.matchAll(/<meta\b[^>]*\scharset="([^"]*)"[^>]*>/gi)]
+    if (charsets.length !== 1) {
+        problems.push(`expected exactly one <meta charset>, found ${charsets.length}`)
+    } else {
+        const [tag] = charsets
+        if (tag[1].toLowerCase() !== 'utf-8') problems.push(`expected UTF-8 charset, found "${tag[1]}"`)
+        const prefix = html.slice(0, tag.index + tag[0].length)
+        const end = Buffer.byteLength(prefix, 'utf8')
+        if (end > 1024) problems.push(`<meta charset> ends at byte ${end}, beyond the first 1024 bytes`)
+        if (/<style\b/i.test(prefix) || findTags(prefix, 'link').some((link) => link.rel === 'stylesheet'))
+            problems.push('<meta charset> must precede styles')
+    }
 
     const titles = [...html.matchAll(/<title[^>]*>([^<]*)<\/title>/g)].map((m) => m[1].trim())
     if (titles.length !== 1) problems.push(`expected exactly one <title>, found ${titles.length}`)

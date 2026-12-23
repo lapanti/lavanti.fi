@@ -23,6 +23,7 @@ const pageLd = (type: string, extra: Record<string, unknown> = {}): string =>
 const PAGE_PATH = '/fi/about/'
 const POST_PATH = '/fi/blog/1/testi-artikkeli/'
 const NEWSLETTER_PATH = '/fi/uutiskirje/1/testi-kirje/'
+const CHARSET = '<meta charset="utf-8">'
 
 const BUILT_PATHS = new Set([
     '/fi/about/',
@@ -39,6 +40,7 @@ const BUILT_PATHS = new Set([
 interface HeadOverrides {
     body?: string
     canonical?: string
+    charset?: string
     description?: string
     head?: string
     hreflangs?: string
@@ -53,6 +55,7 @@ function pageHtml(overrides: HeadOverrides = {}): string {
     const {
         body = '',
         canonical = '<link href="https://lavanti.fi/fi/about/" rel="canonical">',
+        charset = CHARSET,
         head = '',
         description = '<meta name="description" content="Kuvaus sivusta">',
         hreflangs = [
@@ -69,7 +72,7 @@ function pageHtml(overrides: HeadOverrides = {}): string {
     } = overrides
     const ogUrl = /href="([^"]*)" rel="canonical"/.exec(canonical)?.[1] ?? 'https://lavanti.fi/fi/about/'
 
-    return `<html><head>${title}${description}${canonical}${hreflangs}${rss}${head}
+    return `<html><head>${charset}${title}${description}${canonical}${hreflangs}${rss}${head}
         <meta content="Testisivu" property="og:title">
         <meta content="Kuvaus sivusta" property="og:description">
         <meta content="${ogUrl}" property="og:url">
@@ -129,6 +132,35 @@ describe('checkPage', () => {
     it('passes a fully valid page', () => {
         expect(checkPage(pageHtml(), PAGE_PATH, BUILT_PATHS)).toEqual([])
     })
+
+    it('requires exactly one UTF-8 declaration', () => {
+        expect(checkPage(pageHtml({ charset: '' }), PAGE_PATH, BUILT_PATHS)).toContain(
+            'expected exactly one <meta charset>, found 0'
+        )
+        expect(checkPage(pageHtml({ head: CHARSET }), PAGE_PATH, BUILT_PATHS)).toContain(
+            'expected exactly one <meta charset>, found 2'
+        )
+        expect(checkPage(pageHtml({ charset: '<meta charset="iso-8859-1">' }), PAGE_PATH, BUILT_PATHS)).toContain(
+            'expected UTF-8 charset, found "iso-8859-1"'
+        )
+    })
+
+    it('accepts a charset ending at byte 1024 but not 1025 with multibyte text before it', () => {
+        const padding = ' '.repeat(1024 - Buffer.byteLength(`<html><head><!--ä-->${CHARSET}`))
+        const atLimit = pageHtml({ charset: `<!--ä-->${padding}${CHARSET}` })
+        expect(checkPage(atLimit, PAGE_PATH, BUILT_PATHS)).toEqual([])
+        expect(checkPage(atLimit.replace('ä', '€'), PAGE_PATH, BUILT_PATHS)).toContain(
+            '<meta charset> ends at byte 1025, beyond the first 1024 bytes'
+        )
+    })
+
+    it.each(['<style>:root{--color:green}</style>', '<link href="/site.css" rel="stylesheet">'])(
+        'rejects a charset after %s even within the first 1024 bytes',
+        (styles) => {
+            const html = pageHtml({ charset: styles + CHARSET })
+            expect(checkPage(html, PAGE_PATH, BUILT_PATHS)).toContain('<meta charset> must precede styles')
+        }
+    )
 
     it('flags a missing title', () => {
         const problems = checkPage(pageHtml({ title: '' }), PAGE_PATH, BUILT_PATHS)
