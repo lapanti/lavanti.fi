@@ -24,7 +24,7 @@ No environment variables are required — all content is local. You can run the 
 - `npm run build` - Build the site for production
 - `npm run preview` - Preview the production build locally
 - `npm run test` - Run unit tests
-- `npm run test:e2e` - Run end-to-end tests
+- `npm run test:e2e` - Run end-to-end tests against the automatic local preview, or set `E2E_URL` to test an existing deployment without a local build
 - `npm run lint` - Lint the code
 - `npm run check` - Check TypeScript types
 
