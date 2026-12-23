@@ -36,6 +36,7 @@ the card and online-bank option for donors without MobilePay.
 - Donation page in three locales: `/fi/lahjoita/`, `/sv/donera/`, `/en/donate/`.
 - No banner: the page has no hero image or hero text (`PageLayout` variant `bare`); the h1 and the
   amounts come right under the site header, so the pay button is on the first screen on every device.
+  The first plate is sand like the header, because the desktop wordmark hangs below the header bar.
 - Amounts: buttons 10, 30 and 100 €, 30 € selected on load; an own-amount field for whole euros
   10–1 000. `?summa=N` selects N (a button, or the own-amount field) when N is valid.
 - `POST /api/lahjoita` creates the payment and returns `redirectUrl`; `GET /api/lahjoita` answers
