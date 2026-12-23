@@ -61,6 +61,12 @@ npm run test:e2e:smoke
 
 Playwright builds the site and starts its own preview at `http://127.0.0.1:49317`, ignoring `E2E_URL`. Only `*.smoke.ts` tests run; Chromium snapshots and CDP tests stay in the default suite.
 
+### Field Core Web Vitals
+
+[Field Core Web Vitals (CrUX)](.github/workflows/field-web-vitals.yml) runs Mondays at 07:15 UTC or manually from Actions. Its run summary shows the [Chrome UX Report](https://developer.chrome.com/docs/crux/api) 28-day collection period and 75th percentiles for mobile and desktop across `https://lavanti.fi`. Good thresholds are LCP ≤ 2500 ms, INP ≤ 200 ms and CLS ≤ 0.1 (unitless). Missing metrics and insufficient samples count as **unknown**, not a pass.
+
+Enable **Chrome UX Report API** in Google Cloud, [create an API key](https://console.cloud.google.com/apis/credentials) restricted to that API and save it as the repository Actions secret `CRUX_API_KEY`. A missing key skips the queries. Setup or API errors produce warnings in the run. The report uses existing public aggregates, adds no visitor tracking and never gates a PR or deployment.
+
 ## Repository Structure
 
 The ASDLC scaffolding for this repository is organized as follows:
