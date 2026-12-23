@@ -25,18 +25,23 @@
  *     pointing at it; at most one canonical Person node, and every other
  *     reference to Lauri carries the Person @id; WebPage-only properties
  *     (primaryImageOfPage, breadcrumb, …) appear on WebPage types only
+ *   - FAQPage question/answer pairs match the rendered FAQ plate
  *   - LCP hero preload drift guard (.agents/specs/lcp-delivery.md): every
  *     fetchpriority=high hero has an image preload whose imagesrcset/imagesizes
  *     are byte-equal to the hero <img>/<source> markup, with no crossorigin and
  *     no href; post pages carry exactly one image preload
  */
 
+import type { FaqItem } from '../../src/lib/jsonld'
+
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import process from 'node:process'
 
 /* eslint-disable import-x/extensions -- node --experimental-strip-types needs explicit extensions */
+import { hasFaqSection } from '../../src/lib/faq.ts'
 import { NEWSLETTER_SEGMENTS } from '../../src/lib/newsletterRoutes.ts'
+import { stripSoftHyphens } from '../../src/lib/text.ts'
 /* eslint-enable import-x/extensions */
 
 const SITE = 'https://lavanti.fi'
@@ -170,6 +175,89 @@ export function checkJsonLdGraph(blocks: Array<Record<string, unknown>>): string
     return problems
 }
 
+/* Astro escapes, Nordic letters and common typography. The dist job runs without node_modules. */
+const FAQ_ENTITIES: Record<string, string> = {
+    Aring: 'Å',
+    Auml: 'Ä',
+    Ouml: 'Ö',
+    amp: '&',
+    apos: "'",
+    aring: 'å',
+    auml: 'ä',
+    euro: '€',
+    gt: '>',
+    hellip: '…',
+    ldquo: '“',
+    lsquo: '‘',
+    lt: '<',
+    mdash: '—',
+    nbsp: ' ',
+    ndash: '–',
+    ouml: 'ö',
+    quot: '"',
+    rdquo: '”',
+    rsquo: '’',
+    shy: '',
+}
+
+function faqText(value: unknown): string {
+    if (typeof value !== 'string') return ''
+    const text = value
+        .replace(/<\/?(?:br|p)\b[^>]*>/gi, ' ')
+        .replace(/<\/?[a-z][^>]*>/gi, '')
+        .replace(/&(#(?:x[\da-f]+|\d+)|[a-z]+);/gi, (entity, name: string) => {
+            if (!name.startsWith('#')) return Object.hasOwn(FAQ_ENTITIES, name) ? FAQ_ENTITIES[name] : entity
+            const code = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1))
+
+            return code <= 0x10ffff ? String.fromCodePoint(code) : entity
+        })
+
+    return stripSoftHyphens(text).normalize().replace(/\s+/g, ' ').trim()
+}
+
+/** Faq.astro puts each h3 and its answer in one div. Never pair text across rows or sections. */
+function visibleFaqPairs(html: string): FaqItem[] {
+    const markup = html
+        .replace(/<!--.*?-->|<(script|style|template|noscript)\b[^>]*>.*?<\/\1>/gis, '')
+        .replace(/<(\w+)\b[^>]*\shidden(?=[\s=>])[^>]*>.*?<\/\1>/gis, '')
+    const hasClass = (tag: string, name: string) => parseAttrs(tag).class?.split(/\s+/).includes(name)
+    const pairs: FaqItem[] = []
+    for (const section of markup.matchAll(/<section\b[^>]*>/g)) {
+        if (!hasClass(section[0], 'faq')) continue
+        const end = markup.indexOf('</section>', section.index)
+        if (end === -1) continue
+        for (const row of markup.slice(section.index, end).split('</div>')) {
+            const pair = /<h3\b[^>]*>(.*?)<\/h3>\s*(<p\b[^>]*>)(.*?)<\/p>/s.exec(row)
+            if (pair && hasClass(pair[2], 'a1')) pairs.push({ a: faqText(pair[3]), q: faqText(pair[1]) })
+        }
+    }
+
+    return pairs
+}
+
+function checkFaqParity(html: string, blocks: Array<Record<string, unknown>>): string[] {
+    const faqs = blocks.filter((block) => block['@type'] === 'FAQPage')
+    const visible = visibleFaqPairs(html)
+    if (!faqs.length) return hasFaqSection(visible) ? ['visible FAQ section with no FAQPage JSON-LD'] : []
+    if (!visible.length) return ['FAQPage JSON-LD with no visible FAQ section']
+
+    for (const { mainEntity } of faqs) {
+        if (!Array.isArray(mainEntity) || !mainEntity.length) return ['FAQPage JSON-LD has no question/answer pairs']
+        for (const [i, item] of mainEntity.entries()) {
+            const q = faqText(item?.name)
+            const a = faqText(item?.acceptedAnswer?.text)
+            if (!q || !a) return [`FAQPage JSON-LD mainEntity[${i}] needs a non-empty name and acceptedAnswer.text`]
+
+            /* Consume each match once: order is immaterial, but duplicates and swapped answers are not. */
+            const match = visible.findIndex((pair) => pair.q === q && pair.a === a)
+            if (match === -1) return [`FAQPage JSON-LD pair for "${q}" not found in the visible FAQ`]
+            visible.splice(match, 1)
+        }
+    }
+
+    return visible.map(({ q }) => `visible FAQ pair for "${q}" missing from FAQPage JSON-LD`)
+}
+
 /** Check one page; returns a list of problem descriptions (empty = ok). */
 export function checkPage(html: string, pagePath: string, builtPaths: Set<string>): string[] {
     const problems: string[] = []
@@ -287,16 +375,7 @@ export function checkPage(html: string, pagePath: string, builtPaths: Set<string
         else if (!posting.datePublished) problems.push('BlogPosting JSON-LD missing datePublished')
     }
     if (parsedTypes.length > 0) problems.push(...checkJsonLdGraph(parsedTypes))
-
-    /*
-     * Google's structured-data policy: marked-up FAQ content must be visible on
-     * the page. The layouts gate both on hasFaqSection(), but a PageLayout page
-     * composes its own body — it can carry faq frontmatter (which reaches Head
-     * unconditionally) while forgetting to render the plate. That mismatch is
-     * invisible in review, so catch it in the built HTML instead.
-     */
-    if (parsedTypes.some((d) => d['@type'] === 'FAQPage') && !/class="faq section"/.test(html))
-        problems.push('FAQPage JSON-LD with no visible FAQ section')
+    problems.push(...checkFaqParity(html, parsedTypes))
 
     return problems
 }
