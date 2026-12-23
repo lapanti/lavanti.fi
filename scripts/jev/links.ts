@@ -216,7 +216,7 @@ export function docsFromPaths(paths: string[]): Array<{ id: number; kind: DocKin
 
 /** A Markdown table; pipes inside cells are escaped. */
 export function renderTable(headers: string[], rows: string[][]): string {
-    const cell = (value: string): string => value.replaceAll('|', '\\|')
+    const cell = (value: string): string => value.replaceAll('|', String.raw`\|`)
     const line = (values: string[]): string => `| ${values.map(cell).join(' | ')} |`
 
     return [line(headers), `| ${headers.map(() => '---').join(' | ')} |`, ...rows.map(line)].join('\n')
