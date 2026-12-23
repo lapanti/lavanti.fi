@@ -35,11 +35,9 @@ describe('<SmartLink />', () => {
         expect(getByRole(result, 'link', { name: text })).toBeDefined()
     })
 
-    it('should render internal link without target or noopener noreferrer', async () => {
+    it.each([internalHref, '#parents'])('should keep %s in the same tab without noopener noreferrer', async (href) => {
         const result = await renderAstroComponent(SmartLink, {
-            props: {
-                href: internalHref,
-            },
+            props: { href },
             slots: {
                 default: text,
             },
@@ -47,7 +45,7 @@ describe('<SmartLink />', () => {
 
         const link = getByRole(result, 'link', { name: text })
 
-        expect(link).toHaveAttribute('href', internalHref)
+        expect(link).toHaveAttribute('href', href)
         expect(link).not.toHaveAttribute('target')
         expect(link).not.toHaveAttribute('rel', expect.stringContaining('noopener'))
     })

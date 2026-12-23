@@ -10,7 +10,7 @@ interface Props {
 
 const { ariaLabel, heading, href, rel } = Astro.props
 
-const external = !href.startsWith('/')
+const external = !href.startsWith('/') && !href.startsWith('#')
 ---
 
 <Link ariaLabel={ariaLabel} external={external} heading={heading} href={href} rel={rel}><slot /></Link>

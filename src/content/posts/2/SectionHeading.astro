@@ -1,0 +1,40 @@
+---
+import H2 from '../../../components/H2.astro'
+
+interface Props {
+    id: string
+}
+
+/*
+ * Keep Markdown headings for RSS and content checks. Map only the linked
+ * headings to the original fragments, including Swedish "tillaget" with one g.
+ */
+const anchors = new Map([
+    ['miksi-kuntalisä-on-tärkeä-lapselle', 'miksi-kuntalisa-on-tarkea-lapselle'],
+    ['vanhemmat', 'vanhemmat'],
+    ['päiväkotien-työntekijät', 'paivakotien-tyontekijat'],
+    ['kirkkonummelaiset', 'kirkkonummelaiset'],
+    [
+        'mitä-kuntalisä-maksaa-kunnalle--ja-mitä-se-tuo-takaisin',
+        'mita-kuntalisa-maksaa-kunnalle--ja-mita-se-tuo-takaisin',
+    ],
+    ['varför-är-tillägget-viktigt-för-barnet', 'varfor-ar-tillaget-viktigt-for-barnet'],
+    ['föräldrar', 'foraldrar'],
+    ['daghemsanställda', 'daghemsanstallda'],
+    ['kyrkslättsbor', 'kyrkslattsbor'],
+    [
+        'vad-kostar-tillägget-kommunen--och-vad-ger-det-tillbaka',
+        'vad-kostar-tillaget-kommunen--och-vad-ger-det-tillbaka',
+    ],
+    ['why-does-the-supplement-matter-for-a-child', 'why-does-the-supplement-matter-for-a-child'],
+    ['parents', 'parents'],
+    ['kindergarten-workers', 'kindergarten-workers'],
+    ['kirkkonummi-residents', 'kirkkonummi-residents'],
+    [
+        'what-does-the-supplement-cost-the-municipality--and-what-does-it-bring-back',
+        'what-does-the-supplement-cost-the-municipality--and-what-does-it-bring-back',
+    ],
+])
+---
+
+<H2 anchor={anchors.get(Astro.props.id)}><slot /></H2>
