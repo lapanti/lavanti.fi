@@ -44,7 +44,6 @@ export async function GET(context: APIContext) {
                 content,
                 customData: `<media:content url="${img.src}" medium="image" width="${img.width}" height="${img.height}"/>`,
                 description: post.description,
-                enclosure: { length: 0, type: 'image/jpeg', url: img.src },
                 link: post.url,
                 pubDate: new Date(post.publishDate),
                 title: stripSoftHyphens(post.title),

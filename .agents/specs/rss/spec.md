@@ -29,7 +29,7 @@ Each locale has a dedicated RSS feed for blog post subscribers. Feeds are genera
           link: post.url,
           pubDate: new Date(post.publishDate),
           title: post.title,
-          // ... enclosure/customData for the hero image
+          // ... customData for the hero image as <media:content>
       })))
       return rss({ description: t.description, items, site: context.site!, title: t.title })
   }
@@ -51,7 +51,7 @@ Each locale has a dedicated RSS feed for blog post subscribers. Feeds are genera
 - **Dependencies:** RSS feeds → `getAllPosts()`/`getPostHtml()` → `src/lib/posts.ts` → the `posts` content collection (`src/content.config.ts`). Feed generation is pure build-time; no client-side logic. `getPostHtml` deliberately uses a plain markdown-to-HTML render (unified/remark/rehype on the raw MDX body), not the real Astro/MDX component render — RSS never rendered actual Astro components, even under the old per-locale-file setup.
 
 ### Anti-Patterns
-- Do not add image/enclosure fields to the RSS items without verifying subscriber compatibility — many feed readers handle enclosures differently
+- Do not use `<enclosure>` for `format=auto` heroes. The required byte length and MIME type depend on the negotiated response. Readers that rely on enclosures alone may not show a thumbnail.
 - Do not filter by `updatedDate` for `pubDate` — use `publishDate` only; changing this would reorder items in subscribers' readers
 - Do not change the feed URL paths (`/fi/rss.xml`) — they are the public API and subscribers have bookmarked them
 - Do not assert `context.site!` as optional — the site URL is required for valid RSS; the build should fail if it's missing
@@ -63,6 +63,7 @@ Each locale has a dedicated RSS feed for blog post subscribers. Feeds are genera
 ### Definition of Done
 - [ ] Feed at `/{lang}/rss.xml` returns valid RSS XML for each locale
 - [ ] Items include `title`, `description`, `link`, and `pubDate`
+- [ ] Each item has one `<media:content>` in the `http://search.yahoo.com/mrss/` namespace with `medium="image"` and the `og` hero URL, width and height, and no `<enclosure>`
 - [ ] `link` is a fully-qualified URL using `context.site` as base
 - [ ] All `a[href]` and `img[src]` in decoded `content:encoded` HTML use absolute URLs
 - [ ] Posts are filtered to the correct locale (no cross-locale bleed)
