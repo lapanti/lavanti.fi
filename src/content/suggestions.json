@@ -23,8 +23,8 @@
   },
   "intro": {
     "artificial-intelligence": {
-      "checkedAt": "2026-12-08",
-      "contentHash": "7c6225f401c2ba28a44a28021ef5b058d94b3490e32b52b6444332dafd86dccb",
+      "checkedAt": "2026-12-24",
+      "contentHash": "2b12c4092549189edb9bc9fea5003f4e336dc37717dadbcf14e861f573cee3df",
       "model": "typesafe/jev-1.13-20260917"
     },
     "culture-and-education": {
@@ -38,8 +38,8 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "digitalisation": {
-      "checkedAt": "2026-11-02",
-      "contentHash": "8502ac5a2d0c93e2e3b3d0d0dd087b36a658b9ffa3d7bc269abf26459b7be9b3",
+      "checkedAt": "2026-12-24",
+      "contentHash": "a74f6365e1ce83a394bf3e7b38a0a902662e82aeafa1ea3ec084af076a89c3ef",
       "model": "typesafe/jev-1.13-20260917"
     },
     "economy": {
@@ -73,13 +73,13 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "national-politics": {
-      "checkedAt": "2026-12-08",
-      "contentHash": "ebe270f8e3faec880d613e1f293b68e6ac0e6592c35e46c62698a6b2ef29592a",
+      "checkedAt": "2026-12-24",
+      "contentHash": "5ebcff40f4834240231df7a79a4edffcbd272cb297c9ab66773886df71a5a5a7",
       "model": "typesafe/jev-1.13-20260917"
     },
     "parliamentary-elections-2027": {
-      "checkedAt": "2026-12-08",
-      "contentHash": "bd5e88de70f629d4bfe587908ec76597f5ab91ddff1437ad3c874e16028d7c00",
+      "checkedAt": "2026-12-24",
+      "contentHash": "f017678849073235a6cd9d5c1999f41f260be5947f492a7bf06b24df1dcc55da",
       "model": "typesafe/jev-1.13-20260917"
     }
   },
@@ -152,6 +152,11 @@
     "post:107": {
       "checkedAt": "2026-12-14",
       "contentHash": "0325dbd035e570e2e7f65f831f5e09f0afe2609e3451b444ffc542d657824dbf",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:108": {
+      "checkedAt": "2026-12-24",
+      "contentHash": "2ab41d5a1ee9f3bc53f4564a0cd8452f52be0f644169311e23a1bf6c35292b13",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:11": {
