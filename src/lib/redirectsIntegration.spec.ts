@@ -77,6 +77,10 @@ describe('buildRedirectLines', () => {
         expect(lines).toEqual([])
     })
 
+    it('never aliases a path a Pages Function serves, so /lahjoita?summa= reaches it', () => {
+        expect(buildRedirectLines({}, ['/fi/lahjoita/'])).toEqual([])
+    })
+
     it('redirects the pre-JPEG /og/<id>.png URL of every built OG card', () => {
         const lines = buildRedirectLines({}, ['og/fi__about.jpg', '/og/fi__blog__97__x.jpg/'])
 
