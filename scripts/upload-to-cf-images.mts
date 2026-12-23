@@ -2,7 +2,7 @@
  * Upload all originals from src/images/originals/ to Cloudflare Images.
  *
  * Usage:
- *   CF_ACCOUNT_ID=xxx CF_API_TOKEN=xxx npx tsx scripts/upload-to-cf-images.mts
+ *   CF_ACCOUNT_ID=xxx CF_IMAGES_API_TOKEN=xxx npx tsx scripts/upload-to-cf-images.mts
  *
  * Skips images that already exist in CF (error code 5409). Idempotent.
  * Detects PNG vs JPEG from file extension and sets content-type accordingly.
@@ -17,10 +17,10 @@ const REPO_ROOT = path.resolve(__dirname, '..')
 const ORIGINALS_DIR = path.join(REPO_ROOT, 'src', 'images', 'originals')
 
 const ACCOUNT_ID = process.env.CF_ACCOUNT_ID
-const API_TOKEN = process.env.CF_API_TOKEN
+const API_TOKEN = process.env.CF_IMAGES_API_TOKEN
 
 if (!ACCOUNT_ID || !API_TOKEN) {
-    console.error('Missing CF_ACCOUNT_ID or CF_API_TOKEN environment variables')
+    console.error('Missing CF_ACCOUNT_ID or CF_IMAGES_API_TOKEN environment variables')
     process.exit(1)
 }
 

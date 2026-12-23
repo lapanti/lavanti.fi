@@ -19,7 +19,7 @@
  * reject: deletes the submission.
  * cleanup: retries interrupted deletions and abandoned uploads, never pending submissions.
  *
- * Env (.env): RECOMMENDATIONS_TOKEN; for approve also CF_ACCOUNT_ID and CF_API_TOKEN.
+ * Env (.env): RECOMMENDATIONS_TOKEN; for approve also CF_ACCOUNT_ID and CF_IMAGES_API_TOKEN.
  * RECOMMENDATIONS_URL overrides the site origin (default https://lavanti.fi).
  */
 
@@ -108,8 +108,8 @@ const askTitles = async (s: Submission): Promise<{ en: string; sv: string }> => 
 }
 
 const uploadToCfImages = async (slug: string, jpeg: Buffer) => {
-    const { CF_ACCOUNT_ID: account, CF_API_TOKEN: cfToken } = process.env
-    if (!account || !cfToken) fail('Missing CF_ACCOUNT_ID or CF_API_TOKEN (set them in .env).')
+    const { CF_ACCOUNT_ID: account, CF_IMAGES_API_TOKEN: cfToken } = process.env
+    if (!account || !cfToken) fail('Missing CF_ACCOUNT_ID or CF_IMAGES_API_TOKEN (set them in .env).')
     const form = new FormData()
     form.append('file', new Blob([new Uint8Array(jpeg)], { type: 'image/jpeg' }), `${slug}.jpg`)
     form.append('id', slug)
