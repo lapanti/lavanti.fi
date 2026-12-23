@@ -200,6 +200,12 @@ jobs:
         run: npm ci
       - name: Run unit tests
         run: npm run test:coverage
+      - name: Check LCOV report for SonarCloud
+        run: |
+          if [ ! -s coverage/lcov.info ] || ! grep -q '^SF:src/lib/[^[:space:]]' coverage/lcov.info; then
+            echo "::error::coverage/lcov.info is missing or has no src/lib source records"
+            exit 1
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: coverage-folder
