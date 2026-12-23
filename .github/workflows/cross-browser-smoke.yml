@@ -1,0 +1,30 @@
+name: Cross-browser smoke checks
+
+on:
+  schedule:
+    - cron: '15 7 * * 1' # Mondays at 07:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Firefox and WebKit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - run: npm ci
+      - run: npm run test:e2e:setup -- firefox webkit
+      - run: npm run test:e2e:smoke
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: cross-browser-smoke-failures
+          path: test-results/smoke/
+          retention-days: 7

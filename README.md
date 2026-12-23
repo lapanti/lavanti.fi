@@ -49,6 +49,15 @@ Everything is automated using GitHub Actions:
 
 The pipeline runs on every push to main branch and on pull requests.
 
+The separate [cross-browser smoke checks](.github/workflows/cross-browser-smoke.yml) run in Firefox and WebKit on Mondays at 07:15 UTC and via **Run workflow** in GitHub Actions. They do not gate pull requests. To run locally:
+
+```sh
+npm run test:e2e:setup -- firefox webkit  # once
+npm run test:e2e:smoke
+```
+
+Playwright builds the site and starts its own preview at `http://127.0.0.1:49317`, ignoring `E2E_URL`. Only `*.smoke.ts` tests run; Chromium snapshots and CDP tests stay in the default suite.
+
 ## Repository Structure
 
 The ASDLC scaffolding for this repository is organized as follows:
