@@ -10,6 +10,8 @@ const areas = [
 ] as const
 
 export const areaCoverage = {
+    // Several specs run scripts as child processes; count what those execute too.
+    autoAttachSubprocess: true,
     enabled: true,
     exclude: ['src/lib/**', '**/*.d.ts', ...configDefaults.include],
     include: areas.map(([, pattern]) => pattern),
