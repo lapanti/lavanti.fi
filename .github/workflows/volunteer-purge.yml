@@ -3,10 +3,12 @@ name: Volunteer data purge
 # Retention for the D1 tables behind /api/liity, /lahjoita, /api/suosittele,
 # /api/adoptoi and /api/lahjoita (privacy notice § Vapaaehtoiseksi ilmoittautuminen,
 # § Suosituksen lähettäminen, § Kyltin adoptointi, § Lahjoittaminen MobilePaylla):
-# every volunteer row is deleted after 2027-07-31, donation-click rows after 13
+# every volunteer row is deleted on 2027-07-31, donation-click rows after 13
 # months, recommendation submissions left unhandled after 50 days, pending and
-# rejected sign adoptions after 50 days and every sign adoption and MobilePay
-# donation after 2027-08-30. The donations table needs migration 0008. Recommendation
+# rejected sign adoptions after 50 days, every sign adoption on 2027-08-30 and
+# every MobilePay donation after 2027-08-30. The volunteer and adoption intakes
+# close at Helsinki midnight before that day's 03:17 UTC run; later runs repeat
+# the deletion. The donations table needs migration 0008. Recommendation
 # photos expire by a 55-day R2 lifecycle rule (set in the dashboard), so with
 # this daily run a row is always gone before its photo and `approve` never
 # meets a pending submission without one; every row stays well under the
@@ -34,9 +36,9 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: >-
             d1 execute lavanti-fi --remote --command
-            "DELETE FROM volunteers WHERE date('now') > '2027-07-31';
+            "DELETE FROM volunteers WHERE date('now') >= '2027-07-31';
             DELETE FROM donate_clicks WHERE ts < strftime('%Y-%m-%dT%H:00:00Z', 'now', '-13 months');
             DELETE FROM recommendation_submissions WHERE created_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-50 days');
             DELETE FROM sign_adoptions WHERE status IN ('pending', 'rejected') AND created_at < strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-50 days');
-            DELETE FROM sign_adoptions WHERE date('now') > '2027-08-30';
+            DELETE FROM sign_adoptions WHERE date('now') >= '2027-08-30';
             DELETE FROM donations WHERE date('now') > '2027-08-30';"

@@ -1,6 +1,6 @@
 -- D1 schema for the Adoptoi kyltti sign adoptions (spec: .agents/specs/sign-adoption/spec.md).
 -- Apply: npx wrangler d1 execute lavanti-fi --remote --file=migrations/0004_sign_adoptions.sql
--- Retention: pending and rejected rows are deleted 50 days after created_at, every row after
+-- Retention: pending and rejected rows are deleted 50 days after created_at, every row on
 -- 2027-08-30 (.github/workflows/volunteer-purge.yml).
 
 CREATE TABLE IF NOT EXISTS sign_adoptions (

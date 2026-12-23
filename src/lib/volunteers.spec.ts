@@ -95,14 +95,39 @@ describe('parseVolunteer', () => {
 describe('handleSignup', () => {
     const env = (db: D1Like) => ({ DB: db, TURNSTILE_SECRET: 'secret' })
 
-    it('stores the row and redirects to the thank-you page', async () => {
+    it('stores the row and redirects to thanks up to the last millisecond of 30 July in Helsinki', async () => {
         const { calls, db } = fakeDb()
-        const res = await handleSignup(post(valid), env(db), turnstile(true), NOW)
+        const res = await handleSignup(post(valid), env(db), turnstile(true), new Date('2027-07-30T20:59:59.999Z'))
         expect(res.status).toBe(303)
         expect(res.headers.get('Location')).toBe('https://lavanti.fi/fi/liity/kiitos/')
         expect(calls).toHaveLength(1)
         expect(calls[0].sql).toContain('INSERT INTO volunteers')
         expect(calls[0].args).toContain('testi@example.fi')
+    })
+
+    it.each(['2027-07-30T21:00:00Z', '2027-08-01T03:17:00Z'])('closes even direct sign-ups at %s', async (at) => {
+        const { calls, db } = fakeDb()
+        const verify = vi.fn(turnstile(true))
+        const res = await handleSignup(post({ ...valid, lang: 'sv' }), env(db), verify, new Date(at))
+        expect(res.status).toBe(303)
+        expect(res.headers.get('Location')).toBe('https://lavanti.fi/sv/bli-med/?virhe=suljettu#suljettu')
+        expect(verify).not.toHaveBeenCalled()
+        expect(calls).toHaveLength(0)
+    })
+
+    it('does not store a sign-up if verification crosses midnight', async ({ onTestFinished }) => {
+        vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(new Date('2027-07-30T20:59:59Z'))
+        onTestFinished(() => {
+            vi.useRealTimers()
+        })
+        const { calls, db } = fakeDb()
+        const res = await handleSignup(post(valid), env(db), () => {
+            vi.setSystemTime(new Date('2027-07-30T21:00:00Z'))
+
+            return turnstile(true)()
+        })
+        expect(res.headers.get('Location')).toContain('virhe=suljettu')
+        expect(calls).toHaveLength(0)
     })
 
     it('sends invalid input back to the form in its own language', async () => {

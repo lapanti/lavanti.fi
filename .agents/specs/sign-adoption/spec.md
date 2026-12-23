@@ -2,7 +2,7 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-12-18
+> **Last updated**: 2026-12-23
 
 ---
 
@@ -178,9 +178,9 @@ Client: `src/lib/mobilePay.ts` (fetch and Web Crypto, no imports). Both starts b
 - **Ref:** `K-` + 5 random digits, `UNIQUE`; the insert retries on a collision.
 - **Edit token:** 128 random bits, base64url. Only its SHA-256 is stored. Returned once, kept in
   `sessionStorage` with the sign name, never in a URL.
-- **Errors:** a fixed code, never the input. JSON clients get `{error}` with 400 (503 for
-  `palvelu`); form posts get `303 <form>?virhe=<code>#lomake`. A filled honeypot answers like a
-  success and stores nothing.
+- **Errors:** a fixed code, never the input. While intake is open, JSON clients get `{error}` with
+  400 (503 for `palvelu`); form posts get `303 <form>?virhe=<code>#lomake`. A filled honeypot
+  answers like a success and stores nothing. Closed intake takes precedence (see Retention).
 - **Stored per row:** the fields above, `created_at`, `status` (`pending`), `ref_code`,
   `edit_token_hash`, `consent_print_at`, `consent_public_at`, `consent_page_at`,
   `consent_company_at`, `consent_version`, `named`. No IP, user agent or Turnstile token.
@@ -283,8 +283,11 @@ because a rewrite unsigns commits). The consent text says so.
 
 ### Retention
 
-Pending and rejected rows are deleted 50 days after `created_at`; every row is deleted after
-2027-08-30, before the D1 purge token expires on 2027-09-01 (`volunteer-purge.yml`).
+Intake closes at 00:00 Europe/Helsinki on 2027-08-30. This privacy deadline is independent of
+the print deadline. The form shows a closed notice in fi/sv/en, and `POST /api/adoptoi` enforces
+the cutoff even on stale pages. Pending and rejected rows still expire 50 days after `created_at`.
+The daily `volunteer-purge.yml` run at 03:17 UTC deletes all remaining rows on 2027-08-30 and
+repeats the deletion on later runs. The D1 purge token expires on 2027-09-01.
 
 ---
 
@@ -459,10 +462,24 @@ repeats the name and count, says the signs go up in spring and how to revoke the
 Feature: Adopt a campaign sign
 
   Scenario: Valid submission
-    Given a form with a valid sign name, quantity 2, an email, the required consent and a passing Turnstile check
+    Given intake is open and the form has a valid sign name, quantity 2, an email, the required consent and a passing Turnstile check
     When it is POSTed to /api/adoptoi with Accept: application/json
     Then one pending row exists with a unique K-NNNNN ref and the hash of the returned token
     And the response is {ref, token} and never echoes the input
+
+  Scenario: Intake closes before the final purge
+    Given it is 2027-08-29T21:00:00Z or later (30 August at midnight in Helsinki)
+    When a visitor submits directly to /api/adoptoi or finishes verification across the cutoff
+    Then no row is inserted and no payment is started
+    And a JSON request gets 410 with {"error":"suljettu"}
+    And a plain post gets a 303 to <form>?virhe=suljettu#suljettu with a localized notice instead of the form
+
+  Scenario: The daily purge reaches all statuses on the promised day
+    Given an old approved row and recent pending and rejected rows
+    When the purge runs at 03:17 UTC on 2027-08-29
+    Then those rows remain
+    When the purge runs at 03:17 UTC on 2027-08-30 or later
+    Then no sign adoption rows remain
 
   Scenario: Rejected submission
     Given a sign name with digits and no company, a quantity of 4, a bad Y-tunnus or a missing consent
@@ -594,3 +611,4 @@ interface AdoptionPage {
 | 2026-12-14 | `approve` also moderates the message, opens the page PR and opens the confirmation as a Thunderbird draft; mail subject "Onnea uudesta adoptiokyltistäsi", roadside sign wording, no round sticker, no name line; one npm script per command                                                                          |
 | 2026-12-18 | MobilePay online through the ePayment API (approved by Vipps MobilePay): a donate button, the return check, webhook and capture, `mp_reference` and `paid_at`; off until the keys are set                                                                                                                             |
 | 2026-12-18 | MobilePay online is the main path: the form opens MobilePay for a private donor; the payment step shows the ref note only with 46492 and the ref in the bank-transfer line; "Seuraavaksi lahjoitat 30 € MobilePayllä."                                                                                                |
+| 2026-12-23 | Close intake at Helsinki midnight and purge all remaining adoptions on 2027-08-30.                                                                                                                                                                                                                                    |

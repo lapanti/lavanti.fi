@@ -3,6 +3,8 @@
  * (`src/lib/volunteers.ts`, `src/lib/recommendationSubmissions.ts`, `src/lib/signAdoptions.ts`).
  */
 
+import { type Lang, LANGS } from '../content/nav'
+
 /** Minimal D1 surface used here, so no Workers type package is needed. */
 export interface D1Statement {
     all<T = Record<string, unknown>>(): Promise<{ results: T[] }>
@@ -31,14 +33,33 @@ export const text = (form: FormData, name: string): string => {
     return typeof v === 'string' ? v.replace(/\r\n?/g, '\n').trim() : ''
 }
 
+/** Choose the response language before checking intake. A malformed post is not a retry once closed. */
+export const readLocalizedForm = async (request: Request): Promise<{ form: FormData | null; lang: Lang }> => {
+    let form: FormData
+    try {
+        form = await request.formData()
+    } catch {
+        return { form: null, lang: 'fi' }
+    }
+    const requested = text(form, 'lang')
+
+    return { form, lang: LANGS.find((lang) => lang === requested) ?? 'fi' }
+}
+
 export const redirect = (location: string, status: 302 | 303): Response =>
     new Response(null, { headers: { 'Cache-Control': 'no-store', Location: location }, status })
 
-/** 303 back to the form at `path`, with the error code the page's script turns into a message. */
+/** Read the server clock again before writing: Turnstile or a retry can straddle midnight. */
+export const intakeClosed = (cutoff: number, now?: Date): boolean => (now?.getTime() ?? Date.now()) >= cutoff
+
+/** The closed notice is a fragment target so it works without JavaScript even on an older static build. */
 export const backToForm =
     (origin: string, path: string) =>
-    (code: string): Response =>
-        redirect(`${origin}${path}?virhe=${code}#lomake`, 303)
+    (code: string): Response => {
+        const target = code === 'suljettu' ? 'suljettu' : 'lomake'
+
+        return redirect(`${origin}${path}?virhe=${code}#${target}`, 303)
+    }
 
 /** The message of a thrown value, for log lines that must not include form data. */
 export const errorMessage = (err: unknown): string => (err instanceof Error ? err.message : String(err))

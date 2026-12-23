@@ -4,10 +4,17 @@ import type { AdoptionFormData } from './adoption/form.client'
 
 import { adoptionContent } from '../content/signAdoption'
 import { TURNSTILE_SITE_KEY } from '../content/volunteer'
-import { ADOPTION_MUNICIPALITIES, MAX_NAME_LENGTH, NO_PREFERENCE, PAY_PATH } from '../lib/signAdoptions'
+import {
+    ADOPTION_INTAKE_END,
+    ADOPTION_MUNICIPALITIES,
+    MAX_NAME_LENGTH,
+    NO_PREFERENCE,
+    PAY_PATH,
+} from '../lib/signAdoptions'
 import { byPackage, PACKAGE_SIGNS, perSignEuros, SIGN_PACKAGES } from '../lib/signPackages'
 import { utmFormScript } from '../lib/utmFormScript'
 import SignGraphic from './adoption/SignGraphic.astro'
+import FormDeadline from './FormDeadline.astro'
 import Link from './Link.astro'
 
 interface Props {
@@ -263,7 +270,8 @@ const selectedPackage = PACKAGE_SIGNS.map(
     }
 </style>
 
-<div class="adoption">
+<FormDeadline closesAt={ADOPTION_INTAKE_END} message={t.errors.suljettu} />
+<div class="adoption" data-intake>
     <SignGraphic lang={lang} />
 
     <form action="/api/adoptoi" class="site-form" id="lomake" method="post">

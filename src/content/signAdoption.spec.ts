@@ -48,6 +48,7 @@ describe('adoptionContent', () => {
             'palvelu',
             'quantity',
             'sign_name',
+            'suljettu',
             'varmistus',
         ]
         for (const t of Object.values(adoptionContent)) expect(Object.keys(t.form.errors).sort()).toEqual(codes)

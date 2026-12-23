@@ -2,7 +2,9 @@ import AxeBuilder from '@axe-core/playwright' /* eslint-disable-line import-x/no
 import test, { type Page } from '@playwright/test'
 
 import { adoptionContent } from '../../src/content/signAdoption'
+import { helsinkiDayStartUtc } from '../../src/lib/publishing'
 import { SIGN_PACKAGES } from '../../src/lib/signPackages'
+import { siteToday } from '../../src/lib/siteToday'
 import { checkAxe } from './helpers/axe'
 
 /*
@@ -24,13 +26,21 @@ const mockApi = async (page: Page, wall: unknown = WALL) => {
     await page.route('**/api/adoptoi/seina', (route) => route.fulfill({ json: wall }))
 }
 
+// Only the intake interactions need a pre-deadline build. SITE_TODAY can replay those after closure.
+const visitOpenForm = async (page: Page, path = '/fi/adoptoi/') => {
+    const day = siteToday()
+    test.skip(day >= '2027-08-30', 'This build no longer offers sign adoptions')
+    await page.clock.setFixedTime(new Date(helsinkiDayStartUtc(day)))
+    await page.goto(path)
+}
+
 test.describe('Sign adoption page', () => {
     test.beforeEach(async ({ page }) => {
         await mockApi(page)
     })
 
     test('should show the sign and the first step in the hero', async ({ page }) => {
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
 
         await test
             .expect(page.getByRole('heading', { level: 1 }))
@@ -72,7 +82,7 @@ test.describe('Sign adoption page', () => {
 
     test('should scroll from the hero CTA to the form on a phone', async ({ page }) => {
         await page.setViewportSize({ height: 812, width: 375 })
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
 
         const cta = page.getByRole('link', { name: 'Kirjoita nimesi kylttiin' })
         await test.expect(cta).toHaveAttribute('href', '#adoptoi')
@@ -82,7 +92,7 @@ test.describe('Sign adoption page', () => {
     })
 
     test('should write the typed name on the sign', async ({ page }) => {
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         // The form's sign follows the field; the hero's copy keeps the ghost text.
         const sign = page.locator('[data-sign] [data-sign-name]')
         const heroSign = page.locator('.hero-sign [data-sign-name]')
@@ -95,7 +105,7 @@ test.describe('Sign adoption page', () => {
     })
 
     test('should show the sign closer in the zoom lens', async ({ page }) => {
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         const lens = page.locator('[data-sign] [data-lens]')
         const svg = page.locator('[data-sign] svg')
         await svg.scrollIntoViewIfNeeded()
@@ -123,7 +133,7 @@ test.describe('Sign adoption page', () => {
     })
 
     test('should follow the chip in the CTA, total and consent', async ({ page }) => {
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         await page.getByText('2 kylttiä · 55 €').click()
 
         await test.expect(page.locator('[data-total]')).toHaveText('Lahjoituksesi: 55 €')
@@ -141,7 +151,7 @@ test.describe('Sign adoption page', () => {
             posted = route.request().postData()
             await route.fulfill({ json: { ref: 'K-12345', token: 'tok' } })
         })
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
         await page.getByText('2 kylttiä · 55 €').click()
 
@@ -174,7 +184,7 @@ test.describe('Sign adoption page', () => {
             posted = route.request().postData() ?? ''
             await route.fulfill({ json: { ref: 'K-12345', token: 'tok' } })
         })
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         // A name typed and a box ticked before opting out must not be sent.
         await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
         await page.getByLabel('Miksi adoptoin? (vapaaehtoinen)').fill('Ei näy')
@@ -202,7 +212,7 @@ test.describe('Sign adoption page', () => {
     })
 
     test('should show the live line and the wall from seina', async ({ page }) => {
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
 
         await test
             .expect(page.locator('[data-live]'))
@@ -244,7 +254,7 @@ test.describe('Sign adoption page', () => {
 
     test('should keep the chosen package visible in forced colours', async ({ page }) => {
         await page.emulateMedia({ forcedColors: 'active' })
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         const chipBg = (value: string) =>
             page
                 .locator(`input[name="quantity"][value="${value}"] + .chip`)
@@ -256,7 +266,7 @@ test.describe('Sign adoption page', () => {
     // The form sits on a plain background, so contrast is checked there, with every package state.
     for (const path of ['/fi/adoptoi/', '/sv/adoptera/', '/en/adopt/']) {
         test(`should meet WCAG 2.2 AA in the form at ${path}, the featured package chosen or not`, async ({ page }) => {
-            await page.goto(path)
+            await visitOpenForm(page, path)
             const axe = () =>
                 new AxeBuilder({ page })
                     .include('#lomake')
@@ -277,7 +287,7 @@ for (const javaScriptEnabled of [false, true]) {
         for (const { base, form } of Object.values(adoptionContent)) {
             test(`should match the selected package and payment method at ${base}`, async ({ page }) => {
                 await mockApi(page)
-                await page.goto(base)
+                await visitOpenForm(page, base)
                 const visible = { useInnerText: true }
                 const checkPackages = async (nextStep: typeof form.nextStep) => {
                     for (const { euros, signs } of SIGN_PACKAGES) {
@@ -317,7 +327,7 @@ test.describe('Sign adoption page without JavaScript', () => {
             posted = route.request().postData() ?? ''
             await route.fulfill({ headers: { Location: '/fi/adoptoi/lahjoita/?ref=K-12345&n=2&y=0&u=1' }, status: 303 })
         })
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         await page.getByLabel('En halua nimeäni kylttiin').check()
         await test.expect(page.getByLabel('Nimi kylttiin')).toBeHidden()
         await test.expect(page.locator('[data-sign] [data-sticker]')).toBeHidden()
@@ -570,7 +580,7 @@ test.describe('Sign adoption payment step with MobilePay online', () => {
         await page.route('**/api/adoptoi', (route) =>
             route.fulfill({ json: { redirectUrl: LANDING, ref: 'K-12345', token: 'tok' } })
         )
-        await page.goto('/fi/adoptoi/')
+        await visitOpenForm(page)
         await page.getByLabel('Nimi kylttiin').fill('Sjoerd')
         await page.getByRole('textbox', { name: 'Sähköposti' }).fill('sjoerd@example.fi')
         await page.locator('input[name="consent_print"]').check()

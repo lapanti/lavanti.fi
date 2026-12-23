@@ -292,6 +292,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 quantity: 'Choose a sign package.',
                 sign_name:
                     'Check the name: 2 to 24 letters, spaces, hyphens, apostrophes or full stops. Digits and "&" only for a company.',
+                suljettu: 'Campaign sign adoptions are closed.',
                 varmistus: 'The check failed. Please try again.',
             },
             liveCount: (n) => `${n} ${n === 1 ? 'sign' : 'signs'} adopted so far.`,
@@ -475,6 +476,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 quantity: 'Valitse kylttipaketti.',
                 sign_name:
                     'Tarkista nimi: vähintään 2 ja enintään 24 merkkiä, joissa on kirjaimia, välilyöntejä, yhdysmerkkejä, heittomerkkejä tai pisteitä. Numerot ja "&" vain yrityksen nimessä.',
+                suljettu: 'Vaalikylttien adoptointi on päättynyt.',
                 varmistus: 'Varmistus epäonnistui. Yritä uudelleen.',
             },
             liveCount: (n) => `Jo ${n} ${n === 1 ? 'kyltti' : 'kylttiä'} on adoptoitu.`,
@@ -657,6 +659,7 @@ export const adoptionContent: Record<Lang, AdoptionLocale> = {
                 quantity: 'Välj ett skyltpaket.',
                 sign_name:
                     'Kontrollera namnet: 2 till 24 bokstäver, mellanslag, bindestreck, apostrofer eller punkter. Siffror och "&" bara i ett företagsnamn.',
+                suljettu: 'Det går inte längre att adoptera en valskylt.',
                 varmistus: 'Kontrollen misslyckades. Försök igen.',
             },
             liveCount: (n) => `Redan ${n} ${n === 1 ? 'skylt har' : 'skyltar har'} adopterats.`,
