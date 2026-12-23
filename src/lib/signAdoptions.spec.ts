@@ -2,7 +2,10 @@ import type { D1Like } from './formHandling'
 
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { fakeDb, turnstile } from '../../tests/formFakes'
+import { onRequestPost as submitAdoption } from '../../functions/api/adoptoi'
+import { onRequestGet as paymentStatus } from '../../functions/api/adoptoi/maksu'
+import { onRequestPost as receivePayment } from '../../functions/api/adoptoi/mobilepay'
+import { fakeDb, localPages, turnstile } from '../../tests/formFakes'
 import { fakeMobilePay, MOBILEPAY_ENV, signedWebhook } from '../../tests/mobilePayFakes'
 import { resetTokenCache } from './mobilePay'
 import {
@@ -631,9 +634,11 @@ describe('MobilePay online', () => {
         userDetails: { firstName: 'Åsa', lastName: 'Ødegaard' },
     }
     const mobilePayWithCapture = () =>
-        fakeMobilePay((url) =>
-            url.endsWith('/capture') ? { aggregate: { capturedAmount: { value: 10000 } } } : authorized
-        )
+        fakeMobilePay((url) => {
+            if (url.endsWith('/payments')) return { redirectUrl: 'https://example.test/pay' }
+
+            return url.endsWith('/capture') ? { aggregate: { capturedAmount: { value: 10000 } } } : authorized
+        })
     const pendingRow = { 'id, status, paid_at': [{ id: 7, paid_at: null, status: 'pending' }] }
 
     it('answers 503, not a raw error, when the database fails', async () => {
@@ -693,6 +698,53 @@ describe('MobilePay online', () => {
         /** Turnstile passes; every MobilePay call goes to `mp`. */
         const withTurnstile = (mp: ReturnType<typeof fakeMobilePay>) => async (url: string, init?: RequestInit) =>
             url.includes('turnstile') ? turnstile(true)() : mp.fetchFn(url, init)
+
+        it('captures once and keeps the adoption pending for review when MobilePay retries the webhook', async () => {
+            const mp = mobilePayWithCapture()
+            const { db, sql } = localPages(withTurnstile(mp), T)
+            const env = submitEnv(db)
+            const submitted = await submitAdoption({ env, request: post({ ...unnamed, quantity: '5' }) })
+            expect(submitted.status).toBe(200)
+            const { ref }: { ref: string } = await submitted.json()
+            const rows = sql.prepare(
+                'SELECT ref_code, mp_reference, paid_at, paid_via, payer_name, status FROM sign_adoptions'
+            )
+            const [pending] = rows.all()
+            expect(pending).toMatchObject({ mp_reference: expect.any(String), paid_at: null, ref_code: ref })
+
+            const body = JSON.stringify({ name: 'AUTHORIZED', reference: pending.mp_reference, success: true })
+            const event = await signedWebhook(body, env.MOBILEPAY_WEBHOOK_SECRET)
+            const notify = async (request: Request) => {
+                const res = await receivePayment({ env, request })
+                expect(res.status).toBe(200)
+                expect(await res.json()).toEqual({ state: 'paid' })
+            }
+            await notify(event.clone())
+            const settled = rows.all()
+            expect(settled).toEqual([
+                {
+                    ...pending,
+                    paid_at: T.toISOString(),
+                    paid_via: 'mobilepay',
+                    payer_name: 'Åsa Ødegaard',
+                    status: 'pending',
+                },
+            ])
+
+            vi.setSystemTime(T.getTime() + 60_000)
+            await notify(event)
+            const result = await paymentStatus({ env, request: status(ref) })
+            expect(result.status).toBe(200)
+            expect(await result.json()).toEqual({ state: 'paid' })
+            expect(rows.all()).toEqual(settled)
+            const captures = mp.calls.filter(({ url }) => url.endsWith('/capture'))
+            expect(captures.map(({ url }) => new URL(url).pathname)).toEqual([
+                `/epayment/v1/payments/${pending.mp_reference}/capture`,
+            ])
+            expect(JSON.parse(captures[0].init.body as string)).toEqual({
+                modificationAmount: { currency: 'EUR', value: 10000 },
+            })
+        })
 
         it('sends a private donor straight to MobilePay', async () => {
             const { calls, db } = fakeDb()

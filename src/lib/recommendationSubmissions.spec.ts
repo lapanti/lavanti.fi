@@ -4,7 +4,11 @@ import { readFileSync } from 'node:fs'
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
-import { fakeDb, turnstile } from '../../tests/formFakes'
+import { onRequestPost as submitRecommendation } from '../../functions/api/suosittele'
+import { onRequestDelete as removeRecommendation } from '../../functions/api/suosittele/[id]'
+import { onRequestGet as listPending } from '../../functions/api/suosittele/pending'
+import { onRequestGet as getPhoto } from '../../functions/api/suosittele/photo/[id]'
+import { fakeDb, localPages, turnstile } from '../../tests/formFakes'
 import { recommendations } from '../content/recommendations'
 import {
     handleCleanup,
@@ -550,4 +554,48 @@ describe('handleStats', () => {
             expect(body).not.toContain(entry.recommendation.slice(0, 20))
         }
     })
+})
+
+it('POST /api/suosittele makes the submission and its photo available to the private inbox until removal', async () => {
+    const { db } = localPages(turnstile(true), NOW)
+    const { objects, r2 } = fakeR2()
+    const env = { DB: db, RECOMMENDATION_PHOTOS: r2, RECOMMENDATIONS_TOKEN: 'inbox', TURNSTILE_SECRET: 'secret' }
+    const api = 'https://lavanti.fi/api/suosittele'
+    const headers = { Authorization: 'Bearer inbox' }
+    const pending = () => listPending({ env, request: new Request(`${api}/pending`, { headers }) })
+
+    const sent = await submitRecommendation({ env, request: post(valid) })
+    expect(sent.status).toBe(303)
+    expect(sent.headers.get('Location')).toBe('https://lavanti.fi/fi/suosittele/kiitos/')
+    const anonymous = await listPending({ env, request: new Request(`${api}/pending`) })
+    expect(anonymous.status).toBe(401)
+    expect(await anonymous.json()).toEqual({ error: 'unauthorized' })
+
+    const inbox = await pending()
+    expect(inbox.status).toBe(200)
+    const { submissions }: { submissions: { id: string }[] } = await inbox.json()
+    expect(submissions).toEqual([
+        {
+            created_at: NOW.toISOString(),
+            id: expect.any(String),
+            name: valid.name,
+            photo_type: 'image/jpeg',
+            recommendation: valid.recommendation,
+            title_en: null,
+            title_fi: valid.title_fi,
+            title_sv: valid.title_sv,
+        },
+    ])
+    const params = { id: submissions[0].id }
+    const photo = () => getPhoto({ env, params, request: new Request(`${api}/photo/${params.id}`, { headers }) })
+    const image = await photo()
+    expect(image.status).toBe(200)
+    expect(image.headers.get('Content-Type')).toBe('image/jpeg')
+    expect(new Uint8Array(await image.arrayBuffer())).toEqual(JPEG)
+
+    const request = new Request(`${api}/${params.id}`, { headers, method: 'DELETE' })
+    expect((await removeRecommendation({ env, params, request })).status).toBe(200)
+    expect(await (await pending()).json()).toEqual({ submissions: [] })
+    expect((await photo()).status).toBe(404)
+    expect(objects.size).toBe(0)
 })
