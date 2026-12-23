@@ -20,8 +20,11 @@ import { giverTotals, unnamed } from './totals.ts'
 
 const ORIGIN = process.env.ADOPTIONS_URL ?? 'https://lavanti.fi'
 
+/** Server text with line breaks and other control characters dropped, so it can't forge output lines. */
+const clean = (text: string) => text.replaceAll(/\p{Cc}/gu, ' ')
+
 const exit = (message: string): never => {
-    console.error(message)
+    console.error(clean(message))
     process.exit(1)
 }
 
@@ -43,13 +46,13 @@ const list = async () => {
     console.log(`Lahjoitukset MobilePay onlinella (${donations.length})`)
     for (const d of donations) {
         console.log(
-            `  ${d.paid_at.slice(0, 16).replace('T', ' ')}  ${euro(d.cents / 100).padStart(9)}  ${d.payer_name ?? '–'}`
+            `  ${d.paid_at.slice(0, 16).replace('T', ' ')}  ${euro(d.cents / 100).padStart(9)}  ${clean(d.payer_name ?? '–')}`
         )
     }
 
     console.log('\nYhteensä lahjoittajittain (lahjoitukset + hyväksytyt kylttiadoptiot)')
     for (const t of giverTotals(donations, adoptions)) {
-        console.log(`  ${euro(t.euros).padStart(9)}  ${t.name}${FLAG[t.check]}`)
+        console.log(`  ${euro(t.euros).padStart(9)}  ${clean(t.name)}${FLAG[t.check]}`)
     }
 
     const missing = unnamed(donations)
