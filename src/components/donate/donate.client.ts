@@ -12,7 +12,9 @@ export interface DonatePickerData {
     lang: Lang
     /** The pay button with "%s" for the amount. */
     pay: string
+    payNoAmount: string
     states: { checking: string; failed: string; slow: string; unavailable: string }
+    thanksHeading: string
 }
 
 type Query = <T extends Element = HTMLElement>(selector: string) => T
@@ -55,7 +57,7 @@ const initPicker = (q: Query, root: HTMLElement, data: DonatePickerData, say: (t
         error.hidden = !bad
         own.setAttribute('aria-invalid', String(bad))
         pay.disabled = euros === null
-        if (euros !== null) pay.textContent = data.pay.replace('%s', fmt.format(euros))
+        pay.textContent = euros === null ? data.payNoAmount : data.pay.replace('%s', fmt.format(euros))
     }
 
     const selection = initialSelection(window.location.search)
@@ -122,6 +124,9 @@ const initDonate = async (): Promise<void> => {
         if (state === 'paid') {
             status.hidden = true
             q('[data-thanks]').hidden = false
+            // The section asks "how much?"; after a donation it thanks instead.
+            const heading = root.closest('section')?.querySelector('h2')
+            if (heading) heading.textContent = data.thanksHeading
             forgetReturn()
             return
         }

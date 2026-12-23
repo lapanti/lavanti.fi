@@ -24,7 +24,9 @@ const scriptData: DonatePickerData = {
     lang,
     // "%s" stands for the amount, formatted in the browser like the chips here.
     pay: t.pay('%s'),
+    payNoAmount: t.payNoAmount,
     states: t.states,
+    thanksHeading: t.thanks.heading,
 }
 ---
 
@@ -32,6 +34,9 @@ const scriptData: DonatePickerData = {
     .donate {
         display: grid;
         gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+    .donate .donate {
         margin-top: 0;
     }
     .donate [hidden] {
@@ -43,14 +48,6 @@ const scriptData: DonatePickerData = {
     }
     .donate .status {
         font-weight: var(--fontWeightsSemibold);
-    }
-    .donate .thanks h3 {
-        color: var(--colorsForestGreen);
-        font-family: 'Big Shoulders Display', sans-serif;
-        font-size: 2rem;
-        font-weight: 800;
-        line-height: 1.1;
-        margin: 0 0 0.5rem;
     }
     .chips {
         display: grid;
@@ -105,6 +102,11 @@ const scriptData: DonatePickerData = {
         font-size: 1.25rem;
         justify-self: start;
     }
+    /* No valid amount: the button can't start a payment and says so by look too. */
+    .donate .pay:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
     .donate .note {
         font-size: var(--textSmallFontSize);
     }
@@ -113,8 +115,8 @@ const scriptData: DonatePickerData = {
 <div class="donate site-form" data-donate>
     <p class="status" data-status hidden role="status"></p>
 
+    <!-- The script puts the thanks heading in the section heading's place. -->
     <div class="thanks" data-thanks hidden>
-        <h3>{t.thanks.heading}</h3>
         <p>{t.thanks.text}</p>
     </div>
 
@@ -127,7 +129,9 @@ const scriptData: DonatePickerData = {
                     PRESETS.map((euros) => (
                         <label>
                             <input checked={euros === DEFAULT_EUROS} name="summa" type="radio" value={String(euros)} />
-                            <span class="chip">{fmt.format(euros)} €</span>
+                            <span class="chip">
+                                {lang === 'en' ? `€${fmt.format(euros)}` : `${fmt.format(euros)} €`}
+                            </span>
                         </label>
                     ))
                 }
