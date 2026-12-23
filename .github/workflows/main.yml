@@ -246,7 +246,7 @@ jobs:
     # The same job deploys production on main: nothing ships until every static
     # gate has passed, not only the build.
     needs: [build, lint, typecheck, knip, check-overflow, validate-content, check-dist-head, unit-test]
-    name: Deploy
+    name: Publish to Cloudflare Pages
     permissions:
       contents: read
       deployments: write
@@ -277,15 +277,8 @@ jobs:
           # wrangler derive the literal branch name "head", so every PR shared one
           # alias and concurrent PRs raced in e2e (issue #1391).
           command: pages deploy dist --project-name=laurilavanti --branch=${{ github.head_ref || github.ref_name }}
-      # Real multipart JPEG against the Functions runtime: fails when the Pages
-      # compatibility settings parse file fields as strings. Stores nothing.
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: ".nvmrc"
-      - name: Smoke-test /api/suosittele
-        run: node --experimental-strip-types scripts/ci/smoke-suosittele.ts "${{ steps.deploy.outputs.deployment-url }}"
-      # Runs whenever production changed, even if the smoke test failed: the next
-      # run diffs against the already-updated live sitemap and would never resubmit.
+      # Submit as soon as production changes. The next run diffs against the
+      # already-updated live sitemap and would never resubmit.
       - name: Submit changed URLs to IndexNow
         if: ${{ !cancelled() && github.ref == 'refs/heads/main' && steps.deploy.outcome == 'success' }}
         continue-on-error: true
@@ -293,6 +286,41 @@ jobs:
     outputs:
       # Unique per-deploy URL — immune to alias overwrites from concurrent runs.
       deployment-url: ${{ steps.deploy.outputs.deployment-url }}
+
+  # Run alongside the browser checks, not as a prerequisite for them.
+  smoke-suosittele:
+    runs-on: ubuntu-latest
+    needs: [deploy]
+    name: Smoke-test /api/suosittele
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
+      - name: Check multipart JPEG parsing without storing a submission
+        env:
+          DEPLOYMENT_URL: ${{ needs.deploy.outputs.deployment-url }}
+        run: node --experimental-strip-types scripts/ci/smoke-suosittele.ts "$DEPLOYMENT_URL"
+        timeout-minutes: 2
+
+  # Branch protection requires "Deploy". A skipped check counts as passing, so
+  # always evaluate both results, even if a static gate prevented publishing.
+  deploy-gate:
+    runs-on: ubuntu-latest
+    name: Deploy
+    needs: [deploy, smoke-suosittele]
+    if: always()
+    permissions: {}
+    steps:
+      - name: Require a successful publish and smoke test
+        env:
+          PUBLISH_RESULT: ${{ needs.deploy.result }}
+          SMOKE_RESULT: ${{ needs.smoke-suosittele.result }}
+        run: |
+          if [[ "$PUBLISH_RESULT" != success || "$SMOKE_RESULT" != success ]]; then
+            echo "::error::Publish: $PUBLISH_RESULT; /api/suosittele smoke test: $SMOKE_RESULT"
+            exit 1
+          fi
 
   test-e2e-snapshots:
     runs-on: ubuntu-latest
