@@ -65,7 +65,11 @@ interface Props {
     type?: JsonLdType
     updatedAt?: string
     updatedDate?: string
-    variant?: 'page' | 'split'
+    /**
+     * `bare` has no banner: the page's first plate carries the h1, so its content starts right
+     * under the header. `heroImage` still picks the OG card portrait.
+     */
+    variant?: 'bare' | 'page' | 'split'
 }
 
 // Support both MDX layout usage (props under frontmatter) and direct .astro component usage
@@ -104,6 +108,7 @@ const {
     updatedDate,
     variant = 'page',
 } = props
+const bare = variant === 'bare'
 
 /*
  * Pages with a canonical slug get a generated per-page card; slug-less pages (e.g. 404)
@@ -146,29 +151,33 @@ const breadcrumbs: BreadcrumbItem[] | undefined =
 >
     <Fragment slot="head">
         <HeroPreloadLinks
-            heroImage={heroSign ? undefined : heroImage}
-            mobileHeroImage={heroSign ? undefined : mobileHeroImage}
+            heroImage={heroSign || bare ? undefined : heroImage}
+            mobileHeroImage={heroSign || bare ? undefined : mobileHeroImage}
             mode={variant === 'split' ? 'art-directed' : 'page'}
         />
     </Fragment>
-    <TitleBanner
-        alt={alt}
-        createdAt={createdAt}
-        ctaHref={ctaHref}
-        ctaLabel={ctaLabel}
-        emphasis={emphasis}
-        eyebrow={eyebrow}
-        heroImage={heroImage}
-        heroSign={heroSign}
-        intro={intro}
-        lang={lang}
-        mobileHeroImage={mobileHeroImage}
-        slot="banner"
-        tags={tags}
-        title={title}
-        variant={variant}
-    />
-    <Stripe size="slim" />
+    {
+        !bare && (
+            <TitleBanner
+                alt={alt}
+                createdAt={createdAt}
+                ctaHref={ctaHref}
+                ctaLabel={ctaLabel}
+                emphasis={emphasis}
+                eyebrow={eyebrow}
+                heroImage={heroImage}
+                heroSign={heroSign}
+                intro={intro}
+                lang={lang}
+                mobileHeroImage={mobileHeroImage}
+                slot="banner"
+                tags={tags}
+                title={title}
+                variant={variant}
+            />
+        )
+    }
+    {!bare && <Stripe size="slim" />}
     <slot />
     {faqItems && faqLabels && <Faq eyebrow={faqLabels.eyebrow} faq={faqItems} heading={faqLabels.heading} />}
 </BaseLayout>

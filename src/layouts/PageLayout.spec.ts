@@ -63,4 +63,18 @@ describe('<PageLayout />', () => {
         expect(queryByText(sv, 'Vanliga frågor')).not.toBeNull()
         expect(queryByText(en, 'Frequently asked questions')).not.toBeNull()
     })
+
+    it('should render the banner with the page heading by default', async () => {
+        const result = await render({ heroImage: 'hero' })
+
+        expect(queryByRole(result, 'heading', { level: 1 })).not.toBeNull()
+    })
+
+    it('should leave out the banner, its stripe and the hero preload in the bare variant', async () => {
+        const result = await render({ heroImage: 'hero', variant: 'bare' })
+
+        expect(queryByRole(result, 'heading', { level: 1 })).toBeNull()
+        expect(result.querySelector('.stripes--slim')).toBeNull()
+        expect(result.querySelector('link[rel="preload"][as="image"]')).toBeNull()
+    })
 })

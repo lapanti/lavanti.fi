@@ -7,13 +7,15 @@ interface Props {
     eyebrow?: string
     ground?: 'sand' | 'offWhite' | 'gray' | 'oat' | 'white'
     heading?: string
+    /** 1 on a page without a banner (PageLayout `bare`): the page heading, at a smaller size. */
+    headingLevel?: 1 | 2
     id?: string
     labelledBy?: string
-    /** Less space above the content on phones, for a plate that must fit the first screen. */
+    /** Less space above the content on phones and low screens, for a plate that must fit the first screen. */
     tight?: boolean
 }
 
-const { eyebrow, ground = 'sand', heading, id, labelledBy, tight = false } = Astro.props
+const { eyebrow, ground = 'sand', heading, headingLevel = 2, id, labelledBy, tight = false } = Astro.props
 const groundColor = {
     gray: colors.gray,
     oat: colors.oat,
@@ -32,6 +34,16 @@ const groundColor = {
             padding-top: 1.5rem;
         }
     }
+    /* Small phones with the browser's bars showing, and phones on their side. */
+    @media (max-height: 480px) {
+        .plate--tight {
+            padding-top: 0.75rem;
+        }
+        .plate--tight :global(h1) {
+            font-size: min(1.75rem, 7.2vw);
+            padding-top: 0;
+        }
+    }
 </style>
 
 <section aria-labelledby={labelledBy} class:list={['plate', 'section', { 'plate--tight': tight }]} id={id}>
@@ -40,7 +52,11 @@ const groundColor = {
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             {
                 heading && (
-                    <PlateHeading color={colors.forestGreen} sizes={['48px', '58px']}>
+                    <PlateHeading
+                        color={colors.forestGreen}
+                        level={headingLevel}
+                        sizes={headingLevel === 1 ? ['32px', '48px'] : ['48px', '58px']}
+                    >
                         {heading}
                     </PlateHeading>
                 )
