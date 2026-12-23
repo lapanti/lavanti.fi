@@ -383,31 +383,86 @@ describe('checkPage', () => {
         )
         expect(valid).toEqual([])
     })
+})
 
-    it('flags FAQPage JSON-LD that no visible FAQ section backs', () => {
-        const faqJsonld = [
-            pageLd('ProfilePage'),
-            '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[]}</script>',
-        ].join('')
+describe('checkPage FAQPage parity', () => {
+    const who = {
+        '@type': 'Question',
+        acceptedAnswer: { '@type': 'Answer', text: 'Aino & Åke.' },
+        name: 'Who’s coming?',
+    }
+    const where = {
+        '@type': 'Question',
+        acceptedAnswer: { '@type': 'Answer', text: 'The "town hall".' },
+        name: 'Where?',
+    }
+    const first = '<div><h3>Who’s coming?</h3><p class="a1">Aino &amp; Åke.</p></div>'
+    const second = '<div><h3>Where?</h3><p class="a1">The &quot;town hall&quot;.</p></div>'
+    const plate = (rows: string) =>
+        `<section class="faq section" data-astro-cid-test><h2>FAQ</h2><div class="qa">${rows}</div></section>`
+    const check = (body: string, mainEntity: unknown = [who, where]) => {
+        const jsonld =
+            pageLd('ProfilePage') + ldScript({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity })
 
-        expect(checkPage(pageHtml({ jsonld: faqJsonld }), PAGE_PATH, BUILT_PATHS)).toContain(
-            'FAQPage JSON-LD with no visible FAQ section'
+        return checkPage(pageHtml({ body, jsonld }), PAGE_PATH, BUILT_PATHS)
+    }
+
+    it('matches whole pairs in any order across inline formatting, entities and whitespace', () => {
+        const formatted = `<div data-astro-cid-test>
+            <h3 data-astro-cid-test> Who&#x2019;s&nbsp;<em>com&shy;ing</em>? </h3>
+            <p data-astro-cid-test class="accent a1">Aino &#38;<br /> <strong>&Aring;ke</strong>.</p>
+        </div>`
+        expect(check(`<section>${plate(second + formatted)}</section>`)).toEqual([])
+    })
+
+    it('does not count hidden FAQ markup or samples in a script, template or comment', () => {
+        const faq = plate(first + second)
+        const hidden = faq.replace('<section ', '<section hidden ')
+        expect(
+            check(`<script>const sample = '${faq}'</script><template>${faq}</template><!--${faq}-->${hidden}`)
+        ).toContain('FAQPage JSON-LD with no visible FAQ section')
+    })
+
+    it('rejects a different answer even when the expected pair appears elsewhere on the page', () => {
+        const body = plate(first.replace('Åke', 'Otto') + second) + `<section>${first}</section>`
+        expect(check(body)).toContain('FAQPage JSON-LD pair for "Who’s coming?" not found in the visible FAQ')
+    })
+
+    it('rejects a changed question and swapped answers even if all answers are visible', () => {
+        const body = plate(first + second)
+        expect(check(body, [{ ...who, name: 'Who?' }, where])).toContain(
+            'FAQPage JSON-LD pair for "Who?" not found in the visible FAQ'
+        )
+        expect(
+            check(body, [
+                { ...who, name: where.name },
+                { ...where, name: who.name },
+            ])
+        ).toContain('FAQPage JSON-LD pair for "Where?" not found in the visible FAQ')
+    })
+
+    it('matches each visible pair once and checks for extras in either direction', () => {
+        expect(check(plate(first + second), [who, who])).toContain(
+            'FAQPage JSON-LD pair for "Who’s coming?" not found in the visible FAQ'
+        )
+        expect(check(plate(first + second + second))).toContain(
+            'visible FAQ pair for "Where?" missing from FAQPage JSON-LD'
         )
     })
 
-    it('accepts FAQPage JSON-LD when the plate is rendered', () => {
-        const faqJsonld = [
-            pageLd('ProfilePage'),
-            '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[]}</script>',
-        ].join('')
+    it('rejects empty and incomplete JSON-LD entries rather than silently skipping them', () => {
+        expect(check(plate(first + second), [])).toContain('FAQPage JSON-LD has no question/answer pairs')
+        expect(check(plate(first + second), [who, { name: 'Where?' }])).toContain(
+            'FAQPage JSON-LD mainEntity[1] needs a non-empty name and acceptedAnswer.text'
+        )
+    })
 
-        expect(
-            checkPage(
-                pageHtml({ body: '<section class="faq section"><h3>Kysymys?</h3></section>', jsonld: faqJsonld }),
-                PAGE_PATH,
-                BUILT_PATHS
-            )
-        ).toEqual([])
+    it('requires JSON-LD only for a qualifying FAQ plate, not a single entry or unrelated prose', () => {
+        expect(checkPage(pageHtml({ body: plate(first + second) }), PAGE_PATH, BUILT_PATHS)).toContain(
+            'visible FAQ section with no FAQPage JSON-LD'
+        )
+        const body = `<section>${first}${second}</section>${plate(first)}`
+        expect(checkPage(pageHtml({ body }), PAGE_PATH, BUILT_PATHS)).toEqual([])
     })
 })
 
