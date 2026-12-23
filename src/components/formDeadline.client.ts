@@ -29,3 +29,5 @@ form.addEventListener(
     },
     true
 )
+
+export {}

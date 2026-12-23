@@ -77,6 +77,7 @@ test.describe('plain post redirects', () => {
 })
 
 test('honours a closed JSON response even when the browser clock is behind', async ({ page }) => {
+    // Only a stale build can submit to a closed server. The tests above cover already-closed builds.
     test.skip(siteToday() >= '2027-08-30', 'Requires a build that still offers the form')
     await page.clock.setFixedTime(new Date('2027-08-29T20:59:00Z'))
     await page.route('**/api/adoptoi', (route) => route.fulfill({ json: { error: 'suljettu' }, status: 410 }))

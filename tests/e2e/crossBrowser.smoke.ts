@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import { helsinkiDayStartUtc } from '../../src/lib/publishing'
+import { siteToday } from '../../src/lib/siteToday'
 import { AboutEnPage } from './pages/aboutEnPage'
 import { BlogPostPage } from './pages/blogPostPage'
 import { LangSwapPage } from './pages/langSwapPage'
@@ -77,8 +79,16 @@ test.describe('Without JavaScript', () => {
     })
 })
 
-test('volunteer sign-up requires a valid email and consent', async ({ page }) => {
+test('volunteer sign-up requires a valid email and consent until intake closes', async ({ page }) => {
+    const day = siteToday()
+    await page.clock.setFixedTime(new Date(helsinkiDayStartUtc(day)))
     await page.goto('/en/join/')
+    if (day >= '2027-07-31') {
+        await expect(page.getByText('Volunteer sign-ups are closed.', { exact: true })).toBeVisible()
+        await expect(page.locator('form[action="/api/liity"]')).toBeHidden()
+        return
+    }
+
     const email = page.getByRole('textbox', { name: 'Email' })
     const consent = page.getByRole('checkbox', { name: /I consent/ })
     const submit = page.getByRole('button', { name: 'Sign up' })

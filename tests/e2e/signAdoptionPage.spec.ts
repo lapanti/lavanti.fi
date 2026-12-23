@@ -26,9 +26,9 @@ const mockApi = async (page: Page, wall: unknown = WALL) => {
     await page.route('**/api/adoptoi/seina', (route) => route.fulfill({ json: wall }))
 }
 
-// Only the intake interactions need a pre-deadline build. SITE_TODAY can replay those after closure.
 const visitOpenForm = async (page: Page, path = '/fi/adoptoi/') => {
     const day = siteToday()
+    // Closed builds hide the controls. Replay these interactions with SITE_TODAY=2027-08-29.
     test.skip(day >= '2027-08-30', 'This build no longer offers sign adoptions')
     await page.clock.setFixedTime(new Date(helsinkiDayStartUtc(day)))
     await page.goto(path)
