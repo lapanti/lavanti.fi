@@ -1,14 +1,16 @@
 ---
 /**
  * The ways to donate, for the election and finance pages, ordered by what the campaign
- * prefers: MobilePay (`/mp`) and bank transfer go straight to the support association and
- * come first; the party's donation page (`/lahjoita`) comes last and alone waits on
+ * prefers: MobilePay (the donation page, which opens MobilePay with the amount filled in) and
+ * bank transfer go straight to the support association and come first; the party's donation
+ * page (`/lahjoita/puolue`) comes last and alone waits on
  * `donationsOpen`. Every value a donor has to type is printed with a copy button, so a
  * bank transfer needs no visit to the terms page.
  */
 import type { Lang } from '../../content/nav'
 
 import { campaignFinance, financeLabels, supportAssociation } from '../../content/campaignFinance'
+import { DONATE_PATH } from '../../lib/donationAmounts'
 import { typographics } from '../../lib/styles'
 import Eyebrow from '../Eyebrow.astro'
 import Plate from '../Plate.astro'
@@ -17,6 +19,11 @@ interface Props {
     /** Section anchor; localized like every other section id on these pages. */
     id: string
     lang: Lang
+    /**
+     * Where the MobilePay button goes: the donation page by default; the donation page itself
+     * passes `/mp`, the MobilePay box where the donor types the amount.
+     */
+    mobilePayHref?: string
 }
 
 /** Donation terms page per locale, and the anchor of its bank transfer heading. */
@@ -26,7 +33,7 @@ const donationTerms: Record<Lang, string> = {
     sv: '/sv/riksdagsvalet/valfinansiering/donationsvillkor/#bankoverforing',
 }
 
-const { id, lang } = Astro.props
+const { id, lang, mobilePayHref = DONATE_PATH[lang] } = Astro.props
 const labels = financeLabels[lang].donationMethods
 const pending = financeLabels[lang].donate.pending
 
@@ -264,7 +271,7 @@ const copyScript = `(function(){
                 }
             </dl>
             <p class="action">
-                <a class="btn btn--solid" href={campaignFinance.mobilePayUrl}>{labels.mobilePay.link}</a>
+                <a class="btn btn--solid" href={mobilePayHref}>{labels.mobilePay.link}</a>
             </p>
         </li>
         <li>

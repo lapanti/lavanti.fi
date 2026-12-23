@@ -74,11 +74,11 @@ describe('EXPENSE_CATEGORY_ORDER', () => {
 
 describe('donation channel', () => {
     /*
-     * The destination lives in a Cloudflare redirect rule. The page links the short URL
-     * so that print, social and the site share one address that never changes.
+     * The destination lives in functions/lahjoita/puolue.ts. The page links the short URL
+     * so that the site keeps one address that never changes.
      */
-    it('should be the lavanti.fi/lahjoita short URL, not the destination', () => {
-        expect(campaignFinance.donationUrl).toBe('https://lavanti.fi/lahjoita')
+    it('should be the lavanti.fi/lahjoita/puolue short URL, not the destination', () => {
+        expect(campaignFinance.donationUrl).toBe('https://lavanti.fi/lahjoita/puolue')
     })
 })
 
