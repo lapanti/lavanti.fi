@@ -62,6 +62,11 @@ describe('fmField', () => {
         expect(fmField('title: "hello world"', 'title')).toBe('hello world')
     })
 
+    it('decodes escaped quotes and backslashes without consuming the next field', () => {
+        const value = 'A "quoted" path ends in \\'
+        expect(fmField(`description: ${JSON.stringify(value)}\nalt: "x"`, 'description')).toBe(value)
+    })
+
     it('extracts single-quoted values', () => {
         expect(fmField("title: 'hello world'", 'title')).toBe('hello world')
     })

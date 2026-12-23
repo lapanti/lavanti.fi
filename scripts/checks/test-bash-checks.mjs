@@ -25,7 +25,7 @@ function check(rule, file, ...expected) {
     test(`${script}: ${relative(file.startsWith(root) ? root : fixtures, file)}`, () => {
         const result = spawnSync(join(import.meta.dirname, script), [file], { encoding: 'utf8' })
         assert.ifError(result.error)
-        assert.equal(result.status, expected.length ? 1 : 0, result.stderr || undefined)
+        assert.equal(result.status, expected.length ? 1 : 0, result.stderr || 'No diagnostics on stderr')
         assert.equal(result.stdout, '')
         if (!expected.length) assert.equal(result.stderr, '')
         else assert.ok(result.stderr.startsWith(`\x1b[31mERROR\x1b[0m [${file}] `), result.stderr)
@@ -53,6 +53,10 @@ check('aeo', fixture('ai-three-questions-post'))
 
 check('content', valid)
 check('content', fixture('missing-alt-post'), 'heroImage set but alt is missing', 'body image with empty alt')
+const quotedTitle = (value) => `---\npageTitle: ${JSON.stringify(value)}\n---\n`
+check('content', stage('quoted.mdx', quotedTitle('A short talk on "freedom" and technology')))
+const tooLong = 'What happens when a system calls itself "open" and locks you out'
+check('content', stage('quoted-long.mdx', quotedTitle(tooLong)), 'pageTitle length 80', tooLong)
 const title = `Lauri Lavanti ${'ä'.repeat(44)}''\u00ad🌲`
 const description = `${'ö'.repeat(159)}🌲`
 check('content', stage('limits.mdx', `---\npageTitle: '${title}'\ndescription: '${description}'\n---\n`))

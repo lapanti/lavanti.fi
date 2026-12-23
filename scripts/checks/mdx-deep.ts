@@ -40,13 +40,14 @@ export function splitMdx(content: string): { body: string; frontmatter: string }
     }
 }
 
-/** Extract a scalar frontmatter field (single-quoted with YAML's '' escape, double-quoted, or bare). */
+/** Extract a scalar frontmatter field, respecting doubled apostrophes and escaped double quotes. */
 export function fmField(frontmatter: string, field: string): string | null {
-    const re = new RegExp(`^${field}:\\s*(?:'((?:[^']|'')*)'|"([^"]*)"|([^\\n'""][^\\n]*))`, 'm')
+    const re = new RegExp(String.raw`^${field}:\s*(?:'((?:[^']|'')*)'|"((?:[^"\\]|\\.)*)"|([^\n'"][^\n]*))`, 'm')
     const m = frontmatter.match(re)
     if (!m) return null
     if (m[1] !== undefined) return m[1].replaceAll("''", "'").trim()
-    return (m[2] ?? m[3] ?? '').trim()
+    if (m[2] !== undefined) return m[2].replace(/\\(["\\])/g, '$1').trim()
+    return m[3].trim()
 }
 
 /** Count words in a plain-text string. */
