@@ -115,6 +115,21 @@ describe('handleSignup', () => {
         expect(calls).toHaveLength(0)
     })
 
+    it('offers a retry for unreadable posts only before closure and falls back to Finnish', async () => {
+        const { calls, db } = fakeDb()
+        const verify = vi.fn(turnstile(true))
+        const malformed = new Request('https://lavanti.fi/api/liity', { body: 'not a form', method: 'POST' })
+        const open = await handleSignup(malformed.clone(), env(db), verify, NOW)
+        expect(open.headers.get('Location')).toBe('https://lavanti.fi/fi/liity/?virhe=lomake#lomake')
+
+        for (const request of [malformed, post({ ...valid, lang: 'de' })]) {
+            const closed = await handleSignup(request, env(db), verify, new Date('2027-07-30T21:00:00Z'))
+            expect(closed.headers.get('Location')).toBe('https://lavanti.fi/fi/liity/?virhe=suljettu#suljettu')
+        }
+        expect(verify).not.toHaveBeenCalled()
+        expect(calls).toHaveLength(0)
+    })
+
     it('does not store a sign-up if verification crosses midnight', async ({ onTestFinished }) => {
         vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(new Date('2027-07-30T20:59:59Z'))
         onTestFinished(() => {
