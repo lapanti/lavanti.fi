@@ -1,0 +1,159 @@
+---
+/**
+ * The MobilePay online block of the donation page (spec: .agents/specs/donate/spec.md): preset
+ * amounts, an own amount and the button that opens MobilePay; the check when MobilePay sends the
+ * donor back with `?maksu=`. Hidden until donate.client.ts finds online mode on, so without a
+ * script or with online mode off the donation methods below the block are the page.
+ */
+import type { Lang } from '../../content/nav'
+import type { DonatePickerData } from './donate.client'
+
+import { supportAssociation } from '../../content/campaignFinance'
+import { donateContent } from '../../content/donate'
+import { DEFAULT_EUROS, PRESETS } from '../../lib/donationAmounts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const t = donateContent[lang]
+const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : `${lang}-FI`)
+const scriptData: DonatePickerData = {
+    invalid: t.amounts.invalid,
+    lang,
+    // "%s" stands for the amount, formatted in the browser like the chips here.
+    pay: t.pay('%s'),
+    states: t.states,
+}
+---
+
+<style>
+    .donate {
+        display: grid;
+        gap: 1.25rem;
+        margin-top: 0;
+    }
+    .donate [hidden] {
+        display: none;
+    }
+    .donate p {
+        color: var(--colorsForestGreen);
+        margin: 0;
+    }
+    .donate .status {
+        font-weight: var(--fontWeightsSemibold);
+    }
+    .donate .thanks h3 {
+        color: var(--colorsForestGreen);
+        font-family: 'Big Shoulders Display', sans-serif;
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin: 0 0 0.5rem;
+    }
+    .chips {
+        display: grid;
+        gap: 0.5rem;
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .chips label {
+        margin: 0;
+    }
+    .chips input {
+        height: 1px;
+        opacity: 0;
+        position: absolute;
+        width: 1px;
+    }
+    .chips .chip {
+        border: 2px solid var(--colorsForestGreen);
+        box-sizing: border-box;
+        color: var(--colorsForestGreen);
+        cursor: pointer;
+        display: grid;
+        font-size: 1.25rem;
+        font-weight: var(--fontWeightsSemibold);
+        min-height: 3rem;
+        padding: 0.5rem;
+        place-items: center;
+    }
+    .chips input:checked + .chip {
+        background: var(--colorsForestGreen);
+        color: var(--colorsWhite);
+    }
+    @media (forced-colors: active) {
+        .chips input:checked + .chip {
+            background: Highlight;
+            color: HighlightText;
+            forced-color-adjust: none;
+        }
+    }
+    .chips input:focus-visible + .chip {
+        outline: 3px solid var(--colorsSignalBlue);
+        outline-offset: 2px;
+    }
+    .donate .own {
+        margin-top: 0.75rem;
+    }
+    .donate .error {
+        font-size: var(--textSmallFontSize);
+        margin-top: 0.375rem;
+    }
+    .donate .pay {
+        cursor: pointer;
+        font-size: 1.25rem;
+        justify-self: start;
+    }
+    .donate .note {
+        font-size: var(--textSmallFontSize);
+    }
+</style>
+
+<div class="donate site-form" data-donate>
+    <p class="status" data-status hidden role="status"></p>
+
+    <div class="thanks" data-thanks hidden>
+        <h3>{t.thanks.heading}</h3>
+        <p>{t.thanks.text}</p>
+    </div>
+
+    <div class="donate" data-picker hidden>
+        <p>{t.lead(supportAssociation.name)}</p>
+        <fieldset>
+            <legend>{t.amounts.legend}</legend>
+            <div class="chips">
+                {
+                    PRESETS.map((euros) => (
+                        <label>
+                            <input checked={euros === DEFAULT_EUROS} name="summa" type="radio" value={String(euros)} />
+                            <span class="chip">{fmt.format(euros)} €</span>
+                        </label>
+                    ))
+                }
+            </div>
+            <div class="own">
+                <label for="donate-own">{t.amounts.own}</label>
+                <input
+                    aria-describedby="donate-own-error"
+                    autocomplete="off"
+                    data-own
+                    id="donate-own"
+                    inputmode="numeric"
+                    maxlength="5"
+                    pattern="[0-9 ]*"
+                    type="text"
+                />
+                <p class="error" data-own-error hidden id="donate-own-error">{t.amounts.invalid}</p>
+            </div>
+        </fieldset>
+        <button class="btn btn--solid pay" data-pay type="button">{t.pay(DEFAULT_EUROS)}</button>
+        <p class="note">{t.larger}</p>
+        <p class="note">{t.nameNote}</p>
+        <p class="note">{t.limits}</p>
+    </div>
+</div>
+
+<script id="donate-picker-data" is:inline set:html={JSON.stringify(scriptData)} type="application/json" />
+
+<script src="./donate.client.ts"></script>

@@ -20,7 +20,8 @@ export interface DonateCopy {
     limits: string
     /** Why MobilePay asks to share the donor's name. */
     nameNote: string
-    pay: (euros: number) => string
+    /** The button; `euros` is a number, or "%s" for the page script to fill in. */
+    pay: (euros: number | string) => string
     /** Shown in the MobilePay app; 3–100 characters. */
     paymentDescription: string
     states: {
