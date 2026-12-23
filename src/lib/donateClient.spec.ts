@@ -73,4 +73,10 @@ describe('pollDonation', () => {
         expect(await pollDonation(REFERENCE, answers('pending').fetchFn, 3, noWait)).toBe('pending')
         expect(await pollDonation(REFERENCE, answers(null).fetchFn, 3, noWait)).toBe('pending')
     })
+
+    it('fails a malformed reference without asking', async () => {
+        const { fetchFn, urls } = answers('paid')
+        expect(await pollDonation('../admin?x=1', fetchFn, 15, noWait)).toBe('failed')
+        expect(urls).toHaveLength(0)
+    })
 })
