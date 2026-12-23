@@ -63,6 +63,11 @@ const description = `${'ö'.repeat(159)}🌲`
 check('content', stage('limits.mdx', `---\npageTitle: '${title}'\ndescription: '${description}'\n---\n`))
 const frontPage = `---\nlayout: FrontPageLayout.astro\nlang: fi\ndescription: '${description}'\n---\n`
 check('content', stage('fi/index.mdx', frontPage), 'description length')
+const unknownLang = `${frontPage.replace('lang: fi', 'lang: de')}### First\n`
+const unknownLangError = "front page lang 'de' is not one of: en, fi, sv"
+check('content', stage('de/index.mdx', unknownLang), unknownLangError, '  line 1: ### First')
+const missingLang = frontPage.replace('lang: fi\n', '')
+check('content', stage('no-lang/index.mdx', missingLang), "front page lang '' is not one of: en, fi, sv")
 const invalid = stage('invalid.mdx', `---\npageTitle: Short\ndescription: Short\n---\n### First\n![åäö.jpg](pic.jpg)`)
 check('content', invalid, 'pageTitle length 21', 'description length 5', '  line 1: ### First', 'filename: "åäö.jpg"')
 
