@@ -110,9 +110,9 @@ describe('getHeroPreload', () => {
 
     it('builds the post hero preload from the hero variant', () => {
         const preload = getHeroPreload('test-slug', HERO_CONFIGS.postHero)
-        expect(preload.imagesrcset).toContain(`${BASE}/test-slug/w=864,h=660,fit=crop,gravity=face,format=auto 864w`)
+        expect(preload.imagesrcset).toContain(`${BASE}/test-slug/w=720,h=550,fit=crop,gravity=face,format=auto 720w`)
         expect(preload.imagesrcset).toContain('w=1728,h=1320')
-        expect(preload.imagesizes).toBe('(max-width: 1223px) 100vw, 1224px')
+        expect(preload.imagesizes).toBe('(min-width: 769px) min(1224px, 100vw - 7rem), calc(100vw - 2rem)')
     })
 
     it('keeps the art-directed pair mutually exclusive by sizes', () => {

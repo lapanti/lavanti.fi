@@ -81,3 +81,28 @@ test.describe('Blog Post Page', () => {
         await test.expect(page).toHaveScreenshot()
     })
 })
+
+test.describe('Mobile post hero', () => {
+    test.use({ deviceScaleFactor: 1.75, viewport: { height: 823, width: 412 } })
+
+    test('reuses a single preload sized for the inset photo', async ({ page }) => {
+        await new BlogPostPage(page, '/fi/blog/1/kotihoidon-tuen-kuntalisa/').goTo()
+
+        const hero = await page.locator('img[fetchpriority="high"]').evaluate((img: HTMLImageElement) => {
+            const directory = new URL('.', img.src).href
+            const requests = performance
+                .getEntriesByType('resource')
+                .flatMap((entry) =>
+                    entry instanceof PerformanceResourceTiming && entry.name.startsWith(directory)
+                        ? [{ url: entry.name, via: entry.initiatorType }]
+                        : []
+                )
+
+            return { requests, src: img.currentSrc }
+        })
+
+        // The 380px slot needs 665 physical pixels. Using 100vw would ask for 721 and skip 720w.
+        test.expect(hero.src).toContain('/w=720,h=550,')
+        test.expect(hero.requests).toEqual([{ url: hero.src, via: 'link' }])
+    })
+})
