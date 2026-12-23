@@ -135,20 +135,26 @@ const scriptData: DonatePickerData = {
             padding-inline: 1rem;
         }
     }
-    /* A phone on its side: the own amount goes beside the buttons. */
+    /*
+     * A phone on its side: the own amount goes beside the buttons. The legend is for screen readers
+     * only there, since WebKit always gives a fieldset's legend a row of its own.
+     */
     @media (max-height: 480px) and (orientation: landscape) {
         .donate .amounts {
+            align-items: end;
             display: grid;
-            gap: 0 1rem;
+            gap: 1rem;
             grid-template-columns: 1fr 1fr;
         }
-        .donate .amounts legend {
-            float: left;
-            grid-column: 1;
+        .donate legend {
+            clip-path: inset(50%);
+            height: 1px;
+            overflow: hidden;
+            position: absolute;
+            white-space: nowrap;
+            width: 1px;
         }
         .donate .own {
-            grid-column: 2;
-            grid-row: 1 / span 2;
             margin-top: 0;
         }
     }
@@ -167,33 +173,40 @@ const scriptData: DonatePickerData = {
 
     <div class="donate waiting" data-picker>
         <p class="lead">{t.lead(supportAssociation.name)}</p>
-        <fieldset class="amounts">
+        <fieldset>
             <legend>{t.amounts.legend}</legend>
-            <div class="chips">
-                {
-                    PRESETS.map((euros) => (
-                        <label>
-                            <input checked={euros === DEFAULT_EUROS} name="summa" type="radio" value={String(euros)} />
-                            <span class="chip">
-                                {lang === 'en' ? `€${fmt.format(euros)}` : `${fmt.format(euros)} €`}
-                            </span>
-                        </label>
-                    ))
-                }
-            </div>
-            <div class="own">
-                <label for="donate-own">{t.amounts.own}</label>
-                <input
-                    aria-describedby="donate-own-error"
-                    autocomplete="off"
-                    data-own
-                    id="donate-own"
-                    inputmode="numeric"
-                    maxlength="5"
-                    pattern="[0-9 ]*"
-                    type="text"
-                />
-                <p class="error" data-own-error hidden id="donate-own-error">{t.amounts.invalid}</p>
+            <div class="amounts">
+                <div class="chips">
+                    {
+                        PRESETS.map((euros) => (
+                            <label>
+                                <input
+                                    checked={euros === DEFAULT_EUROS}
+                                    name="summa"
+                                    type="radio"
+                                    value={String(euros)}
+                                />
+                                <span class="chip">
+                                    {lang === 'en' ? `€${fmt.format(euros)}` : `${fmt.format(euros)} €`}
+                                </span>
+                            </label>
+                        ))
+                    }
+                </div>
+                <div class="own">
+                    <label for="donate-own">{t.amounts.own}</label>
+                    <input
+                        aria-describedby="donate-own-error"
+                        autocomplete="off"
+                        data-own
+                        id="donate-own"
+                        inputmode="numeric"
+                        maxlength="5"
+                        pattern="[0-9 ]*"
+                        type="text"
+                    />
+                    <p class="error" data-own-error hidden id="donate-own-error">{t.amounts.invalid}</p>
+                </div>
             </div>
         </fieldset>
         <button class="btn btn--solid pay" data-pay type="button">{t.pay(DEFAULT_EUROS)}</button>
