@@ -5,8 +5,8 @@
  */
 import type { Lang } from '../content/nav'
 
-export const MIN_EUROS = 10
-export const MAX_EUROS = 1000
+const MIN_EUROS = 10
+const MAX_EUROS = 1000
 export const PRESETS = [10, 30, 100] as const
 export const DEFAULT_EUROS = 30
 
