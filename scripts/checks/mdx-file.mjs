@@ -94,7 +94,7 @@ const vagueWord = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${vague})(?![\\p{L}\\p{N}_]
 
 function aeo() {
     const count = lines.filter(hasQuestion).length
-    if (!count) error('no conversational (question-format) H2/H3 heading found — at least one required for AEO')
+    if (!count) error('no conversational (question-format) H2/H3 heading found — site style requires at least one')
 
     // Quoted source material in <details> stays verbatim. Keep the original body line numbers.
     const hits = []
@@ -104,7 +104,7 @@ function aeo() {
         if (!inDetails && vagueWord.test(line)) hits.push(`${index + 1}:${line}`)
         if (line.includes('</details>')) inDetails = false
     }
-    if (hits.length) error('vague quantifier(s) found — replace with specific data or figures:', hits)
+    if (hits.length) error('vague quantifier(s) found — clarify the claim or cite a specific figure:', hits)
 
     const aiPost = collection
         ? meta.tags?.includes('artificial-intelligence')

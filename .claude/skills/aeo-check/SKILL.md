@@ -1,6 +1,6 @@
 ---
 name: aeo-check
-description: Audit AEO (Answer Engine Optimization) quality of an MDX page or blog post. Checks content structure, passage extractability, answer-first formatting, conversational headings, E-E-A-T signals, internal citation practices, freshness metadata, FAQ opportunities, and multilingual hreflang signals — all optimised for visibility in ChatGPT, Perplexity, Google AI Overviews, Gemini, and other AI answer engines.
+description: Review MDX pages, posts and newsletters for clear answers, factual accuracy, primary sources, freshness and faithful translations. AEO/GEO editorial review, not a search visibility test.
 argument-hint: [file-path or glob pattern]
 ---
 
@@ -8,77 +8,70 @@ Perform a comprehensive AEO audit on the MDX file(s) at `$ARGUMENTS`.
 If no argument is given, check the file most recently mentioned or opened in the conversation.
 If `$ARGUMENTS` is a directory or glob, use Glob to find all matching `.mdx` files and audit each one.
 
-AEO (Answer Engine Optimization) ensures content is extracted and cited by AI answer engines (ChatGPT, Perplexity, Google AI Overviews, Gemini, etc.), not just ranked in traditional search. It complements the /seo-check skill — run both.
+Here, AEO (answer engine optimization) and GEO (generative engine optimization) mean helping readers find and verify answers. Run `/seo-check` alongside this review. Neither check measures or guarantees rankings, inclusion in AI answers or citations.
 
-> **Pre-commit automation note:** The following checks from this skill are now
-> enforced automatically at pre-commit via `scripts/mdx-validate.sh`.
-> Focus your skill audit on **judgment-call checks**.
->
-> *Automated:*
-> - Conversational heading: at least one H2/H3 starts with a question word
-> - Vague quantifiers: "affordable", "quickly", "recently" flagged (targeted list)
-> - Passage length ≤150 words (see seo-check automation)
-> - Freshness metadata: updatedDate required if >90 days old
-> - AI-tagged posts: ≥3 question-form H2/H3s required (elevated pillar rule)
+[Google's guidance for generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) recommends useful, reliable content and ordinary SEO. Google does not require a particular passage length, question format or special schema. Assess actual Google visibility separately with Search Console data. Never pass or fail a page based on a generated answer or whether it links to the site.
+
+> **Automated house rules** (`scripts/mdx-validate.sh`), not search engine requirements:
+> - At least one question-form H2/H3 (including recognised `heading` props); ≥3 for posts tagged `artificial-intelligence`
+> - A targeted list of vague terms in prose, e.g. "affordable", "quickly", "recently"
+> - At most 150 words per prose paragraph
+> - `mdx-deep.ts` flags posts ≥90 days old without `updatedDate`. The collection schema requires `publishDate` and `updatedDate` even for new posts.
 >
 > *Judgment-call checks — still run these:*
 > - Answer-first structure (opening 100 words)
 > - Passage self-containment and cross-reference avoidance
-> - Data specificity and source attribution
-> - E-E-A-T signals (author credentials, expertise)
+> - Accuracy, primary sources and the currency of time-sensitive claims
+> - Authorship and relevant first-hand experience
 > - FAQ structure opportunities
 > - List vs. prose balance
 > - Conversational query coverage and follow-up anticipation
-> - Multilingual quality consistency
+> - Translation fidelity across Finnish, Swedish and English
 
 ---
 
 ## Data to collect before running checks
 
-1. **Read the target MDX file(s).**
-2. **Identify layout type** from the `layout` frontmatter field:
-   - `PostLayout.astro` → blog post
-   - `FrontPageLayout.astro` → home page
-   - `PageLayout.astro` → regular page (about, contact, blog index, etc.)
-3. **Detect the locale** from the file path (`/fi/`, `/en/`, `/sv/`).
-4. **Scan the MDX body** (everything below the second `---` of the frontmatter).
+1. Read the MDX frontmatter and body. For `src/content/{posts,newsletters}/<id>/{fi,sv,en}.mdx`, read the shared `meta.json` for dates and any tags. For `src/pages/`, use the `layout` field and locale directory.
+2. Open the original and available translations side by side. Preserve verbatim motions and speeches: apply style advice only to the introduction and afterword (see `.agents/specs/posts/verbatim-documents.md`).
+3. Check factual claims against the cited material. If a source or translation is unavailable, say what a human still needs to verify. Do not mark it as passed.
 
 ---
 
 ## Checks
 
-Run every applicable check. Mark each as **Error**, **Warning**, **Pass**, or **Info**.
+Run every applicable check. Mark each as **Error**, **Warning**, **Pass**, or **Info**. The editorial targets below guide human review; they do not add automated gates.
 
 ---
 
 ### 1. Answer-first structure
 
-AI engines extract the first passage of each section as the candidate answer. Content must lead with the answer, not build up to it.
+Can a reader identify the main point quickly without losing important conditions or uncertainty?
 
 | Check | Severity |
 |---|---|
-| The body opens with a clear, direct statement or answer within the first 100 words — not context-setting, hedging, or historical background | Warning if absent |
+| The body states the main claim or answer within the first 100 words | Warning if absent |
 | Each major section (under an H2) opens with a 1–3 sentence direct answer before supporting detail | Warning if sections consistently bury the point |
-| Body contains at least one passage of 40–60 words that stands alone as a complete answer to a likely query | Warning if absent — this is the optimal AI extraction window |
-| No passage longer than 150 words without a heading break — long unbroken prose scores poorly for passage extraction | Warning |
+| At least one passage of 40–60 words stands alone as an answer to a reader's question | Warning if absent — a drafting target, not an extraction window. Never cut necessary context to fit it. |
+| No prose paragraph exceeds the site's 150-word maximum | Warning — suggest a natural paragraph break |
 
 ---
 
 ### 2. Conversational headings
 
-AI summary triggers increase significantly when headings are phrased as questions. 53% of 10+ word queries produce AI summaries; question-format searches generate them 60% of the time.
+Read the heading and the text below it together. A question mark alone doesn't tell you whether the section answers the question.
 
 | Check | Severity |
 |---|---|
-| At least one H2 or H3 is phrased as a question (starts with How, What, Why, When, Who, Can, Is, Are, Does, Should, Which) | Warning if none present on a blog post — suggests content is not optimised for conversational queries |
+| Question headings express real reader concerns and the sections answer them | Warning if a question goes unanswered |
 | Headings are descriptive and specific — not vague labels like "Introduction", "More information", "Background" | Warning for each vague heading found |
-| Headings avoid click-bait phrasing that obscures the topic (AI engines need to match the heading to a query) | Warning |
+| Headings avoid clickbait that obscures the topic or overstates the evidence | Warning |
 
 ---
 
 ### 3. Passage self-containment
 
-AI engines extract individual passages, not whole pages. Each passage must make sense without surrounding context.
+Readers may jump directly to a section. Look for missing context that would change the meaning of the answer.
 
 | Check | Severity |
 |---|---|
@@ -90,88 +83,88 @@ AI engines extract individual passages, not whole pages. Each passage must make 
 
 ### 4. Data specificity
 
-Specific numbers, costs, timeframes, and measurements dramatically increase citation likelihood. Vague quantifiers are filtered out.
+Distinguish verifiable facts from opinion, projections and proposals. Don't invent precision to satisfy a style target.
 
 | Check | Severity |
 |---|---|
-| Presence of at least one specific data point (number, percentage, cost, timeframe, measurement) in posts making factual claims | Warning if absent — vague claims ("many", "affordable", "quickly") reduce Certainty Score |
+| Posts making factual claims include at least one specific, verifiable detail (number, cost, timeframe or measurement) | Warning if absent — suggest a detail the evidence supports |
 | Vague quantifiers used where a specific figure could be given: "many", "some", "a lot", "various", "several", "affordable", "quickly", "recently" | Warning for each avoidable instance |
-| Data points include their source context: "according to X" or "as of YYYY" | Warning if statistics appear without attribution |
+| Values, units, denominators, dates and comparisons match the original data | Warning for discrepancies — show the claim and the source side by side |
 
 ---
 
-### 5. Source attribution and E-E-A-T signals
+### 5. Accuracy, sources and authorship
 
-Pages with author credentials see +40% citation boost. Content citing named sources is 2–3x more likely to be cited by AI engines.
+Follow the link to the primary source where available: the decision minutes, enacted law, original study or dataset. A byline, a link or an AI-generated summary is not verification.
 
 | Check | Severity |
 |---|---|
-| Any statistics, studies, or factual claims cite a named source ("According to Gartner's 2025 forecast…" not "Studies show…") | Warning for each uncited statistic |
-| External links to authoritative sources present (academic, government, established media, official reports) | Warning if absent on factual/data-heavy posts |
-| Author credentials are visible in the post (byline, bio, or frontmatter `author` field if present) — licenses, degrees, professional roles | Warning if absent on a blog post — critical E-E-A-T signal |
+| Statistics, quotes and factual claims name a source that supports the wording, scope and degree of certainty | Warning for each unsupported claim — identify the relevant passage or what needs verification |
+| Factual or data-heavy posts link to the underlying evidence, not just a retelling | Warning if missing; identify secondary sources as such |
+| Readers can identify the author and the basis for first-hand claims from the byline, bio or text | Warning if absent on a blog post |
 | Content on specialist topics (digital security, legal, financial, medical) demonstrates subject-matter expertise explicitly | Error if specialist claims are made with no expertise signals |
 
 ---
 
-### 6. Freshness metadata
+### 6. Freshness
 
-Pages not updated in 3+ months see citation drop rates of 3x. AI engines weight `dateModified` heavily.
+Check whether a newer release, vote or decision has changed the answer. A recent `updatedDate` does not establish accuracy. Record the actual revision date; never change a date just to appear current.
 
 | Check | Severity |
 |---|---|
-| `publishDate` or `createdAt` present | Error if absent on blog post (already caught by seo-check, flagged here for AEO significance) |
-| `updatedDate` or `updatedAt` present on posts older than 90 days from today (2026-03-06) | Warning if absent — `dateModified` won't be emitted; AI engines will treat content as stale |
-| If content references statistics, studies, or current events: check whether dates cited are within the last 18 months | Warning if referencing data older than 2024 without noting it |
+| `publishDate` present in the post's `meta.json` | Error if absent (automated) |
+| `updatedDate` present on posts ≥90 days old | Warning if absent (also enforced by `mdx-deep.ts`) |
+| For data older than 18 months, check for a newer release and whether the stated period is clear | Warning if outdated data is presented as current; historical evidence can still be appropriate |
 | Body contains a temporal anchor ("As of [year]", "Updated [month year]", "In [year]") on time-sensitive claims | Warning if absent on posts making factual claims that may date |
 
 ---
 
 ### 7. FAQ and structured answer opportunities
 
-FAQPage schema has the highest citation rates in AI-generated answers. Even without schema, FAQ-formatted sections improve extraction.
+FAQs are optional. Recommend one only where it helps a reader. The site renders the visible FAQ and `FAQPage` JSON-LD together at two entries; that is a local display rule.
 
 | Check | Severity |
 |---|---|
 | Post contains 2+ sections that could be reformatted as explicit Q&A pairs (question heading + direct answer paragraph) | Info — flag as an opportunity to add FAQ structure |
-| If the page is already structured as a FAQ (multiple question headings with answers), note that FAQPage JSON-LD schema should be added at the layout level | Info — this project generates schema in Head.astro; flag for the developer to add FAQPage support |
-| Post answers a "What is X?", "How to X", or "Why X?" — core patterns that trigger AI summaries most reliably | Pass if present; Info if absent |
-| Run `npm run suggest:faq -- <post\|newsletter> <id>` (skips with a notice without a Jev key): list the "candidates" rows as FAQ questions to add, "doubtful" rows as entries to rewrite, and the "faq entries" count against the two-entry `FAQPage` threshold. Answers are the author's. Spec `.agents/specs/jev/faq.md` | Info — opportunities |
+| Existing FAQ answers agree with the text, its sources and the other translations | Info — point out any discrepancies for the author to check |
+| Post answers a "What is X?", "How to X", or "Why X?" | Pass if present; Info if absent |
+| Run `npm run suggest:faq -- <post\|newsletter> <id> --lang <fi\|sv\|en>` (skips with a notice without a Jev key). Report "candidates", "doubtful" entries to recheck and the count against the two-entry threshold. The author chooses the questions and writes each answer by hand in the document's voice. Spec `.agents/specs/jev/faq.md` | Info — advisory only; check suggestions against the text |
 
 ---
 
 ### 8. List vs. prose balance
 
-40–61% of AI Overviews use lists. Numbered lists rank 28% higher in featured snippets than plain paragraphs for instructional content.
+Choose the format that makes the information easiest to use.
 
 | Check | Severity |
 |---|---|
 | Instructional content (steps, procedures, requirements, comparisons) uses lists rather than prose | Warning if instructional content is buried in long paragraphs |
-| Lists are not over-used: narrative, contextual, or explanatory content should remain as prose | Info if the entire post is lists with no prose — signals thin content |
+| Lists are not over-used: narrative, contextual, or explanatory content should remain as prose | Info if the entire post is lists with no prose |
 | No list item is longer than 2 sentences — longer items should be sub-sections with their own headings | Warning |
 
 ---
 
 ### 9. Conversational query coverage
 
-Long-tail conversational queries (8+ words) produce AI summaries 53% of the time. Content should anticipate these.
+State the reader's likely question in their own language. Don't force an exact query phrase into the text.
 
 | Check | Severity |
 |---|---|
-| Post topic maps to at least one common conversational query pattern: "How to…", "What is…", "Why does…", "Best way to…", "Can you…" | Warning if post topic doesn't naturally fit any of these — may indicate abstract content that won't surface in AI answers |
-| Post's `title` or `description` includes or implies a conversational query | Info if neither does — the title is the primary query-match signal |
-| Post addresses at least one likely follow-up question beyond its main topic | Info if absent — depth signals topical authority |
+| A reader can identify at least one question the post addresses, e.g. "How to…", "What is…", "Why does…" | Warning if the purpose is unclear |
+| Post's `title` or `description` includes or implies the question | Info if neither does |
+| Post addresses at least one likely follow-up question beyond its main topic | Info if absent |
 
 ---
 
-### 10. Multilingual AEO consistency
+### 10. Translation fidelity
 
-For this project's three locales (fi, sv, en): AI engines traverse hreflang to serve the right version. Weak translations degrade signal across all versions.
+Compare `fi`, `sv` and `en` against the original. Correct `lang` and `hreflang` metadata cannot tell you whether the translations say the same thing.
 
 | Check | Severity |
 |---|---|
-| `lang` matches the file path locale (already caught by seo-check, noted here for AEO significance: mismatched hreflang confuses AI about authoritative version) | Error if mismatch |
-| If the post exists in all three locales (`fi/`, `sv/`, `en/`): content quality should be consistent — not machine-translated | Info — flag if the post appears to be a direct translation without cultural adaptation |
-| Finnish-language posts: check that any Finnish-specific context (local references, Finnish statistics, Finnish institutions) is present for Finnish queries | Info if Finnish post reads as if translated from another language with no local anchoring |
+| `lang` matches the file path locale (automated) | Error if mismatch |
+| Names, figures, dates, sources, negations, qualifications and the author's position agree across locales | Warning — flag mismatches for human review, e.g. a proposal translated as a decision |
+| Each version uses natural language and explains unfamiliar institutions without changing the facts | Info if local context is missing |
 
 ---
 
@@ -180,25 +173,25 @@ For this project's three locales (fi, sv, en): AI engines traverse hreflang to s
 Produce a structured report for each file:
 
 ```
-## AEO Report: src/pages/en/blog/51/digital-independence-is-a-necessity/index.mdx
+## AEO Report: src/content/posts/<id>/en.mdx
 
 ### Errors (1)
-- [E-E-A-T] Specialist claims about digital security made with no author expertise signals
+- [Authorship] Specialist claims about digital security made with no author expertise signals
 
 ### Warnings (4)
 - [Answer-first] Opening 100 words provide context but no direct answer — lead with the core claim
 - [Data specificity] "Many countries" used 3 times — replace with specific figures where available
-- [Freshness] Post is from 2025-01-10 with no updatedDate — over 90 days old; add updatedDate or refresh content
-- [Source attribution] Statistic "62% of meta descriptions are overridden" has no named source
+- [Freshness] The budget is described as pending. Check the latest council minutes.
+- [Translation] The English text says "approved"; the Finnish original says "proposed".
 
 ### Opportunities (2)
-- [FAQ structure] 3 sections could be reformatted as Q&A pairs for FAQPage schema eligibility
-- [Conversational headings] None of the 4 headings are question-format — consider converting at least 1-2
+- [FAQ structure] 3 sections could be reformatted as Q&A pairs for readers comparing costs
+- [Conversational headings] Name the service in the question so readers know which fee it covers
 
 ### Passed (6)
-- answer-first structure ✓ (direct answer in first 50 words)
-- passage length ✓ (no unbroken prose over 150 words)
-- data points present ✓ (3 specific statistics)
+- section structure ✓ (one main idea per section)
+- passage length ✓ (no prose paragraph over 150 words)
+- accuracy ✓ (3 figures checked against the original budget table)
 - lists used for instructional content ✓
 - lang matches file path ✓ (en)
 - publishDate present ✓ (2025-01-10)
@@ -209,6 +202,6 @@ Score: 6/13 checks passed (1 error, 4 warnings, 2 opportunities)
 
 Use **Opportunities** (not warnings) for structural improvements like FAQ reformatting and heading rewrites — these are enhancements, not problems.
 
-If all checks pass: print "All AEO checks passed." followed by the pass list.
+The score counts review items only. If all checks pass: print "All AEO checks passed." followed by the pass list.
 
 **Do NOT auto-fix any issues** unless the user explicitly asks you to fix them after seeing the report.

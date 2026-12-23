@@ -110,4 +110,4 @@ Once the headings are final, run:
 npm run suggest:faq -- post <id>
 ```
 
-Jev ranks the question-form headings of the post and of its related neighbours by whether the text answers them ("answers") and whether a voter would ask them ("usefulness"). Pick the questions worth a `faq` entry and write each answer yourself, in the post's voice, from what the text already says; never paste a heading as an answer. Rows under "doubtful" are existing `faq` questions the text no longer answers after edits; rewrite or drop them. `FAQPage` JSON-LD needs two entries. Advisory only, no receipt. Spec: `.agents/specs/jev/faq.md`.
+Jev estimates whether the text answers a question heading from this post or a related one ("answers") and whether a voter would ask it ("usefulness"). Check candidates and "doubtful" entries against the text and its sources before deciding what to keep. Write each answer yourself, in the post's voice, from what the text already says; never paste a heading as an answer. The site displays the FAQ and emits `FAQPage` JSON-LD from two entries onward. Advisory only, no receipt. Spec: `.agents/specs/jev/faq.md`.

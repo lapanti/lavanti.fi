@@ -8,9 +8,11 @@ Perform a comprehensive SEO audit on the MDX file(s) at `$ARGUMENTS`.
 If no argument is given, check the file most recently mentioned or opened in the conversation.
 If `$ARGUMENTS` is a directory or glob, use Glob to find all matching `.mdx` files and audit each one.
 
+Treat length and count targets as local review criteria. They do not predict how a search engine will rank, display or cite a page.
+
 > **Pre-commit automation note:** The following checks from this skill are now
 > enforced automatically at pre-commit via `scripts/mdx-validate.sh` and
-> `scripts/checks/mdx-deep.mjs`. Focus your skill audit on the **judgment-call
+> `scripts/checks/mdx-deep.ts`. Focus your skill audit on the **judgment-call
 > checks** listed at the bottom.
 >
 > *Automated (no need to re-report if pre-commit passed):*
@@ -78,7 +80,7 @@ Best practice: 50–60 characters, primary keyword near the front, unique.
 | Length 20–49 chars | Warning — too short, may be rewritten by Google |
 | Length 50–60 chars | Pass |
 | Length 61–70 chars | Warning — acceptable but risks truncation |
-| Length > 70 chars | Error — will be truncated/rewritten by Google (~100% rewrite rate above 70) |
+| Length > 70 chars | Error — exceeds the review limit; important words may be cut off |
 | Title ends with site name suffix " \| Lauri Lavanti" | Note: suffix is auto-appended by `Head.astro`; measure the raw frontmatter title, not the final rendered title |
 
 ---
@@ -93,7 +95,7 @@ Best practice: 120–160 characters, unique, written for CTR, primary keyword ea
 | Length 50–119 chars | Warning — too short, Google may replace it |
 | Length 120–160 chars | Pass |
 | Length 161–165 chars | Warning — borderline, may be truncated on mobile |
-| Length > 165 chars | Error — will be truncated by Google |
+| Length > 165 chars | Error — exceeds the review limit; the snippet may omit key details |
 
 ---
 
@@ -120,7 +122,7 @@ The project generates structured data from frontmatter. Verify:
 | Check | Severity |
 |---|---|
 | `publishDate` set → `datePublished` will be populated | Pass / Error if missing |
-| `updatedDate` absent even though post appears revised | Warning — `dateModified` won't be emitted; suggest adding `updatedDate` if content changed |
+| `updatedDate` absent even though post appears revised | Warning — `dateModified` falls back to the publication date; verify the actual revision date |
 | No `heroImage` → JSON-LD `image` will be absent | Warning — reduces rich result eligibility |
 
 **For all pages:**
@@ -230,7 +232,7 @@ Produce a structured report for each file:
 
 ### Errors (2)
 - [Open Graph] `alt` is missing but `heroImage` is set — required for og:image:alt
-- [Title] 78 chars — exceeds 70-char limit, will be rewritten by Google
+- [Title] 78 chars — exceeds the 70-char review limit
   Current: "Digital independence is a necessity for modern democracies everywhere"
 
 ### Warnings (3)

@@ -2,13 +2,13 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-10-02
+> **Last updated**: 2026-12-23
 
 ---
 
 ## Intent
 
-Posts and newsletter issues can carry a per-locale `faq` list that becomes `FAQPage` JSON-LD once it has two entries, and AI answer engines quote a page far more often when it answers a question it literally poses. Today 28 of 78 posts have a `faq`; the rest have none, and the ones that exist were written from memory when the post was drafted. The questions worth asking already exist as text: the question-form headings that the AEO rule requires in every post and issue, in the post itself and in its neighbours. Nobody re-reads the neighbours to harvest them.
+An FAQ helps readers find answers that might otherwise be scattered across a post or newsletter issue. The question headings required by house style, both in the document and in related pieces, are a starting point. The site renders the per-locale `faq` and its `FAQPage` JSON-LD together from two entries onward. That threshold is a site convention, not a promise of citation.
 
 This feature is an author-run, advisory script that ranks those existing questions for one document: which of them the document actually answers, and which a voter would ask before reading it. It also scores the document's existing `faq` questions, so an entry that drifted from the text after edits is flagged. The author picks the questions and writes the answers. The step belongs to `/write`, `/review-content` and `/aeo-check`; nothing gates on it, because a FAQ is optional content and Jev can neither write a question nobody wrote nor an answer.
 
@@ -258,6 +258,7 @@ State: `stateFor` (title, description, headings, bounded lead) is enough for the
 
 | Date | Change |
 |------|--------|
+| 2026-12-23 | Clarify the reader benefit and the site's two-entry convention |
 | 2026-10-02 | Category mode `tag <id>` for #1502: tagged posts' faq questions and question headings, scored category-wide and voter usefulness |
 | 2026-09-23 | Critic review of the implementation (FAIL → fixed): headings harvested in document order via sectionHeadingsOf, malformed related.json tested through an injected path, neighbours tested in en and for an issue, NEIGHBOUR_COUNT shares RANKED_MAX, bare faq values reject a leading quote, report-file scope stated |
 | 2026-09-23 | Implemented; calibration runs on post 57 and issue 2 recorded, thresholds kept |

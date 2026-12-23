@@ -28,16 +28,15 @@ From `seo-check` skill — judgment section only (skip anything enforced by pre-
 - External links: authoritative sources? Any broken or low-quality?
 - Body word count: thin (<300) or bloated (>4000)?
 
-## 2. AEO judgment calls
+## 2. AEO/GEO judgment calls
 
-From `aeo-check` skill — judgment section only:
-- Answer-first: does opening 100 words lead with a direct answer or claim?
-- Passage self-containment: 3 random passages — comprehensible in isolation?
-- Data specificity: at least one specific number/stat/date? Sources named?
-- FAQ opportunities: 2+ sections rewritable as Q&A pairs?
-- List vs. prose: instructional content in lists? No over-listing of narrative?
-- Conversational query coverage: maps to "How to…", "What is…", "Why…"?
-- Multilingual consistency: `lang` matches path? Content not machine-translated?
+From `aeo-check` — review for readers. Question counts and passage lengths are house style, not measures of search visibility. Never gate publication on a generated answer or citation.
+
+- Accuracy: separate facts from opinions, proposals and forecasts. Is there at least one verifiable detail? Check figures, dates, units and quotes against the original report, dataset or minutes. Does the primary source support the claim as written?
+- Freshness: do time-sensitive claims still hold? Check the latest decision or release, not just `updatedDate`. Keep historical claims in their original timeframe.
+- Translation fidelity: compare `fi`, `sv` and `en` with the original, including titles and FAQs. Flag changes in meaning, numbers, qualifications, sources or the author's position. Identify the passages and anything a human still needs to verify.
+- Clarity: do the first 100 words state the main point? Can a reader understand 3 sampled passages out of context? Do question headings get direct answers?
+- Format: would 2+ sections work better as Q&A pairs? Are instructions easy to follow without turning narrative into lists?
 
 ## 3. Style check
 
@@ -71,7 +70,7 @@ Run `npm run suggest:tags -- post <id>` (skips with a notice when no Jev key is 
 
 ## 7. FAQ candidates
 
-Run `npm run suggest:faq -- <post|newsletter> <id>` (skips with a notice when no Jev key is set). Report the "candidates" rows as questions worth a `faq` entry, in the order given, every "doubtful" row as an existing entry to rewrite or drop, and the "faq entries" line against the two-entry `FAQPage` threshold. Do not draft answers. Advisory only. Spec: `.agents/specs/jev/faq.md`.
+Run `npm run suggest:faq -- <post|newsletter> <id> --lang <fi|sv|en>` for the locale under review (skips with a notice when no Jev key is set). Report "candidates" in order, "doubtful" entries to check against the text, and "faq entries" against the site's two-entry display threshold. Advisory only. The author picks questions and writes answers by hand in the document's voice. Do not draft answers. Spec: `.agents/specs/jev/faq.md`.
 
 ---
 
