@@ -45,10 +45,12 @@ export const pollDonation = async (
     tries = 15,
     wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 ): Promise<DonationState> => {
+    // Only a well-formed reference ever reaches the request, whoever calls this.
+    if (!RETURN.test(reference)) return 'failed'
     for (let i = 0; i < tries; i++) {
         if (i > 0) await wait(2000)
         try {
-            const res = await fetchFn(`/api/lahjoita?maksu=${encodeURIComponent(reference)}`)
+            const res = await fetchFn(`/api/lahjoita?${new URLSearchParams({ maksu: reference }).toString()}`)
             const state = res.ok ? ((await res.json()) as { state?: string }).state : undefined
             if (state === 'paid' || state === 'failed') return state
         } catch {
