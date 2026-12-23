@@ -1,0 +1,31 @@
+---
+layout: '../../../layouts/PageLayout.astro'
+lang: fi
+pageTitle: 'Lahjoita Lauri Lavantin vaalikampanjalle'
+title: 'Lahjoita'
+emphasis: 'kampanjalle'
+intro: 'Valitse summa, niin MobilePay avautuu summa valmiiksi täytettynä.'
+description: 'Lahjoita Lauri Lavantin eduskuntavaalikampanjalle MobilePayllä, tilisiirrolla tai kortilla. Lahjoitus menee tukiyhdistyksen vaalikeräykseen.'
+slug: 'fi/lahjoita'
+langAlternates:
+    en: '/en/donate/'
+    fi: '/fi/lahjoita/'
+    sv: '/sv/donera/'
+updatedDate: '2026-12-23'
+type: 'WebPage'
+heroImage: Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-pysty-v2
+mobileHeroImage: Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-vaaka
+alt: 'Lauri Lavanti katsoo kameraan puolilähikuvassa kerrostalopihalla, taustalla nurmikkoa ja ohikulkijoita.'
+plated: true
+variant: 'split'
+---
+
+import DonationMethods from '../../../components/campaignFinance/DonationMethods.astro'
+import DonatePicker from '../../../components/donate/DonatePicker.astro'
+import Plate from '../../../components/Plate.astro'
+
+<Plate ground="offWhite" heading="Paljonko haluat lahjoittaa?" id="mobilepay">
+    <DonatePicker lang="fi" />
+</Plate>
+
+<DonationMethods id="tavat" lang="fi" mobilePayHref="/mp" />

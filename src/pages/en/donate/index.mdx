@@ -1,0 +1,31 @@
+---
+layout: '../../../layouts/PageLayout.astro'
+lang: en
+pageTitle: "Donate to Lauri Lavanti's election campaign"
+title: 'Donate'
+emphasis: 'to the campaign'
+intro: 'Choose an amount and MobilePay opens with it filled in.'
+description: "Donate to Lauri Lavanti's parliamentary election campaign with MobilePay, a bank transfer or a card. Donations go to his support association's fundraiser."
+slug: 'en/donate'
+langAlternates:
+    en: '/en/donate/'
+    fi: '/fi/lahjoita/'
+    sv: '/sv/donera/'
+updatedDate: '2026-12-23'
+type: 'WebPage'
+heroImage: Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-pysty-v2
+mobileHeroImage: Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-vaaka
+alt: 'Lauri Lavanti looks into the camera in a half-length portrait in a residential courtyard, with a lawn and passers-by behind him.'
+plated: true
+variant: 'split'
+---
+
+import DonationMethods from '../../../components/campaignFinance/DonationMethods.astro'
+import DonatePicker from '../../../components/donate/DonatePicker.astro'
+import Plate from '../../../components/Plate.astro'
+
+<Plate ground="offWhite" heading="How much would you like to give?" id="mobilepay">
+    <DonatePicker lang="en" />
+</Plate>
+
+<DonationMethods id="ways" lang="en" mobilePayHref="/mp" />
