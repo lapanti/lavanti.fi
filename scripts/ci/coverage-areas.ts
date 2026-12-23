@@ -13,7 +13,7 @@ export const areaCoverage = {
     enabled: true,
     exclude: ['src/lib/**', '**/*.d.ts', ...configDefaults.include],
     include: areas.map(([, pattern]) => pattern),
-    reporter: ['json-summary'],
+    reporter: ['json-summary', 'lcovonly'],
     reportsDirectory: 'coverage/areas',
 }
 

@@ -34,6 +34,8 @@ No environment variables are required — all content is local. You can run the 
 
 The area percentages are informational; test and measurement errors still fail the job. Vitest does not measure Playwright or deployment smoke tests, so zero hits do not imply a feature is untested.
 
+SonarCloud imports `coverage/lcov.info` for `src/lib` and `coverage/areas/lcov.info` for the other three areas.
+
 ## Deployment and quality checks
 
 Everything is automated using GitHub Actions:
@@ -42,7 +44,7 @@ Everything is automated using GitHub Actions:
 2. **Lint**: Checks code style with ESLint and Prettier
 3. **TypeCheck**: Verifies TypeScript types
 4. **Knip**: Finds unused files, dependencies, and exports
-5. **Unit Tests**: Runs `npm run test:coverage` and checks `coverage/lcov.info` for source records before uploading coverage
+5. **Unit Tests**: Runs both Vitest coverage commands and checks both LCOV reports for source records before uploading them together
 6. **SonarCloud**: Downloads the coverage artifact to `coverage/` before running static analysis
 7. **Deploy**: Deploys to Cloudflare Pages
 8. **E2E Tests**: Runs Playwright tests against the deployed site
