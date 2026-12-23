@@ -46,8 +46,9 @@ Everything is automated using GitHub Actions:
 4. **Knip**: Finds unused files, dependencies, and exports
 5. **Unit Tests**: Runs both Vitest coverage commands and checks both LCOV reports for source records before uploading them together
 6. **SonarCloud**: Downloads the coverage artifact to `coverage/` before running static analysis
-7. **Deploy**: Deploys to Cloudflare Pages
-8. **E2E Tests**: Runs Playwright tests against the deployed site
+7. **Publish**: Deploys to Cloudflare Pages
+8. **Deploy**: Requires both a successful publish and a passing `/api/suosittele` smoke test
+9. **Browser checks**: Run Playwright and, on previews, Lighthouse after publishing, independently of the smoke test
 
 The pipeline runs on every push to main branch and on pull requests.
 
