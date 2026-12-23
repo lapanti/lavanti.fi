@@ -10,7 +10,7 @@ const config: KnipConfig = {
         'scripts/upload-to-cf-images.mts',
         // Invoked through the shell entry points used by lint-staged and CI.
         'scripts/checks/mdx-file.mjs',
-        'scripts/checks/test-bash-checks.mjs',
+        'tests/test-bash-checks.mjs',
         'scripts/gh-pr.mjs',
     ],
     ignoreBinaries: ['magick', 'scripts/mdx-validate.sh', 'thunderbird'],

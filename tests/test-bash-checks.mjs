@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative } from 'node:path'
 import { after, test } from 'node:test'
 
-const fixtures = join(import.meta.dirname, 'fixtures')
+const checks = join(import.meta.dirname, '..', 'scripts', 'checks')
+const fixtures = join(checks, 'fixtures')
 const fixture = (name) => join(fixtures, `${name}.txt`)
 const read = (name) => readFileSync(fixture(name), 'utf8')
 const root = mkdtempSync(join(tmpdir(), "author's MDX "))
@@ -23,7 +24,7 @@ function stage(path, text, meta) {
 function check(rule, file, ...expected) {
     const script = `${rule}.sh`
     test(`${script}: ${relative(file.startsWith(root) ? root : fixtures, file)}`, () => {
-        const result = spawnSync(join(import.meta.dirname, script), [file], { encoding: 'utf8' })
+        const result = spawnSync(join(checks, script), [file], { encoding: 'utf8' })
         assert.ifError(result.error)
         assert.equal(result.status, expected.length ? 1 : 0, result.stderr || 'No diagnostics on stderr')
         assert.equal(result.stdout, '')
