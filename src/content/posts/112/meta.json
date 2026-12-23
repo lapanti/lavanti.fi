@@ -1,0 +1,15 @@
+{
+    "id": 112,
+    "publishDate": "2027-03-05",
+    "updatedDate": "2027-03-05",
+    "tags": ["economy", "health-and-social-reform", "national-politics", "parliamentary-elections-2027"],
+    "heroImage": "myyrmaen-terveysasema",
+    "heroImageCredit": {
+        "title": "Myyrmäki Health Centre in Vantaa",
+        "creator": "Antti Yrjönen / Vantaa City Museum",
+        "landingUrl": "https://commons.wikimedia.org/wiki/File:Myyrm%C3%A4ki_Health_Centre_in_Vantaa.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modified": true
+    }
+}
