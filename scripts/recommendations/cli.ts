@@ -5,6 +5,7 @@
  *   npm run recommendations -- list
  *   npm run recommendations -- approve <id>
  *   npm run recommendations -- reject <id>
+ *   npm run recommendations -- cleanup
  *
  * approve: asks for any missing sv/en title, normalises the photo to
  * src/images/originals/<slug>.jpg (the local, gitignored archive), appends the entry to
@@ -15,6 +16,7 @@
  * branch and photo are removed so approve can run again; after the commit, the branch is
  * kept and the remaining steps are printed as commands.
  * reject: deletes the submission.
+ * cleanup: retries interrupted deletions and abandoned uploads, never pending submissions.
  *
  * Env (.env): RECOMMENDATIONS_TOKEN; for approve also CF_ACCOUNT_ID and CF_API_TOKEN.
  * RECOMMENDATIONS_URL overrides the site origin (default https://lavanti.fi).
@@ -70,7 +72,7 @@ const find = async (id: string | undefined): Promise<Submission> => {
     if (!id) return fail('Give the submission id; `list` shows them.')
     const s = (await pending()).find((x) => x.id === id)
 
-    return s ?? fail(`No pending submission ${id}.`)
+    return s ?? fail(`No pending submission ${id}. To retry a deletion: npm run recommendations -- cleanup`)
 }
 
 const git = (...args: string[]): string => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }).trim()
@@ -241,15 +243,23 @@ const reject = async (id: string | undefined) => {
     console.log(`Rejected and deleted ${s.name} (${s.id}).`)
 }
 
+const cleanup = async () => {
+    const res = await api('/cleanup', { method: 'POST' })
+    const { cleaned } = (await res.json()) as { cleaned: number }
+    console.log(`Cleaned ${cleaned} interrupted submissions.${cleaned ? ' Repeat until the count is zero.' : ''}`)
+}
+
 const [command, id] = process.argv.slice(2)
 const commands: Record<string, () => Promise<void>> = {
     approve: () => approve(id),
+    cleanup,
     list,
     reject: () => reject(id),
 }
 try {
     await (
-        commands[command ?? ''] ?? (() => fail('Usage: npm run recommendations -- list | approve <id> | reject <id>'))
+        commands[command ?? ''] ??
+        (() => fail('Usage: npm run recommendations -- list | approve <id> | reject <id> | cleanup'))
     )()
 } catch (err) {
     exit(errorText(err))

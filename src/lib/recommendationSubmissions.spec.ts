@@ -1,10 +1,13 @@
-import type { D1Like } from './formHandling'
+import type { D1Like, D1Statement } from './formHandling'
 
-import { describe, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { DatabaseSync, type SQLInputValue } from 'node:sqlite'
+import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
 import { fakeDb, turnstile } from '../../tests/formFakes'
 import { recommendations } from '../content/recommendations'
 import {
+    handleCleanup,
     handleDelete,
     handlePending,
     handlePhoto,
@@ -13,6 +16,7 @@ import {
     MAX_PHOTO_BYTES,
     parseSubmission,
     type R2Like,
+    type RecommendationEnv,
     sniffPhotoType,
 } from './recommendationSubmissions'
 
@@ -62,6 +66,72 @@ const post = (fields: Record<string, string>, photo?: Blob | null) =>
 
 const NOW = new Date('2026-10-09T12:00:00Z')
 const ID = '0b5e6a1c-2f3d-4e5f-8a9b-0c1d2e3f4a5b'
+const OTHER = '0b5e6a1c-2f3d-4e5f-8a9b-0c1d2e3f4a5c'
+const API = 'https://lavanti.fi/api/suosittele'
+const authed = (url: string, method = 'GET', token = 'inbox') =>
+    new Request(url, { headers: { Authorization: `Bearer ${token}` }, method })
+
+/** Execute the handlers' SQL against the real migrations, with no D1 or R2 connection. */
+const storage = ({ legacy = false } = {}) => {
+    const sql = new DatabaseSync(':memory:')
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    onTestFinished(() => {
+        sql.close()
+        log.mockRestore()
+    })
+    sql.exec(readFileSync('migrations/0002_recommendation_submissions.sql', 'utf8'))
+    const migrate = () => sql.exec(readFileSync('migrations/0007_recommendation_submission_status.sql', 'utf8'))
+    if (!legacy) migrate()
+    const db: D1Like = {
+        prepare(query) {
+            const statement = sql.prepare(query)
+            let args: SQLInputValue[] = []
+            const stmt: D1Statement = {
+                all: async <T>() => ({ results: statement.all(...args) as T[] }),
+                bind(...values: SQLInputValue[]) {
+                    args = values
+
+                    return stmt
+                },
+                first: async <T>() => (statement.get(...args) ?? null) as null | T,
+                run: async () => statement.run(...args),
+            }
+
+            return stmt
+        },
+    }
+    const { objects, r2 } = fakeR2()
+    const env = {
+        DB: db,
+        LIITY_STATS_TOKEN: 'stats',
+        RECOMMENDATION_PHOTOS: r2,
+        RECOMMENDATIONS_TOKEN: 'inbox',
+        TURNSTILE_SECRET: 'secret',
+    }
+    const legacyInsert = (id: string, date = NOW.toISOString()) => {
+        sql.prepare(
+            `INSERT INTO recommendation_submissions
+             (id, created_at, name, title_fi, recommendation, photo_type, consent_at, consent_version)
+             VALUES (?, ?, 'Testi', 'Title', 'Text', 'image/jpeg', ?, 'v1')`
+        ).run(id, date, date)
+        objects.set(`submissions/${id}`, { bytes: JPEG.buffer, type: 'image/jpeg' })
+    }
+
+    return {
+        cleanup: (now = NOW) => handleCleanup(authed(`${API}/cleanup`, 'POST'), env, now),
+        env,
+        legacyInsert,
+        log,
+        migrate,
+        objects,
+        photo: () => handlePhoto(authed(`${API}/photo/${ID}`), env, ID),
+        r2,
+        remove: () => handleDelete(authed(`${API}/${ID}`, 'DELETE'), env, ID),
+        sql,
+        status: () => sql.prepare('SELECT status FROM recommendation_submissions WHERE id = ?').get(ID)?.status,
+        submit: () => handleSubmit(post(valid), env, turnstile(true), NOW, () => ID),
+    }
+}
 
 describe('sniffPhotoType', () => {
     it('reads the type from the bytes', () => {
@@ -130,13 +200,11 @@ describe('handleSubmit', () => {
     }
 
     it('stores the row and the photo, then redirects to the thank-you page', async () => {
-        const { calls, env, objects } = setup()
-        const res = await handleSubmit(post(valid), env, turnstile(true), NOW, () => ID)
+        const { objects, status, submit } = storage()
+        const res = await submit()
         expect(res.status).toBe(303)
         expect(res.headers.get('Location')).toBe('https://lavanti.fi/fi/suosittele/kiitos/')
-        expect(calls).toHaveLength(1)
-        expect(calls[0].sql).toContain('INSERT INTO recommendation_submissions')
-        expect(calls[0].args[0]).toBe(ID)
+        expect(status()).toBe('pending')
         expect(objects.get(`submissions/${ID}`)?.type).toBe('image/jpeg')
     })
 
@@ -207,81 +275,223 @@ describe('handleSubmit', () => {
         log.mockRestore()
     })
 
-    it('removes the photo again when the insert fails', async () => {
+    it('never touches R2 when the initial D1 insert fails', async () => {
         const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
-        const { env, objects } = setup(true)
+        const { env, r2 } = setup(true)
+        const put = vi.spyOn(r2, 'put')
+        const del = vi.spyOn(r2, 'delete')
         const res = await handleSubmit(post(valid), env, turnstile(true), NOW, () => ID)
         expect(res.headers.get('Location')).toContain('virhe=palvelu')
-        expect(objects.size).toBe(0)
+        expect(put).not.toHaveBeenCalled()
+        expect(del).not.toHaveBeenCalled()
         log.mockRestore()
+    })
+
+    it('removes both parts when R2 writes the photo but reports an error', async () => {
+        const { log, objects, r2, status, submit } = storage()
+        const put = r2.put
+        vi.spyOn(r2, 'put').mockImplementationOnce(async (...args) => {
+            await put(...args)
+            throw new Error(valid.name)
+        })
+        expect((await submit()).headers.get('Location')).toContain('virhe=palvelu')
+        expect(objects.size).toBe(0)
+        expect(status()).toBeUndefined()
+        expect(log.mock.calls).toEqual([['suosittele: photo upload failed']])
+    })
+
+    it('does not compensate a committed pending pair if only the D1 response was lost', async () => {
+        const { photo, sql, status, submit } = storage()
+        // RAISE(FAIL) leaves the preceding change in place, unlike RAISE(ABORT).
+        sql.exec(`CREATE TRIGGER lost_reply AFTER UPDATE ON recommendation_submissions
+                  WHEN OLD.status = 'uploading' AND NEW.status = 'pending'
+                  BEGIN SELECT RAISE(FAIL, 'lost reply'); END`)
+        expect((await submit()).headers.get('Location')).toContain('/kiitos/')
+        expect(status()).toBe('pending')
+        expect((await photo()).status).toBe(200)
     })
 })
 
 describe('inbox endpoints', () => {
-    const authed = (url: string, method = 'GET', token = 'inbox') =>
-        new Request(url, { headers: { Authorization: `Bearer ${token}` }, method })
-
-    const setup = (rows: unknown[] = []) => {
-        const d = fakeDb({ '': rows })
-        const r = fakeR2()
-
-        return {
-            ...d,
-            ...r,
-            env: { DB: d.db, LIITY_STATS_TOKEN: 'stats', RECOMMENDATION_PHOTOS: r.r2, RECOMMENDATIONS_TOKEN: 'inbox' },
-        }
-    }
-
     it.each([
-        [
-            'pending',
-            (env: never) => handlePending(authed('https://lavanti.fi/api/suosittele/pending', 'GET', 'x'), env),
-        ],
-        [
-            'photo',
-            (env: never) => handlePhoto(authed('https://lavanti.fi/api/suosittele/photo/x', 'GET', 'x'), env, ID),
-        ],
-        ['delete', (env: never) => handleDelete(authed('https://lavanti.fi/api/suosittele/x', 'DELETE', 'x'), env, ID)],
-        ['stats', (env: never) => handleStats(authed('https://lavanti.fi/api/suosittele/stats', 'GET', 'x'), env)],
+        ['pending', (env: RecommendationEnv) => handlePending(authed(`${API}/pending`, 'GET', 'x'), env)],
+        ['photo', (env: RecommendationEnv) => handlePhoto(authed(`${API}/photo/${ID}`, 'GET', 'x'), env, ID)],
+        ['delete', (env: RecommendationEnv) => handleDelete(authed(`${API}/${ID}`, 'DELETE', 'x'), env, ID)],
+        ['cleanup', (env: RecommendationEnv) => handleCleanup(authed(`${API}/cleanup`, 'POST', 'stats'), env)],
+        ['stats', (env: RecommendationEnv) => handleStats(authed(`${API}/stats`, 'GET', 'x'), env)],
     ])('%s answers 401 to a wrong token', async (_, call) => {
-        const { env } = setup()
-        const res = await call(env as never)
+        const { env } = storage()
+        const res = await call(env)
         expect(res.status).toBe(401)
     })
 
     it('does not accept the stats token for the inbox', async () => {
-        const { env } = setup()
+        const { env } = storage()
         const res = await handlePending(authed('https://lavanti.fi/api/suosittele/pending', 'GET', 'stats'), env)
         expect(res.status).toBe(401)
     })
 
-    it('lists pending submissions', async () => {
-        const { env } = setup([{ id: ID, name: 'Testi' }])
-        const res = await handlePending(authed('https://lavanti.fi/api/suosittele/pending'), env)
-        expect(await res.json()).toEqual({ submissions: [{ id: ID, name: 'Testi' }] })
-    })
-
-    it('serves the stored photo with its type', async () => {
-        const { env, objects } = setup()
-        objects.set(`submissions/${ID}`, { bytes: JPEG.buffer, type: 'image/jpeg' })
-        const res = await handlePhoto(authed(`https://lavanti.fi/api/suosittele/photo/${ID}`), env, ID)
+    it('keeps existing rows and legacy inserts pending, and serves their photos', async () => {
+        const { env, legacyInsert, migrate, photo } = storage({ legacy: true })
+        legacyInsert(ID)
+        migrate()
+        legacyInsert(OTHER, '2026-10-10T00:00:00.000Z')
+        const list = await handlePending(authed(`${API}/pending`), env)
+        expect(await list.json()).toMatchObject({ submissions: [{ id: ID, name: 'Testi' }, { id: OTHER }] })
+        const res = await photo()
         expect(res.headers.get('Content-Type')).toBe('image/jpeg')
+        expect(res.headers.get('Cache-Control')).toBe('no-store')
         expect(new Uint8Array(await res.arrayBuffer())).toEqual(JPEG)
     })
 
+    it('fails closed without the migration, including for an existing R2 photo', async () => {
+        const { cleanup, env, legacyInsert, objects, photo, remove, submit } = storage({ legacy: true })
+        legacyInsert(ID)
+        expect((await submit()).headers.get('Location')).toContain('virhe=palvelu')
+        expect((await handlePending(authed(`${API}/pending`), env)).status).toBe(503)
+        expect((await handleStats(authed(`${API}/stats`, 'GET', 'stats'), env)).status).toBe(503)
+        expect((await photo()).status).toBe(503)
+        expect((await remove()).status).toBe(503)
+        expect((await cleanup()).status).toBe(503)
+        expect(objects.size).toBe(1)
+    })
+
     it('answers 404 for an unknown or malformed id', async () => {
-        const { env } = setup()
+        const { env, objects } = storage()
+        objects.set(`submissions/${ID}`, { bytes: JPEG.buffer })
         expect((await handlePhoto(authed('https://lavanti.fi/x'), env, ID)).status).toBe(404)
         expect((await handlePhoto(authed('https://lavanti.fi/x'), env, '../etc')).status).toBe(404)
     })
 
-    it('deletes both the photo and the row', async () => {
-        const { calls, env, objects } = setup()
-        objects.set(`submissions/${ID}`, { bytes: JPEG.buffer })
-        const res = await handleDelete(authed(`https://lavanti.fi/api/suosittele/${ID}`, 'DELETE'), env, ID)
-        expect(res.status).toBe(200)
+    it('deletes both the photo and the row and accepts a repeat DELETE', async () => {
+        const { objects, remove, status, submit } = storage()
+        await submit()
+        expect(await (await remove()).json()).toEqual({ deleted: ID })
         expect(objects.size).toBe(0)
-        expect(calls[0]).toEqual({ args: [ID], sql: 'DELETE FROM recommendation_submissions WHERE id = ?' })
+        expect(status()).toBeUndefined()
+        expect(await (await remove()).json()).toEqual({ deleted: ID })
+    })
+})
+
+describe('interrupted recommendation cleanup', () => {
+    const later = new Date('2026-10-09T13:00:01Z')
+    const expectHidden = async ({ env, photo }: ReturnType<typeof storage>) => {
+        expect(await (await handlePending(authed(`${API}/pending`), env)).json()).toEqual({ submissions: [] })
+        const stats = await handleStats(authed(`${API}/stats?since=2026-10-09`, 'GET', 'stats'), env)
+        expect(await stats.json()).toMatchObject({ pending: 0, since_count: 0, total: recommendations.length })
+        expect((await photo()).status).toBe(404)
+    }
+
+    it('keeps a failed upload hidden and retryable when both promotion and photo cleanup fail', async () => {
+        const store = storage()
+        const { cleanup, log, objects, r2, sql, status, submit } = store
+        sql.exec(`CREATE TRIGGER no_promotion BEFORE UPDATE ON recommendation_submissions
+                  WHEN NEW.status = 'pending' BEGIN SELECT RAISE(ABORT, 'Testi Henkilö'); END`)
+        vi.spyOn(r2, 'delete').mockRejectedValueOnce(new Error(valid.recommendation))
+
+        expect((await submit()).headers.get('Location')).toContain('virhe=palvelu')
+        expect(status()).toBe('deleting')
+        expect(objects.size).toBe(1)
+        await expectHidden(store)
+        expect(log.mock.calls).toEqual([
+            ['suosittele: marking submission pending failed'],
+            ['suosittele: photo deletion failed; retry cleanup'],
+        ])
+        expect(await (await cleanup()).json()).toEqual({ cleaned: 1, failed: 0 })
+        expect(objects.size).toBe(0)
+        expect(status()).toBeUndefined()
+        expect(await (await cleanup()).json()).toEqual({ cleaned: 0, failed: 0 })
+    })
+
+    it('recovers a stranded upload after a D1 outage without sweeping active uploads or pending pairs', async () => {
+        const store = storage()
+        const { cleanup, legacyInsert, objects, remove, sql, status, submit } = store
+        sql.exec(`CREATE TRIGGER offline BEFORE UPDATE ON recommendation_submissions
+                  BEGIN SELECT RAISE(ABORT, 'offline'); END`)
+        expect((await submit()).headers.get('Location')).toContain('virhe=palvelu')
+        sql.exec('DROP TRIGGER offline')
+        expect(status()).toBe('uploading')
+        await expectHidden(store)
+        expect((await remove()).status).toBe(404)
+        expect(await (await cleanup()).json()).toEqual({ cleaned: 0, failed: 0 })
+        expect(objects.size).toBe(1)
+
+        legacyInsert(OTHER)
+        expect(await (await cleanup(later)).json()).toEqual({ cleaned: 1, failed: 0 })
+        expect(status()).toBeUndefined()
+        expect([...objects.keys()]).toEqual([`submissions/${OTHER}`])
+    })
+
+    it('never promotes a late R2 write after a sweep and keeps it retryable if deletion fails', async () => {
+        const { cleanup, objects, r2, status, submit } = storage()
+        const put = r2.put
+        vi.spyOn(r2, 'put').mockImplementationOnce(async (...args) => {
+            await cleanup(later)
+            vi.spyOn(r2, 'delete').mockRejectedValueOnce(new Error('offline'))
+
+            return put(...args)
+        })
+        expect((await submit()).headers.get('Location')).toContain('virhe=palvelu')
+        expect(status()).toBe('deleting')
+        expect(objects.size).toBe(1)
+        expect(await (await cleanup(later)).json()).toEqual({ cleaned: 1, failed: 0 })
+        expect(objects.size).toBe(0)
+    })
+
+    it('limits a batch and continues after a partial failure without returning submission data', async () => {
+        const { cleanup, legacyInsert, objects, r2, sql } = storage()
+        for (let i = 0; i < 11; i++) legacyInsert(crypto.randomUUID())
+        sql.exec("UPDATE recommendation_submissions SET status = 'deleting'")
+        vi.spyOn(r2, 'delete').mockRejectedValueOnce(new Error(valid.name))
+        const res = await cleanup()
+        expect(res.status).toBe(503)
+        expect(res.headers.get('Cache-Control')).toBe('no-store')
+        expect(await res.json()).toEqual({ cleaned: 9, failed: 1 })
+        expect(objects.size).toBe(2)
+        expect(await (await cleanup()).json()).toEqual({ cleaned: 2, failed: 0 })
+        expect(objects.size).toBe(0)
+    })
+
+    it('leaves the complete pending pair untouched if D1 cannot start deletion', async () => {
+        const { photo, remove, sql, status, submit } = storage()
+        await submit()
+        sql.exec(`CREATE TRIGGER offline BEFORE UPDATE ON recommendation_submissions
+                  BEGIN SELECT RAISE(ABORT, 'offline'); END`)
+        expect((await remove()).status).toBe(503)
+        expect(status()).toBe('pending')
+        expect((await photo()).status).toBe(200)
+    })
+
+    it('resumes a moderator DELETE after an R2 failure without exposing the remaining photo', async () => {
+        const store = storage()
+        const { objects, r2, remove, status, submit } = store
+        await submit()
+        vi.spyOn(r2, 'delete').mockRejectedValueOnce(new Error(valid.name))
+        expect((await remove()).status).toBe(503)
+        expect(status()).toBe('deleting')
+        expect(objects.size).toBe(1)
+        await expectHidden(store)
+        expect((await remove()).status).toBe(200)
+        expect(objects.size).toBe(0)
+        expect(status()).toBeUndefined()
+    })
+
+    it('retries a failed final D1 deletion even when the photo is already gone', async () => {
+        const store = storage()
+        const { cleanup, objects, remove, sql, status, submit } = store
+        await submit()
+        sql.exec(`CREATE TRIGGER offline BEFORE DELETE ON recommendation_submissions
+                  BEGIN SELECT RAISE(ABORT, 'offline'); END`)
+        expect((await remove()).status).toBe(503)
+        expect(objects.size).toBe(0)
+        expect(status()).toBe('deleting')
+        await expectHidden(store)
+        const failed = await cleanup()
+        expect(failed.status).toBe(503)
+        expect(await failed.json()).toEqual({ cleaned: 0, failed: 1 })
+        sql.exec('DROP TRIGGER offline')
+        expect(await (await cleanup()).json()).toEqual({ cleaned: 1, failed: 0 })
+        expect(status()).toBeUndefined()
     })
 })
 
@@ -289,29 +499,13 @@ describe('handleStats', () => {
     const published = recommendations.length
     const stats = (query = '') =>
         new Request(`https://lavanti.fi/api/suosittele/stats${query}`, { headers: { Authorization: 'Bearer stats' } })
-    /** Two pending rows, one of them inside any `since` window; `binds` records every bound value. */
+    /** One row immediately before the cutoff, one at it (6 November is on +02:00). */
     const setup = () => {
-        const { db: base } = fakeDb({
-            'FROM recommendation_submissions WHERE created_at >= ?': [{ n: 1 }],
-            'SELECT COUNT(*) AS n FROM recommendation_submissions': [{ n: 2 }],
-        })
-        // fakeDb records run() calls only; the counts use first(), so wrap bind.
-        const binds: unknown[][] = []
-        const db: D1Like = {
-            prepare(sql) {
-                const stmt = base.prepare(sql)
-                const bind = stmt.bind.bind(stmt)
-                stmt.bind = (...values: unknown[]) => {
-                    binds.push(values)
+        const { env, legacyInsert } = storage()
+        legacyInsert(ID, '2026-11-05T21:59:59.999Z')
+        legacyInsert(OTHER, '2026-11-05T22:00:00.000Z')
 
-                    return bind(...values)
-                }
-
-                return stmt
-            },
-        }
-
-        return { binds, env: { DB: db, LIITY_STATS_TOKEN: 'stats' } }
+        return { env }
     }
 
     it('counts pending, published and total, with since fields null when ?since is absent', async () => {
@@ -329,7 +523,7 @@ describe('handleStats', () => {
     })
 
     it('counts pending rows from Helsinki midnight of ?since', async () => {
-        const { binds, env } = setup()
+        const { env } = setup()
         const res = await handleStats(stats('?since=2026-11-06'), env)
         expect(await res.json()).toEqual({
             pending: 2,
@@ -338,16 +532,13 @@ describe('handleStats', () => {
             since_count: 1,
             total: published + 2,
         })
-        // 6 November is on +02:00, so the window opens at 22:00 UTC the evening before.
-        expect(binds).toEqual([[], ['2026-11-05T22:00:00.000Z']])
     })
 
     it.each(['2026-13-01', '2026-02-30', 'eilen', ''])('ignores ?since=%s, which is no calendar day', async (since) => {
-        const { binds, env } = setup()
+        const { env } = setup()
         const res = await handleStats(stats(`?since=${since}`), env)
         expect(res.status).toBe(200)
         expect(await res.json()).toMatchObject({ pending: 2, since: null, since_count: null })
-        expect(binds).toEqual([[]])
     })
 
     it('carries counts only, never a published name or text', async () => {

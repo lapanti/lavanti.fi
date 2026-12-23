@@ -4,8 +4,8 @@
  * The Pages Functions in `functions/api/suosittele*` are thin wrappers around these handlers.
  *
  * Data rules:
- * - A submission is a D1 row plus one R2 object keyed by the row id. Nothing is public until
- *   the approve command copies it into a PR; approve and reject delete both.
+ * - Only a pending D1 row and its R2 photo are usable. Uploading and deleting rows track
+ *   unfinished work. Nothing is public until the approve command copies it into a PR.
  * - Rows hold only what the form asks for plus the consent time. No IP, user agent or email.
  * - The stats endpoint returns counts only: never a name, title or recommendation text.
  */
@@ -14,7 +14,6 @@ import { recommendations } from '../content/recommendations'
 import {
     backToForm,
     type D1Like,
-    errorMessage,
     type FetchLike,
     hasBearer,
     json,
@@ -47,6 +46,7 @@ export const MAX_PHOTO_BYTES = 10 * 1024 * 1024
 const FORM_PATH = '/fi/suosittele/'
 const THANKS_PATH = '/fi/suosittele/kiitos/'
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+const UPLOAD_GRACE_MS = 60 * 60 * 1000
 
 export type PhotoType = 'image/jpeg' | 'image/png' | 'image/webp'
 
@@ -125,6 +125,43 @@ export const parseSubmission = async (form: FormData, now: Date): Promise<ParseR
 
 const photoKey = (id: string) => `submissions/${id}`
 
+interface Inbox {
+    db: D1Like
+    photos: R2Like
+}
+
+/** Only for rows already marked deleting. R2 delete also succeeds if an earlier attempt removed the photo. */
+const finishDelete = async ({ db, photos }: Inbox, id: string): Promise<boolean> => {
+    try {
+        await photos.delete(photoKey(id))
+    } catch {
+        console.error('suosittele: photo deletion failed; retry cleanup')
+        return false
+    }
+    try {
+        await db.prepare("DELETE FROM recommendation_submissions WHERE id = ? AND status = 'deleting'").bind(id).run()
+    } catch {
+        console.error('suosittele: row deletion failed; retry cleanup')
+        return false
+    }
+
+    return true
+}
+
+/*
+ * Change and read the state in one statement. A moderator must not cancel an active upload,
+ * and upload compensation must not delete a pending pair if D1 committed but lost the reply.
+ */
+const markDeleting = (db: D1Like, id: string, from: 'pending' | 'uploading') =>
+    db
+        .prepare(
+            `UPDATE recommendation_submissions
+             SET status = CASE WHEN status = ? THEN 'deleting' ELSE status END
+             WHERE id = ? RETURNING status`
+        )
+        .bind(from, id)
+        .first<{ status: 'deleting' | 'pending' | 'uploading' }>()
+
 const isMultipart = (request: Request) =>
     (request.headers.get('content-type') ?? '').toLowerCase().startsWith('multipart/form-data')
 
@@ -133,7 +170,7 @@ export const handleSubmit = async (
     request: Request,
     env: RecommendationEnv,
     fetchFn: FetchLike,
-    now = new Date(),
+    now?: Date,
     newId: () => string = () => crypto.randomUUID()
 ): Promise<Response> => {
     const origin = new URL(request.url).origin
@@ -155,7 +192,7 @@ export const handleSubmit = async (
         console.error('suosittele: photo arrived as a string; enable formdata_parser_supports_files')
     }
 
-    const parsed = await parseSubmission(form, now)
+    const parsed = await parseSubmission(form, now ?? new Date())
     if (!parsed.ok) {
         // A filled honeypot looks like success to the bot, and nothing is stored.
         return parsed.error === 'honeypot' ? redirect(`${origin}${THANKS_PATH}`, 303) : back(parsed.error)
@@ -174,17 +211,11 @@ export const handleSubmit = async (
 
     const id = newId()
     const r = parsed.row
-    try {
-        await photos.put(photoKey(id), parsed.photo, { httpMetadata: { contentType: r.photo_type } })
-    } catch (err) {
-        console.error(`suosittele: photo upload failed: ${errorMessage(err)}`)
-        return back('palvelu')
-    }
-    try {
-        await db
+    const insert = (status: 'deleting' | 'uploading') =>
+        db
             .prepare(
-                `INSERT INTO recommendation_submissions (id, created_at, name, title_fi, title_sv, title_en, recommendation, photo_type, consent_at, consent_version)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+                `INSERT INTO recommendation_submissions (id, created_at, name, title_fi, title_sv, title_en, recommendation, photo_type, consent_at, consent_version, status)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
             )
             .bind(
                 id,
@@ -196,38 +227,79 @@ export const handleSubmit = async (
                 r.recommendation,
                 r.photo_type,
                 r.consent_at,
-                r.consent_version
+                r.consent_version,
+                status
             )
             .run()
-    } catch (err) {
-        console.error(`suosittele: insert failed: ${errorMessage(err)}`)
-        // An orphaned photo would outlive its row until the R2 lifecycle rule; remove it now.
-        await photos.delete(photoKey(id)).catch(() => undefined)
+    try {
+        await insert('uploading')
+    } catch {
+        console.error('suosittele: insert failed')
         return back('palvelu')
     }
 
-    return redirect(`${origin}${THANKS_PATH}`, 303)
+    let step = 'photo upload'
+    try {
+        const photo = await photos.put(photoKey(id), parsed.photo, { httpMetadata: { contentType: r.photo_type } })
+        if (photo === null) throw new Error('photo not stored')
+        step = 'marking submission pending'
+        const ready = await db
+            .prepare(
+                `UPDATE recommendation_submissions SET status = 'pending'
+                 WHERE id = ? AND status = 'uploading' RETURNING id`
+            )
+            .bind(id)
+            .first()
+        if (ready) return redirect(`${origin}${THANKS_PATH}`, 303)
+        console.error('suosittele: upload no longer active')
+    } catch {
+        console.error(`suosittele: ${step} failed`)
+    }
+
+    try {
+        const row = await markDeleting(db, id, 'uploading')
+        if (row?.status === 'pending') return redirect(`${origin}${THANKS_PATH}`, 303)
+        // A late R2 write can finish after a stale-upload sweep. Restore its cleanup marker first.
+        if (!row) await insert('deleting')
+    } catch {
+        console.error('suosittele: could not mark failed upload for cleanup')
+        return back('palvelu')
+    }
+    await finishDelete({ db, photos }, id)
+
+    return back('palvelu')
 }
 
 /** The inbox bindings once the bearer token checks out, or the response to send instead. */
-const inbox = (request: Request, env: RecommendationEnv): Response | { db: D1Like; photos: R2Like } => {
+const inbox = (request: Request, env: RecommendationEnv): Inbox | Response => {
     if (!hasBearer(request, env.RECOMMENDATIONS_TOKEN)) return json({ error: 'unauthorized' }, 401)
     if (!env.DB || !env.RECOMMENDATION_PHOTOS) return json({ error: 'unavailable' }, 503)
 
     return { db: env.DB, photos: env.RECOMMENDATION_PHOTOS }
 }
 
+const unavailable = (operation: string) => {
+    console.error(`suosittele: ${operation} failed`)
+
+    return json({ error: 'unavailable' }, 503)
+}
+
 /** GET /api/suosittele/pending — every pending submission, oldest first, without photo bytes. */
 export const handlePending = async (request: Request, env: RecommendationEnv): Promise<Response> => {
     const box = inbox(request, env)
     if (box instanceof Response) return box
-    const { results } = await box.db
-        .prepare(
-            'SELECT id, created_at, name, title_fi, title_sv, title_en, recommendation, photo_type FROM recommendation_submissions ORDER BY created_at'
-        )
-        .all()
+    try {
+        const { results } = await box.db
+            .prepare(
+                `SELECT id, created_at, name, title_fi, title_sv, title_en, recommendation, photo_type
+                 FROM recommendation_submissions WHERE status = 'pending' ORDER BY created_at`
+            )
+            .all()
 
-    return json({ submissions: results })
+        return json({ submissions: results })
+    } catch {
+        return unavailable('listing pending submissions')
+    }
 }
 
 /** GET /api/suosittele/photo/:id — the stored photo bytes. */
@@ -235,26 +307,68 @@ export const handlePhoto = async (request: Request, env: RecommendationEnv, id: 
     const box = inbox(request, env)
     if (box instanceof Response) return box
     if (!ID.test(id)) return json({ error: 'not found' }, 404)
-    const object = await box.photos.get(photoKey(id))
-    if (!object) return json({ error: 'not found' }, 404)
+    try {
+        const pending = await box.db
+            .prepare("SELECT id FROM recommendation_submissions WHERE id = ? AND status = 'pending'")
+            .bind(id)
+            .first()
+        if (!pending) return json({ error: 'not found' }, 404)
+        const object = await box.photos.get(photoKey(id))
+        if (!object) return json({ error: 'not found' }, 404)
 
-    return new Response(object.body, {
-        headers: {
-            'Cache-Control': 'no-store',
-            'Content-Type': object.httpMetadata?.contentType ?? 'application/octet-stream',
-        },
-    })
+        return new Response(object.body, {
+            headers: {
+                'Cache-Control': 'no-store',
+                'Content-Type': object.httpMetadata?.contentType ?? 'application/octet-stream',
+            },
+        })
+    } catch {
+        return unavailable('reading photo')
+    }
 }
 
-/** DELETE /api/suosittele/:id — removes the photo, then the row. Used by approve and reject. */
+/** DELETE /api/suosittele/:id — approve and reject hide the submission before removing either part. */
 export const handleDelete = async (request: Request, env: RecommendationEnv, id: string): Promise<Response> => {
     const box = inbox(request, env)
     if (box instanceof Response) return box
     if (!ID.test(id)) return json({ error: 'not found' }, 404)
-    await box.photos.delete(photoKey(id))
-    await box.db.prepare('DELETE FROM recommendation_submissions WHERE id = ?').bind(id).run()
+    try {
+        const row = await markDeleting(box.db, id, 'pending')
+        if (row && row.status !== 'deleting') return json({ error: 'not found' }, 404)
+        if (row && !(await finishDelete(box, id))) return json({ error: 'unavailable' }, 503)
+    } catch {
+        return unavailable('marking submission for deletion')
+    }
 
     return json({ deleted: id })
+}
+
+/** POST /api/suosittele/cleanup — claim one bounded batch atomically with respect to upload completion. */
+export const handleCleanup = async (request: Request, env: RecommendationEnv, now = new Date()): Promise<Response> => {
+    const box = inbox(request, env)
+    if (box instanceof Response) return box
+    const cutoff = new Date(now.getTime() - UPLOAD_GRACE_MS).toISOString()
+    try {
+        const { results } = await box.db
+            .prepare(
+                `UPDATE recommendation_submissions SET status = 'deleting'
+                 WHERE id IN (
+                     SELECT id FROM recommendation_submissions
+                     WHERE status = 'deleting' OR (status = 'uploading' AND created_at < ?)
+                     ORDER BY created_at LIMIT 10
+                 ) RETURNING id`
+            )
+            .bind(cutoff)
+            .all<{ id: string }>()
+        let failed = 0
+        for (const { id } of results) {
+            if (!(await finishDelete(box, id))) failed++
+        }
+
+        return json({ cleaned: results.length - failed, failed }, failed ? 503 : 200)
+    } catch {
+        return unavailable('claiming cleanup batch')
+    }
 }
 
 /**
@@ -273,15 +387,19 @@ export const handleStats = async (request: Request, env: RecommendationEnv): Pro
     const count = async (where = '', ...args: string[]) =>
         (
             await db
-                .prepare(`SELECT COUNT(*) AS n FROM recommendation_submissions${where}`)
+                .prepare(`SELECT COUNT(*) AS n FROM recommendation_submissions WHERE status = 'pending'${where}`)
                 .bind(...args)
                 .first<{ n: number }>()
         )?.n ?? 0
 
-    const pending = await count()
-    // `since` is a Helsinki calendar day; rows store UTC instants, so compare from its local midnight.
-    const sinceCount = since ? await count(' WHERE created_at >= ?', helsinkiDayStartUtc(since)) : null
-    const published = recommendations.length
+    try {
+        const pending = await count()
+        // `since` is a Helsinki calendar day; rows store UTC instants, so compare from its local midnight.
+        const sinceCount = since ? await count(' AND created_at >= ?', helsinkiDayStartUtc(since)) : null
+        const published = recommendations.length
 
-    return json({ pending, published, since, since_count: sinceCount, total: published + pending })
+        return json({ pending, published, since, since_count: sinceCount, total: published + pending })
+    } catch {
+        return unavailable('counting pending submissions')
+    }
 }

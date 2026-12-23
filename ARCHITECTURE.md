@@ -57,6 +57,16 @@ The site stays static. `functions/` holds the only server code, four thin wrappe
 - **Deleting one person on request:** `npx wrangler d1 execute lavanti-fi --remote --command "DELETE FROM volunteers WHERE email = '<address>'"`, then reply to confirm. D1 Time Travel keeps a restorable history for 30 days; the row is gone from it after that, which the privacy notice states.
 - **Who reads the rows:** Lauri in the D1 console; Lauri, the campaign manager and the volunteer coordinator on 2027.lavanti.fi behind Cloudflare Access (lavanti-2027 repo). Nothing else reads personal rows.
 
+### Recommendation storage rollout and recovery
+
+1. **Before deploying** the new `/api/suosittele` Functions, a database operator must apply `migrations/0007_recommendation_submission_status.sql` once after 0006, using the manual D1 procedure above. Check `PRAGMA table_info(recommendation_submissions)` for `status` (`NOT NULL`, default `pending`). Existing rows and inserts from the previous release stay pending. The new code fails closed without the column.
+2. Switch the handlers together. Do not keep old readers running once new writes start: they cannot distinguish `uploading` and `deleting` from `pending`. The existing 50-day D1 purge and 55-day R2 expiry still apply.
+3. **On storage errors**, fix the unavailable store, then run `npm run recommendations -- cleanup` with `RECOMMENDATIONS_TOKEN` against the intended `RECOMMENDATIONS_URL` (defaults to production). Each call retries up to ten deletions or abandoned uploads older than one hour. Repeat until `cleaned` is zero. A failed batch returns 503 and leaves unfinished work for retry. Check again after an hour for recent interrupted uploads. Cleanup never approves, rejects or republishes pending submissions.
+
+If a moderation DELETE failed **before** D1 could hide the submission, it is still pending. Retry `npm run recommendations -- reject <id>` to finish removing it, not `approve` again after a PR was opened. If it is no longer pending, use `cleanup`. Do not purge rows by hand: they identify the photos to remove.
+
+For rollback, pause new submissions and moderation, wait out the upload grace period, drain cleanup and verify `SELECT COUNT(*) FROM recommendation_submissions WHERE status <> 'pending'` is zero before restoring the old handlers. Leave the additive column in place.
+
 ---
 
 ## Content structure
