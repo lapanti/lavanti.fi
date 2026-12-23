@@ -1,7 +1,7 @@
-import AxeBuilder from '@axe-core/playwright' /* eslint-disable-line import-x/no-named-as-default */
 import test from '@playwright/test'
 
 import { LANGS } from '../../src/content/nav'
+import { checkAxe } from './helpers/axe'
 import { checkSiteImprove } from './helpers/siteimprove'
 import { PledgesPage } from './pages/pledgesPage'
 
@@ -22,8 +22,7 @@ for (const lang of LANGS) {
             const pledgesPage = new PledgesPage(page, lang)
             await pledgesPage.goTo()
 
-            const accessibilityScanResults = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze()
-            test.expect(accessibilityScanResults.violations).toEqual([])
+            await checkAxe(page)
         })
 
         test('should pass siteimprove check', async ({ page }) => {

@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright' /* eslint-disable-line import-x/no-named-as-default */
 import test from '@playwright/test'
 
+import { checkAxe } from './helpers/axe'
 import { checkSiteImprove } from './helpers/siteimprove'
 import { CampaignFinanceEnPage } from './pages/campaignFinanceEnPage'
 
@@ -23,8 +23,7 @@ test.describe('Campaign Finance Page in English', () => {
         const financePage = new CampaignFinanceEnPage(page)
         await financePage.goTo()
 
-        const accessibilityScanResults = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze()
-        test.expect(accessibilityScanResults.violations).toEqual([])
+        await checkAxe(page)
     })
 
     test('should pass siteimprove check', async ({ page }) => {

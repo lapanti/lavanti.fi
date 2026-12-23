@@ -3,6 +3,7 @@ import test, { type Page } from '@playwright/test'
 
 import { adoptionContent } from '../../src/content/signAdoption'
 import { SIGN_PACKAGES } from '../../src/lib/signPackages'
+import { checkAxe } from './helpers/axe'
 
 /*
  * Adoptoi kyltti (spec: .agents/specs/sign-adoption/spec.md). Behavioural checks plus inline aria
@@ -238,8 +239,7 @@ test.describe('Sign adoption page', () => {
     test('should pass accessibility test', async ({ page }) => {
         await page.goto('/fi/adoptoi/')
 
-        const results = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze()
-        test.expect(results.violations).toEqual([])
+        await checkAxe(page)
     })
 
     test('should keep the chosen package visible in forced colours', async ({ page }) => {
