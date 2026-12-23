@@ -85,6 +85,8 @@ src/pages/
 
 Blog posts use a two-segment URL: a stable numeric `id` and a human-readable `slug`. The `id` never changes; the `slug` can.
 
+**Translation and sitemap checks.** After `npm run build`, run `node --experimental-strip-types scripts/checks/dist-sitemap.ts dist`. CI runs this check without installing dependencies. Each translation must list the same fi/sv/en URLs, including itself, with `x-default` pointing to Finnish. Post and newsletter translations must retain their collection and ID. Across the child sitemaps listed in `sitemap-index.xml`, URLs and alternates must match the canonical, indexable HTML pages. Checking built pages rather than source files keeps scheduled content out until publication.
+
 ---
 
 ## Layouts
