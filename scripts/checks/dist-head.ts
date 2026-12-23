@@ -200,36 +200,74 @@ const FAQ_ENTITIES: Record<string, string> = {
     shy: '',
 }
 
+function decodeFaqEntities(text: string): string {
+    return text.replace(/&(#(?:x[\da-f]+|\d+)|[a-z]+);/gi, (entity, name: string) => {
+        if (!name.startsWith('#')) return Object.hasOwn(FAQ_ENTITIES, name) ? FAQ_ENTITIES[name] : entity
+        const code = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1))
+
+        return code <= 0x10ffff ? String.fromCodePoint(code) : entity
+    })
+}
+
+/*
+ * Read tags and text from the original Astro output, never from markup rebuilt
+ * by deleting fragments. Comments and raw-text elements are opaque tokens.
+ */
+function* faqTokens(html: string) {
+    const tokens = /<!--.*?-->|<(script|style|noscript)\b[^>]*>.*?<\/\1\s*>|<(\/?[a-z][\w:-]*)\b[^>]*>|([^<]+|<)/gis
+    const voidTag = /^(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)$/
+    const hidden: string[] = []
+    for (const [raw, , name, content] of html.matchAll(tokens)) {
+        if (!name && !content) continue
+        const tag = name?.toLowerCase()
+        if (hidden.length) {
+            if (tag === hidden.at(-1)) hidden.push(tag)
+            else if (tag === `/${hidden.at(-1)}`) hidden.pop()
+            continue
+        }
+        if (tag && (tag === 'template' || /\shidden(?=[\s=>])/.test(raw))) {
+            if (!voidTag.test(tag)) hidden.push(tag)
+            continue
+        }
+        const text = content ? decodeFaqEntities(content) : ['br', 'p', '/p'].includes(tag) ? ' ' : ''
+        yield { raw, tag, text }
+    }
+}
+
+const normalizeFaqText = (text: string) => stripSoftHyphens(text).normalize().replace(/\s+/g, ' ').trim()
+
 function faqText(value: unknown): string {
     if (typeof value !== 'string') return ''
-    const text = value
-        .replace(/<\/?(?:br|p)\b[^>]*>/gi, ' ')
-        .replace(/<\/?[a-z][^>]*>/gi, '')
-        .replace(/&(#(?:x[\da-f]+|\d+)|[a-z]+);/gi, (entity, name: string) => {
-            if (!name.startsWith('#')) return Object.hasOwn(FAQ_ENTITIES, name) ? FAQ_ENTITIES[name] : entity
-            const code = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1))
+    let text = ''
+    for (const token of faqTokens(value)) text += token.text
 
-            return code <= 0x10ffff ? String.fromCodePoint(code) : entity
-        })
-
-    return stripSoftHyphens(text).normalize().replace(/\s+/g, ' ').trim()
+    return normalizeFaqText(text)
 }
 
 /** Faq.astro puts each h3 and its answer in one div. Never pair text across rows or sections. */
 function visibleFaqPairs(html: string): FaqItem[] {
-    const markup = html
-        .replace(/<!--.*?-->|<(script|style|template|noscript)\b[^>]*>.*?<\/\1>/gis, '')
-        .replace(/<(\w+)\b[^>]*\shidden(?=[\s=>])[^>]*>.*?<\/\1>/gis, '')
-    const hasClass = (tag: string, name: string) => parseAttrs(tag).class?.split(/\s+/).includes(name)
+    const hasClass = (tag: string, name: string) => parseAttrs(tag).class?.split(/\s+/).includes(name) ?? false
     const pairs: FaqItem[] = []
-    for (const section of markup.matchAll(/<section\b[^>]*>/g)) {
-        if (!hasClass(section[0], 'faq')) continue
-        const end = markup.indexOf('</section>', section.index)
-        if (end === -1) continue
-        for (const row of markup.slice(section.index, end).split('</div>')) {
-            const pair = /<h3\b[^>]*>(.*?)<\/h3>\s*(<p\b[^>]*>)(.*?)<\/p>/s.exec(row)
-            if (pair && hasClass(pair[2], 'a1')) pairs.push({ a: faqText(pair[3]), q: faqText(pair[1]) })
+    let inFaq = false
+    let row: FaqItem | undefined
+    let field: keyof FaqItem | undefined
+    for (const { raw, tag, text } of faqTokens(html)) {
+        if (tag === 'section' || tag === '/section') {
+            inFaq = tag === 'section' && hasClass(raw, 'faq')
+            row = undefined
         }
+        if (!inFaq) continue
+        if (tag === 'h3') {
+            row = { a: '', q: '' }
+            field = 'q'
+        } else if (tag === '/div') row = undefined
+        else if (!row) continue
+        else if (tag === '/h3') field = undefined
+        else if (tag === 'p' && hasClass(raw, 'a1')) field = 'a'
+        else if (tag === '/p' && field === 'a') {
+            pairs.push({ a: normalizeFaqText(row.a), q: normalizeFaqText(row.q) })
+            row = undefined
+        } else if (field) row[field] += text
     }
 
     return pairs

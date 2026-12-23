@@ -417,10 +417,17 @@ describe('checkPage FAQPage parity', () => {
 
     it('does not count hidden FAQ markup or samples in a script, template or comment', () => {
         const faq = plate(first + second)
-        const hidden = faq.replace('<section ', '<section hidden ')
+        const hidden = `<div hidden><div>Example</div>${faq}</div>`
         expect(
             check(`<script>const sample = '${faq}'</script><template>${faq}</template><!--${faq}-->${hidden}`)
         ).toContain('FAQPage JSON-LD with no visible FAQ section')
+    })
+
+    it('decodes entities per text node and ignores inline formatting in structured answers', () => {
+        const body = plate(first.replace('&amp;', '&<em>amp;</em>') + second)
+        expect(check(body)).toContain('FAQPage JSON-LD pair for "Who’s coming?" not found in the visible FAQ')
+        const formatted = { ...who, acceptedAnswer: { ...who.acceptedAnswer, text: '<em>Aino</em> &amp; Åke.' } }
+        expect(check(plate(first + second), [formatted, where])).toEqual([])
     })
 
     it('rejects a different answer even when the expected pair appears elsewhere on the page', () => {
