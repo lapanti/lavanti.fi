@@ -40,7 +40,7 @@ check('seo', valid)
 check('seo', fixture('missing-fields-post'), 'field: pageTitle', 'field: slug', 'field: title', 'field: description')
 check('seo', fixture('bad-slug-post'), 'slug contains underscores', 'slug contains a 4-digit year')
 check('seo', fixture('h1-in-body-post'), 'H1 (# heading) found in body')
-const mismatch = stage('src/pages/en/blog/99/lang-mismatch-post/index.mdx', read('lang-mismatch-post'))
+const mismatch = stage('sv/checkout/src/pages/en/blog/99/lang-mismatch-post/index.mdx', read('lang-mismatch-post'))
 check('seo', mismatch, "lang 'sv' does not match path locale 'en' — hreflang will be wrong")
 const badSlug = read('valid-en-post').replace('valid-fixture-post', 'Bad\u00adslug')
 check('seo', stage('en/blog/99/old/index.mdx', badSlug), 'uppercase letters', 'soft hyphen', 'does not match folder')
@@ -66,9 +66,11 @@ const invalid = stage('invalid.mdx', `---\npageTitle: Short\ndescription: Short\
 check('content', invalid, 'pageTitle length 21', 'description length 5', '  line 1: ### First', 'filename: "åäö.jpg"')
 
 const jargon = read('jargon-fi-post')
-check('style-fi', stage('fi/jargon.mdx', jargon), "hallintokieli phrase detected: 'on syytä huomata'", '  line 4:On')
+const finnish = stage('en/checkout/src/pages/fi/blog/99/jargon-fi-post/index.mdx', jargon)
+check('seo', finnish)
+check('style-fi', finnish, "hallintokieli phrase detected: 'on syytä huomata'", '  line 4:On')
 check('style-fi', stage('fi/page.mdx', jargon.replace('PostLayout', 'PageLayout')))
-check('style-fi', stage('sv/post.mdx', jargon))
+check('style-fi', stage('fi/checkout/src/pages/sv/post.mdx', jargon))
 
 const text = read('valid-fi-newsletter')
 const newsletter = (id, body) =>
