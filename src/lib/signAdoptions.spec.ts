@@ -737,23 +737,34 @@ describe('MobilePay online', () => {
             errorLog.mockRestore()
         })
 
-        it('stops waiting for a MobilePay that does not answer', async () => {
+        it('stops waiting for a MobilePay that does not answer', async ({ onTestFinished }) => {
             const errorLog = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+            onTestFinished(() => {
+                vi.useRealTimers()
+                errorLog.mockRestore()
+            })
             vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-            const hang = async (url: string) =>
-                url.includes('turnstile') ? turnstile(true)() : new Promise<Response>(() => undefined)
-            let res: Response | undefined
-            void handleSubmit(post(valid), submitEnv(), hang, T, gen).then((r) => (res = r))
-            // Form parsing and hashing take real event-loop turns before the timer starts.
-            for (let waited = 0; !res && waited < 20_000; waited += 1000) {
-                await new Promise((resolve) => setImmediate(resolve))
-                await vi.advanceTimersByTimeAsync(1000)
+
+            const mobilePayRequested = Promise.withResolvers<void>()
+            const hang = (url: string) => {
+                if (url.includes('turnstile')) return turnstile(true)()
+                mobilePayRequested.resolve()
+
+                return new Promise<Response>(() => undefined)
             }
-            vi.useRealTimers()
-            if (!res) throw new Error('handleSubmit did not answer')
+            const submission = handleSubmit(post(valid), submitEnv(), hang, T, gen)
+            // Wait through real form parsing and hashing, but fail fast if the handler returns early.
+            await expect(Promise.race([mobilePayRequested.promise, submission])).resolves.toBeUndefined()
+
+            await vi.advanceTimersByTimeAsync(7999)
+            expect(await Promise.race([submission, 'pending'])).toBe('pending')
+            expect(errorLog).not.toHaveBeenCalled()
+
+            await vi.advanceTimersByTimeAsync(1)
+            expect(errorLog).toHaveBeenCalledExactlyOnceWith('adoptoi: MobilePay payment failed: no answer in 8000 ms')
+            const res = await submission
+            expect(res.status).toBe(200)
             expect(await res.json()).toEqual({ ref: 'K-12345', token: 'secret-token' })
-            expect(errorLog).toHaveBeenCalledWith('adoptoi: MobilePay payment failed: no answer in 8000 ms')
-            errorLog.mockRestore()
         })
     })
 
