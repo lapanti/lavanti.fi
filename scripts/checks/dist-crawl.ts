@@ -16,6 +16,7 @@
  *     `/` → `/fi/` | `/sv/` Pages Function redirect is checked the same way.
  *   - page links: every internal <a href> on every built page resolves to a
  *     built page, asset or Pages Function route, and not to a redirect source.
+ *     Fragments on HTML links must exist in the destination document.
  *
  * Unit tests cover the pure checks; the CLI runs them against dist/.
  *
@@ -23,7 +24,7 @@
  * Exit 0 = clean. Exit 1 = broken links, chains, or dead-ends.
  */
 import { readdirSync, readFileSync } from 'node:fs'
-import { join, sep } from 'node:path'
+import { join, relative, sep } from 'node:path'
 import process from 'node:process'
 
 // eslint-disable-next-line import-x/extensions -- node --experimental-strip-types needs explicit extensions
@@ -31,12 +32,13 @@ import { ROOT_TARGETS } from '../../src/lib/rootRedirect.ts'
 
 const SITE = 'https://lavanti.fi'
 
-/** Percent-decode a path so encoded links (e.g. %C3%A4) match the UTF-8 filesystem. */
-function decode(path: string): string {
+/** Match percent-encoded paths and fragments against UTF-8 filenames and HTML IDs. */
+function decode(value: string): string {
     try {
-        return decodeURIComponent(path)
-    } catch {
-        return path
+        return decodeURIComponent(value)
+    } catch (error) {
+        if (!(error instanceof URIError)) throw error
+        return value
     }
 }
 
@@ -57,7 +59,7 @@ export function normalizePath(path: string): string {
 }
 
 /**
- * Collect the built output as two sets: `pages` (paths backed by an index.html)
+ * Collect the built output as two sets: `pages` (HTML documents, with index.html served at `/`)
  * and `servable` (every asset path plus those page paths).
  */
 export function collectServable(distDir: string): { pages: Set<string>; servable: Set<string> } {
@@ -70,10 +72,10 @@ export function collectServable(distDir: string): { pages: Set<string>; servable
                 walk(full)
                 continue
             }
-            const rel = full.slice(distDir.length).split(sep).join('/')
+            const rel = `/${relative(distDir, full).split(sep).join('/')}`
             servable.add(rel)
-            if (entry.name === 'index.html') {
-                const pagePath = rel.replace(/index\.html$/, '')
+            if (entry.name.endsWith('.html')) {
+                const pagePath = rel.replace(/\/index\.html$/, '/')
                 pages.add(pagePath)
                 servable.add(pagePath)
             }
@@ -84,13 +86,21 @@ export function collectServable(distDir: string): { pages: Set<string>; servable
     return { pages, servable }
 }
 
-/** Extract internal (site-origin or root-relative) link targets from markdown. */
+/** Resolve path segments, queries and fragments against the source document before checking the origin. */
+function localLink(href: string, base: URL): string | null {
+    const url = URL.parse(href, base)
+    if (url?.origin !== SITE || url.protocol !== 'https:') return null
+
+    return `${url.pathname}${url.search}${url.hash}`
+}
+
+/** Extract internal link targets from markdown. */
 export function extractLlmsLinks(markdown: string): string[] {
     const links: string[] = []
+    const base = new URL('/llms.txt', SITE)
     for (const match of markdown.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
-        const url = match[1].trim()
-        if (url.startsWith(`${SITE}/`)) links.push(url.slice(SITE.length))
-        else if (url.startsWith('/')) links.push(url)
+        const link = localLink(match[1].trim(), base)
+        if (link) links.push(link)
     }
 
     return links
@@ -101,10 +111,9 @@ export function checkLlmsTxt(markdown: string, servable: Set<string>, redirectSo
     const problems: string[] = []
     for (const raw of extractLlmsLinks(markdown)) {
         const path = normalizePath(raw)
-        if (servable.has(path)) continue
         if (redirectSources.has(path)) {
             problems.push(`links a redirect source "${raw}" — link the canonical target instead`)
-        } else {
+        } else if (!servable.has(path)) {
             problems.push(`links a missing page "${raw}"`)
         }
     }
@@ -112,20 +121,35 @@ export function checkLlmsTxt(markdown: string, servable: Set<string>, redirectSo
     return problems
 }
 
-/**
- * Internal `<a href>` targets of a built HTML document as root-relative paths: site-origin
- * and root-relative links. Protocol-relative and off-site links are not ours to check, and
- * /images/* (Cloudflare Images transforms) are served off-dist.
- */
-export function extractPageLinks(html: string): string[] {
+interface PageLinks {
+    links: string[]
+    targets: Set<string>
+}
+
+/** Collect both ends of links in Astro's static HTML without a DOM dependency in the CI job. */
+export function extractPageLinks(html: string, page: string): PageLinks {
     const links: string[] = []
-    for (const match of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
-        const raw = match[1].replaceAll('&amp;', '&')
-        const path = raw.startsWith(`${SITE}/`) ? raw.slice(SITE.length) : raw
-        if (path.startsWith('/') && !path.startsWith('//') && !path.startsWith('/images/')) links.push(path)
+    const targets = new Set<string>()
+    const base = new URL(page, SITE)
+
+    /* Ignore markup inside comments and raw text, but keep opening tags that may have IDs. */
+    const markup = html.replace(/<!--[\s\S]*?-->|(<(script|style|textarea|title)\b[^>]*>)[\s\S]*?<\/\2>/gi, '$1')
+    const tags = /<([a-z][\w:-]*)\s(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi
+    const attributes = /\s([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g
+    for (const [tag, element] of markup.matchAll(tags)) {
+        const isAnchor = element.toLowerCase() === 'a'
+        for (const [, key, double, single, bare] of tag.matchAll(attributes)) {
+            const attr = key.toLowerCase()
+            const value = (double ?? single ?? bare).replaceAll('&amp;', '&')
+            if (attr === 'id' || (isAnchor && attr === 'name')) targets.add(value)
+            if (!isAnchor || attr !== 'href') continue
+            const link = localLink(value, base)
+            // Cloudflare Images transforms are served off-dist.
+            if (link && !link.startsWith('/images/')) links.push(link)
+        }
     }
 
-    return links
+    return { links, targets }
 }
 
 /**
@@ -137,17 +161,24 @@ export function checkPageLinks(
     links: string[],
     servable: Set<string>,
     redirectSources: Set<string>,
-    functionRoutes: Set<string>
+    functionRoutes: Set<string>,
+    documents: Map<string, PageLinks>
 ): string[] {
     const problems = new Set<string>()
     for (const raw of links) {
         const path = normalizePath(raw)
-        if (servable.has(path) || functionRoutes.has(path)) continue
-        problems.add(
-            redirectSources.has(path)
-                ? `links a redirect source "${raw}" — link the canonical target instead`
-                : `links a missing page "${raw}"`
-        )
+        if (redirectSources.has(path)) {
+            problems.add(`links a redirect source "${raw}" — link the canonical target instead`)
+        } else if (!servable.has(path) && !functionRoutes.has(path)) {
+            problems.add(`links a missing page "${raw}"`)
+        } else if (raw.includes('#')) {
+            const targets = documents.get(path.replace(/\/index\.html$/, '/'))?.targets
+            // Empty fragments, #top and text directives do not require an element ID.
+            const fragment = decode(raw.slice(raw.indexOf('#') + 1).split(':~:')[0])
+            if (targets && fragment && fragment.toLowerCase() !== 'top' && !targets.has(fragment)) {
+                problems.add(`links a missing fragment "${raw}"`)
+            }
+        }
     }
 
     return [...problems]
@@ -233,7 +264,7 @@ const isMain = process.argv[1] && import.meta.url.endsWith(process.argv[1].split
 if (isMain) {
     const distDir = process.argv[2] ?? 'dist'
     const { pages, servable } = collectServable(distDir)
-    if (pages.size === 0) {
+    if (![...pages].some((page) => page.endsWith('/'))) {
         process.stderr.write(`\x1b[31mERROR\x1b[0m [dist-crawl] no index.html files found under "${distDir}"\n`)
         process.exit(1)
     }
@@ -258,14 +289,12 @@ if (isMain) {
      * image; /images/* fallbacks (Cloudflare Images) live off-dist and are skipped.
      */
     const functionRoutes = collectFunctionRoutes(process.argv[3] ?? 'functions')
+    const documents = new Map<string, PageLinks>()
     let ogChecked = 0
-    let linksChecked = 0
     for (const page of pages) {
-        const html = readFileSync(join(distDir, page, 'index.html'), 'utf8')
+        const html = readFileSync(join(distDir, page, page.endsWith('/') ? 'index.html' : ''), 'utf8')
         /* Meta-refresh redirect stubs carry only their target link, which _redirects already covers. */
-        const links = /http-equiv="refresh"/.test(html) ? [] : extractPageLinks(html)
-        linksChecked += links.length
-        for (const problem of checkPageLinks(links, servable, redirectSources, functionRoutes)) report(page, problem)
+        if (!/http-equiv="refresh"/.test(html)) documents.set(page, extractPageLinks(html, page))
 
         const ogPath = extractOgImage(html)
         if (!ogPath?.startsWith('/og/')) continue
@@ -275,6 +304,15 @@ if (isMain) {
          * UTF-8 filename on disk, exactly as the llms.txt/_redirects checks do.
          */
         if (!servable.has(normalizePath(ogPath))) report(page, `og:image "${ogPath}" has no built card`)
+    }
+
+    /* A link may point to a page later in the walk. Index all targets before checking any fragments. */
+    let linksChecked = 0
+    for (const [page, { links }] of documents) {
+        linksChecked += links.length
+        for (const problem of checkPageLinks(links, servable, redirectSources, functionRoutes, documents)) {
+            report(page, problem)
+        }
     }
 
     if (!hasError) {
