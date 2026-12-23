@@ -82,7 +82,7 @@ function pageHtml(overrides: HeadOverrides = {}): string {
 // ── hero preload fixtures ─────────────────────────────────────────────────────
 
 const HERO_SRCSET = 'https://lavanti.fi/images/x/w=864 864w, https://lavanti.fi/images/x/w=1728 1728w'
-const HERO_SIZES = '(max-width: 1223px) 100vw, 1224px'
+const HERO_SIZES = '(min-width: 769px) min(1224px, 100vw - 7rem), calc(100vw - 2rem)'
 const HERO_IMG = `<img alt="" fetchpriority="high" sizes="${HERO_SIZES}" src="https://lavanti.fi/images/x/w=1728" srcset="${HERO_SRCSET}" width="1728" height="1320">`
 const HERO_PRELOAD = `<link as="image" fetchpriority="high" imagesizes="${HERO_SIZES}" imagesrcset="${HERO_SRCSET}" rel="preload">`
 
@@ -286,7 +286,7 @@ describe('checkPage', () => {
     })
 
     it('flags a preload whose imagesizes drifted from the hero sizes', () => {
-        const drifted = HERO_PRELOAD.replace('imagesizes="(max-width: 1223px) 100vw, 1224px"', 'imagesizes="100vw"')
+        const drifted = HERO_PRELOAD.replace(`imagesizes="${HERO_SIZES}"`, 'imagesizes="100vw"')
         const problems = checkPage(pageHtml({ body: HERO_IMG, head: drifted }), PAGE_PATH, BUILT_PATHS)
         expect(problems).toContain('image preload imagesizes differs from its hero element sizes')
     })

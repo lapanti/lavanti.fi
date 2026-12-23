@@ -58,8 +58,12 @@ export const HERO_CONFIGS = {
     pageHero: { sizes: '(max-width: 1199px) 100vw, 50vw', variant: 'hero', widths: [864, 1080, 1296, 1728] },
     /** heroBanner/Images.astro `<picture>` desktop `<source>` (front page + split pages). */
     portrait: { sizes: '470px', variant: 'heroPortrait', widths: [560, 720, 1120, 1680] },
-    /** titleBanner/HeroMedia.astro (post pages). */
-    postHero: { sizes: '(max-width: 1223px) 100vw, 1224px', variant: 'hero', widths: [864, 1080, 1296, 1728] },
+    /** Match HeroMedia.astro's 1rem/3.5rem side padding and the figure's 1224px cap. */
+    postHero: {
+        sizes: '(min-width: 769px) min(1224px, 100vw - 7rem), calc(100vw - 2rem)',
+        variant: 'hero',
+        widths: [432, 576, 720, 864, 1080, 1296, 1728],
+    },
     /** heroBanner/Images.astro fallback branch — heroImage without mobileHeroImage. */
     single: { sizes: '(max-width: 768px) 100vw, 470px', variant: 'heroPortrait', widths: [560, 720, 1120, 1680] },
 } as const satisfies Record<string, HeroSrcsetConfig>

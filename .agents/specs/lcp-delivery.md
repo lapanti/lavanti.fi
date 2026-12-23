@@ -2,13 +2,13 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-08-28
+> **Last updated**: 2026-12-23
 
 ---
 
 ## Intent
 
-Post-page LCP is ~4.6 s on preview, of which the hero image accounts for ~3.3 s. Every hero already carries `fetchpriority="high"`, but the browser only discovers the image once the parser reaches the `<img>` — after ~53 KB of inlined CSS and the full head. A `<link rel="preload" as="image">` in the head starts the hero fetch alongside the fonts, directly attacking the largest LCP component. Top Google ranking is the site goal; LCP is the heaviest Core Web Vital lever this site has left.
+Before preloading, post-page LCP was ~4.6 s on preview, of which the hero image accounted for ~3.3 s. A `<link rel="preload" as="image">` in the head starts the hero fetch alongside the fonts. The post hero's `sizes` accounts for the side padding so the browser requests enough pixels for the photo rather than the entire viewport.
 
 Two smaller delivery gaps ride along: HTML documents have no explicit `Cache-Control` (inheriting Cloudflare Pages defaults), and seven `.ttf` fallback files ship in `public/fonts/` although every supported browser takes the woff2 source.
 
@@ -45,7 +45,12 @@ Feature: LCP hero preload and delivery hardening
     Then it contains exactly one link rel="preload" as="image" fetchpriority="high"
     And the link has no crossorigin and no href attribute
     And its imagesrcset equals the hero img's srcset byte-for-byte
-    And its imagesizes equals "(max-width: 1223px) 100vw, 1224px"
+    And its imagesizes equals "(min-width: 769px) min(1224px, 100vw - 7rem), calc(100vw - 2rem)"
+
+  Scenario: A narrow post picks a full-density image without downloading the 864w rendition
+    Given a cold Chromium load at 412 CSS pixels, device scale factor 1.75 and default font size 16px
+    When the post hero occupies 380 CSS pixels
+    Then the preload and img share one 720w request for the 665 device pixels
 
   Scenario: Front page preloads the art-directed pair
     Given the built front page with heroImage and mobileHeroImage
@@ -105,8 +110,8 @@ interface HeroSrcsetConfig {
 }
 
 export const HERO_CONFIGS = {
-    // HeroMedia.astro (post) + titleBanner/Image.astro (page) share variant+widths, differ in sizes
-    postHero:  { sizes: '(max-width: 1223px) 100vw, 1224px', variant: 'hero', widths: [864, 1080, 1296, 1728] },
+    // HeroMedia.astro (post) and titleBanner/Image.astro (page) share the crop but have different slots.
+    postHero:  { sizes: '(min-width: 769px) min(1224px, 100vw - 7rem), calc(100vw - 2rem)', variant: 'hero', widths: [432, 576, 720, 864, 1080, 1296, 1728] },
     pageHero:  { sizes: '(max-width: 1199px) 100vw, 50vw',   variant: 'hero', widths: [864, 1080, 1296, 1728] },
     portrait:  { sizes: '470px',  variant: 'heroPortrait',  widths: [560, 720, 1120, 1680] },  // picture <source>
     landscape: { sizes: '100vw',  variant: 'heroLandscape', widths: [560, 750, 1120, 1680] },  // picture <img>
@@ -158,3 +163,4 @@ _None._
 |------|--------|
 | 2026-08-28 | Initial draft (issue #1379) |
 | 2026-08-28 | Approved by author — status Active (PR #1384) |
+| 2026-12-23 | Match the post hero's padded, capped width and add 432w, 576w and 720w renditions with the same crop. |

@@ -35,7 +35,7 @@ Hero components take their variant, `widths`, and `sizes` from **`HERO_CONFIGS` 
 | Component | Variant | `widths` / `sizes` | Notes |
 |---|---|---|---|
 | `heroBanner/images/BackgroundImage.astro` | `background` | `[960,1920]` / `100vw` | Decorative — `alt=""`. Desktop-only (hidden < 1200px). No `fetchpriority`. |
-| `titleBanner/HeroMedia.astro` | `hero` (`HERO_CONFIGS.postHero`) | `[864,1080,1296,1728]` / `(max-width:1223px) 100vw, 1224px` | Post-page hero. Single `<img>`; art direction is CSS-only. |
+| `titleBanner/HeroMedia.astro` | `hero` (`HERO_CONFIGS.postHero`) | `[432,576,720,864,1080,1296,1728]` / `(min-width: 769px) min(1224px, 100vw - 7rem), calc(100vw - 2rem)` | Post-page hero. Single `<img>`; art direction is CSS-only. |
 | `titleBanner/Image.astro` | `hero` (`HERO_CONFIGS.pageHero`) | `[864,1080,1296,1728]` / `(max-width:1199px) 100vw, 50vw` | Fills `50vw × 45rem` box via `object-fit: cover`. |
 | `heroBanner/Images.astro` | `heroPortrait` + `heroLandscape` (`HERO_CONFIGS.portrait`/`.landscape`/`.single`) | portrait `[560,720,1120,1680]` / `470px`; landscape `[560,750,1120,1680]` / `100vw` | Art-directed `<picture>` (front page + split pages), source boundary 768/769px. |
 | `excerptList/excerpt/Banner.astro` | `1x1` | `[560,750,1120]` / `(max-width:1199px) 100vw, min(33vw, 380px)` | Square thumbnail; 3-column grid on desktop. `loading="lazy"`. |
