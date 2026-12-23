@@ -26,12 +26,12 @@ exports[`<Faq /> > should render 1`] = `
       >
         Q & A
       </span>
-       
+        
       <h2
         data-astro-cid-l5ovrsxi=""
         style="--color: rgb(22, 62, 53);--fontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--fontWeight: 900;--letterSpacing: -0.015em;--letterSpacingDesktop: -0.015em;--maxWidth: none;--sizeBase: 42px;--sizeDesktop: 58px;--sizeTablet: 58px;"
       >
-        Usein kysyttyä
+         Usein kysyttyä 
       </h2>
        
       <div

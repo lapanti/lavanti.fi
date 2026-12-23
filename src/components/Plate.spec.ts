@@ -62,4 +62,12 @@ describe('<Plate />', () => {
 
         expect(plate?.getAttribute('style')).toContain(`--groundColor: ${groundColor};`)
     })
+
+    it.each([1, 2] as const)('should render a level %i heading with its style variables', async (headingLevel) => {
+        const result = await renderAstroComponent(Plate, { props: { heading: 'Lahjoita', headingLevel } })
+        const heading = result.querySelector(`h${headingLevel}`)
+
+        expect(heading).toHaveTextContent('Lahjoita')
+        expect(heading?.getAttribute('style')).toContain('--fontFamily')
+    })
 })

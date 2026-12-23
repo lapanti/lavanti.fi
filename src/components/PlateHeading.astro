@@ -7,12 +7,14 @@ interface Props {
     /** Base letter-spacing; some ramps tighten at desktop via letterSpacingDesktop. */
     letterSpacing?: string
     letterSpacingDesktop?: string
+    /** 1 on a page without a banner, where the plate carries the page heading. */
+    level?: 1 | 2
     maxWidth?: string
     /** Font-size ramp: [base, ≥769px?, ≥1200px?]. Every plate shares family/weight from the display role. */
     sizes: [string] | [string, string] | [string, string, string]
 }
 
-const { color, id, letterSpacing = '-0.015em', letterSpacingDesktop, maxWidth, sizes } = Astro.props
+const { color, id, letterSpacing = '-0.015em', letterSpacingDesktop, level = 2, maxWidth, sizes } = Astro.props
 const [sizeBase, sizeTablet, sizeDesktop] = sizes
 ---
 
@@ -29,6 +31,7 @@ const [sizeBase, sizeTablet, sizeDesktop] = sizes
         sizeTablet: sizeTablet ?? sizeBase,
     }}
 >
+    h1,
     h2 {
         color: var(--color);
         font-family: var(--fontFamily);
@@ -43,12 +46,14 @@ const [sizeBase, sizeTablet, sizeDesktop] = sizes
     }
 
     @media (min-width: 769px) {
+        h1,
         h2 {
             font-size: var(--sizeTablet);
         }
     }
 
     @media (min-width: 1200px) {
+        h1,
         h2 {
             font-size: var(--sizeDesktop);
             letter-spacing: var(--letterSpacingDesktop);
@@ -56,4 +61,15 @@ const [sizeBase, sizeTablet, sizeDesktop] = sizes
     }
 </style>
 
-<h2 id={id}><slot /></h2>
+{/* Two literal tags: Astro doesn't hand the define:vars values to a dynamic one. */}
+{
+    level === 1 ? (
+        <h1 id={id}>
+            <slot />
+        </h1>
+    ) : (
+        <h2 id={id}>
+            <slot />
+        </h2>
+    )
+}
