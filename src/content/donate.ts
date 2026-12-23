@@ -10,18 +10,20 @@ export interface DonateCopy {
         /** Group label for the preset buttons and the own-amount field. */
         legend: string
         own: string
-        /** Shown when the own amount is not a whole euro amount from 10 to 1 000. */
+        /** Shown when the own amount is not whole euros from 10 to 1000. */
         invalid: string
     }
     /** Under the amounts: where a donation over the maximum goes. */
     larger: string
     lead: (association: string) => string
-    /** The 6 000 € cap and the 2 000 € disclosure threshold. */
+    /** The 6000 € cap and the 2000 € disclosure threshold. Amounts in the copy use no-break spaces. */
     limits: string
     /** Why MobilePay asks to share the donor's name. */
     nameNote: string
     /** The button; `euros` is a number, or "%s" for the page script to fill in. */
     pay: (euros: number | string) => string
+    /** The disabled button while the own amount is invalid. */
+    payNoAmount: string
     /** Shown in the MobilePay app; 3–100 characters. */
     paymentDescription: string
     states: {
@@ -46,6 +48,7 @@ export const donateContent: Record<Lang, DonateCopy> = {
         limits: 'I can accept at most €6,000 from one donor, counting every way of donating together. If your donations come to €2,000 or more in total, your name is listed in my election funding disclosure.',
         nameNote: 'MobilePay asks whether you share your name with us. The law requires me to know who donated.',
         pay: (euros) => `Donate €${euros} with MobilePay`,
+        payNoAmount: 'Donate with MobilePay',
         paymentDescription: 'Donation to the election fundraiser',
         states: {
             checking: 'Checking your donation with MobilePay…',
@@ -60,16 +63,17 @@ export const donateContent: Record<Lang, DonateCopy> = {
     },
     fi: {
         amounts: {
-            invalid: 'Kirjoita summa kokonaisina euroina väliltä 10–1 000.',
+            invalid: 'Kirjoita summa kokonaisina euroina väliltä 10–1 000.',
             legend: 'Summa',
-            own: 'Muu summa (10–1 000 €)',
+            own: 'Muu summa (10–1 000 €)',
         },
-        larger: 'Yli 1 000 euron lahjoituksen voit tehdä tilisiirrolla alla.',
+        larger: 'Yli 1 000 euron lahjoituksen voit tehdä tilisiirrolla alla.',
         lead: (association) =>
             `Lahjoitus menee tukiyhdistykseni ${association}:n vaalikeräykseen. Valitse summa, niin MobilePay avautuu summa valmiiksi täytettynä.`,
-        limits: 'Samalta lahjoittajalta voin ottaa vastaan enintään 6 000 euroa, kun kaikki lahjoitustavat lasketaan yhteen. Jos lahjoituksesi ovat yhteensä vähintään 2 000 euroa, nimesi ilmoitetaan vaalirahoitusilmoituksessa.',
+        limits: 'Samalta lahjoittajalta voin ottaa vastaan enintään 6 000 euroa, kun kaikki lahjoitustavat lasketaan yhteen. Jos lahjoituksesi ovat yhteensä vähintään 2 000 euroa, nimesi ilmoitetaan vaalirahoitusilmoituksessa.',
         nameNote: 'MobilePay kysyy, jaatko nimesi meille. Laki edellyttää, että tiedän, kuka lahjoitti.',
         pay: (euros) => `Lahjoita ${euros} € MobilePayllä`,
+        payNoAmount: 'Lahjoita MobilePayllä',
         paymentDescription: 'Lahjoitus vaalikeräykseen',
         states: {
             checking: 'Tarkistamme lahjoitustasi MobilePaystä…',
@@ -84,16 +88,17 @@ export const donateContent: Record<Lang, DonateCopy> = {
     },
     sv: {
         amounts: {
-            invalid: 'Skriv ett belopp i hela euro från 10 till 1 000.',
+            invalid: 'Skriv ett belopp i hela euro från 10 till 1 000.',
             legend: 'Belopp',
-            own: 'Annat belopp (10–1 000 €)',
+            own: 'Annat belopp (10–1 000 €)',
         },
-        larger: 'Vill du ge mer än 1 000 euro kan du göra en banköverföring nedan.',
+        larger: 'Vill du ge mer än 1 000 euro kan du göra en banköverföring nedan.',
         lead: (association) =>
             `Gåvan går till valinsamlingen hos min stödförening ${association}. Välj ett belopp så öppnas MobilePay med beloppet ifyllt.`,
-        limits: 'Jag kan ta emot högst 6 000 euro av samma givare, när alla sätt att ge räknas ihop. Om dina gåvor sammanlagt uppgår till minst 2 000 euro, anges ditt namn i min valfinansieringsredovisning.',
+        limits: 'Jag kan ta emot högst 6 000 euro av samma givare, när alla sätt att ge räknas ihop. Om dina gåvor sammanlagt uppgår till minst 2 000 euro, anges ditt namn i min valfinansieringsredovisning.',
         nameNote: 'MobilePay frågar om du delar ditt namn med oss. Lagen kräver att jag vet vem som har gett.',
         pay: (euros) => `Ge ${euros} € med MobilePay`,
+        payNoAmount: 'Ge med MobilePay',
         paymentDescription: 'Gåva till valinsamlingen',
         states: {
             checking: 'Vi kontrollerar din gåva hos MobilePay…',
