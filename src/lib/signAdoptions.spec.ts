@@ -281,9 +281,9 @@ describe('generators', () => {
 })
 
 describe('handleSubmit', () => {
-    it('stores a pending row and returns the ref and token as JSON', async () => {
+    it('returns a ref and token through the last millisecond of 29 August in Helsinki', async () => {
         const { calls, db } = fakeDb()
-        const res = await handleSubmit(post(valid), env(db), turnstile(true), NOW, gen)
+        const res = await handleSubmit(post(valid), env(db), turnstile(true), new Date('2027-08-29T20:59:59.999Z'), gen)
         expect(res.status).toBe(200)
         expect(await res.json()).toEqual({ ref: 'K-12345', token: 'secret-token' })
         expect(calls).toHaveLength(1)
@@ -291,6 +291,47 @@ describe('handleSubmit', () => {
         expect(calls[0].args).toContain('K-12345')
         expect(calls[0].args).toContain(await hashToken('secret-token'))
         expect(calls[0].args).not.toContain('secret-token')
+    })
+
+    it('closes JSON intake at Helsinki midnight before Turnstile, storage or payment', async () => {
+        const { calls, db } = fakeDb()
+        const fetch = vi.fn(turnstile(true))
+        const online = { ...env(db), ...MOBILEPAY_ENV, MOBILEPAY_WEBHOOK_SECRET: 'whsec' }
+        const res = await handleSubmit(post(valid), online, fetch, new Date('2027-08-29T21:00:00Z'))
+        expect(res.status).toBe(410)
+        expect(await res.json()).toEqual({ error: 'suljettu' })
+        expect(fetch).not.toHaveBeenCalled()
+        expect(calls).toHaveLength(0)
+    })
+
+    it('redirects a late plain post to the localized closed notice, even without a name', async () => {
+        const { calls, db } = fakeDb()
+        const verify = vi.fn(turnstile(true))
+        const res = await handleSubmit(
+            post({ ...unnamed, lang: 'en' }, 'text/html'),
+            env(db),
+            verify,
+            new Date('2027-08-31T03:17:00Z')
+        )
+        expect(res.status).toBe(303)
+        expect(res.headers.get('Location')).toBe('https://lavanti.fi/en/adopt/?virhe=suljettu#suljettu')
+        expect(verify).not.toHaveBeenCalled()
+        expect(calls).toHaveLength(0)
+    })
+
+    it('does not store an adoption if verification crosses midnight', async ({ onTestFinished }) => {
+        vi.useFakeTimers({ toFake: ['Date'] }).setSystemTime(new Date('2027-08-29T20:59:59Z'))
+        onTestFinished(() => {
+            vi.useRealTimers()
+        })
+        const { calls, db } = fakeDb()
+        const res = await handleSubmit(post(valid), env(db), () => {
+            vi.setSystemTime(new Date('2027-08-29T21:00:00Z'))
+
+            return turnstile(true)()
+        })
+        expect(res.status).toBe(410)
+        expect(calls).toHaveLength(0)
     })
 
     it('stores the message unmoderated; message_at stays free for the payment-step edit', async () => {
@@ -324,7 +365,7 @@ describe('handleSubmit', () => {
         expect(await res.json()).toEqual({ error: 'quantity' })
         expect(calls).toHaveLength(0)
 
-        const back = await handleSubmit(post({ ...valid, email: 'x', lang: 'en' }, ''), env(db), turnstile(true))
+        const back = await handleSubmit(post({ ...valid, email: 'x', lang: 'en' }, ''), env(db), turnstile(true), NOW)
         expect(back.headers.get('Location')).toBe('https://lavanti.fi/en/adopt/?virhe=email#lomake')
     })
 
@@ -374,16 +415,20 @@ describe('handleSubmit', () => {
         errorLog.mockRestore()
     })
 
-    it('sends a malformed body back to the Finnish form', async () => {
+    it('only asks to retry a malformed post while intake is open', async () => {
         const req = new Request('https://lavanti.fi/api/adoptoi', { body: 'x', method: 'POST' })
-        const res = await handleSubmit(req, env(), turnstile(true))
+        const res = await handleSubmit(req, env(), turnstile(true), NOW)
         expect(res.headers.get('Location')).toBe('https://lavanti.fi/fi/adoptoi/?virhe=lomake#lomake')
         const jsonReq = new Request('https://lavanti.fi/api/adoptoi', {
             body: 'x',
             headers: { Accept: 'application/json' },
             method: 'POST',
         })
-        expect(await (await handleSubmit(jsonReq, env(), turnstile(true))).json()).toEqual({ error: 'lomake' })
+        const open = await handleSubmit(jsonReq.clone(), env(), turnstile(true), NOW)
+        expect(await open.json()).toEqual({ error: 'lomake' })
+        const closed = await handleSubmit(jsonReq, env(), turnstile(true), new Date('2027-08-29T21:00:00Z'))
+        expect(closed.status).toBe(410)
+        expect(await closed.json()).toEqual({ error: 'suljettu' })
     })
 })
 

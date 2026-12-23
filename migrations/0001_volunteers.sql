@@ -1,6 +1,6 @@
 -- D1 schema for the volunteer sign-up and the counted /lahjoita shortcut.
 -- Apply: npx wrangler d1 execute lavanti-fi --remote --file=migrations/0001_volunteers.sql
--- Retention: volunteers are deleted after 2027-07-31, clicks after 13 months
+-- Retention: volunteers are deleted on 2027-07-31, clicks after 13 months
 -- (.github/workflows/volunteer-purge.yml).
 
 CREATE TABLE IF NOT EXISTS volunteers (

@@ -47,6 +47,7 @@ export const volunteerContent: Record<Lang, VolunteerLocale> = {
             name: 'Enter your name.',
             palvelu: 'Signing up does not work right now. Please try again shortly or email lauri@lavanti.fi.',
             phone: 'Check the phone number.',
+            suljettu: 'Volunteer sign-ups are closed.',
             varmistus: 'The check failed. Please try again.',
         },
         help: {
@@ -88,6 +89,7 @@ export const volunteerContent: Record<Lang, VolunteerLocale> = {
             palvelu:
                 'Ilmoittautuminen ei juuri nyt onnistu. Yritä hetken päästä uudelleen tai lähetä viesti osoitteeseen lauri@lavanti.fi.',
             phone: 'Tarkista puhelinnumero.',
+            suljettu: 'Ilmoittautuminen vapaaehtoiseksi on päättynyt.',
             varmistus: 'Varmistus epäonnistui. Yritä uudelleen.',
         },
         help: {
@@ -129,6 +131,7 @@ export const volunteerContent: Record<Lang, VolunteerLocale> = {
             palvelu:
                 'Anmälan fungerar inte just nu. Försök igen om en stund eller skicka e-post till lauri@lavanti.fi.',
             phone: 'Kontrollera telefonnumret.',
+            suljettu: 'Anmälan för frivilliga är stängd.',
             varmistus: 'Kontrollen misslyckades. Försök igen.',
         },
         help: {

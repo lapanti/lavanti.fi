@@ -1,0 +1,30 @@
+---
+import { helsinkiDateOf } from '../lib/publishing'
+import { siteToday } from '../lib/siteToday'
+
+interface Props {
+    closesAt: number
+    message: string
+}
+
+const { closesAt, message } = Astro.props
+const closed = siteToday() >= helsinkiDateOf(new Date(closesAt))
+---
+
+<style>
+    #suljettu {
+        font-weight: var(--fontWeightsSemibold);
+        scroll-margin-top: 6.5rem;
+    }
+    /* A plain POST targets the notice even if this page was built before closing and scripts are off. */
+    #suljettu:not(.closed, :target),
+    #suljettu:is(.closed, :target) ~ :global([data-intake]) {
+        display: none;
+    }
+</style>
+
+<p class:list={{ closed }} data-closes-at={closesAt} id="suljettu" role="status" tabindex="-1">
+    {message}
+</p>
+
+<script src="./formDeadline.client.ts"></script>

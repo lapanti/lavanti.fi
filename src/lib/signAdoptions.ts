@@ -22,7 +22,9 @@ import {
     errorMessage,
     type FetchLike,
     hasBearer,
+    intakeClosed,
     json,
+    readLocalizedForm,
     redirect,
     text,
     timingSafeEqual,
@@ -87,6 +89,7 @@ export const ADOPTION_MUNICIPALITIES = [...DISTRICT_MUNICIPALITIES, NO_PREFERENC
 export type AdoptionMunicipality = (typeof ADOPTION_MUNICIPALITIES)[number]
 
 export const MAX_NAME_LENGTH = 24
+export const ADOPTION_INTAKE_END = Date.parse(helsinkiDayStartUtc('2027-08-30'))
 const MAX_MESSAGE_LENGTH = 140
 /** Smallest number of approved rows (or opted-in names) the wall shows anything for. */
 const MIN_WALL = 3
@@ -359,23 +362,19 @@ export const handleSubmit = async (
     request: Request,
     env: AdoptionEnv,
     fetchFn: FetchLike,
-    now = new Date(),
+    now?: Date,
     gen: Generators = defaultGenerators
 ): Promise<Response> => {
     const origin = new URL(request.url).origin
+    const submittedAt = now ?? new Date()
     const asJson = wantsJson(request)
-    let form: FormData
-    try {
-        form = await request.formData()
-    } catch {
-        return asJson ? json({ error: 'lomake' }, 400) : backToForm(origin, FORM_PATH.fi)('lomake')
-    }
-    const langField = text(form, 'lang') as Lang
-    const lang: Lang = LANGS.includes(langField) ? langField : 'fi'
+    const { form, lang } = await readLocalizedForm(request)
     const fail = (code: string, status = 400) =>
         asJson ? json({ error: code }, status) : backToForm(origin, FORM_PATH[lang])(code)
 
-    const parsed = parseAdoption(form, now)
+    if (intakeClosed(ADOPTION_INTAKE_END, now)) return fail('suljettu', 410)
+    if (!form) return fail('lomake')
+    const parsed = parseAdoption(form, submittedAt)
     if (!parsed.ok) {
         if (parsed.error !== 'honeypot') return fail(parsed.error)
         // A filled honeypot looks like success to the bot, and nothing is stored.
@@ -402,6 +401,7 @@ export const handleSubmit = async (
     const tokenHash = await hashToken(token)
     let ref: string
     for (let attempt = 1; ; attempt++) {
+        if (intakeClosed(ADOPTION_INTAKE_END, now)) return fail('suljettu', 410)
         ref = gen.ref()
         try {
             await env.DB.prepare(
@@ -453,7 +453,7 @@ export const handleSubmit = async (
     if (config && env.DB) {
         try {
             const redirectUrl = await withTimeout(
-                startPayment(env.DB, config, fetchFn, origin, ref, r, now),
+                startPayment(env.DB, config, fetchFn, origin, ref, r, submittedAt),
                 SUBMIT_PAYMENT_TIMEOUT_MS
             )
 

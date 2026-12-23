@@ -133,6 +133,10 @@ const initAdoptionForm = (): void => {
                 ref?: string
                 token?: string
             }
+            if (result.error === 'suljettu') {
+                window.location.replace('#suljettu')
+                return
+            }
             if (!res.ok || !result.ref) throw new Error(result.error ?? 'lomake')
             // Stored first: the payment step needs the token to offer MobilePay again after a failed try.
             writeStoredAdoption(() => window.sessionStorage, {

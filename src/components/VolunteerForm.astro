@@ -3,7 +3,8 @@ import type { Lang } from '../content/nav'
 
 import { TURNSTILE_SITE_KEY, volunteerContent } from '../content/volunteer'
 import { utmFormScript } from '../lib/utmFormScript'
-import { HELP_OPTIONS, MUNICIPALITIES } from '../lib/volunteers'
+import { HELP_OPTIONS, MUNICIPALITIES, VOLUNTEER_INTAKE_END } from '../lib/volunteers'
+import FormDeadline from './FormDeadline.astro'
 import Link from './Link.astro'
 
 interface Props {
@@ -93,6 +94,7 @@ const errorScript = `(function () {
 
     var code = new URLSearchParams(window.location.search).get('virhe')
     var saved = store(function (s) { var v = s.getItem(KEY); s.removeItem(KEY); return v })
+    if (code === 'suljettu') return
     // Browsers may refill fields from their own form cache, so check after load too.
     updateReady()
     window.addEventListener('pageshow', function () { sent = false; updateReady() })
@@ -110,7 +112,8 @@ const errorScript = `(function () {
 ---
 
 <!-- Styled by .site-form in GlobalStyle.astro, shared with RecommendationForm.astro. -->
-<form action="/api/liity" class="site-form" id="lomake" method="post">
+<FormDeadline closesAt={VOLUNTEER_INTAKE_END} message={t.errors.suljettu} />
+<form action="/api/liity" class="site-form" data-intake id="lomake" method="post">
     <p class="form-error" hidden id="volunteer-error" role="alert" tabindex="-1"></p>
 
     <p class="required-note">{t.requiredNote}</p>

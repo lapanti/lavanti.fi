@@ -21,7 +21,9 @@ import {
     errorMessage,
     type FetchLike,
     hasBearer,
+    intakeClosed,
     json,
+    readLocalizedForm,
     redirect,
     text,
     verifyTurnstile,
@@ -50,6 +52,7 @@ export const MOBILEPAY_URL = 'https://mobilepay.fi/Yrityksille/Maksulinkki/maksu
 
 export const MUNICIPALITIES = ['kirkkonummi', 'espoo', 'vantaa', 'muu-uusimaa', 'muu'] as const
 export const HELP_OPTIONS = ['jakaminen', 'tapahtumat', 'some', 'muu'] as const
+export const VOLUNTEER_INTAKE_END = Date.parse(helsinkiDayStartUtc('2027-07-31'))
 
 /** Bump when the consent wording on the form or in the privacy notice changes. */
 const CONSENT_VERSION = '2026-10'
@@ -145,20 +148,16 @@ export const handleSignup = async (
     request: Request,
     env: VolunteerEnv,
     fetchFn: FetchLike,
-    now = new Date()
+    now?: Date
 ): Promise<Response> => {
     const origin = new URL(request.url).origin
-    let form: FormData
-    try {
-        form = await request.formData()
-    } catch {
-        return backToForm(origin, FORM_PATH.fi)('lomake')
-    }
-    const langField = text(form, 'lang') as Lang
-    const lang: Lang = LANGS.includes(langField) ? langField : 'fi'
+    const submittedAt = now ?? new Date()
+    const { form, lang } = await readLocalizedForm(request)
     const back = backToForm(origin, FORM_PATH[lang])
 
-    const parsed = parseVolunteer(form, now)
+    if (intakeClosed(VOLUNTEER_INTAKE_END, now)) return back('suljettu')
+    if (!form) return back('lomake')
+    const parsed = parseVolunteer(form, submittedAt)
     if (!parsed.ok) {
         // A filled honeypot looks like success to the bot, and nothing is stored.
         return parsed.error === 'honeypot' ? redirect(`${origin}${THANKS_PATH[lang]}`, 303) : back(parsed.error)
@@ -173,6 +172,7 @@ export const handleSignup = async (
     }
     if (!(await verifyTurnstile(form, request, env.TURNSTILE_SECRET, fetchFn))) return back('varmistus')
 
+    if (intakeClosed(VOLUNTEER_INTAKE_END, now)) return back('suljettu')
     const r = parsed.row
     try {
         await env.DB.prepare(
