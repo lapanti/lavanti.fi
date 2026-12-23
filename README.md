@@ -61,6 +61,10 @@ npm run test:e2e:smoke
 
 Playwright builds the site and starts its own preview at `http://127.0.0.1:49317`, ignoring `E2E_URL`. Only `*.smoke.ts` tests run; Chromium snapshots and CDP tests stay in the default suite.
 
+The separate [Sitemap reflow audit](.github/workflows/reflow.yml) runs on Mondays and on demand. It checks every URL in the local production sitemap in Chromium at 320px and 360px. The job summary lists pages that fail to load or overflow the document by more than 1px after fonts settle. Pull requests keep the representative Playwright checks.
+
+To reproduce locally, run `npx playwright install chromium` once, then `npm run build && npm run check:reflow`. The audit starts and stops its own loopback preview and blocks external requests.
+
 ### Field Core Web Vitals
 
 [Field Core Web Vitals (CrUX)](.github/workflows/field-web-vitals.yml) runs Mondays at 07:15 UTC or manually from Actions. Its run summary shows the [Chrome UX Report](https://developer.chrome.com/docs/crux/api) 28-day collection period and 75th percentiles for mobile and desktop across `https://lavanti.fi`. Good thresholds are LCP ≤ 2500 ms, INP ≤ 200 ms and CLS ≤ 0.1 (unitless). Missing metrics and insufficient samples count as **unknown**, not a pass.
