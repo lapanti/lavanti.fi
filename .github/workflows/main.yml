@@ -200,19 +200,26 @@ jobs:
         run: npm ci
       - name: Run unit tests
         run: npm run test:coverage
-      - name: Check LCOV report for SonarCloud
+      - name: Report Vitest coverage outside src/lib
+        run: npm run test:coverage:areas
+      - name: Check LCOV reports for SonarCloud
         run: |
-          if [ ! -s coverage/lcov.info ] || ! grep -q '^SF:src/lib/[^[:space:]]' coverage/lcov.info; then
-            echo "::error::coverage/lcov.info is missing or has no src/lib source records"
-            exit 1
-          fi
+          check_lcov() {
+            local report="$1" root="$2"
+            if [ ! -s "$report" ] || ! grep -q "^SF:$root/[^[:space:]]" "$report"; then
+              echo "::error::$report is missing or has no $root source records"
+              exit 1
+            fi
+          }
+          check_lcov coverage/lcov.info src/lib
+          for area in src scripts functions; do
+            check_lcov coverage/areas/lcov.info "$area"
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: coverage-folder
           path: coverage
-      - name: Report Vitest coverage outside src/lib
-        run: npm run test:coverage:areas
-  
+
   sonarcloud:
     runs-on: ubuntu-latest
     needs: [unit-test]
