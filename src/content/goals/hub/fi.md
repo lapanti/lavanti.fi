@@ -14,7 +14,7 @@ Tarjoan Suomelle viisi asiaa. Jokaisella on luku, ja jokaisella on hinta.
 | Kärki | Mitä saat | Mitä se maksaa |
 |---|---|---|
 | **1. Saastuttaja maksaa, työ kevenee** | Päästöillä on hinta, ja keskituloisen ansiotulovero kevenee 0,5 miljardilla eurolla | Tuo 0,8 miljardia euroa vuodessa |
-| **2. Suomi auki osaajille** | 50 000 uutta työperäistä muuttajaa vuodessa vuoteen 2030 mennessä, lupa kahdessa viikossa | Hintaa ei ole vielä laskettu |
+| **2. Suomi auki osaajille** | 50 000 uutta työperäistä muuttajaa vuodessa vuoteen 2030 mennessä, lupa kahdessa viikossa | Ei menolisäystä |
 | **3. Puoli vuotta kummallekin vanhemmalle** | Vanhempainvapaa 6+6+6: kuusi kuukautta kummallekin ja kuusi jaettavaksi | Kustannusneutraali: raha siirtyy kotihoidon tuesta |
 | **4. Perustulo alkaa 260 eurosta** | 260 euroa kuukaudessa jokaiselle täysi-ikäiselle, 55 000 pienituloista vähemmän | 0,8 miljardia euroa vuodessa |
 | **5. Toimittajan voi aina vaihtaa** | Yksikään julkinen tietojärjestelmä ei jää yhden yhtiön varaan | Säästää 0,2 miljardia euroa vuodessa |
