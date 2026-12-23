@@ -39,6 +39,8 @@ export const SKIP_MARKER = '[skip-updated-date]'
 
 const ENTRY_FILE = /^src[/\\]content[/\\](posts|newsletters)[/\\](\d+)[/\\](?:fi|sv|en)\.mdx$/
 const ENTRY_META = /^src[/\\]content[/\\](posts|newsletters)[/\\](\d+)[/\\]meta\.json$/
+/* A goals unit: src/content/goals/<unit>/{meta.json, fi.md, sv.md, en.md}; the date lives in meta.json. */
+const GOALS_FILE = /^src[/\\]content[/\\](goals)[/\\]([a-z0-9-]+)[/\\](?:(?:fi|sv|en)\.md|meta\.json)$/
 const PAGE_FILE = /^src[/\\]pages[/\\].+\.mdx$/
 
 export const PLEDGES_PATH = 'src/content/pledges.json'
@@ -60,7 +62,7 @@ export interface Offender {
 /** A unit is one page file, or one collection entry directory shared by its three locales. */
 export function unitOf(file: string): { unit: string; field: string } | null {
     const normalised = file.replace(/\\/g, '/')
-    const entry = ENTRY_FILE.exec(normalised) ?? ENTRY_META.exec(normalised)
+    const entry = ENTRY_FILE.exec(normalised) ?? ENTRY_META.exec(normalised) ?? GOALS_FILE.exec(normalised)
     if (entry) {
         const dir = `src/content/${entry[1]}/${entry[2]}`
 

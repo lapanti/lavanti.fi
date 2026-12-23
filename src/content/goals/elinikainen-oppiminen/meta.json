@@ -1,0 +1,62 @@
+{
+  "kind": "goal",
+  "theme": "sivistys-saumattomaksi",
+  "order": 5,
+  "group": null,
+  "ai": false,
+  "anchor": "elinikainen-oppiminen",
+  "aliases": [
+    "ammatillinen-koulutus"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Valtioneuvosto",
+      "title": "Jatkuvaan oppimiseen avautuu uusia mahdollisuuksia, mutta uudistusta on jatkettava",
+      "url": "https://valtioneuvosto.fi/-/1410845/jatkuvaan-oppimiseen-avautuu-uusia-mahdollisuuksia-mutta-uudistusta-on-jatkettava-",
+      "date": "2023-03-01"
+    },
+    {
+      "n": 2,
+      "publisher": "Elinkeinoelämän valtuuskunta EVA",
+      "title": "Koulutuksen uusi valuutta: Koulutustili rahoittaisi oppimista läpi työuran (EVA Analyysi N:o 178, Jussi Pyykkönen ja Osmo Soininvaara)",
+      "url": "https://www.eva.fi/blog/2026/11/17/koulutuksen-uusi-valuutta/",
+      "date": "2026-11-17"
+    },
+    {
+      "n": 3,
+      "publisher": "Osmo Soininvaara",
+      "title": "Koulutuksen uusi valuutta",
+      "url": "https://www.soininvaara.fi/2026/11/20/koulutuksen-uusi-valuutta/",
+      "date": "2026-11-20"
+    }
+  ],
+  "relatedPosts": [87, 22],
+  "fiscal": {
+    "mEur": -100,
+    "note": "Fiskaalinen kehys rivi S5 'Aikuisen oikeus osaamisen päivittämiseen', −0,1 mrd €/v 2031; oma mitoitus, ei EVAn luku (EVA Analyysi 178 ei anna koulutustilille euromäärää). Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
+  },
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "Review round 2, 17.12.2026: sources 2 and 3 opened. EVA's page confirms the authors, the date and 'lyhyempiin osaamisen ajokortteihin ja täydentäviin ammattiopintoihin', and describes a course-specific 'omavastuu' that 'kerryttää tilin velkasaldoa'; it does not say how money accrues. Accrual by work years is only in Soininvaara's blog ('Esitämme, että yhteiskunnan antama raha tulee koulutustilin kautta tehtyjen työvuosien tahdissa'), so the body now attributes it to him ('Soininvaaran mukaan'), paraphrased, not quoted. New clause: 'malliin kuuluu myös opiskelijan omavastuu' (blog: 'Opiskelijalla on omavastuu opiskelukustannuksistaan'). DECISION NEEDED: does Lauri's adult account carry an own share? The commitment says only that money accrues for each work year. The 100 M€ is back on the right ('Mitoitan aikuisen oikeuteen'), because fiscal row S5 was sized for the right and EVA gives the account no sum; whether 100 M€ is also his sizing for the account is open. Commitment 'koulutustili' and the summary were reworded for plain Finnish.",
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [87,22] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
+    "F4 17.12.2026 (Lauri: take as the practical tool the koulutustili that Soininvaara and Pyykkönen proposed for education at large, but do not mix it with studying for a first degree): new commitment 'koulutustili', adults only, with the limit written into the commitment and the body. Title, price and the other three commitments are unchanged; the summary now opens with the account.",
+    "F4 sources: EVA Analyysi N:o 178 (Pyykkönen and Soininvaara, 17.11.2026) was read from EVA's publication page and EVA's press release; the PDF itself could not be read, so there are no page numbers. 'Tilille kertyisi yhteiskunnan rahaa tehtyjen työvuosien tahdissa' rests on Soininvaara's own blog of 20.11.2026 (source 3: 'Esitämme, että yhteiskunnan antama raha tulee koulutustilin kautta tehtyjen työvuosien tahdissa'); whether the PDF says the same was not checked. 'lyhyisiin täydentäviin opintoihin' follows EVA's page ('osaamisen ajokortit' and supplementary vocational studies).",
+    "F4 DECISION NEEDED: the same paper replaces opintoraha and opintolaina with the account and adds an income-contingent own share to higher education. Lauri publicly rejected paid degrees on 17.11.2026; the unit therefore says 'Otan mallista vain aikuisia koskevan osan'. Decide whether naming the authors and EVA in the body is wanted, or the names only in the source list.",
+    "F4 DECISION NEEDED: the wiki (tekoaly-muuttaa-ei-korvaa-tyota, 29.10.2026) records that Lauri narrowed 'oikeus' to a necessity, not a statutory right, yet commitment 'oikeus-paivittaa-osaaminen' still says 'Ajan lakiin'. Left unchanged because the feedback did not touch it. EVA's model names the state, municipalities, Työllisyysrahasto, the employer and the student as funders; the unit says only 'yhteiskunnan rahaa'. How the account relates to basic income and studying on unemployment benefit (Lauri 31.10.2026) is not stated.",
+    "F4: 'aikuiskoulutustuki lakkautettiin 2024' was NOT written into the body: the year and the government press release were seen only as a search-result summary. EVA's page calls the benefit 'lakkautettu'. A verbatim Soininvaara quote candidate (blog 20.11.2026): 'Aikuiskoulutustuessa oli suuria vikoja, mutta oli kummallista vain lakkauttaa se ilman, että mitään parempaa tuli tilalle.' It does not fit the 120-word body.",
+    "No legacy anchor in index.md (the measure sat under #vieko-tekoaly-tyopaikat, owned by theme 4); anchor and alias reuse the background page's ids 'elinikainen-oppiminen' and 'ammatillinen-koulutus'.",
+    "Source 1 opened in review (press release dated 1.3.2023, title confirmed). The page does NOT mention osaamistili or a missing cost estimate, so the sentence 'kuvasi osaamistilin vaihtoehdot, mutta jätti hinnan laskematta' (from fiskaalinen-kehys S5) was removed; the footnote now backs only 'uudistusta on jatkettava'. Fix S5's citation in the background page or supply the report that does describe osaamistili.",
+    "Second review, language only: commitments 'oikeus-paivittaa-osaaminen' and 'opintopolut' put in the partitive after 'Ajan' ('aikuiselle oikeutta', 'opintopolkuja').",
+    "'Se olisi oikeus eikä pakko' and 'osaamista pitää päivittää tiheämmin kuin ennen' come from the background page koulutus-ja-tekoaly#elinikainen-oppiminen, not from index.md. 'silloin, kun oma työ muuttuu' is the drafter's gloss; the background says only 'työuransa aikana useammin kuin kerran'.",
+    "Title changed from a statement of fact ('Aikuisella on oikeus ...') to a stand ('Aikuisella pitää olla oikeus ...').",
+    "'ilman vuosien korvaavia opintoja' simplified to 'alan vaihtaminen ei vie vuosia' in summary and commitment.",
+    "The employer training tax incentive (source l. 157) is already a commitment in theme 4's goal 'vieko-tekoaly-tyopaikat', so it is only referred to here, not committed twice. It has no fiscal row or cost estimate. Decide which theme should own it.",
+    "Commitment 'tulot-opiskelun-aikana' restates the source's 'ilman tulotason romahtamista' (l. 151); the source names no mechanism or benefit level for it.",
+    "No wiki position note backs the adult right to update skills; it rests on index.md and the background pages only.",
+    "'Modulaariset opintopolut' is written in plain words as 'osista koottavat opintopolut'.",
+    "Measures that stay with theme 4 'tekoäly ja työ' and are not repeated here: strengthening employment services before touching dismissal protection, earnings-related benefit tied to work history, the 80 % employment target (75,8 %), LähiTapiola survey 62 % / 32 %.",
+    "Candidate figure not used: EY 2025 via wiki/sources/hietanen-hirvonen-tekoalysopimukset-2026 (56 % of Finnish employees have had under 4 h of AI training), second-hand, no primary link.",
+    "No proof line: nothing in the wiki shows a council act or initiative on adult learning."
+  ]
+}

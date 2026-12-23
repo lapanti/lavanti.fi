@@ -1,0 +1,73 @@
+{
+  "kind": "goal",
+  "theme": "sivistys-saumattomaksi",
+  "order": 1,
+  "group": null,
+  "ai": false,
+  "anchor": "perhe-varhaiskasvatus-ja-koulu",
+  "aliases": [
+    "kotihoidon-tuki-uudistus"
+  ],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Kela",
+      "title": "Vanhempainpäivärahat",
+      "url": "https://www.kela.fi/web/selkokieli/vanhempainpaivarahat",
+      "date": "2026-01-01"
+    },
+    {
+      "n": 2,
+      "publisher": "Kela",
+      "title": "Isät käyttivät lähes neljäsosan vanhempainvapaista vuonna 2025",
+      "url": "https://www.kela.fi/tietotarjotin/1397484-isat-kayttivat-lahes-neljasosan-vanhempainvapaista-vuonna-2025",
+      "date": "2026"
+    },
+    {
+      "n": 3,
+      "publisher": "Kela",
+      "title": "Kotihoidon tuen saajamäärä on lähes puolittunut kymmenessä vuodessa",
+      "url": "https://www.kela.fi/tietotarjotin/1359979-kotihoidon-tuen-saajamaara-on-lahes-puolittunut-kymmenessa-vuodessa",
+      "date": "2026-03-12"
+    },
+    {
+      "n": 4,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Meno- ja rakennekartoitus (VM 2026:44), s. 342–348",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/d77f84d1-c6fd-45d8-9a1f-ef6ccd595718/content",
+      "date": "2026"
+    },
+    {
+      "n": 5,
+      "publisher": "Sosiaali- ja terveysministeriö",
+      "title": "Selvitys perhevapaajärjestelmän kehittämiseksi (STM raportteja ja muistioita 2026:21)",
+      "url": "https://julkaisut.valtioneuvosto.fi/items/098bf05c-321d-4ef6-bb29-bb44086608ab",
+      "date": "2026-06-01"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": 0,
+    "note": "Fiskaalinen kehys rivi S11. Luku 0 pätee vain porrastettuun ensiaskeleeseen: STM 2026:21 taulukko 4 arvioi, että kotihoidon tuen korvaaminen kolmen kuukauden kiinteäkorvauksisella lisäjaksolla kummallekin vanhemmalle lisää perhevapaakustannuksia nettona 15–26 M€/v (tuen poisto −164 M€). Täydelle ansiosidonnaiselle 6+6+6-mallille ei ole tuoretta arviota; ainoa löytynyt on eduskunnan tietopalvelun vuoden 2016 luku 154–252 M€/v netto silloiseen järjestelmään verrattuna. Rivi S11 taustasivulla sanoo yhä '137 M€ siirtyy samansuuruisena'; se on päivitettävä."
+  },
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "APPROVED (Finnish text) by Lauri 17.12.2026, verbatim: 'Kyllä. Nämä palat ovat hyviä. Mennään niillä.' Text is locked; change only on his request. Not covered: final source check (STM 2026:21 table 4) and publication.",
+    "Review round 3, 17.12.2026: the price line no longer calls the STM estimate 'vastaava vaihto'. It says the report estimates a smaller change: a flat-rate extra period of a few months for each parent in place of kotihoidon tuki, net 15–26 M€ a year. 'muutaman kuukauden' is the wording of the publication page's abstract (opened in this round); the figure and 'three months' are STM 2026:21 table 4 as read by the research run. NOT RE-CONFIRMED: the report PDF could not be opened in this round, so table 4 still rests on the research run alone; open it before publication. The body says 'Haluan tehdä samansuuntaisen muutoksen' instead of 'Haluan saman vaihdon' (STM proposes a shorter extra period, not 6+6+6) and '6+6+6-mallissa kummankin vanhemman oma vapaa pitenisi kuuteen kuukauteen'; the commitment says 'ilman lisäkustannuksia' instead of 'kustannusneutraalisti'. JUDGEMENT CALLS left for Lauri, not applied: giving the 97 days in months as well (only if Kela states the conversion); the price line still opens 'Kustannusneutraali:' and then gives a net cost of 15–26 M€ for a smaller change, which is the open fiscal decision; 'ennen työllisyysvaikutuksia' could read 'kun työllisyyden kasvua ei lasketa mukaan'.",
+    "TRIM 17.12.2026: this unit is now a pure parental leave goal. On Lauri's decision of the same day the early-education part moved to the new goal varhaiskasvatuksen-mitoitus-nakyvaksi: the body's daycare paragraph, the commitment 'varhaiskasvatuksen-lattia', the summary's second sentence, the proof line and relatedPosts [103]. Source 6 (decree 753/2018) left with them, and source 4 now names only pp. 342–348 (p. 131 backed the 17,3 M€ figure). The ruling on kotihoidon tuki and the price line are untouched. There is no proof line and no related post now. The older flags below that speak of the daycare sentence, the Kirkkonummi proof line, post 103 or 'I will not loosen 1:7' describe the unit as it was before this trim. The unit id and anchor still say 'perhe-varhaiskasvatus-ja-koulu' (kept so links hold); splitting the unit was the assistant's structural choice and waits for Lauri's approval.",
+    "RULING 17.12.2026 (Lauri, verbatim): 'tavoite olisi, että nykyinen kotihoidon tukeen käytettävä raha otettaisiin ja jyvitettäisiin vanhempainvapaisiin. sitten kustannusneutraalisti pidennettäisiin vanhempainvapaat nykyisestä 6+6+6 malliin, ja kotihoidon tukea ei enää olisi'. This settles: abolish (not replace) kotihoidon tuki; the extension is cost-neutral, so fiscal mEur 0 stands; the level paid for the added months follows from the money available. Still open: whether 137 M€ covers the full 18 months at the minimum allowance (STM's near-equivalent 3+3 flat-rate step nets +15–26 M€ a year without behavioural effects).",
+    "Review round 2, 17.12.2026: title is now 'Kummallekin vanhemmalle kuusi kuukautta omaa vanhempainvapaata' (the indicative 'saa' read as law in force). The body states the present own share ('omia päiviä on 97', 160 − 63, Kela) and says 'Osuus kasvoi perhevapaauudistuksen jälkeen' instead of the drafter's inference 'Oma kiintiö siis toimii'; 'kummankin oma osuus pitenisi kuuteen kuukauteen' replaces 'se pitenisi'. The daycare sentence says 'asetus vaatii' and adds 'yli viisi tuntia päivässä hoidossa olevaa' (asetus 753/2018 1 §; part-time children have 1:13); source 6 now points to the consolidated decree 753/2018. Finlex open data returned the decree as enacted in 2018 (one adult per eight children in care 'enemmän kuin viisi tuntia päivässä', 13 for 'enintään viisi tuntia'); the change to seven is decree 1586/2019, which the earlier research run read. The consolidated page itself was not opened in this round. Commitments: 'vanhempainvapaan pidentämiseen', no comma before 'enkä'; 'Sitä säästöä en hyväksy'.",
+    "Review round 2, 17.12.2026, DECISION NEEDED: the price line no longer says 'lähes kustannusneutraali'. It gives the STM estimate recorded in the fiscal note: a net 15–26 M€ a year for the first step (STM 2026:21, taulukko 4, as read by the research run; this round opened only the publication page, whose abstract confirms the proposal but gives no figure, and says 'muutaman kuukauden' where the price line says 'kolmen kuukauden'). fiscal.mEur is still 0, so the costing page and this price line now disagree by 15–26 M€; decide the fiscal row. The VM figure 17,3 M€ (p. 131) was not re-opened either.",
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [103] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Left out pending his ruling: 19 and 6 (early education), because each links in its footer to post 1, the old text defending the home-care allowance supplement. Posts 1 and 2 are never linked. No post argues the 6+6+6 model.",
+    "F2 17.12.2026 (Lauri: the staffing ratio is already law, what does the change seek, would 6+6+6 be better?): unit redesigned. Lead is now the 6+6+6 parental leave model (new commitment 'perhevapaat-6-6-6'). The old lead ask (staffing ratios and group sizes as a national minimum) restated law in force: asetus 753/2018 1 § as amended by 1586/2019 requires 1:7 for over-threes, varhaiskasvatuslaki 35 § caps a group at three adults' children. The commitment 'varhaiskasvatuksen-lattia' now says only that the ratio is not loosened. The old body had the VM figure backwards: 17,3 M€ is the saving from loosening 1:7 to 1:8 (VM 2026:44 p. 131), not the cost of a tightening.",
+    "DECISION NEEDED: does 6+6+6 mean 18 months fully earnings-related, or is the length enough with the added months at a flat rate (the STM 2026:21 model)? The price line and fiscal 0 assume the staged flat-rate first step (3+3 months). A full earnings-related 6+6+6 has no current cost estimate (2016: 154–252 M€/y net against the pre-2022 system) and would break the 0 M€ fiscal line.",
+    "DECISION NEEDED: the text ties abolishing kotihoidon tuki to the leave extension (Lauri's line of 2.–3.11.2026 and the STM report). On 7.10.2026 he presented the two as independent; then the 137 M€ is a saving and the extension needs its own funding.",
+    "DECISION NEEDED: is 'I will not loosen 1:7' enough for early education, or is a real ask beyond the law wanted (tighter ratio, smaller groups, bringing varhaiskasvatuslaki 37 § staff structure forward from 2030)? None has a costed source.",
+    "The unit now leads with family leave but still sits first in sivistys-saumattomaksi; decide whether it stays there. The unit id and anchor still say 'perhe-varhaiskasvatus-ja-koulu' (kept so links hold).",
+    "Sources opened by the research run of 17.12.2026: Kela plain-language page (160 days per parent, 63 transferable; swap for Kela's standard page if preferred), Kela on fathers' share (22,5 % in 2025, more than doubled in the 2020s; the publication day was not confirmed, so the date field is the year only), VM 2026:44 pp. 131 and 342–348 (about 92 % of recipients women in 2025; 17,3 M€ saving), STM 2026:21 (proposes abolishing kotihoidon tuki and adding a few months per parent at a flat rate), decree 1586/2019 (1:7). Source 3 (Kela, 137 M€) was confirmed in the earlier review.",
+    "'Oma kiintiö siis toimii' is the drafter's inference from fathers' rising share; Kela says the reform nearly doubled fathers' share at once. '6+6+6-mallissa se pitenisi kuuteen kuukauteen' compares with today's 160 days, of which 97 are non-transferable.",
+    "6+6+6 is in the Greens' 2019 election programme; the party's 2026 Sosiaaliturvapoliittinen ohjelma does not name it (it calls for an evenly split 'vihreä perhevapaamalli'). The exception procedure for the earmarked months (Lauri's reply of 8.11.2026) is not in the unit.",
+    "The Kirkkonummi figures (500 000 € + 200 000 € early-education cuts in the 2027 budget) left the body; the proof line still names the budget. Proof line: Lauri is described as the group's chair ('johtamani'); verify the final council vote wording before publication. Decide whether the proof line should instead be about family leave.",
+    "relatedPosts: only post 103 (the Kirkkonummi 2027 budget post behind the proof line). Posts 6 and 19 (early education) were left out because each links to post 1 in its footer; posts 1 and 2 defend the kotihoidon tuen kuntalisä and are never linked from here (Lauri 17.12.2026). No post argues the parental-leave model."
+  ]
+}

@@ -42,6 +42,8 @@ export default {
             `node --experimental-strip-types scripts/checks/suggestions-stale.ts ${files.map((f) => `"${f}"`).join(' ')}`,
         ]
     },
+    // The goals units are plain Markdown, which the MDX validators above never see.
+    'src/content/goals/**': () => 'node --experimental-strip-types scripts/checks/goals.ts',
     'src/content/related.json': () => checkRelated,
     // A new or edited tag file must also carry a receipt that suggest:tags --tag ran on its current content.
     '**/content/tags/*.ts': (files) => [

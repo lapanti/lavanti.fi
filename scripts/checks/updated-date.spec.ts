@@ -37,6 +37,17 @@ describe('unitOf', () => {
         expect(unitOf('src/content/newsletters/1/meta.json')).toEqual(expected)
     })
 
+    it('folds every file of a goals unit into one unit keyed on its meta.json', () => {
+        const expected = {
+            field: 'src/content/goals/talous-toimivaksi/meta.json',
+            unit: 'src/content/goals/talous-toimivaksi',
+        }
+        expect(unitOf('src/content/goals/talous-toimivaksi/fi.md')).toEqual(expected)
+        expect(unitOf('src/content/goals/talous-toimivaksi/sv.md')).toEqual(expected)
+        expect(unitOf('src/content/goals/talous-toimivaksi/meta.json')).toEqual(expected)
+        expect(unitOf('src/content/goals/talous-toimivaksi/notes.txt')).toBeNull()
+    })
+
     it('ignores files that carry no updatedDate', () => {
         expect(unitOf('src/components/Footer.astro')).toBeNull()
         expect(unitOf('src/content/footer.ts')).toBeNull()

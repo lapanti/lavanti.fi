@@ -1,0 +1,70 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsLinkList /> > should render 1`] = `
+<div
+  class="goals-links"
+  data-astro-cid-wbjnybw4=""
+  style="--ink: rgb(22, 62, 53);"
+>
+   
+  <h3
+    class="goals-links-heading"
+    data-astro-cid-wbjnybw4="true"
+  >
+    Tavoitteeni taloudelle
+  </h3>
+   
+  <p
+    class="goals-links-lead"
+    data-astro-cid-wbjnybw4=""
+    style="--ink: rgb(22, 62, 53);"
+  >
+     
+    <a
+      data-astro-cid-wbjnybw4=""
+      href="/fi/tavoitteet/yksi/"
+      style="--ink: rgb(22, 62, 53);"
+    >
+      Theme one
+    </a>
+     
+  </p>
+   
+  <ul
+    data-astro-cid-wbjnybw4=""
+    style="--ink: rgb(22, 62, 53);"
+  >
+     
+    <li
+      data-astro-cid-wbjnybw4=""
+      style="--ink: rgb(22, 62, 53);"
+    >
+       
+      <a
+        data-astro-cid-wbjnybw4=""
+        href="/fi/tavoitteet/yksi/#goal-a"
+        style="--ink: rgb(22, 62, 53);"
+      >
+        First goal
+      </a>
+       
+    </li>
+    <li
+      data-astro-cid-wbjnybw4=""
+      style="--ink: rgb(22, 62, 53);"
+    >
+       
+      <a
+        data-astro-cid-wbjnybw4=""
+        href="/fi/tavoitteet/kaksi/#goal-b"
+        style="--ink: rgb(22, 62, 53);"
+      >
+        Second goal
+      </a>
+       
+    </li>
+     
+  </ul>
+   
+</div>
+`;

@@ -1,0 +1,28 @@
+{
+  "kind": "goal",
+  "theme": "talous-toimivaksi",
+  "group": "kasvu-ja-tyo",
+  "ai": false,
+  "order": 2,
+  "anchor": "tyoperainen-muutto",
+  "aliases": [
+    "huippututkijoiden-houkuttelu",
+    "oleskelulupa-7-paivaa"
+  ],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": -80,
+    "note": "Huippututkijaohjelma, oma mitoitus 50–100 M€ vuodessa (fiskaalinen kehys, rivi S2: −0,08 mrd €)."
+  },
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F5 17.12.2026: relatedPosts left empty as doubtful: candidates 28 and 29 are essays from 2024. Lauri's call.",
+    "No primary source with a URL exists in the source text, background pages or wiki for this goal, so the body has no footnote; the 50 000 per year target is the document's own target (background links it to Akava's 'maahanmuuton yhteiskuntasopimus', no URL).",
+    "Top-researcher programme (tax relief, one-week family permits, compute per researcher, blue card to four years) has no hit in the wiki positions; only the points model is backed there.",
+    "'Tutkijalle varattu laskentateho' kept inside the researcher commitment; it is separate from the growth-company compute reservation that the brief's cautious default leaves out.",
+    "Dropped background-only details: 5-7 year length of the tax relief, school integration package, professor salary scale, AI-safety research focus (25-35 M EUR).",
+    "No proof line: the wiki only records that Lauri referred to Akava's report publicly in June 2025.",
+    "Housing condition (ARA) from the same source paragraphs is in the theme's also list, not here; the short-term rental line and the humanitarian residence permit were dropped from that list in the 16.12.2026 restructure and are now in no unit."
+  ]
+}

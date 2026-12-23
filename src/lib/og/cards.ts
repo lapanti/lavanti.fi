@@ -1,10 +1,12 @@
 import type { Lang } from '../../content/nav'
 
 import { adoptionPages } from '../../content/adoptionPages'
+import { goalsHero } from '../../content/goals'
 import { LANGS } from '../../content/nav'
 import { adoptionContent } from '../../content/signAdoption'
 import { sloganContent } from '../../content/slogan'
 import { getCategoryPath, tags } from '../../content/tags'
+import { getGoalsSites, goalsOgCards } from '../goals'
 import { newsletterSlug } from '../newsletterRoutes'
 import { getAllNewsletters } from '../newsletters'
 import { getAllPosts } from '../posts'
@@ -162,6 +164,17 @@ async function build(): Promise<OgCard[]> {
                 title: cleanCardText(tag.pageTitle[lang]),
             })
         }
+    }
+
+    // Goals pages — none while the section is noindex (goalsOgCards returns an empty list).
+    for (const page of goalsOgCards(await getGoalsSites())) {
+        cards.push({
+            emphasis: page.emphasis ? cleanCardText(page.emphasis) : undefined,
+            id: ogId(page.slug),
+            lang: page.lang,
+            photo: HERO_PORTRAITS[goalsHero.heroImage],
+            title: cleanCardText(page.title),
+        })
     }
 
     return cards

@@ -1,0 +1,37 @@
+{
+  "kind": "goal",
+  "theme": "vapaus-varmaksi",
+  "order": 8,
+  "anchor": "ylen-rahoituksen-suoja",
+  "aliases": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Sisäministeriö",
+      "title": "Kansallinen riskiarvio 2026",
+      "url": "https://urn.fi/URN:ISBN:978-952-324-888-5",
+      "date": "2026"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": null,
+  "group": "demokratia",
+  "ai": false,
+  "noFigure": true,
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F11 17.12.2026 (Lauri: remove 'Vastustan Ylen rahoituksen leikkaamista yhden hallituksen yksipuolisella päätöksellä', the first commitment already covers it): commitment 'ylen-leikkaukset' is removed. DECISION NEEDED: the unit format requires at least two commitments (check:goals), so a second one stands in its place: 'ei-lisarahaa-ylelle', 'En aja Ylelle lisää rahaa: laki muuttaisi vain sitä, kuinka laaja enemmistö rahoituksen muuttamiseen tarvitaan.' It turns the body's existing sentences ('Laki ei toisi Ylelle lisää rahaa, eikä rahoituksen korotus kuulu tavoitteisiini. Suoja koskisi vain sitä ...') into a commitment and adds nothing new, but Lauri has not seen it as a commitment. Alternatives: merge this unit back into 'demokratian-pelisaannot' (split on 16.12.2026), or allow a one-commitment goal in the unit format. The flag below about 'ylen-leikkaukset' is superseded.",
+    "Restructure 16.12.2026: new unit, split from 'demokratian-pelisaannot' (Yle 2/3 funding law, source l. 166 under #sivistys-saumattomaksi, background perusoikeudet l. 61). New anchor 'ylen-rahoituksen-suoja'; the parent's id and anchor stay on the election half. Commitment id 'ylen-rahoitus' is unchanged.",
+    "Thin material: the source has one measure for Yle. noFigure set: no sourced figure exists. The body's only digit is the year in the report name 'riskiarvion 2026', and the measure's own two-thirds majority is written out. Remove the waiver if the check objects to it on a body with a digit. The unit reaches the 150-word minimum only with the reasoning sentences flagged below.",
+    "Source 1 (Sisäministeriö, Kansallinen riskiarvio 2026) is carried over from the parent for the one sentence 'Venäjä on keskeisin informaatiovaikuttaja' (source l. 207); the same source and sentence also stay in goal 'demokratian-pelisaannot'. The report itself was not opened: verify.",
+    "Body sentence 'Kahden kolmasosan enemmistö tarkoittaa käytännössä, että muutokseen tarvitaan tukea myös oppositiosta' is my explanation, not in the source; it holds whenever the government has under two thirds of the votes. Confirm or cut.",
+    "Second commitment 'ylen-leikkaukset' is new, written to meet the two-commitment minimum: 'Vastustan Ylen rahoituksen leikkaamista yhden hallituksen yksipuolisella päätöksellä.' It restates the measure's purpose from background perusoikeudet l. 61 ('suojaa ... vaihtuvien hallitusten yksipuolisilta leikkauksilta'). It reads as a promise to vote against such cuts: confirm or replace.",
+    "Body sentence 'Laki ei toisi Ylelle lisää rahaa, eikä rahoituksen korotus kuulu tavoitteisiini' turns an omission into a statement: background fiskaalinen-kehys l. 112 lists 'Yleisradion rahoituksen korotus' among expenses left out or postponed. Confirm that Lauri wants to say this aloud, or cut the sentence.",
+    "Body's last four sentences (a supermajority is an exception, a service cut can be repaired at the next budget round, independence cannot) follow background perusoikeudet l. 61. The closing clause 'jos rahoitus alkaa seurata sitä, mitä hallitus Ylen uutisista ajattelee' is my plain-language rendering of 'heikkeneminen yhden hallituksen sympatian mukaan'. Check the tone.",
+    "Not used: the background's comparison to Germany's Rundfunkbeitrag and Norway's kringkastingsavgift; Norway abolished its licence fee in 2020, so the comparison needs checking before it is published.",
+    "Title is the second half of the parent's title: 'Ylen rahoitus suojataan hallituksen vaihdoksilta'. Summary keeps the parent's Yle clause and adds the mechanism. Heading-level change: confirm at the headings gate.",
+    "ai is false as prescribed; the body's second sentence mentions AI-made media (source l. 166: 'kestää synteettisen median aikakauden'; background tekoalyn-ohjaus), no external source.",
+    "Wiki tension: kansallinen-uutistoimisto-turvattava says Yle is not a news agency and wants a national news agency secured after STT; this goal secures only Yle, as the source does. Candidate addition.",
+    "No price and fiscal null: the law changes the decision rule, not the amount. No proof line."
+  ]
+}

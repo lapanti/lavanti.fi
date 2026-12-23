@@ -1,15 +1,26 @@
 ---
+import type { Lang } from '../../content/nav'
+
+import { goalsLabels } from '../../content/goals'
+import { getGoalsSites, goalsThemeLinks } from '../../lib/goals'
 import { colors, typographics } from '../../lib/styles'
 import Eyebrow from '../Eyebrow.astro'
+import GoalsLinkList from '../goals/GoalsLinkList.astro'
 import PlateHeading from '../PlateHeading.astro'
 import Stripe from '../Stripe.astro'
 
 interface Props {
     eyebrow: string
     heading: string
+    /**
+     * Lists the goals of the goals section's goal theme under the text, in this language.
+     * Nothing is rendered while the language has no page for that theme.
+     */
+    lang?: Lang
 }
 
-const { eyebrow, heading } = Astro.props
+const { eyebrow, heading, lang } = Astro.props
+const goals = lang && goalsThemeLinks((await getGoalsSites())[lang], 'goal')
 ---
 
 <style define:vars={{ colorsBlueInk: colors.blueInk }}>
@@ -33,6 +44,10 @@ const { eyebrow, heading } = Astro.props
         margin: 0;
         max-width: 672px;
         padding-top: 1.75rem;
+    }
+
+    .synth-goals {
+        max-width: 672px;
     }
 
     .lion {
@@ -89,6 +104,18 @@ const { eyebrow, heading } = Astro.props
                 {heading}
             </PlateHeading>
             <slot />
+            {
+                lang && goals && (
+                    <div class="synth-goals">
+                        <GoalsLinkList
+                            heading={goalsLabels[lang].goalThemeGoals}
+                            ink={colors.blueInk}
+                            lead={goals}
+                            links={goals.goals}
+                        />
+                    </div>
+                )
+            }
         </div>
     </div>
 </section>

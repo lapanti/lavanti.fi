@@ -41,6 +41,8 @@ interface Props {
      * hero, since there's no in-image mark to rely on there).
      */
     heroShowsMark?: boolean
+    /** Languages the page exists in, when fewer than all three; see Head.astro. */
+    hreflangLangs?: readonly Lang[]
     lang?: Lang
     langAlternates?: Record<Lang, string>
     noindex?: boolean
@@ -72,6 +74,7 @@ const {
     faq,
     headerVariant = 'solid',
     heroShowsMark = false,
+    hreflangLangs,
     lang,
     langAlternates,
     noindex,
@@ -126,6 +129,7 @@ const donateClickScript = `document.addEventListener('click', function (event) {
             description={description}
             events={events}
             faq={faq}
+            hreflangLangs={hreflangLangs}
             lang={lang}
             langAlternates={langAlternates}
             noindex={noindex}

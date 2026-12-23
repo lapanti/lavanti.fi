@@ -1,0 +1,41 @@
+{
+  "kind": "theme",
+  "theme": "talous-toimivaksi",
+  "tier": "pillar",
+  "pillar": 1,
+  "order": 2,
+  "anchor": "talous-toimivaksi",
+  "aliases": [
+    "julkinen-talous",
+    "vahahyotyinen-hoito"
+  ],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "updatedDate": "2026-12-16",
+  "reviewFlags": [
+    "Decision 16.12.2026 (Lauri): basic income (goal 'ensivaiheen-perustulo') and the housing also-line left this pillar for vapaus-varmaksi, as the basis of personal freedom. The also list here now has three lines; the older flags below that mention four lines or the ARA housing line describe the state before the move.",
+    "Final review 16.12.2026: the lede's last sentence no longer opens 'Tavoitteeni on, että ihmiset ja yritykset voivat kukoistaa'; it now reads 'Silloin ihmiset ja yritykset voivat kukoistaa ...', so flourishing describes the result and is not named as the goal (brief: kukoistaa is never the goal of the chain).",
+    "Final review 16.12.2026: 'Jokaisella tavoitteellani on hinta, ja hinnat on laskettu yhteen' (answer) and 'kerron jokaisen tavoitteeni hinnan' (lede) reworded to 'Tavoitteideni hinnat on laskettu yhteen' and 'kerron, mitä tavoitteeni maksavat': eleven goals have no price line, and the hub says 'Jos tavoitteella on hinta'.",
+    "BLOCKING, cross-unit: headline 11,0 bn kept per brief, but the staged fiscal unit removed the 8 % pension level cut row and now shows net +9,3. This theme (answer, description), the 11 bn goal, hub and closing must match the fiscal page before publication. The 11,0 only holds with rows the cautious defaults keep out of goal lines: 8 % pension level cut (+1,65), state productivity programme (+0,5), wealth-based long-term-care fee (+0,2); without all three the net is about 8,65. Decide: restore the row and name it, or change the headline to 9,3 everywhere.",
+    "Restructure 16.12.2026: theme 'julkinen-talous' merged into this unit and its directory deleted. Its anchor 'julkinen-talous' and alias 'vahahyotyinen-hoito' are aliases here as instructed. The in-page group id is also 'julkinen-talous': if the site renders group ids as fragment ids, the alias and the group heading collide (structureProblems / checkGoalsPage); then drop the alias, since the group heading already resolves the old anchor.",
+    "Restructure: old title of the merged theme, 'Laskua ei siirretä lapsille', survives only as the second half of the stand line.",
+    "Restructure: stand line, answer, description and lede rewritten to cover both groups. Removed from the answer for length: the foundation-ownership form, the claim that the corporate tax rate did not decide the ownership of Wolt, Supercell and Silo AI, the 'two thirds from cuts and fees, the rest from tax rises' split, and 'only decisions with a named source; no growth assumptions'. Restore any of them by trading against other answer text (60-90 words, unit max 200).",
+    "Restructure: answer and the kept 'also' lines are now in the conditional throughout (style-guide-finnish-language: unenacted policy takes the conditional); the old growth-theme answer and its housing line were in the indicative. Stand line stays in the indicative as before.",
+    "Restructure: lede's AI sentence ('Tekoäly muuttaa työn, kilpailukyvyn ja julkisten palveluiden perustan') is taken from the site's pillar text (src/pages/fi/index.mdx). 'Peruspalveluista en leikkaisi' was dropped from the theme wrapper for length; the promise now lives only in the 11 bn goal's title. Confirm.",
+    "linkLine is new wording, not from the source: 'Digitaalisesti itsenäinen Suomi tarvitsee yrityksiä, jotka kasvavat täällä, ja julkisen talouden, joka maksaa laskunsa itse.' Confirm it is the link you want between this pillar and the goal.",
+    "Also list cut from nine merged lines to four, not five: with five the unit exceeds the 200-word limit. Dropped: short-term rental limits / no broad rent regulation (no wiki backing); humanitarian residence permit (belongs to equality rather than economy); Tesi co-investment with a domicile condition (wiki says the fund of funds should primarily be separate from Tesi); welfare-area taxing right (no wiki backing); end of regional flight subsidy and road and rail maintenance back to the pre-increase level (R6, own sizing, opposite of VM's recommendation). Only one kept line (housing) is from the growth side. Decide whether any dropped line returns in place of a kept one.",
+    "Answer says pension companies could invest three percent 'nykyisen yhden sijaan'; the kasvuyritykset goal body was changed by the reviewer to avoid stating a legal one-percent cap (Tela: actual share about one percent). Align the answer if no statutory cap exists.",
+    "Cautious default applied: compute reservation for growth companies (5-10 % of capacity at half price, grid-connection priority 'etusija', 24-month handling) left out of all goal lines and the also list; no wiki backing and it conflicts with the wiki's 'no sector-specific obligations' line.",
+    "Dropped with the compute reservation: national target of 3-4 GW of European compute by 2030 (source item 5). Decide whether it belongs in the digital-independence theme or stays out.",
+    "Dropped: affordable-supply obligation in the state-municipality MAL agreements (source l. 73); only the ARA production line is in the also list.",
+    "Not included: 'no national robot or AI tax' (source l. 89, public-finance section; no wiki backing) and the defence-spending paragraph (3 % path, NATO 1,5 % share funding the digital-independence programme); the latter is assumed to belong to the digital-independence theme.",
+    "Legacy anchor 'vahahyotyinen-hoito' has no goal block (brief lists four public-finance goals); it is an 'also' line and aliased to the theme wrapper.",
+    "Legacy inline anchor 'fiskaalinen-kehys' (index.md l. 87) is NOT claimed here; it is assumed to belong to the fiscal page unit. Check that exactly one unit carries it.",
+    "'Also' line on pensions adds two measures beyond the public line, which names only the index freeze: pension taxation tightening (+0,2) and abolishing partial early old-age pension (+0,25).",
+    "'Also' line on welfare-area procurement and technology (R27, +0,5) is the document's own sizing based on SDP's list; the 0,25 bn 'productivity' half is not named in the line. Expect the question how slowing welfare-area spending and restricting low-value care fit with 'no cuts to basic services' in the 11 bn goal.",
+    "Dropped from goal lines, live only in the fiscal table: seafarers' pension state share (+0,07), group interest-deduction limit (+0,05), indexation of excise duties and vehicle tax (+0,08).",
+    "Assumed owned by other themes: public ICT frame cut (digitaalinen-itsenaisyys), harm pricing, flight tax and mining tax (ilmasto-ja-luonto), home-care allowance (sivistys-saumattomaksi). Earnings-related benefit duration is in this theme's goal vieko-tekoaly-tyopaikat.",
+    "Candidates rich in the wiki but absent from the source, not added: commute deduction removal (~1 bn), wealth account for wage earners, exit tax, YEL reform for small entrepreneurs, fresh start after bankruptcy, platform work. Wiki note 'hallintouudistus-ei-ratkaise-velkaa' contradicts the state productivity row."
+  ]
+}

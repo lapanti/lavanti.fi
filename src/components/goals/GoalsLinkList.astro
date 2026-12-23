@@ -1,0 +1,118 @@
+---
+/**
+ * A compact list of links to goals under a small heading (.agents/specs/goals/spec.md): the
+ * hub's "Tekoäly tavoitteissani", and the goals of a pillar inside its block on the home and
+ * election pages, where `lead` links the theme page itself. Each link is a 44 px tap target.
+ */
+import type { GoalsLink } from '../../lib/goals'
+
+import { colors } from '../../lib/styles'
+
+interface Props {
+    heading: string
+    /** Text colour, for a list on a toned ground. */
+    ink?: string
+    /** The theme page the goals belong to, shown above them. */
+    lead?: GoalsLink
+    level?: 3 | 4
+    links: GoalsLink[]
+}
+
+const { heading, ink = colors.forestGreen, lead, level = 3, links } = Astro.props
+const Heading = `h${level}` as const
+---
+
+<style define:vars={{ ink }}>
+    .goals-links {
+        border-top: 3px solid var(--ink);
+        color: var(--ink);
+        font-family: var(--textSmallFontFamily);
+        font-size: var(--textSmallFontSize);
+        /* 1.5 is the floor for paragraph text (Siteimprove SIA-R73). */
+        line-height: 1.5;
+        margin-top: 2rem;
+        padding-top: 1.15rem;
+    }
+
+    .goals-links :global(.goals-links-heading) {
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    /* Spelled out in full: the host block (frontPage/Synthesis.astro) styles every paragraph inside it. */
+    .goals-links-lead {
+        font-family: inherit;
+        font-size: inherit;
+        font-weight: 700;
+        line-height: inherit;
+        margin: 0;
+        padding: 0;
+    }
+
+    ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li {
+        break-inside: avoid;
+    }
+
+    a {
+        align-items: center;
+        color: inherit;
+        display: flex;
+        min-height: 2.75rem;
+        overflow-wrap: anywhere;
+        padding-block: 0.375rem;
+        text-decoration: none;
+    }
+
+    li a {
+        font-weight: 500;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.1875rem;
+    }
+
+    @media (min-width: 769px) {
+        ul {
+            column-gap: 3.5rem;
+            columns: 2;
+        }
+    }
+
+    @media print {
+        .goals-links {
+            display: none;
+        }
+    }
+</style>
+
+{
+    links.length > 0 && (
+        <div class="goals-links">
+            <Heading class="goals-links-heading">{heading}</Heading>
+            {lead && (
+                <p class="goals-links-lead">
+                    <a href={lead.href}>{lead.title}</a>
+                </p>
+            )}
+            <ul>
+                {links.map((link) => (
+                    <li>
+                        <a href={link.href}>{link.title}</a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    )
+}

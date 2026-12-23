@@ -1,0 +1,86 @@
+---
+/**
+ * The band under a theme page's banner: the theme's one-sentence stand on the ground of its
+ * tier. A pillar's band carries the tone of that pillar's block on the home page and links
+ * back to it (.agents/specs/goals/spec.md).
+ */
+import type { GoalsTone } from './tones'
+
+import { typographics } from '../../lib/styles'
+
+interface Props {
+    /** The pillar's block on the home page; only a pillar has one. */
+    home?: { href: string; label: string }
+    stand: string
+    tone: GoalsTone
+}
+
+const { home, stand, tone } = Astro.props
+---
+
+<style
+    define:vars={{
+        ground: tone.ground,
+        ink: tone.ink,
+        standFontFamily: typographics.pillarAnswer.fontFamily,
+        standFontSize: typographics.pillarAnswer.fontSize,
+        standFontWeight: typographics.pillarAnswer.fontWeight,
+        standLineHeight: typographics.pillarAnswer.lineHeight,
+    }}
+>
+    .goals-tier {
+        background: var(--ground);
+        color: var(--ink);
+    }
+
+    .goals-tier-stand {
+        font-family: var(--standFontFamily);
+        font-size: var(--standFontSize);
+        font-weight: var(--standFontWeight);
+        line-height: var(--standLineHeight);
+        margin: 0;
+        max-width: 672px;
+    }
+
+    .goals-tier-home {
+        font-family: var(--textSmallFontFamily);
+        font-size: var(--textSmallFontSize);
+        margin: 0;
+        padding-top: 0.75rem;
+    }
+
+    a {
+        align-items: center;
+        color: inherit;
+        display: inline-flex;
+        font-weight: 700;
+        min-height: 2.75rem;
+        text-underline-offset: 0.1875rem;
+    }
+
+    @media print {
+        .goals-tier {
+            background: none;
+            padding: 0;
+        }
+
+        .goals-tier-home {
+            display: none;
+        }
+    }
+</style>
+
+<section class="goals-tier section">
+    <div class="sheet">
+        <div class="inner">
+            <p class="goals-tier-stand">{stand}</p>
+            {
+                home && (
+                    <p class="goals-tier-home">
+                        <a href={home.href}>{home.label}</a>
+                    </p>
+                )
+            }
+        </div>
+    </div>
+</section>

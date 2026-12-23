@@ -1,0 +1,26 @@
+{
+  "kind": "goal",
+  "theme": "vapaus-varmaksi",
+  "order": 1,
+  "anchor": "yksityisyyden-suoja-ja-perusoikeudet",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [101, 54, 48],
+  "fiscal": null,
+  "group": "yksityisyys-ja-oikeusturva",
+  "ai": false,
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [101,54,48] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
+    "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai false as prescribed (the body's scanning argument is about encryption, not AI); text unchanged.",
+    "No primary source URL for the body's two dates: European Parliament rejected the extension of the interim scanning rule on 26.3.2026 and adopted it in a new vote on 9.7.2026 (in force until 2028). Both come from wiki/positions/chat-control-hylkays-oli-oikein (l. 39 and 97) only, and that note carries no URL. Add a European Parliament link or drop the sentence. The wiki adds that the July vote passed although more members voted against than for (314 to 276, absolute majority of 361 needed to reject); not used.",
+    "Adversarial review: title changed from 'Viestisi kuuluvat sinulle: salaus suojataan perustuslaissa' (colon joining two clauses, style guide) to 'Viestiesi salaus kuuluu perustuslakiin, eikä kaikkien viestejä saa skannata'. Heading-level change: confirm at the headings gate.",
+    "Adversarial review: 'chat control' written 'Chat Control' and inflected 'Chat Controllia' per style-guide-finnish-language glossary; the source text has it in lower case.",
+    "Adversarial review: summary put in the conditional and narrowed from 'Kukaan ei lue' to 'Viranomainen ei lukisi'; the measure limits authorities, not every actor.",
+    "Fourth commitment: 'etähyödyntämistyökalut' (source wording) rewritten in plain words as tools for breaking into a device remotely.",
+    "The fourth commitment condenses the source's detailed list (no purchase or withholding of undisclosed vulnerabilities, device access only by physical seizure or voluntary unlock, refusal not held against the suspect, independent published audit, notification to the target afterwards). Decide whether any of these needs its own line.",
+    "Proof line rests on the two blog posts the source text links (lavanti.fi/fi/blog/54 and /blog/48); candidates for relatedPosts, which is left empty as instructed. The wiki also records a 23.11.2026 'aloite' on all channels; not used because its formal status is unclear.",
+    "Good-faith security research safe harbour (same source item) is in the theme's also list.",
+    "Wiki goes further than the source: no voluntary scanning as a permanent rule, no threat-based criminal intelligence in the constitution. Not added."
+  ]
+}

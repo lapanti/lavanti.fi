@@ -1,0 +1,33 @@
+{
+  "kind": "theme",
+  "theme": "sivistys-saumattomaksi",
+  "tier": "pillar",
+  "pillar": 2,
+  "order": 3,
+  "anchor": "sivistys-saumattomaksi",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "Review round 3, 17.12.2026: the answer opens 'kun taitoja voi oppia siellä' (no skill had been named); the family sentence is two sentences and ends 'Päiväkodissa vanhemmat näkisivät kerran kuussa, toteutuiko lain vaatima mitoitus' (a daycare item no longer hangs on 'ennen päiväkotia'); the second 'also' item says 'lisättäisiin ... pääsisivät'. JUDGEMENT CALL left for Lauri, not applied: a description that names the two family goals, for example 'Tavoitteeni sivistykselle: kummallekin vanhemmalle oma vanhempainvapaa, päiväkodin mitoitus näkyviin, tekoälylukutaito kouluun, tekoälyneuvonta kirjastoon ja aikuiselle koulutustili.' (check the 120–160 character budget).",
+    "17.12.2026, new goal: the theme now has five goals in the order family leave, daycare staffing made visible (varhaiskasvatuksen-mitoitus-nakyvaksi, new), AI literacy, libraries, lifelong learning. The answer's family sentence ends 'ja päiväkodin toteutunut mitoitus julkaistaisiin kerran kuussa' instead of 'eikä päiväkotien mitoituksesta tingittäisi'; it names only the first of the new goal's two proposals (the child impact assessment did not fit the 90-word answer). The description names neither goal. The split into a separate goal was the assistant's structural choice and waits for Lauri's approval.",
+    "Review round 2, 17.12.2026: the answer's adult sentence is reordered to 'Aikuinen saisi koulutustilin ja oikeuden päivittää osaamisensa useammin kuin kerran työuran aikana' (the object 'koulutustilin' read at first as the object of 'päivittää').",
+    "Feedback 17.12.2026 (F4): the answer and the description now name the adult's koulutustili (goal elinikainen-oppiminen). The description does not name 6+6+6; add it if the family goal should show in search snippets.",
+    "Feedback 17.12.2026 (F3): the answer no longer says the teacher is trained 'ennen kuin työkalu tulee luokkaan' (AI is already in classrooms); it says teachers get continuing training in AI and the school's other systems. The description's 'opettajat ensin' was replaced in the same round.",
+    "Feedback 17.12.2026 (F2): the answer's family sentence now names the six own months of parental leave and the unloosened daycare ratio instead of 'aikuisten määrä ei saa riippua kunnan budjetista', which restated law in force.",
+    "'also' items (Swedish teaching and language immersion; Nordplus/NordForsk mobility) come from the source's digital-independence section (index.md l. 49) and have no wiki backing. Checked in review: theme 1 dropped them, so they live only here.",
+    "Yle funding lock (2/3 majority, source l. 166) is left to theme 2 'demokratian pelisäännöt' per the brief; not covered here.",
+    "Konnevesi municipal AI pilot (source l. 164) is an example, not a measure; dropped from this theme. The background page's 'Konnevesi-malli laajennetaan valtakunnalliseksi' is not in the main source and was not added.",
+    "Background-only measures not added as goals or 'also' lines (not in index.md): tekoälyavusteinen ohjelmointi as a school subject, distributed AI lab network, long-term funding for vocational education, digilompakko, training-data copyright.",
+    "Candidate additions with wiki backing but absent from the source: no upper-secondary tuition fees (koulutus-prioriteetti), 6+6+6 parental leave by name (perhevapaat-6-6-6-malli).",
+    "Henkilöstökoulutuksen verokannustin (source l. 157) is committed in theme 4's goal 'vieko-tekoaly-tyopaikat'; theme 3 only refers to it from 'elinikainen-oppiminen'.",
+    "The word 'kukoistaa' is not used in this theme wrapper; add if wanted.",
+    "Restructure 16.12: question is now the published site's heading 'Miten sivistys pysyy kaikkien saatavilla?' (src/pages/fi/eduskuntavaalit/index.mdx). The earlier draft question 'Miten kaikki pysyvät mukana, kun tekoäly muuttaa koulun ja työn?' is the alternative. Only the answer's opening clause was reworded to answer the new question.",
+    "Restructure 16.12: sloganLine removed and replaced by linkLine ('Digitaalisesti itsenäinen Suomi tarvitsee ihmisiä, jotka osaavat käyttää, arvioida ja rakentaa teknologiaa itse.'). The wording is new, not from the source text; confirm.",
+    "Restructure 16.12: the lede was left unchanged because it already carries the AI sentence asked for ('sama tapa toimii tekoälyn aikakaudella. Kun ohjelmiston tekeminen halpenee, osaaminen kallistuu.').",
+    "Restructure 16.12: goal order is now family and school, AI literacy, libraries, lifelong learning. The answer still runs school, adult, library, family; reorder it if the answer should mirror the goal order.",
+    "Older flags above refer to themes by their pre-restructure numbers (theme 1 = digitaalinen-itsenaisyys, theme 2 = vapaus-varmaksi, theme 4 = talous-toimivaksi)."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "goal",
+  "theme": "talous-toimivaksi",
+  "group": "kasvu-ja-tyo",
+  "ai": false,
+  "order": 3,
+  "anchor": "markkinat-auki-kilpailulle",
+  "aliases": [
+    "saatio-omisteiset-yhtiot"
+  ],
+  "sources": [],
+  "relatedPosts": [75, 62],
+  "fiscal": null,
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [75,62] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Neither post covers pharmacies or rail; they carry the principle.",
+    "No primary source with a URL in the source text, background or wiki: the KKV and VATT recommendations on pharmacies are named without a link, so the body has no footnote. Add the KKV/VATT reports before publication.",
+    "Thin wiki backing: pharmacies, rail competition, one-in-one-out and competitive neutrality have a single mention in the wiki (sosiaaliliberalismi-poliittinen-identiteetti, derived from the draft itself).",
+    "The only figure is '10-20 vuotta' (development arc of the sectors the ownership form targets), from the source text; it has no external source.",
+    "Body sentence 'lääkkeiden hinnoilla ei saa kilpailla' is inferred from the source's 'lääkkeiden hintakilpailu sallittaisiin'; check the exact legal state.",
+    "Legacy anchor saatio-omisteiset-yhtiot is kept as an alias, not as the goal anchor, because the goal is wider than the ownership form. The body uses the locked spelling 'säätiöomisteiset yhtiöt'.",
+    "The brief places the ownership form under 'markets open to competition'; it could also sit under kasvuyritykset. Kept per the brief.",
+    "Summary mentions train-trip prices; the fare question itself (HSL ticket, Länsirata) belongs to theme 5.",
+    "Price line 'ei lisää valtion menoja' restates the source's 'ei menoriviä' in plain language for the competition measures; the ownership form has no row in the fiscal table either. A shared rolling-stock company could carry a cost the source does not size.",
+    "Reviewer change: 'yksi sisään, yksi ulos -sääntö' is spelled out as 'jokaista uutta yrityksiä koskevaa velvoitetta kohti puretaan yksi vanha'; the source gives only the rule's name."
+  ]
+}

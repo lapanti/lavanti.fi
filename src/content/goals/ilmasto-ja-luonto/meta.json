@@ -1,0 +1,34 @@
+{
+  "kind": "theme",
+  "theme": "ilmasto-ja-luonto",
+  "tier": "foundation",
+  "pillar": null,
+  "order": 1,
+  "anchor": "ilmasto-ja-luonto",
+  "aliases": [
+    "energia-ja-ilmasto-ulkoisvaikutukset-hinnoitellaan"
+  ],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "updatedDate": "2026-12-16",
+  "reviewFlags": [
+    "Question heading is new ('Kuka maksaa päästöt ja luontokadon?'); the source H2 for this section was not question-form. The source's 'Kuka maksaa junamatkan?' is not reused as a heading.",
+    "'elinkelpoinen planeetta' in the lede follows the brief's 'livable planet first' rule; the phrase has 0 hits in the wiki.",
+    "Also-line on indexing excise duties and vehicle tax to CPI from 2028 comes from the fiscal background (row R22, +0,08 mrd), not from the main text; may overlap with theme 6 or the fiscal page.",
+    "Also-line 'no electricity price cap' is a stance, not a measure; wiki-backed (sahkon-hintakatto-hylattava). Review reworded 'hintasignaali' into plain language.",
+    "Review removed the also-line on district-heat heat pumps keeping the lower electricity tax class: the same measure is a commitment in tehottomat-tuet (theme 6), and each measure lives in one place.",
+    "Review added the exclusion 'alkoholi- ja tupakkaveroa lukuun ottamatta' to the indexing also-line, per fiscal row R22.",
+    "Dropped: the source's claim that the Nordics are 'Euroopan ainoa alue' with year-round carbon-neutral power at industrial price; no source given in the text.",
+    "Dropped from this theme and left to theme 6 (tehottomat tuet puretaan): removal of peat, diesel, work-machine fuel and industry electricity tax subsidies, inefficient business subsidies, end of regional flight support.",
+    "Candidates not added (wiki-rich, absent from the main text): congestion / road-user charges (they are inside fiscal row R10), fuel-neutral car tax, removal of the commute deduction.",
+    "Not covered anywhere in this theme: return of basic road maintenance to its earlier level (0,3 mrd inside fiscal row R6); fiscal background only, own sizing, VM recommends the opposite.",
+    "Restructure 16.12: tier 'foundation' (eyebrow 'Perusta'), no pillar, order 1. The theme is deliberately outside the campaign story: sloganLine removed, and no sentence ties climate to the slogan, AI or digital independence.",
+    "Title is a proposal: 'Elinkelpoinen planeetta ensin'. Alternative: the earlier title 'Hinta kertoo totuuden'. Other candidates considered: 'Elinkelpoinen planeetta', 'Päästöt ja luontokato pysäytetään'. Note the pillar titles follow the form 'X Y:ksi'; this one does not.",
+    "linkLine is new wording ('Elinkelpoinen planeetta on ehto kaikelle muulle, mitä näillä sivuilla tavoittelen.'); confirm.",
+    "Lede rewritten to open with stopping emissions and nature loss as the precondition of everything else; the sentence 'Jos planeetta ei pysy elinkelpoisena, muutkaan tavoitteeni eivät toteudu' is new. The markets-as-means sentence is kept from the earlier lede.",
+    "Decision 16.12.2026 (Lauri): public transport is part of the foundation, because HSL's current funding model raises its price artificially and that puts cost pressure on the municipalities to cut it. The answer ends with two sentences that say so (commit 199d2dc79, reworded and moved to the end in review).",
+    "standLine, question, description and also list are unchanged; they still lead with pricing ('Kuka maksaa päästöt ja luontokadon?'). Decide whether the question should also lead with the livable planet.",
+    "Older flags above refer to 'theme 6' = the former julkinen-talous theme, now the group 'Julkinen talous' in talous-toimivaksi."
+  ]
+}

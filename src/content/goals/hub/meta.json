@@ -1,0 +1,27 @@
+{
+  "kind": "hub",
+  "theme": null,
+  "order": 0,
+  "anchor": "tavoitteet",
+  "aliases": [],
+  "sources": [],
+  "relatedPosts": [],
+  "fiscal": null,
+  "updatedDate": "2026-12-16",
+  "reviewFlags": [
+    "Hub states no figures; the 11,0 mrd headline is deliberately absent because the fiscal unit's table sums to +9,3 after the brief's pension default, while the public-finance goals (group 'julkinen-talous' in talous-toimivaksi) still say 11 (see fiscal unit). Decide the headline before publication.",
+    "storyShort compresses the jatkumo and murros beats from the source (l. 29, 35: 'Suomi on kilpaillut osaamisella', 'Tekoäly on saman tarinan seuraava luku'); it names three of the five source examples (Vaisala, Linux, Supercell).",
+    "RESTRUCTURE 16.12.2026: 'lede' is Lauri's two sentences verbatim, in the site's pillar order (talous, sivistys, vapaus); his spoken version of 16.12 said talous, vapaus, sivistys.",
+    "storyShort's second and third sentences are new wording so the card does not repeat the lede word for word: the pillars are paraphrased ('talous toimii', 'sivistys kantaa koko elämän', 'vapauteen voi luottaa') and the end uses the inflected body form 'käyttää teknologiaa omilla ehdoillaan' with Suomi as subject (consistency-guide allows it; it is not the slogan). Alternative: reuse the lede verbatim.",
+    "The body names the pillars by their page titles in capitals ('Talous toimivaksi, Sivistys saumattomaksi ja Vapaus varmaksi') as the task asked; in running text this reads as three titles, not as a sentence.",
+    "The climate sentence ('Ennen kaikkea tätä tulevat ilmasto ja luonto ...') stands as its own paragraph after the chain so it is not read as part of the story; 'elinkelpoinen planeetta' is the wording of the livable-planet rule, not of the source.",
+    "New sentence 'Tekoäly muuttaa nyt talouden, koulutuksen ja vapauden, ja siksi niistä päätetään tällä vaalikaudella' is built on the condensed campaign story in consistency-guide ('Tekoäly muuttaa Suomen talouden, koulutuksen ja vapauden'); 'tällä vaalikaudella' is my addition and means the coming term.",
+    "'kukoistaa' is kept once, in the opening sentence ('mitä ihminen tarvitsee kukoistaakseen'), as a description and not as the goal of the chain. The old 'Teknologia on siihen keino' sentence is removed.",
+    "The description no longer says 'kuusi teemaa' or 'kukoistavat'; it names the structure (perusta, kolme pilaria, digitaalisesti itsenäinen Suomi).",
+    "The source intro (GitHub source-code link, three-promise paragraph, family and council roles) is not carried over; the bio is two sentences: canonical title + candidacy, and the source's 'turvallisia ohjelmistoja ja pankkipalveluja yli vuosikymmenen ajan' (l. 19).",
+    "The principle triad follows the source (l. 21, 280): 'vaihtoehto on aina olemassa, hinta kertoo todelliset kustannukset ja vastuu pysyy ihmisellä'. The body opens with what the voter seeks, not with the bio (core-message entry rule). Since 16.12.2026 the triad explains 'omilla ehdoillamme' at the end of the chain paragraph.",
+    "Source intro line 'julkaistaan samanaikaisesti suomeksi ja ruotsiksi' dropped (plan is FI/SV/EN).",
+    "Final review 16.12.2026: 'tällä vaalikaudella' changed to 'seuraavalla vaalikaudella'; before the April 2027 election 'tällä' reads as the term that is ending. This supersedes the wording quoted in the earlier flag.",
+    "Final review 16.12.2026: storyShort's last sentence changed from 'Sellainen maa on digitaalisesti itsenäinen ja käyttää ...' to 'Sellainen maa pystyy rakentamaan digitaalisen itsenäisyytensä ja käyttämään teknologiaa omilla ehdoillaan': the pillars are what digital independence is built on, not the same thing as it. This supersedes the wording quoted in the earlier storyShort flag."
+  ]
+}

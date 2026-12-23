@@ -1,0 +1,38 @@
+{
+  "kind": "goal",
+  "theme": "vapaus-varmaksi",
+  "order": 5,
+  "anchor": "yhdenvertaisuus-ja-palvelujen-vahimmaistaso",
+  "aliases": ["sote"],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Valtiovarainministeriö",
+      "title": "Meno- ja rakennekartoitus (VM 2026:44), s. 131 ja 382",
+      "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/d77f84d1-c6fd-45d8-9a1f-ef6ccd595718/content",
+      "date": "2026"
+    }
+  ],
+  "relatedPosts": [],
+  "fiscal": {
+    "mEur": -300,
+    "note": "Spending, shown negative as in the fiscal table: S14 henkilökohtainen apu -0,2 mrd €/v and S4 sote-vähimmäisstandardin ensimmäinen vaihe -0,1 mrd €/v (2031 level). S4 also covers the early-education staffing floor; that stand now lives in the goal varhaiskasvatuksen-mitoitus-nakyvaksi (theme sivistys-saumattomaksi), which only keeps the ratio already in law and carries fiscal 0 with its two new duties unestimated. S3 (terapiatakuu to the whole population, -0,1 mrd) is not counted here."
+  },
+  "group": "henkilokohtainen-vapaus",
+  "ai": false,
+  "updatedDate": "2026-12-17",
+  "reviewFlags": [
+    "Restructure 16.12.2026: this unit keeps the legacy id and anchor 'yhdenvertaisuus-ja-palvelujen-vahimmaistaso' but now holds only the care-floor half (source item 'Sote-vähimmäisstandardi ja ruotsinkielinen palvelu', l. 199). The abortion and trans law half moved to the new unit 'aborttioikeus-perustuslakiin', with the alias 'yhdenvertaisuus'. Old links to this anchor that meant the abortion right now land on the care floor, one goal above it in the same group; decide whether that is acceptable or whether the anchor should move.",
+    "Title is new: 'Hoidolle säädetään vähimmäistaso, joka on voimassa koko maassa' (second half of the parent's title plus 'koko maassa'); commit d9fb8dd44 reworded it to 'Hoidolle säädetään koko maahan sama vähimmäistaso'. Summary is the first half of the parent's summary. Heading-level change: confirm at the headings gate.",
+    "New sourced figure: the body now cites VM 2026:44 (s. 382) for the 40 M€/v price of a 0,05-unit change in elderly-care staffing in half of the units at 0,60-0,64, taken from background fiskaalinen-kehys row S4. Source entry copied from goal 'perhe-varhaiskasvatus-ja-koulu' (same publication, same page pair). The background says 'muutos' without a direction, so the body says 'vastaa noin 40 miljoonaa euroa' and not 'maksaisi'; open the report and fix the direction and wording. The sentence is technical: simplify if the report allows.",
+    "New body sentence on personal assistance ('oikeus eikä palvelu, jonka saaminen riippuu hyvinvointialueen harkinnasta') follows background perusoikeudet l. 87 ('subjektiiviseksi oikeudeksi, ei harkintaperusteiseksi palveluksi'). 'Siksi 0,1 miljardin euron ensimmäinen vaihe on kapea' follows row S4 ('ensimmäinen vaihe mahtuu riviin vain kapeana').",
+    "Group placement: since the decision of 16.12.2026 the care floor sits in 'Henkilökohtainen vapaus' (group id henkilokohtainen-vapaus); the group 'Demokratia ja yhdenvertaisuus' no longer exists. It is an equality-between-regions measure, and Lauri's ruling names basic income and housing, not care: confirm the home.",
+    "Sign and scope of fiscal.mEur need a decision: -300 = rows S14 + S4; S4 is shared with the early-education goal in theme sivistys-saumattomaksi, and S3 terapiatakuu (-0,1 mrd, background page only) is not included although therapy is named in the floor. Avoid double counting on the fiscal page.",
+    "Both price figures are the source's own sizing (fiskaalinen-kehys rows S14 and S4: 'Ohjelman oma mitoitus'; STM and THL have not costed the national floor). The price line uses the source's impersonal 'on mitoitettu' form (style guide: no first-person estimates).",
+    "The sanction (a wellbeing county that falls below the floor loses part of its state funding, source l. 199) was dropped from the parent as condensation and is now back in the body, to reach the 150-word unit minimum after the split; 'joten taso ei jäisi suositukseksi' is my gloss. It is a contested measure: confirm it should be said here.",
+    "Condensed from the source: the Folktinget hearing is dropped; the chancellor of justice's yearly language check and the Länsi-Uusimaa Swedish emergency service are in the theme's also list.",
+    "Goal 'varhaiskasvatuksen-mitoitus-nakyvaksi' carries the early-education staffing commitment (moved there on 17.12.2026 from 'perhe-varhaiskasvatus-ja-koulu'; same fiscal row S4). Since the redesign of 17.12.2026 it says only that the ratio in law is not loosened; the sote floor itself lives only here.",
+    "Wellbeing-county taxing right (background perusoikeudet#sote, source l. 133) is not handled here; it belongs to the economy theme or needs dropping.",
+    "Not used: the 271,8 M€ total cost of personal assistance in 2020 (row S14); the row does not say which source the figure is from."
+  ]
+}

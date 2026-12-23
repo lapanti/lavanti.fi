@@ -1,0 +1,158 @@
+---
+/**
+ * The rendered Markdown body of a goals unit (hub, story, closing, fiscal, a theme's lede)
+ * in the site's prose type. The body arrives as HTML, so the elements are styled from here
+ * rather than through the MDX components.
+ */
+import { linkFootnotes, shiftHeadings, wrapTables } from '../../lib/goals'
+import { typographics } from '../../lib/styles'
+
+interface Props {
+    /** Set when the body cites numbered sources: `[^n]` becomes a link to source n of the unit at `anchor`. */
+    footnotes?: { anchor: string; label: string }
+    /** The unit's rendered HTML. */
+    html: string
+    /** A plain-text paragraph ahead of the body: the hub's `storyShort`. */
+    lead?: string
+    /** How many levels to move the body's headings down: a body's `##` under an h2 needs 1. */
+    shift?: number
+    /** Accessible name of the scroll container around a wide table. */
+    tableLabel: string
+}
+
+const { footnotes, html, lead, shift = 0, tableLabel } = Astro.props
+const linked = footnotes ? linkFootnotes(html, footnotes.anchor, footnotes.label) : html
+---
+
+<style
+    define:vars={{
+        titleFontFamily: typographics.title.fontFamily,
+        titleFontSize: typographics.title.fontSize,
+        titleFontWeight: typographics.title.fontWeight,
+        titleLineHeight: typographics.title.lineHeight,
+    }}
+>
+    .goals-body {
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: var(--textFontWeight);
+        line-height: var(--textLineHeight);
+        max-width: 672px;
+        overflow-wrap: break-word;
+        padding-top: 1.25rem;
+    }
+
+    .goals-body > :global(*) {
+        margin: 0;
+    }
+
+    .goals-body > :global(* + *) {
+        margin-top: 1.25rem;
+    }
+
+    .goals-body :global(:is(h2, h3, h4, h5, h6)) {
+        color: var(--colorsForestGreen);
+        font-family: var(--titleFontFamily);
+        font-size: var(--titleFontSize);
+        font-weight: var(--titleFontWeight);
+        hyphens: auto;
+        line-height: var(--titleLineHeight);
+        margin-top: 2.25rem;
+    }
+
+    .goals-body :global(a) {
+        color: var(--colorsDarkGreen);
+        text-decoration: underline;
+        text-decoration-thickness: 1.5px;
+        text-underline-offset: 0.1875rem;
+    }
+
+    .goals-body :global(:is(ul, ol)) {
+        padding-left: 1.5rem;
+    }
+
+    /* The global reset strips list markers; prose lists need them back. */
+    .goals-body :global(ul) {
+        list-style: disc;
+    }
+
+    .goals-body :global(ol) {
+        list-style: decimal;
+    }
+
+    .goals-body :global(li + li) {
+        margin-top: 0.5rem;
+    }
+
+    /* The footnote number stays small in the line; its ::after stretches the tap area to 44 px. */
+    .goals-body :global(.goal-ref a) {
+        display: inline-block;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        padding: 0 0.25rem;
+        position: relative;
+    }
+
+    .goals-body :global(.goal-ref a::after) {
+        content: '';
+        height: 2.75rem;
+        left: 50%;
+        position: absolute;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 2.75rem;
+    }
+
+    /* A wide table scrolls inside its own container, so the page itself never does. */
+    .goals-body :global(.table-scroll) {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+
+    .goals-body :global(table) {
+        border-collapse: collapse;
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+        min-width: 100%;
+    }
+
+    .goals-body :global(:is(th, td)) {
+        border-bottom: 1px solid var(--colorsSand);
+        padding: 0.625rem 0.75rem 0.625rem 0;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .goals-body :global(th) {
+        border-bottom: 3px solid var(--colorsForestGreen);
+        color: var(--colorsForestGreen);
+    }
+
+    .goals-body :global(:is(th, td)[align='right']),
+    .goals-body :global(:is(th, td)[style*='right']) {
+        font-variant-numeric: tabular-nums;
+        padding-right: 0;
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    @media print {
+        .goals-body {
+            max-width: none;
+        }
+
+        .goals-body :global(.table-scroll) {
+            overflow: visible;
+        }
+
+        .goals-body :global(tr) {
+            break-inside: avoid;
+        }
+    }
+</style>
+
+<div class="goals-body">
+    {lead && <p>{lead}</p>}
+    <Fragment set:html={wrapTables(shiftHeadings(linked, shift), tableLabel)} />
+</div>
