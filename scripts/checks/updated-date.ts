@@ -14,7 +14,8 @@
  * is fine — the field records the day of the revision, not a counter.
  *
  * Opt out for genuinely non-semantic edits (typography, a link swap) by putting
- * [skip-updated-date] in the commit message.
+ * [skip-updated-date] in the commit message. It exempts only that commit's
+ * edits; the date itself can still be bumped anywhere in the PR.
  *
  * Two shapes carry the field:
  *   - pages: `updatedDate` in the frontmatter of src/pages/<...>.mdx
@@ -29,6 +30,7 @@
 
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { isDeepStrictEqual } from 'node:util'
 
 // eslint-disable-next-line import-x/extensions -- node --experimental-strip-types needs explicit extensions
 import { helsinkiDateOf } from '../../src/lib/publishing.ts'
@@ -90,19 +92,25 @@ export function unitsOf(file: string): { unit: string; field: string }[] {
     return unit ? [unit] : []
 }
 
-/** Frontmatter/JSON text with the updatedDate value blanked, so a bump alone reads as "unchanged". */
-export function withoutUpdatedDate(path: string, content: string): string {
-    if (path.endsWith('.json')) {
-        try {
-            const parsed = JSON.parse(content) as Record<string, unknown>
-            delete parsed.updatedDate
-            return JSON.stringify(parsed, Object.keys(parsed).sort())
-        } catch {
-            // Malformed JSON is the schema check's problem, not ours — compare raw.
-            return content
-        }
+/** Keep JSON structured: object key order is irrelevant, but array order and every nested field matter. */
+export function withoutUpdatedDate(path: string, content: string): unknown {
+    if (!path.endsWith('.json')) {
+        if (!path.endsWith('.mdx') || ENTRY_FILE.test(path)) return content
+        return content.replace(/^updatedDate:.*$/m, 'updatedDate: <ignored>')
     }
-    return content.replace(/^updatedDate:.*$/gm, 'updatedDate: <ignored>')
+
+    let data: unknown
+    try {
+        data = JSON.parse(content)
+    } catch (error) {
+        // Malformed JSON is the schema check's problem, not ours — compare raw.
+        if (!(error instanceof SyntaxError)) throw error
+        return content
+    }
+    if (path.endsWith('meta.json') && data !== null && typeof data === 'object' && 'updatedDate' in data) {
+        delete data.updatedDate
+    }
+    return data
 }
 
 /** Value of updatedDate, from either shape. Null when absent or unreadable. */
@@ -161,29 +169,44 @@ export interface Revisions {
     now?: string
 }
 
+function commits(args: string[], cwd?: string): string[] {
+    return git(['log', '--format=%H', ...args], cwd)
+        .split('\n')
+        .filter(Boolean)
+}
+
+function hasUnmarkedEdit(file: string, { cwd, from, to }: Revisions, skipped: ReadonlySet<string>): boolean {
+    const contentAt = (rev: string): unknown => {
+        const blob = readBlob(rev, file, cwd)
+
+        return blob === null ? undefined : withoutUpdatedDate(file, blob)
+    }
+
+    // Only a net change to an existing file needs a bump. An intermediate deletion is still an edit.
+    const before = contentAt(from)
+    const after = contentAt(to)
+    if (before === undefined || after === undefined || isDeepStrictEqual(before, after)) return false
+    if (!skipped.size) return true
+
+    // A marked edit and an unmarked edit (or just a key reorder) can touch the very same file.
+    return commits([`${from}..${to}`, '--', file], cwd).some(
+        (sha) => !skipped.has(sha) && !isDeepStrictEqual(contentAt(`${sha}^`), contentAt(sha))
+    )
+}
+
 /** Units whose content changed without a matching updatedDate bump. */
-export function findOffenders({ cwd, files, from, now = today(), to }: Revisions): Offender[] {
-    const units = new Map<string, { field: string; files: string[] }>()
+export function findOffenders(revisions: Revisions): Offender[] {
+    const { cwd, files, from, now = today(), to } = revisions
+    const skipped = new Set(to ? commits(['--fixed-strings', `--grep=${SKIP_MARKER}`, `${from}..${to}`], cwd) : [])
+    const units = new Map<string, Offender>()
     for (const file of files) {
-        for (const resolved of unitsOf(file)) {
-            const entry = units.get(resolved.unit) ?? { field: resolved.field, files: [] }
-            entry.files.push(file)
-            units.set(resolved.unit, entry)
-        }
+        const affected = unitsOf(file)
+        if (!affected.length || !hasUnmarkedEdit(file, revisions, skipped)) continue
+        for (const target of affected) units.set(target.unit, target)
     }
 
     const offenders: Offender[] = []
-    for (const [unit, { field, files: unitFiles }] of units) {
-        const contentChanged = unitFiles.some((file) => {
-            const before = readBlob(from, file, cwd)
-            // A newly added page or post sets its dates at creation — nothing to bump.
-            if (before === null) return false
-            const after = readBlob(to, file, cwd)
-            if (after === null) return false
-            return withoutUpdatedDate(file, before) !== withoutUpdatedDate(file, after)
-        })
-        if (!contentChanged) continue
-
+    for (const { field, unit } of units.values()) {
         const before = readUpdatedDate(field, readBlob(from, field, cwd))
         const after = readUpdatedDate(field, readBlob(to, field, cwd))
         if (before === null) continue
@@ -213,20 +236,13 @@ function main(argv: string[]): void {
      * Range mode compares a whole branch; staged mode compares the pending commit.
      * git addresses the index as ':path', so the staged revision prefix is empty.
      */
+    if (!base && messageFile && readFileSync(messageFile, 'utf8').includes(SKIP_MARKER)) return
     const to = base ? 'HEAD' : ''
-    const from = base ?? 'HEAD'
-    const diffArgs = base
-        ? ['diff', '--name-only', '--diff-filter=ACMR', `${base}...HEAD`]
-        : ['diff', '--cached', '--name-only', '--diff-filter=ACMR']
-
-    const messages = base
-        ? git(['log', '--format=%B', `${base}..HEAD`])
-        : messageFile
-          ? readFileSync(messageFile, 'utf8')
-          : ''
-    if (messages.includes(SKIP_MARKER)) return
-
-    const files = git(diffArgs).split('\n').filter(Boolean)
+    const from = base ? git(['merge-base', base, to]).trim() : 'HEAD'
+    const diffArgs = base ? [from, to] : ['--cached']
+    const files = git(['diff', '--name-only', '--diff-filter=ACMR', '-z', ...diffArgs])
+        .split('\0')
+        .filter(Boolean)
     const offenders = findOffenders({ files, from, to })
     if (offenders.length === 0) return
 
