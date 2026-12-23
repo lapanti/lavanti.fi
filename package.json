@@ -52,6 +52,7 @@
     "test:coverage": "vitest run --coverage",
     "test:coverage:areas": "vitest run --config vitest.areas.config.ts && node --experimental-strip-types scripts/ci/coverage-areas.ts",
     "test:e2e:setup": "playwright install --with-deps",
+    "test:e2e:smoke": "playwright test --config=playwright.smoke.config.ts",
     "test:e2e:snapshots": "playwright test --grep \"should match aria snapshot\"",
     "test:e2e:screenshots": "playwright test --grep \"should match screenshot\"",
     "test:e2e:axe": "playwright test --grep \"should pass accessibility test\"",

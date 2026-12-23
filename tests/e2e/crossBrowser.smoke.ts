@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test'
+
+import { AboutEnPage } from './pages/aboutEnPage'
+import { BlogPostPage } from './pages/blogPostPage'
+import { LangSwapPage } from './pages/langSwapPage'
+
+const phone = { height: 844, width: 390 }
+
+// WebKit on macOS uses Option+Tab to include links in the tab order.
+const linkTab = (browserName: string) => (browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
+
+test.beforeEach(async ({ baseURL, context }) => {
+    // Only serve local assets and pages: no analytics, Turnstile or form submissions.
+    await context.route('**/*', (route) => {
+        const request = route.request()
+
+        return request.method() === 'GET' && new URL(request.url()).origin === baseURL
+            ? route.continue()
+            : route.abort()
+    })
+})
+
+test('Tab enters the open mobile menu and Escape returns focus to the button', async ({ browserName, page }) => {
+    await page.setViewportSize(phone)
+    const about = new AboutEnPage(page)
+    await about.goTo()
+
+    await expect(about.mobileNav).toBeHidden()
+    await about.navButton.press('Enter')
+    await expect(about.mobileNav).toBeVisible()
+    await page.keyboard.press(linkTab(browserName))
+    await expect(about.mobileNav.getByRole('link').first()).toBeFocused()
+
+    await page.keyboard.press('Escape')
+    await expect(about.mobileNav).toBeHidden()
+    await expect(about.navButton).toBeFocused()
+    await page.keyboard.press(linkTab(browserName))
+    await expect(page.locator('main :focus')).toBeVisible()
+})
+
+for (const target of ['main', 'footer']) {
+    test(`the next Tab after skipping to #${target} lands inside it`, async ({ browserName, page }) => {
+        await new AboutEnPage(page).goTo()
+        const tab = linkTab(browserName)
+        await page.keyboard.press(tab)
+        if (target === 'footer') await page.keyboard.press(tab)
+        await expect(page.locator(`a[href="#${target}"]`)).toBeFocused()
+
+        await page.keyboard.press('Enter')
+        await expect(page).toHaveURL(`/en/about/#${target}`)
+        await page.keyboard.press(tab)
+        await expect(page.locator(`#${target} :focus`)).toBeVisible()
+    })
+}
+
+test('language links keep the same page across translated paths', async ({ page }) => {
+    const languages = new LangSwapPage(page)
+    await languages.goTo('/fi/laurista/')
+    await languages.langLinkSv.click()
+    await expect(page).toHaveURL('/sv/om-lauri/')
+    await languages.langLinkEn.click()
+    await expect(page).toHaveURL('/en/about/')
+    await expect(languages.langLinkFi).toHaveAttribute('href', '/fi/laurista/')
+})
+
+test.describe('Without JavaScript', () => {
+    test.use({ javaScriptEnabled: false, viewport: phone })
+
+    test('the mobile menu links to the translated post slug', async ({ page }) => {
+        const post = new BlogPostPage(page)
+        const languages = new LangSwapPage(page)
+        await post.goTo()
+        await languages.openMainNavigation()
+        await languages.langLinkEn.click()
+        await expect(page).toHaveURL('/en/blog/10/sote-is-the-cornerstone-of-the-welfare-society/')
+        await expect(languages.langLinkFi).toHaveAttribute('href', post.url)
+    })
+})
+
+test('volunteer sign-up requires a valid email and consent', async ({ page }) => {
+    await page.goto('/en/join/')
+    const email = page.getByRole('textbox', { name: 'Email' })
+    const consent = page.getByRole('checkbox', { name: /I consent/ })
+    const submit = page.getByRole('button', { name: 'Sign up' })
+    await page.getByRole('textbox', { name: 'Name' }).fill('Test Volunteer')
+    await email.fill('not-an-email')
+    await consent.check()
+    await expect(submit).toBeDisabled()
+
+    await email.fill('test@example.invalid')
+    await expect(submit).toBeEnabled()
+    await consent.uncheck()
+    await expect(submit).toBeDisabled()
+})
