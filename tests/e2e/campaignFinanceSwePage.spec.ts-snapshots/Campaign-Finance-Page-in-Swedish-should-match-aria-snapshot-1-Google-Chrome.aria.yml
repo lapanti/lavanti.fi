@@ -19,7 +19,7 @@
           - 'button "Kopiera: MobilePay-nummer"'
         - paragraph:
           - link "Donera med MobilePay":
-            - /url: https://lavanti.fi/mp
+            - /url: /sv/donera/
       - listitem:
         - heading "Med banköverföring" [level=3]
         - term: Mottagare
@@ -39,7 +39,7 @@
         - heading "I De Grönas donationstjänst" [level=3]
         - paragraph:
           - link "Donationstjänst":
-            - /url: https://lavanti.fi/lahjoita
+            - /url: https://lavanti.fi/lahjoita/puolue
     - paragraph
     - text: Läget
     - heading "Hur ser kampanjens ekonomi ut just nu?" [level=2]
@@ -94,6 +94,66 @@
     - paragraph:
       - link "Stöd kampanjen":
         - /url: "#stod"
+    - text: Sökta stöd
+    - heading "Vad svarade jag i enkäten från Pro Markkinatalous?" [level=2]
+    - paragraph
+    - paragraph: /Hösten \d+ ansökte jag om valstöd hos Pro Markkinatalous ry\. Föreningen delar ut stöd till kandidater utifrån svaren på \d+ ekonomiskpolitiska påståendepar\. Stöd beviljades inte, och föreningen uppgav ingen orsak\. Jag offentliggör ändå mina svar, eftersom väljarna ska kunna se vilka svar jag har sökt finansiering med\./
+    - paragraph
+    - paragraph
+    - paragraph: I varje fråga väljer man mellan två påståenden på en skala från 1 till 5. Alternativ 1 är helt enig med A, 3 vet inte och 5 helt enig med B. Påståendena är föreningens egna formuleringar på finska.
+    - paragraph
+    - table:
+      - rowgroup:
+        - row "Fråga Mitt svar":
+          - columnheader "Fråga"
+          - columnheader "Mitt svar"
+      - rowgroup:
+        - row "1 Ekonomisk tillväxt 1 Helt enig med A":
+          - cell "1 Ekonomisk tillväxt"
+          - cell "1 Helt enig med A"
+        - row "2 Verksamhetsmiljö, reglering och köpkraft 1 Helt enig med A":
+          - cell "2 Verksamhetsmiljö, reglering och köpkraft"
+          - cell "1 Helt enig med A"
+        - row "3 Den offentliga sektorns storlek och servicelöftet 2 Delvis enig med A":
+          - cell "3 Den offentliga sektorns storlek och servicelöftet"
+          - cell "2 Delvis enig med A"
+        - row "4 Bolag som ägs av kommuner och välfärdsområden 2 Delvis enig med A":
+          - cell "4 Bolag som ägs av kommuner och välfärdsområden"
+          - cell "2 Delvis enig med A"
+        - row "5 Balansering av de offentliga finanserna 2 Delvis enig med A":
+          - cell "5 Balansering av de offentliga finanserna"
+          - cell "2 Delvis enig med A"
+        - row "6 Arvs- och gåvobeskattning 4 Delvis enig med B":
+          - cell "6 Arvs- och gåvobeskattning"
+          - cell "4 Delvis enig med B"
+        - row "7 Beskattning av förvärvsinkomster 1 Helt enig med A":
+          - cell "7 Beskattning av förvärvsinkomster"
+          - cell "1 Helt enig med A"
+        - row "8 Samfundsskatt 3 Vet inte":
+          - cell "8 Samfundsskatt"
+          - cell "3 Vet inte"
+        - row "9 Arbetskraftsinvandring 1 Helt enig med A":
+          - cell "9 Arbetskraftsinvandring"
+          - cell "1 Helt enig med A"
+        - row /\d+ EU och den inre marknaden 1 Helt enig med A/:
+          - cell /\d+ EU och den inre marknaden/
+          - cell "1 Helt enig med A"
+        - row /\d+ Tyngdpunkten i den offentliga FoUI-finansieringen 2 Delvis enig med A/:
+          - cell /\d+ Tyngdpunkten i den offentliga FoUI-finansieringen/
+          - cell "2 Delvis enig med A"
+        - row /\d+ Artificiell intelligens och produktivitet 2 Delvis enig med A/:
+          - cell /\d+ Artificiell intelligens och produktivitet/
+          - cell "2 Delvis enig med A"
+        - row /\d+ Utbildning 1 Helt enig med A/:
+          - cell /\d+ Utbildning/
+          - cell "1 Helt enig med A"
+        - row /\d+ Arbetstidslagstiftning 2 Delvis enig med A/:
+          - cell /\d+ Arbetstidslagstiftning/
+          - cell "2 Delvis enig med A"
+        - row /\d+ Investeringar 2 Delvis enig med A/:
+          - cell /\d+ Investeringar/
+          - cell "2 Delvis enig med A"
+    - group: Visa påståendena
     - text: Kostnader
     - heading "Vad har pengarna använts till?" [level=2]
     - figure "Betalda och bundna utgifter i förhållande till insamlade pengar":
@@ -111,6 +171,12 @@
         - listitem: /Valmöten 0 € \/ 2 \d+ €/
         - listitem: /Kostnader för anskaffning av bidrag mot vederlag 0 € \/ 1 \d+ €/
         - listitem: /Övriga kostnader \d+ € \+ \d+ € bundet \/ 2 \d+ €/
+    - term: Budgeterat för alla kategorier
+    - definition: /\d+ \d+ €/
+    - term: Reserv
+    - definition: /2 \d+ €/
+    - term: Kampanjbudget
+    - definition: /\d+ \d+ €/
     - paragraph: Jag specificerar utgifterna i samma kategorier som i redovisningen av valfinansieringen. Den fyllda stapeln är redan betald, den randiga delen är beställd eller avtalad, och det lodräta strecket visar kategorins budget.
     - text: Bakgrund
     - heading /Hur finansierade ledamöterna sina kampanjer \d+\?/ [level=2]
@@ -130,6 +196,8 @@
     - paragraph: /Kampanjens pengar kommer från Lauri Lavantis egna medel samt från privatpersoner, företag och föreningar\. Beloppet för varje källa redovisas separat, liksom datumet då uppgifterna senast kontrollerades\. Varje stöd på minst 2 \d+ euro offentliggörs med stödjarens namn\. Mindre stödjare namnges inte\./
     - heading "Tar Lauri Lavanti emot företagsstöd?" [level=3]
     - paragraph: /Ja\. Lauri Lavanti tar emot stöd från företag, privatpersoner och föreningar\. Han offentliggör varje stöd på minst 2 \d+ euro med stödjarens namn\. Dessutom lämnar han in en frivillig förhandsredovisning för kampanjen till Statens revisionsverk\. Lagen kräver ingen förhandsredovisning av kandidaterna\./
+    - heading "Hur syns en adopterad skylt i valfinansieringen?" [level=3]
+    - paragraph: /Att adoptera en skylt på lavanti\.fi\/sv\/adoptera är en gåva på \d+ euro till valinsamlingen hos stödföreningen Digitaalisen itsenäisyyden puolesta ry\. Det är vanligt stöd enligt lagen om kandidaters valfinansiering, och namnet på skylten är ett tack för gåvan\. Från samma givare tas högst 6 \d+ euro emot när alla sätt att ge räknas samman, och stöd på minst 2 \d+ euro redovisas med givarens namn\./
     - heading "Var offentliggörs redovisningen av valfinansieringen?" [level=3]
     - paragraph: Statens revisionsverk upprätthåller registret över redovisningarna av valfinansieringen på vaalirahoitusvalvonta.fi. Valda riksdagsledamöter och ersättare är skyldiga att lämna in redovisningen inom två månader efter att valresultatet fastställts. En kandidat kan också lämna in en frivillig förhandsredovisning före valet.
     - heading "Hur mycket kostar en riksdagsvalskampanj?" [level=3]

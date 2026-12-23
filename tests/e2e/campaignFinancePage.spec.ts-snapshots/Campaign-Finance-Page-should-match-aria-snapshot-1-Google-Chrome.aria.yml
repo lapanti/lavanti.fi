@@ -19,7 +19,7 @@
           - 'button "Kopioi: MobilePay-numero"'
         - paragraph:
           - link "Lahjoita MobilePaylla":
-            - /url: https://lavanti.fi/mp
+            - /url: /fi/lahjoita/
       - listitem:
         - heading "Tilisiirrolla" [level=3]
         - term: Saaja
@@ -39,7 +39,7 @@
         - heading "Vihreiden lahjoituspalvelussa" [level=3]
         - paragraph:
           - link "Lahjoituspalvelu":
-            - /url: https://lavanti.fi/lahjoita
+            - /url: https://lavanti.fi/lahjoita/puolue
     - paragraph
     - text: Tilanne
     - heading "Mikä on kampanjan rahatilanne nyt?" [level=2]
@@ -94,6 +94,66 @@
     - paragraph:
       - link "Tue kampanjaa":
         - /url: "#tue"
+    - text: Haetut tuet
+    - heading "Mitä vastasin Pro Markkinatalouden kyselyyn?" [level=2]
+    - paragraph
+    - paragraph: /Hain syksyllä \d+ vaalitukea Pro Markkinatalous ry:ltä\. Yhdistys jakaa tukea ehdokkaille \d+ talouspoliittisen väittämäparin vastausten perusteella\. Tukea ei myönnetty, eikä yhdistys kertonut syytä\. Julkaisen vastaukseni silti, koska äänestäjän pitää voida nähdä, millä vastauksilla olen rahoitusta hakenut\./
+    - paragraph
+    - paragraph
+    - paragraph: Jokaisessa kysymyksessä valitaan kahden väittämän väliltä asteikolla 1–5. Vaihtoehto 1 on täysin samaa mieltä A:n kanssa, 3 en osaa sanoa ja 5 täysin samaa mieltä B:n kanssa. Väittämät ovat yhdistyksen omia sanamuotoja.
+    - paragraph
+    - table:
+      - rowgroup:
+        - row "Kysymys Vastaukseni":
+          - columnheader "Kysymys"
+          - columnheader "Vastaukseni"
+      - rowgroup:
+        - row "1 Talouskasvu 1 Täysin samaa mieltä A:n kanssa":
+          - cell "1 Talouskasvu"
+          - cell "1 Täysin samaa mieltä A:n kanssa"
+        - row "2 Toimintaympäristö, sääntely ja ostovoima 1 Täysin samaa mieltä A:n kanssa":
+          - cell "2 Toimintaympäristö, sääntely ja ostovoima"
+          - cell "1 Täysin samaa mieltä A:n kanssa"
+        - row "3 Julkisen sektorin koko ja palvelulupaus 2 Jokseenkin samaa mieltä A:n kanssa":
+          - cell "3 Julkisen sektorin koko ja palvelulupaus"
+          - cell "2 Jokseenkin samaa mieltä A:n kanssa"
+        - row "4 Kuntien ja hyvinvointialueiden omistamat yhtiöt 2 Jokseenkin samaa mieltä A:n kanssa":
+          - cell "4 Kuntien ja hyvinvointialueiden omistamat yhtiöt"
+          - cell "2 Jokseenkin samaa mieltä A:n kanssa"
+        - row "5 Julkisen talouden tasapainottaminen 2 Jokseenkin samaa mieltä A:n kanssa":
+          - cell "5 Julkisen talouden tasapainottaminen"
+          - cell "2 Jokseenkin samaa mieltä A:n kanssa"
+        - row "6 Perintö- ja lahjaverotus 4 Jokseenkin samaa mieltä B:n kanssa":
+          - cell "6 Perintö- ja lahjaverotus"
+          - cell "4 Jokseenkin samaa mieltä B:n kanssa"
+        - row "7 Ansiotuloverotus 1 Täysin samaa mieltä A:n kanssa":
+          - cell "7 Ansiotuloverotus"
+          - cell "1 Täysin samaa mieltä A:n kanssa"
+        - row "8 Yhteisövero 3 En osaa sanoa":
+          - cell "8 Yhteisövero"
+          - cell "3 En osaa sanoa"
+        - row "9 Työperäinen maahanmuutto 1 Täysin samaa mieltä A:n kanssa":
+          - cell "9 Työperäinen maahanmuutto"
+          - cell "1 Täysin samaa mieltä A:n kanssa"
+        - row /\d+ EU ja sisämarkkinat 1 Täysin samaa mieltä A:n kanssa/:
+          - cell /\d+ EU ja sisämarkkinat/
+          - cell "1 Täysin samaa mieltä A:n kanssa"
+        - row /\d+ Julkisen TKI-rahoituksen painopiste 2 Jokseenkin samaa mieltä A:n kanssa/:
+          - cell /\d+ Julkisen TKI-rahoituksen painopiste/
+          - cell "2 Jokseenkin samaa mieltä A:n kanssa"
+        - row /\d+ Tekoäly ja tuottavuus 2 Jokseenkin samaa mieltä A:n kanssa/:
+          - cell /\d+ Tekoäly ja tuottavuus/
+          - cell "2 Jokseenkin samaa mieltä A:n kanssa"
+        - row /\d+ Koulutus 1 Täysin samaa mieltä A:n kanssa/:
+          - cell /\d+ Koulutus/
+          - cell "1 Täysin samaa mieltä A:n kanssa"
+        - row /\d+ Työaikalainsäädäntö 2 Jokseenkin samaa mieltä A:n kanssa/:
+          - cell /\d+ Työaikalainsäädäntö/
+          - cell "2 Jokseenkin samaa mieltä A:n kanssa"
+        - row /\d+ Investoinnit 2 Jokseenkin samaa mieltä A:n kanssa/:
+          - cell /\d+ Investoinnit/
+          - cell "2 Jokseenkin samaa mieltä A:n kanssa"
+    - group: Näytä väittämät
     - text: Kulut
     - heading "Mihin rahaa on käytetty?" [level=2]
     - figure "Maksetut menot ja menot, joihin on sitouduttu, suhteessa kerättyyn rahaan":
@@ -111,6 +171,12 @@
         - listitem: /Vaalitilaisuudet 0 € \/ 2 \d+ €/
         - listitem: /Vastikkeellisen tuen hankintakulut 0 € \/ 1 \d+ €/
         - listitem: /Muut kulut \d+ € \+ \d+ € sitouduttu \/ 2 \d+ €/
+    - term: Kululajeihin budjetoitu yhteensä
+    - definition: /\d+ \d+ €/
+    - term: Varaus
+    - definition: /2 \d+ €/
+    - term: Kampanjabudjetti
+    - definition: /\d+ \d+ €/
     - paragraph: Erittelen kulut samoihin luokkiin kuin vaalirahoitusilmoituksessa. Umpinainen palkki on jo maksettu, raidoitettu osa on tilattu tai sovittu, ja pystyviiva näyttää luokan budjetin.
     - text: Taustaa
     - heading /Miten kansanedustajat rahoittivat kampanjansa vuonna \d+\?/ [level=2]
@@ -130,6 +196,8 @@
     - paragraph: /Kampanjan rahat tulevat Lauri Lavannin omista varoista sekä yksityishenkilöiltä, yrityksiltä ja yhdistyksiltä\. Jokaisen lähteen summa näkyy erikseen, samoin päivä, jolloin luvut on viimeksi tarkistettu\. Jokainen vähintään 2 \d+ euron tuki julkistetaan tukijan nimellä\. Pienempien tukijoiden nimiä ei julkaista\./
     - heading "Ottaako Lauri Lavanti vastaan yritysrahoitusta?" [level=3]
     - paragraph: /Kyllä\. Lauri Lavanti ottaa vastaan tukea yrityksiltä, yksityishenkilöiltä ja yhdistyksiltä\. Hän julkistaa jokaisen vähintään 2 \d+ euron tuen tukijan nimellä\. Lisäksi hän tekee kampanjasta vapaaehtoisen ennakkoilmoituksen Valtiontalouden tarkastusvirastolle\. Laki ei vaadi ehdokkailta ennakkoilmoittamista\./
+    - heading "Miten kyltin adoptointi näkyy vaalirahoituksessa?" [level=3]
+    - paragraph: /Kyltin adoptointi osoitteessa lavanti\.fi\/adoptoi on \d+ euron lahjoitus tukiyhdistyksen Digitaalisen itsenäisyyden puolesta ry:n vaalikeräykseen\. Se on tavallista vaalirahoituslain mukaista tukea, ja nimi kyltissä on kiitos lahjoituksesta\. Samalta lahjoittajalta otetaan vastaan enintään 6 \d+ euroa kaikki lahjoitustavat yhteen laskien, ja vähintään 2 \d+ euron tuki ilmoitetaan tukijan nimellä\./
     - heading "Missä vaalirahoitusilmoitus julkaistaan?" [level=3]
     - paragraph: Valtiontalouden tarkastusvirasto ylläpitää ilmoitusrekisteriä osoitteessa vaalirahoitusvalvonta.fi. Valitut kansanedustajat ja varaedustajat ovat lain mukaan velvollisia tekemään ilmoituksen kahden kuukauden kuluessa vaalituloksen vahvistamisesta. Ehdokas voi tehdä myös vapaaehtoisen ennakkoilmoituksen ennen vaaleja.
     - heading "Paljonko eduskuntavaalikampanja maksaa?" [level=3]
