@@ -62,7 +62,7 @@ Hero components take their variant, `widths`, and `sizes` from **`HERO_CONFIGS` 
 
 **Adding a new image:**
 1. Drop original JPEG/PNG into `src/images/originals/{slug}.jpg`
-2. Run `CF_ACCOUNT_ID=xxx CF_API_TOKEN=xxx npx tsx scripts/upload-to-cf-images.mts`
+2. Run `CF_ACCOUNT_ID=xxx CF_IMAGES_API_TOKEN=xxx npx tsx scripts/upload-to-cf-images.mts`
 3. Reference slug in MDX frontmatter — CF handles all resizing at request time
 
 **Hero image credit (third-party heroes):**

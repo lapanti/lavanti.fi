@@ -127,7 +127,7 @@ Hero and article photos use **Cloudflare Images** IDs, not local filenames. `get
 - **Posts:** `meta.json` holds `heroImage` and, when needed, `heroImageCredit`. Each translation supplies its own `alt`. Newsletter issues have no hero.
 - **Pages:** MDX frontmatter can specify `heroImage`, `mobileHeroImage` for a separate mobile crop, and `alt`.
 - **Local assets:** `public/` contains assets such as logos and icons. The build generates `/og/{id}.jpg` cards from committed portraits and a font in `src/lib/og/assets/`.
-- **Upload photos (authors only):** put originals in `src/images/originals/` (gitignored). With `CF_ACCOUNT_ID` and `CF_API_TOKEN` set in the environment, run `node scripts/upload-to-cf-images.mts`. It uploads JPEG, PNG and WebP files from that directory using each filename without its extension as the image ID. Neither the originals nor upload credentials are needed for the build.
+- **Upload photos (authors only):** put originals in `src/images/originals/` (gitignored). With `CF_ACCOUNT_ID` and `CF_IMAGES_API_TOKEN` set in the environment, run `node scripts/upload-to-cf-images.mts`. It uploads JPEG, PNG and WebP files from that directory using each filename without its extension as the image ID. Neither the originals nor upload credentials are needed for the build.
 - Background/decorative images: `alt=""`. Hero/portrait images: require descriptive `alt` text.
 - **Critical:** use `fit=crop`, not `fit=scale-crop` — `scale-crop` is invalid and causes CF to return the unresized original.
 
