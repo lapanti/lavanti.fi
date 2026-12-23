@@ -225,7 +225,7 @@ export function linkOptions(english: Document[], self: DocKey): Record<string, s
 export function paragraphState(doc: Document, paragraph: string): { paragraph: string; title: string }
 export function urlFor(doc: Document): string                                                  // /<lang>/blog/<id>/<slug>/ or newsletterPath(); throws on an empty slug
 export function alreadyLinked(doc: Document, known: ReadonlySet<DocKey>): Set<DocKey>          // over the whole body, not only prose paragraphs
-export function linkCount(doc: Document): number                                               // content.sh's regex over the body
+export function linkCount(doc: Pick<Document, 'body'>): number                                 // shared with content.sh
 export interface SuggestionRow { index: number; key: DocKey; none: number; p: number; starts: string; strong: boolean; title: string; url: string }
 export interface DoubtfulRow { current: DocKey; index: number; p: number; starts: string }
 export function suggestionRows(index, paragraph, probabilities, opts: { byKey: Map<DocKey, Document>; exclude: ReadonlySet<DocKey>; threshold: number }): SuggestionRow[]  // top SUGGEST_TOP ≥ SUGGEST_FLOOR
@@ -258,7 +258,7 @@ Budget check for backlink mode: the longest post body today is 1,575 words in 38
 - [Jev decision pipeline](./spec.md) — client, corpus, the eval whose link-target helpers move to `links.ts`; eval result hit@3 0.85–0.87
 - [Ranked related posts](./related.md) — script conventions (exit codes, `--env-file-if-exists`, no CLI in shared modules, `candidatesFor` style)
 - [Newsletter archive](../newsletter/archive.md) — bidirectional linking policy; `src/lib/newsletterRoutes.ts` `newsletterPath` for issue URLs
-- `scripts/checks/content.sh:129-138` — the 3–10 link budget the output reports against
+- `scripts/checks/content.sh` — the 3–10 link budget the output reports against
 - `src/lib/posts.ts:69` — post URL shape `/<lang>/blog/<id>/<slug>/`
 
 ---

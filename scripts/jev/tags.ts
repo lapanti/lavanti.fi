@@ -26,7 +26,7 @@ const TAGS_REGISTRY = join(TAGS_DIR, '..', 'tags.ts')
 export const CONSIDER_THRESHOLD = 0.7
 /** Assigned tags scoring below this are flagged. Provisional. */
 export const DOUBTFUL_THRESHOLD = 0.2
-/** The pillar tags content.sh:183 requires at least one of on posts with id ≥ 43. */
+/** Posts with id ≥ 43 must carry at least one of these tags (content.sh). */
 export const PILLAR_TAGS = [
     'artificial-intelligence',
     'digital-independence',

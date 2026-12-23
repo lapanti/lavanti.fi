@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # MDX pre-commit validation dispatcher.
 # Usage: mdx-validate.sh FILE1 FILE2 ...
-# Runs bash checks (fast regex), then Node workers (parsing-heavy + cross-file).
+# The per-file shell entry points run the same dependency-free Node checks as CI.
 # Exit 0 = all pass. Exit 1 = at least one check failed.
 set -euo pipefail
 
@@ -12,7 +12,7 @@ files=("$@")
 
 failed=0
 
-# ── per-file bash checks ──────────────────────────────────────────────────────
+# ── per-file checks ───────────────────────────────────────────────────────────
 for f in "${files[@]}"; do
     "$SCRIPT_DIR/checks/seo.sh"     "$f" || failed=1
     "$SCRIPT_DIR/checks/aeo.sh"     "$f" || failed=1

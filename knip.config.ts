@@ -8,8 +8,9 @@ const config: KnipConfig = {
         'src/components/**/*.client.ts',
         'scripts/generate-hero-treatments.mts',
         'scripts/upload-to-cf-images.mts',
-        'scripts/lib/read-json-field.mjs',
-        'scripts/lib/front-page-meta-description.mjs',
+        // Invoked through the shell entry points used by lint-staged and CI.
+        'scripts/checks/mdx-file.mjs',
+        'scripts/checks/test-bash-checks.mjs',
         'scripts/gh-pr.mjs',
     ],
     ignoreBinaries: ['magick', 'scripts/mdx-validate.sh', 'thunderbird'],

@@ -100,8 +100,9 @@ export function urlFor(doc: Document): string {
 export const alreadyLinked = (doc: Document, known: ReadonlySet<DocKey>): Set<DocKey> =>
     new Set(linkTargets(doc.body, known))
 
-/** Internal link count the way scripts/checks/content.sh counts it: every [text](/path) in the body. */
-export const linkCount = (doc: Document): number => (doc.body.match(/\[[^\]]*\]\(\/[^)]*\)/g) ?? []).length
+/** Shared [text](/path) count for the content validator and link suggestions. */
+export const linkCount = ({ body }: Pick<Document, 'body'>): number =>
+    (body.match(/\[[^\]]*\]\(\/[^)]*\)/g) ?? []).length
 
 export interface SuggestionRow {
     index: number

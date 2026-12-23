@@ -36,7 +36,7 @@ Tags are the content taxonomy used to categorise blog posts and generate categor
 
 - **Post reference:** `tags: [id1, id2]` — array of tag `id` strings, shared per post id in `meta.json` (not per-language frontmatter). The posts collection schema (`src/content.config.ts`) validates it's a non-empty string array, but not that each id exists. An unknown id passes schema validation but silently produces no category page match. `scripts/checks/content.sh` catches it instead with its tag-validity check, run from the pre-commit hook and in CI. Newsletters and static pages carry no tags.
 
-- **Pillar tags:** every post with id ≥ 43 must carry at least one of `artificial-intelligence`, `digital-independence`, `economy`, `culture-and-education`, `freedom`. `scripts/checks/content.sh` enforces this. The same list is duplicated as `PILLAR_TAGS` in `scripts/jev/tags.ts`, which `npm run suggest:tags` uses (spec: `.agents/specs/jev/tags.md`).
+- **Pillar tags:** every post with id ≥ 43 must carry at least one of `artificial-intelligence`, `digital-independence`, `economy`, `culture-and-education`, `freedom`. `scripts/checks/content.sh` and `npm run suggest:tags` share `PILLAR_TAGS` from `scripts/jev/tags.ts` (spec: `.agents/specs/jev/tags.md`).
 
 - **Category pages:** single dynamic route `src/pages/[lang]/[category]/[tag].astro`. `getStaticPaths` maps the cross product of locales × `tags` → `{ params: { category: CATEGORY_SEGMENTS[lang], lang, tag: tag.slugs[lang] }, props: { tag } }`. URLs are `/fi/kategoria/{fi-slug}/`, `/sv/kategori/{sv-slug}/`, `/en/category/{en-slug}/`. Always build links with `getCategoryPath`. Only tags in the `tags` array get a page generated.
 
@@ -67,7 +67,7 @@ Tags are the content taxonomy used to categorise blog posts and generate categor
 - Do not add a tag file without also adding it to the `tags` array in `tags.ts` — the id passes the content check, but no category page is generated
 - Do not rename a tag `id` without updating every post that references the old id — posts will disappear from filtering
 - Do not change a `slugs` value without adding a redirect from the old path — the slug is the public URL, so the old category URL will 404
-- Do not change the pillar list in only one place — `scripts/checks/content.sh` and `PILLAR_TAGS` in `scripts/jev/tags.ts` must match
+- Do not duplicate the pillar list in the content check — use `PILLAR_TAGS` from `scripts/jev/tags.ts`
 - Do not add locale-specific tags — all tags must have `fi`, `sv`, and `en` values in every per-locale field; partial entries break the category page for the locales with missing values
 - Do not build category URLs by hand — use `getCategoryPath(id, lang)`
 - Do not add tags in components, layouts, or MDX content — `src/content/tags/` plus the `tags.ts` array is the only place
