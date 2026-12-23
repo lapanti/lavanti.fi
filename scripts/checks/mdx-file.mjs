@@ -149,7 +149,12 @@ function legacyTags() {
     const tags = []
     for (const row of rows.slice(start + 1)) {
         if (!row.startsWith('  - ')) break
-        tags.push(row.slice(4).trim().replace(/^(['"])(.*)\1$/, '$2'))
+        tags.push(
+            row
+                .slice(4)
+                .trim()
+                .replace(/^(['"])(.*)\1$/, '$2')
+        )
     }
     return tags
 }
