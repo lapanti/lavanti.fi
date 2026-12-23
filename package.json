@@ -9,7 +9,7 @@
   ],
   "engines": {
     "node": "26.13.1",
-    "npm": "12"
+    "npm": ">=11.20.0 <13"
   },
   "scripts": {
     "lint": "eslint src tests scripts functions",
