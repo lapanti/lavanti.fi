@@ -44,7 +44,7 @@ export const donateContent: Record<Lang, DonateCopy> = {
         },
         larger: 'To give more than €1,000, use a bank transfer below.',
         lead: (association) =>
-            `Your donation goes to the election fundraiser of my support association, ${association}. Choose an amount and MobilePay opens with it filled in.`,
+            `Your donation goes to the election fundraiser of my support association, ${association}.`,
         limits: 'I can accept at most €6,000 from one donor, counting every way of donating together. If your donations come to €2,000 or more in total, your name is listed in my election funding disclosure.',
         nameNote: 'MobilePay asks whether you share your name with us. The law requires me to know who donated.',
         pay: (euros) => `Donate €${euros} with MobilePay`,
@@ -68,8 +68,7 @@ export const donateContent: Record<Lang, DonateCopy> = {
             own: 'Muu summa (10–1 000 €)',
         },
         larger: 'Yli 1 000 euron lahjoituksen voit tehdä tilisiirrolla alla.',
-        lead: (association) =>
-            `Lahjoitus menee tukiyhdistykseni ${association}:n vaalikeräykseen. Valitse summa, niin MobilePay avautuu summa valmiiksi täytettynä.`,
+        lead: (association) => `Lahjoitus menee tukiyhdistykseni ${association}:n vaalikeräykseen.`,
         limits: 'Samalta lahjoittajalta voin ottaa vastaan enintään 6 000 euroa, kun kaikki lahjoitustavat lasketaan yhteen. Jos lahjoituksesi ovat yhteensä vähintään 2 000 euroa, nimesi ilmoitetaan vaalirahoitusilmoituksessa.',
         nameNote: 'MobilePay kysyy, jaatko nimesi meille. Laki edellyttää, että tiedän, kuka lahjoitti.',
         pay: (euros) => `Lahjoita ${euros} € MobilePayllä`,
@@ -93,8 +92,7 @@ export const donateContent: Record<Lang, DonateCopy> = {
             own: 'Annat belopp (10–1 000 €)',
         },
         larger: 'Vill du ge mer än 1 000 euro kan du göra en banköverföring nedan.',
-        lead: (association) =>
-            `Gåvan går till valinsamlingen hos min stödförening ${association}. Välj ett belopp så öppnas MobilePay med beloppet ifyllt.`,
+        lead: (association) => `Gåvan går till valinsamlingen hos min stödförening ${association}.`,
         limits: 'Jag kan ta emot högst 6 000 euro av samma givare, när alla sätt att ge räknas ihop. Om dina gåvor sammanlagt uppgår till minst 2 000 euro, anges ditt namn i min valfinansieringsredovisning.',
         nameNote: 'MobilePay frågar om du delar ditt namn med oss. Lagen kräver att jag vet vem som har gett.',
         pay: (euros) => `Ge ${euros} € med MobilePay`,

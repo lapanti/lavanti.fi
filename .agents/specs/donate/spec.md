@@ -2,7 +2,7 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-12-22
+> **Last updated**: 2026-12-23
 
 ---
 
@@ -34,6 +34,8 @@ the card and online-bank option for donors without MobilePay.
 - Short link `GET /lahjoita/puolue`: counts the click (new target `party`), then 302 to the party form
   (`DONATE_URL`). Replaces `/lahjoita` wherever the site links to the party form.
 - Donation page in three locales: `/fi/lahjoita/`, `/sv/donera/`, `/en/donate/`.
+- No banner: the page has no hero image or hero text (`PageLayout` variant `bare`); the h1 and the
+  amounts come right under the site header, so the pay button is on the first screen on every device.
 - Amounts: buttons 10, 30 and 100 €, 30 € selected on load; an own-amount field for whole euros
   10–1 000. `?summa=N` selects N (a button, or the own-amount field) when N is valid.
 - `POST /api/lahjoita` creates the payment and returns `redirectUrl`; `GET /api/lahjoita` answers
@@ -142,6 +144,19 @@ Feature: Donate with MobilePay online
     Given online mode is on
     When a donor opens /fi/lahjoita/ without a query
     Then the 30 € button is selected and the pay button reads "Lahjoita 30 € MobilePayllä"
+
+  Scenario Outline: The pay button is on the first screen
+    Given online mode is on
+    When a donor opens the fi, sv or en donation page on a <width>x<height> screen
+    Then the amounts, the own-amount field and the pay button are visible without scrolling
+
+    Examples:
+      | width | height |
+      | 320   | 454    |
+      | 375   | 553    |
+      | 844   | 331    |
+      | 768   | 954    |
+      | 1280  | 600    |
 
   Scenario: Query selects a preset
     Given online mode is on
@@ -291,6 +306,8 @@ export const handleDonationStart, handleDonationStatus
 - **Trusting the webhook body.** Always read the payment from the API before capturing.
 - **A second webhook.** The registered webhook already receives every payment event of the sales
   unit; a second one would settle each payment twice. Dispatch by prefix.
+- **Text above the pay button.** Every line there pushes the button towards the fold on small phones;
+  put notes below it. `tests/e2e/donatePage.spec.ts` measures it.
 - **Floats for money.** Euros are validated as integers and sent as integer cents.
 - **Pointing `/lahjoita` back at the party form** anywhere on the site: party links use
   `/lahjoita/puolue`.

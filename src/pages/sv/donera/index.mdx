@@ -4,7 +4,6 @@ lang: sv
 pageTitle: 'Ge en gåva till Lauri Lavantis valkampanj'
 title: 'Ge en gåva'
 emphasis: 'till kampanjen'
-intro: 'Välj ett belopp så öppnas MobilePay med beloppet ifyllt.'
 description: 'Ge en gåva till Lauri Lavantis riksdagsvalskampanj med MobilePay, banköverföring eller kort. Gåvan går till stödföreningens valinsamling.'
 slug: 'sv/donera'
 langAlternates:
@@ -14,17 +13,16 @@ langAlternates:
 updatedDate: '2026-12-23'
 type: 'WebPage'
 heroImage: Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-pysty-v2
-mobileHeroImage: Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-vaaka
 alt: 'Lauri Lavanti tittar in i kameran i en halvbild på en bostadsgård, med gräsmatta och förbipasserande i bakgrunden.'
 plated: true
-variant: 'split'
+variant: 'bare'
 ---
 
 import DonationMethods from '../../../components/campaignFinance/DonationMethods.astro'
 import DonatePicker from '../../../components/donate/DonatePicker.astro'
 import Plate from '../../../components/Plate.astro'
 
-<Plate ground="offWhite" heading="Hur mycket vill du ge?" id="mobilepay">
+<Plate ground="offWhite" heading="Hur mycket vill du ge?" headingLevel={1} id="mobilepay" tight>
     <DonatePicker lang="sv" />
 </Plate>
 

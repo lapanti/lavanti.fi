@@ -102,7 +102,9 @@ const initPicker = (q: Query, root: HTMLElement, data: DonatePickerData, say: (t
         q('[data-picker]').hidden = true
     })
 
-    q('[data-picker]').hidden = false
+    const picker = q('[data-picker]')
+    picker.classList.remove('waiting')
+    picker.hidden = false
 }
 
 const initDonate = async (): Promise<void> => {
@@ -119,13 +121,14 @@ const initDonate = async (): Promise<void> => {
 
     const reference = returnedReference(window.location.search)
     if (reference) {
+        q('[data-picker]').hidden = true
         say(data.states.checking)
         const state = await pollDonation(reference)
         if (state === 'paid') {
             status.hidden = true
             q('[data-thanks]').hidden = false
-            // The section asks "how much?"; after a donation it thanks instead.
-            const heading = root.closest('section')?.querySelector('h2')
+            // The page heading asks "how much?"; after a donation it thanks instead.
+            const heading = root.closest('section')?.querySelector('h1')
             if (heading) heading.textContent = data.thanksHeading
             forgetReturn()
             return
@@ -140,6 +143,7 @@ const initDonate = async (): Promise<void> => {
     }
 
     if (await isOnline()) initPicker(q, root, data, say)
+    else q('[data-picker]').hidden = true
 }
 
 // Loaded with <script src> from DonatePicker.astro.

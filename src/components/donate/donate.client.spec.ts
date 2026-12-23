@@ -13,11 +13,11 @@ const DATA: DonatePickerData = {
 }
 
 const MARKUP = `
-<section><h2>Paljonko?</h2>
+<section><h1>Lahjoita</h1>
 <div data-donate>
     <p data-status hidden></p>
     <div data-thanks hidden><p>Kiitos</p></div>
-    <div data-picker hidden>
+    <div class="waiting" data-picker>
         <input name="summa" type="radio" value="10" />
         <input checked name="summa" type="radio" value="30" />
         <input name="summa" type="radio" value="100" />
@@ -57,6 +57,10 @@ const load = async (search: string, respond: Responder) => {
     return { $, assign, fetchFn, replaceState, win }
 }
 
+/** The picker is laid out from the start, but invisible until online payment is known to be on. */
+const shown = ($: (s: string) => HTMLElement) =>
+    !$('[data-picker]').hidden && !$('[data-picker]').classList.contains('waiting')
+
 /** Lets the script's awaited fetches settle. */
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
 
@@ -67,19 +71,19 @@ describe('donate.client', () => {
 
     it('shows the picker with the preset amount when online', async () => {
         const { $ } = await load('', () => ({ enabled: true }))
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         expect($('[data-pay]').textContent).toBe('Lahjoita 30 €')
         expect($<HTMLButtonElement>('[data-pay]').disabled).toBe(false)
     })
 
-    it('keeps the picker hidden when online payments are off', async () => {
+    it('hides the picker when online payments are off', async () => {
         const { $, fetchFn } = await load('', () => ({ enabled: false }))
         await vi.waitFor(() => expect(fetchFn).toHaveBeenCalled())
         await settle()
         expect($('[data-picker]').hidden).toBe(true)
     })
 
-    it('keeps the picker hidden when the status check fails', async () => {
+    it('hides the picker when the status check fails', async () => {
         const { $, fetchFn } = await load('', () => new Error('offline'))
         await vi.waitFor(() => expect(fetchFn).toHaveBeenCalled())
         await settle()
@@ -88,7 +92,7 @@ describe('donate.client', () => {
 
     it('fills the own amount from ?summa and follows edits', async () => {
         const { $ } = await load('?summa=250', () => ({ enabled: true }))
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         const own = $<HTMLInputElement>('[data-own]')
         expect(own.value).toBe('250')
         expect($('[data-pay]').textContent).toBe('Lahjoita 250 €')
@@ -110,7 +114,7 @@ describe('donate.client', () => {
 
     it('selects a preset from ?summa', async () => {
         const { $ } = await load('?summa=100', () => ({ enabled: true }))
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         expect($<HTMLInputElement>('input[value="100"]').checked).toBe(true)
         expect($<HTMLInputElement>('input[value="30"]').checked).toBe(false)
     })
@@ -119,7 +123,7 @@ describe('donate.client', () => {
         const { $, assign, fetchFn } = await load('', (_url, init) =>
             init?.method === 'POST' ? { redirectUrl: 'https://mobilepay.example/pay' } : { enabled: true }
         )
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         $('[data-pay]').click()
         await vi.waitFor(() => expect(assign).toHaveBeenCalledWith('https://mobilepay.example/pay'))
         const post = fetchFn.mock.calls.find(([, init]) => init?.method === 'POST')
@@ -130,7 +134,7 @@ describe('donate.client', () => {
         const { $, assign } = await load('', (_url, init) =>
             init?.method === 'POST' ? { redirectUrl: 'javascript:alert(1)' } : { enabled: true }
         )
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         $('[data-pay]').click()
         await vi.waitFor(() => expect($('[data-status]').textContent).toBe('Ei käytössä'))
         expect($('[data-picker]').hidden).toBe(true)
@@ -139,14 +143,14 @@ describe('donate.client', () => {
 
     it('reports unavailable when the start request throws', async () => {
         const { $ } = await load('', (_url, init) => (init?.method === 'POST' ? new Error('down') : { enabled: true }))
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         $('[data-pay]').click()
         await vi.waitFor(() => expect($('[data-status]').textContent).toBe('Ei käytössä'))
     })
 
     it('does nothing on pay without a valid amount', async () => {
         const { $, fetchFn } = await load('', () => ({ enabled: true }))
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         const own = $<HTMLInputElement>('[data-own]')
         own.value = 'abc'
         own.dispatchEvent(new window.Event('input'))
@@ -161,7 +165,7 @@ describe('donate.client', () => {
     it('thanks the donor after a paid return and forgets the reference', async () => {
         const { $, fetchFn, replaceState } = await load(`?maksu=${REFERENCE}`, () => ({ state: 'paid' }))
         await vi.waitFor(() => expect($('[data-thanks]').hidden).toBe(false))
-        expect($('h2').textContent).toBe('Kiitos!')
+        expect($('h1').textContent).toBe('Kiitos!')
         expect($('[data-status]').hidden).toBe(true)
         expect($('[data-picker]').hidden).toBe(true)
         expect(replaceState).toHaveBeenCalledWith(null, '', '/fi/lahjoita/')
@@ -172,7 +176,7 @@ describe('donate.client', () => {
         const { $, replaceState } = await load(`?maksu=${REFERENCE}`, (url) =>
             url.includes('maksu=') ? { state: 'failed' } : { enabled: true }
         )
-        await vi.waitFor(() => expect($('[data-picker]').hidden).toBe(false))
+        await vi.waitFor(() => expect(shown($)).toBe(true))
         expect($('[data-status]').textContent).toBe('Epäonnistui')
         expect(replaceState).toHaveBeenCalled()
     })
