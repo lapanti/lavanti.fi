@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { basename, dirname, join, relative } from 'node:path'
 
-import { frontPageMetaDescription } from '../../src/content/slogan.ts'
+import { frontPageMetaDescription, sloganContent } from '../../src/content/slogan.ts'
 import { stripSoftHyphens } from '../../src/lib/text.ts'
 import { isQuestionHeading } from '../jev/faq.ts'
 import { linkCount } from '../jev/links.ts'
@@ -127,7 +127,13 @@ function checkLengths() {
     }
     let description = field('description')
     if (description && field('layout').includes('FrontPageLayout')) {
-        description = frontPageMetaDescription(field('lang'), description)
+        const lang = field('lang')
+        if (!(lang in sloganContent)) {
+            const known = Object.keys(sloganContent).join(', ')
+            error(`front page lang '${lang}' is not one of: ${known} — cannot check description length`)
+            return
+        }
+        description = frontPageMetaDescription(lang, description)
     }
     const chars = [...description]
     if (description && (chars.length < 120 || chars.length > 160)) {
