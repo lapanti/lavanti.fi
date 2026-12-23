@@ -87,6 +87,22 @@ describe('paragraphState, urlFor, alreadyLinked, linkCount', () => {
 
         expect(linkCount(d)).toBe(3)
     })
+
+    it.each([
+        ['nested brackets', '[a [b](/x/)', 1],
+        ['a link inside another link target', '[a](/x [b](/y/) [c](/z/)', 2],
+        ['a label and target spanning lines', '[a\nb](/x\n/y/)', 1],
+        ['an unclosed target after a link', '[a](/x/) [b](/y/', 1],
+    ])('counts %s', (_, body, expected) => {
+        expect(linkCount({ body })).toBe(expected)
+    })
+
+    it.each(['[', '[](/'])('stays linear on repeated unclosed %s', (part) => {
+        const started = performance.now()
+
+        expect(linkCount({ body: part.repeat(200_000) })).toBe(0)
+        expect(performance.now() - started).toBeLessThan(1000)
+    })
 })
 
 describe('suggestionRows and doubtfulRows', () => {
