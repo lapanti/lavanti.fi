@@ -19,7 +19,7 @@
           - 'button "Copy: MobilePay number"'
         - paragraph:
           - link "Donate with MobilePay":
-            - /url: https://lavanti.fi/mp
+            - /url: /en/donate/
       - listitem:
         - heading "By bank transfer" [level=3]
         - term: Recipient
@@ -39,7 +39,7 @@
         - heading "Through the Greens’ donation service" [level=3]
         - paragraph:
           - link "Donation service":
-            - /url: https://lavanti.fi/lahjoita
+            - /url: https://lavanti.fi/lahjoita/puolue
     - paragraph
     - text: At a glance
     - heading "Where do the campaign finances stand?" [level=2]
@@ -171,6 +171,12 @@
         - listitem: /Campaign events €0 \/ €\d+,\d+/
         - listitem: /Costs of fundraising that gives something in return €0 \/ €\d+,\d+/
         - listitem: /Other costs €\d+ \+ €\d+ committed \/ €\d+,\d+/
+    - term: Budgeted across all categories
+    - definition: /€\d+,\d+/
+    - term: Reserve
+    - definition: /€\d+,\d+/
+    - term: Campaign budget
+    - definition: /€\d+,\d+/
     - paragraph: I break spending down into the same categories as the statutory disclosure. The solid bar is already paid, the striped part is ordered or agreed, and the vertical line marks the category’s budget.
     - text: Background
     - heading /How did MPs fund their campaigns in \d+\?/ [level=2]
@@ -200,6 +206,7 @@
     - paragraph: Subscribe to my newsletter and get analysis on the latest developments in AI and technology, and their impact on society, straight to your inbox.
     - text: Email
     - textbox "Email"
+    - button "Subscribe"
     - paragraph:
       - text: You can unsubscribe at any time. For more information, read our
       - link "privacy policy":

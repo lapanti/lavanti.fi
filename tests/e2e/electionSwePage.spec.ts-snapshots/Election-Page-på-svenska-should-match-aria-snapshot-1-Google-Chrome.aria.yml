@@ -19,7 +19,7 @@
           - 'button "Kopiera: MobilePay-nummer"'
         - paragraph:
           - link "Donera med MobilePay":
-            - /url: https://lavanti.fi/mp
+            - /url: /sv/donera/
       - listitem:
         - heading "Med banköverföring" [level=3]
         - term: Mottagare
@@ -39,7 +39,7 @@
         - heading "I De Grönas donationstjänst" [level=3]
         - paragraph:
           - link "Donationstjänst":
-            - /url: https://lavanti.fi/lahjoita
+            - /url: https://lavanti.fi/lahjoita/puolue
     - paragraph
     - text: Valet
     - heading /Riksdagsvalet \d+ i korthet/ [level=2]
@@ -239,7 +239,7 @@
     - heading "Kan man förhandsrösta på Lauri Lavanti?" [level=3]
     - paragraph: /Ja\. Förhandsröstningen pågår i Finland 7–\d+ april \d+, och man kan förhandsrösta på vilket allmänt förhandsröstningsställe som helst\. På valdagen \d+\.\d+\.\d+ röstar man på sitt eget röstningsställe, som anges i meddelandet om rösträtt\./
     - heading "Hur kan man stödja Lauri Lavantis kampanj?" [level=3]
-    - paragraph: /Kampanjen kan stödjas genom att donera eller gå med i kampanjteamet\. Snabbast donerar man med MobilePay till nummer \d+ eller med banköverföring till stödföreningen Digitaalisen itsenäisyyden puolesta ry, kontonummer FI61 \d+ \d+ \d+ \d+\. Med kort eller nätbank kan man donera på lavanti\.fi\/lahjoita\. En valskylt kan man adoptera på lavanti\.fi\/sv\/adoptera\. Sidan om valfinansiering visar kampanjens budget, insamlade medel per källa och använda pengar\. Dessutom kan man prenumerera på nyhetsbrevet, dela texterna och diskutera valtemana\. Man går med i kampanjteamet genom att ta kontakt via webbplatsens kontaktuppgifter\./
+    - paragraph: /Kampanjen kan stödjas genom att donera eller gå med i kampanjteamet\. Snabbast donerar man med MobilePay på lavanti\.fi\/sv\/donera, där man väljer belopp, eller till nummer \d+ eller med banköverföring till stödföreningen Digitaalisen itsenäisyyden puolesta ry, kontonummer FI61 \d+ \d+ \d+ \d+\. Med kort eller nätbank kan man donera via samma sida\. En valskylt kan man adoptera på lavanti\.fi\/sv\/adoptera\. Sidan om valfinansiering visar kampanjens budget, insamlade medel per källa och använda pengar\. Dessutom kan man prenumerera på nyhetsbrevet, dela texterna och diskutera valtemana\. Man går med i kampanjteamet genom att ta kontakt via webbplatsens kontaktuppgifter\./
     - heading "Prenumerera på nyhetsbrevet" [level=2]
     - paragraph: Prenumerera på mitt nyhetsbrev och få analyser av den senaste utvecklingen inom AI och teknik, samt dess påverkan på samhället, direkt till din inkorg.
     - text: E-post
