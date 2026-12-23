@@ -1,0 +1,44 @@
+---
+lang: en
+slug: pension-contribution-is-an-earmarked-tax
+pageTitle: 'Is the Finnish pension contribution a tax?'
+title: The pension contribution is an earmarked tax
+description: "Finland's pension contribution comes out of your pay like income tax, and the state sets its level. That is why pensions belong to public finances."
+alt: 'A calculator and ten-euro notes on a table. The pension contribution comes out of pay like a tax.'
+---
+
+import BlockQuote from '../../../components/body/BlockQuote.astro'
+import SmartLink from '../../../components/SmartLink.astro'
+import H2 from '../../../components/H2.astro'
+import LI from '../../../components/LI.astro'
+import Paragraph from '../../../components/Paragraph.astro'
+import UL from '../../../components/UL.astro'
+
+export const components = { blockquote: BlockQuote, a: SmartLink, h2: H2, li: LI, p: Paragraph, ul: UL }
+
+import ColumnChart from '../../../components/charts/ColumnChart.astro'
+import { pensionReturnByCohort } from '../../pensionFunding'
+
+On 18 December, Helsingin Sanomat asked who really pays for pensions. The answer is the employee and the employer. Earnings-related pensions should still be counted as part of public finances.
+
+About the change in statistics, the article says that one could uncharitably call it statistical trickery. The claim goes unrebutted. According to the article, the contributions are tax-like but not taxes, because they are earmarked for pensions.
+
+On a payslip, the pension contribution comes out of your pay without asking, just like income tax. The contribution now averages 24.4 per cent of pay. It widens the gap between what work costs and what you take home, known as the tax wedge.
+
+## Is the pension contribution a tax?
+
+Many people say they have paid for their own pension. Unlike a tax, the contribution accrues pension. Yet the size of the contribution does not affect the pension. The law sets [pension accrual](/en/blog/73/yel-must-not-raise-the-entrepreneurship-barrier/) at 1.5 per cent of each year's pay.
+
+[According to the Finnish Centre for Pensions](/en/blog/97/pension-funding-and-the-index-freeze/), people born in 1945 get their contributions back as pensions 3.4 times over, and people born in 1955 2.3 times over. When their careers began in the 1960s, the contribution was about four per cent of the wage bill.
+
+<ColumnChart
+    caption="What return do pension contributions give? Lifetime earnings-related pensions relative to contributions, by birth year. Source: ETK, PAL 2026, figure 5.17."
+    data={pensionReturnByCohort}
+    lang="en"
+/>
+
+The pension contribution is therefore not an ordinary insurance premium. Even the price of compulsory motor insurance is set by competition. The level of the pension contribution is set by the state. That makes the contribution a tax in all but name.
+
+The article's own example shows the same thing. When [pension spending is cut](/en/blog/97/pension-funding-and-the-index-freeze/), the pension contribution can be lowered. Payroll tax can then be raised so that the [overall tax rate](/en/blog/96/public-sector-where-the-money-comes-from-and-where-it-goes/) stays the same. The line between a tax and a contribution is an accounting one.
+
+Money collected from pay by law belongs in the common books. It does not matter whether it is called a tax or a contribution.
