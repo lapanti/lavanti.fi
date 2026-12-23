@@ -2,7 +2,8 @@ import type { D1Like } from './formHandling'
 
 import { describe, expect, it, vi } from 'vitest'
 
-import { fakeDb, turnstile } from '../../tests/formFakes'
+import { onRequestPost } from '../../functions/api/liity'
+import { fakeDb, localPages, turnstile } from '../../tests/formFakes'
 import {
     DONATE_URL,
     handleDonate,
@@ -144,6 +145,50 @@ describe('handleSignup', () => {
         expect(String(log.mock.calls[0]?.[0])).not.toContain('Testi')
         log.mockRestore()
     })
+})
+
+it('POST /api/liity stores only the consenting, verified sign-up in the form language', async () => {
+    const verify = vi.fn(turnstile(true))
+    const { db, sql } = localPages(verify, NOW)
+    const env = { DB: db, TURNSTILE_SECRET: 'secret' }
+    const { help, ...fields } = valid
+    const body = new URLSearchParams({ ...fields, lang: 'sv' })
+    for (const option of help) body.append('help', option)
+    body.delete('consent')
+    const submit = () =>
+        onRequestPost({ env, request: new Request('https://lavanti.fi/api/liity', { body, method: 'POST' }) })
+    const rows = sql.prepare('SELECT * FROM volunteers')
+
+    const refused = await submit()
+    expect(refused.status).toBe(303)
+    expect(refused.headers.get('Location')).toBe('https://lavanti.fi/sv/bli-med/?virhe=consent#lomake')
+    expect(rows.all()).toEqual([])
+
+    body.set('consent', 'yes')
+    verify.mockImplementationOnce(turnstile(false))
+    const unverified = await submit()
+    expect(unverified.status).toBe(303)
+    expect(unverified.headers.get('Location')).toBe('https://lavanti.fi/sv/bli-med/?virhe=varmistus#lomake')
+    expect(rows.all()).toEqual([])
+
+    const accepted = await submit()
+    expect(accepted.status).toBe(303)
+    expect(accepted.headers.get('Location')).toBe('https://lavanti.fi/sv/bli-med/tack/')
+    expect(rows.all()).toMatchObject([
+        {
+            consent_at: NOW.toISOString(),
+            consent_version: expect.stringMatching(/\S/),
+            created_at: NOW.toISOString(),
+            email: 'testi@example.fi',
+            help: '["jakaminen","tapahtumat"]',
+            lang: 'sv',
+            municipality: valid.municipality,
+            name: valid.name,
+            phone: null,
+            utm_campaign: 'sote-2026',
+            utm_source: valid.utm_source,
+        },
+    ])
 })
 
 describe('handleDonate', () => {
