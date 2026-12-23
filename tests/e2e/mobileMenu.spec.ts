@@ -1,8 +1,22 @@
 import test from '@playwright/test'
 
+import { checkAxe } from './helpers/axe'
+import { AboutPage } from './pages/aboutPage'
+
 test.describe('Mobile menu', () => {
     test.beforeEach(({ isMobile }) => {
         test.skip(!isMobile, 'the popover menu only renders below 1200px')
+    })
+
+    test('should pass accessibility test with the mobile menu open', async ({ page }) => {
+        // Scan the settled colours, not the menu button's inversion or the links' fade-in.
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        const aboutPage = new AboutPage(page)
+        await aboutPage.goTo()
+        await aboutPage.openMainNavigation()
+        await test.expect(aboutPage.navLinkAboutMe).toBeVisible()
+
+        await checkAxe(page)
     })
 
     test('keeps closed links out of the tab order, opens, and closes on Escape', async ({ page }) => {

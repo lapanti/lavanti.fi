@@ -1,7 +1,7 @@
-import AxeBuilder from '@axe-core/playwright' /* eslint-disable-line import-x/no-named-as-default */
 import test, { type Page, type Request } from '@playwright/test'
 
 import { jpeg, truncatedJpeg } from '../recommendationPhotos'
+import { checkAxe } from './helpers/axe'
 
 /*
  * The /suosittele form (spec: .agents/specs/recommendations/submission-form.md). Behavioural
@@ -164,8 +164,15 @@ test.describe('Recommendation form page', () => {
     test('should pass accessibility test', async ({ page }) => {
         await page.goto('/fi/suosittele/')
 
-        const accessibilityScanResults = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze()
-        test.expect(accessibilityScanResults.violations).toEqual([])
+        await checkAxe(page)
+    })
+
+    test('should pass accessibility test with a name validation error', async ({ page }) => {
+        await page.goto('/fi/suosittele/?virhe=name#lomake')
+        await test.expect(page.getByRole('alert')).toBeVisible()
+        await test.expect(page.getByLabel('Nimi')).toHaveAttribute('aria-invalid', 'true')
+
+        await checkAxe(page)
     })
 
     test.describe('without JavaScript', () => {

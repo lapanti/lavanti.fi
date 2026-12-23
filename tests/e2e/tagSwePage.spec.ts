@@ -1,6 +1,6 @@
-import AxeBuilder from '@axe-core/playwright' /* eslint-disable-line import-x/no-named-as-default */
 import test from '@playwright/test'
 
+import { checkAxe } from './helpers/axe'
 import { checkSiteImprove } from './helpers/siteimprove'
 import { TagSwePage } from './pages/tagSwePage'
 
@@ -30,8 +30,7 @@ test.describe('Tag/Category Page på svenska', () => {
         const tagPage = new TagSwePage(page)
         await tagPage.goTo()
 
-        const accessibilityScanResults = await new AxeBuilder({ page }).disableRules(['color-contrast']).analyze()
-        test.expect(accessibilityScanResults.violations).toEqual([])
+        await checkAxe(page)
     })
 
     test('should pass siteimprove check', async ({ page }) => {

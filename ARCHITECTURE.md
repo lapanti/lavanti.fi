@@ -264,6 +264,7 @@ const dataJson = JSON.stringify(someData)
 - Files: `tests/e2e/`.
 - Pattern: **Page Object Model** — base class `AnyPage`, extended per page.
 - `isMobile` flag: selects `nth(0)` (mobile nav) vs `nth(1)` (desktop nav) elements.
+- **Accessibility**: `npm run test:e2e:axe` selects `should pass accessibility test`, including the open mobile menu and a form validation error. `tests/e2e/helpers/axe.ts` runs all default axe rules on the full page. Violations fail the test. Incomplete `color-contrast` results get a **Manual review** annotation and a `color-contrast-review` JSON attachment with the affected selectors and reasons in the Playwright report.
 - **Target**: `playwright.config.ts` selects the server from `E2E_URL` both locally and in CI.
     - **Existing deployment**: Set `E2E_URL` to the deployment URL. Playwright uses it directly without building the site or starting a local server.
     - **Local preview**: Leave `E2E_URL` unset or empty. Playwright runs `npm run build && npm run preview` automatically at `http://localhost:4321` with a 180-second startup timeout. It reuses an existing server locally but requires a free port in CI.
