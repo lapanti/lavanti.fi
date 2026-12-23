@@ -45,6 +45,12 @@ const BARE_POST_PATTERN = /^\/(en|fi|sv)\/blog\/\d+\/$/
 /* File routes such as /fi/rss.xml — the last segment has an extension, not a page. */
 const FILE_ROUTE_PATTERN = /\/[^/]+\.[^/]+\/$/
 
+/*
+ * Locale-less paths a Pages Function serves (functions/lahjoita/index.ts): an alias rule would
+ * answer before the function and turn `/lahjoita?summa=50` into a cached 301 to the page.
+ */
+const FUNCTION_ROUTES = new Set(['/lahjoita'])
+
 /** A built OG card endpoint, `/og/<id>.jpg`, with or without Astro's leading slash. */
 const OG_CARD_PATTERN = /^\/?og\/([^/]+)\.jpg\/?$/
 
@@ -112,7 +118,7 @@ export const buildRedirectLines = (
         }
 
         const alias = `/${finnishPage[1]}`
-        if (mapSources.has(alias) || mapSources.has(`${alias}/`)) continue
+        if (mapSources.has(alias) || mapSources.has(`${alias}/`) || FUNCTION_ROUTES.has(alias)) continue
         lines.add(`${alias} ${path} 301`)
         lines.add(`${alias}/ ${path} 301`)
     }
