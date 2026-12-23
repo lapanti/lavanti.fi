@@ -1,6 +1,6 @@
 // Per-file MDX checks. The Validate content job runs these without installing packages.
 import { readFileSync } from 'node:fs'
-import { basename, dirname, join } from 'node:path'
+import { basename, dirname, join, relative } from 'node:path'
 
 import { frontPageMetaDescription } from '../../src/content/slogan.ts'
 import { stripSoftHyphens } from '../../src/lib/text.ts'
@@ -15,9 +15,12 @@ if (!file) {
     process.exit(1)
 }
 
-const entry = file.match(/(?:^|\/)content\/(posts|newsletters)\/(\d+)\/(fi|sv|en)\.mdx$/)
+const repoPath = relative(join(import.meta.dirname, '../..'), file)
+const entry = repoPath.match(/(?:^|\/)content\/(posts|newsletters)\/(\d+)\/(fi|sv|en)\.mdx$/)
 const [, collection, entryId, entryLang] = entry ?? []
-const locale = entryLang ?? file.match(/(?:^|\/)(fi|sv|en)\//)?.[1]
+// Only the route below src/pages determines the locale, not a checkout parent named fi, sv or en.
+const pageRoute = repoPath.split(/(?:^|\/)src\/pages\//).at(-1)
+const locale = entryLang ?? pageRoute.match(/(?:^|\/)(fi|sv|en)\//)?.[1]
 if (rule === 'style-fi' && locale !== 'fi') process.exit(0)
 
 const { frontmatter, body } = splitMdx(readFileSync(file, 'utf8').replaceAll('\r\n', '\n'))
@@ -60,7 +63,7 @@ function seo() {
     if (slug.includes('\u00ad')) error(`slug contains a soft hyphen (U+00AD): '${slug}'`)
 
     // Two established blog URLs contain years. Newsletter ids have their own namespace.
-    const legacyId = collection ? undefined : file.match(/(?:^|\/)blog\/(\d+)\//)?.[1]
+    const legacyId = collection ? undefined : pageRoute.match(/(?:^|\/)blog\/(\d+)\//)?.[1]
     const exempt = collection !== 'newsletters' && ['20', '47'].includes(entryId ?? legacyId)
     if (!exempt && /(?:19|20)\d{2}/.test(slug)) {
         error(`slug contains a 4-digit year (makes content appear stale): '${slug}'`)

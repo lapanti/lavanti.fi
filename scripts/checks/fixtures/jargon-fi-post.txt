@@ -3,6 +3,7 @@ layout: '../../../../../layouts/PostLayout.astro'
 id: 99
 slug: 'jargon-fi-post'
 lang: 'fi'
+pageTitle: 'Testijulkaisu, jossa on hallintokieltä'
 title: 'Testijulkaisu, jossa on hallintokieltä'
 description: 'Testataan, että style-fi.sh tunnistaa byrokraattisen hallintokielen.'
 publishDate: '2026-04-22'
