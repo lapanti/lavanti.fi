@@ -24,6 +24,7 @@ export default getViteConfig(
                 // Merge with the defaults (Vitest replaces, not merges) so *.spec.ts stay excluded.
                 exclude: [...coverageConfigDefaults.exclude, 'src/lib/og/assets/**'],
                 include: ['src/lib/**'],
+                reporter: [...coverageConfigDefaults.reporter, 'lcovonly'],
                 thresholds: {
                     functions: 80,
                     lines: 80,
