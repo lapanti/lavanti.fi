@@ -1,4 +1,4 @@
-import { Window } from 'happy-dom'
+import { type HTMLElement, Window } from 'happy-dom'
 import { describe, expect, it } from 'vitest'
 
 import {
@@ -60,10 +60,36 @@ describe('getPostHtml for RSS', () => {
         const post = makePost({})
         post.entry.body = body
         const { document } = new Window()
-        document.body.innerHTML = await getPostHtml(post)
+        document.body.innerHTML = await getPostHtml(post, new URL(post.url, 'https://site.test').href)
 
         return document.body
     }
+
+    const hrefs = (article: HTMLElement) => Array.from(article.querySelectorAll('a'), (a) => a.getAttribute('href'))
+
+    it('resolves relative links and images against the post permalink, including reference definitions', async () => {
+        const article = await read(`> [Next](../next/) [Filter](?year=2026&sort=new) [Details](#details)
+
+[![Chart](./chart.png)][source]
+
+[source]: /data/#chart`)
+
+        expect(hrefs(article)).toEqual([
+            'https://site.test/fi/blog/1/next/',
+            'https://site.test/fi/blog/1/slug/?year=2026&sort=new',
+            'https://site.test/fi/blog/1/slug/#details',
+            'https://site.test/data/#chart',
+        ])
+        expect(article.querySelector('img')?.getAttribute('src')).toBe('https://site.test/fi/blog/1/slug/chart.png')
+    })
+
+    it('preserves absolute destinations and supplies the scheme for a protocol-relative image', async () => {
+        const article = await read(`[Site](https://example.org) [Mail](mailto:info@example.org)
+![Logo](//cdn.test/logo.png)`)
+
+        expect(hrefs(article)).toEqual(['https://example.org', 'mailto:info@example.org'])
+        expect(article.querySelector('img')?.getAttribute('src')).toBe('https://cdn.test/logo.png')
+    })
 
     it('keeps chart captions in place without module declarations, expressions or editorial comments', async () => {
         const article = await read(`import LineChart from './LineChart.astro'
@@ -130,7 +156,7 @@ More text.`)
             'More text.',
         ])
         expect(article.querySelector('strong')?.textContent).toBe('Details')
-        expect(Array.from(article.querySelectorAll('a'), (a) => a.getAttribute('href'))).toEqual(['/source/'])
+        expect(hrefs(article)).toEqual(['https://site.test/source/'])
     })
 
     it('omits the entire inline comment including its Markdown links, except inside code', async () => {
@@ -144,13 +170,13 @@ ${note}
 \`\`\``)
 
         expect(article.querySelector('p')?.textContent).toBe('Before {/* after public link.')
-        expect(Array.from(article.querySelectorAll('a'), (a) => a.getAttribute('href'))).toEqual(['/public/'])
+        expect(hrefs(article)).toEqual(['https://site.test/public/'])
         expect(article.querySelector('p + p code')?.textContent).toBe(note)
         expect(article.querySelector('pre code')?.textContent).toBe(`${note}\n`)
     })
 
     it('preserves Markdown, URLs and literal MDX in code examples', async () => {
-        const example = `import Chart from './Chart.astro'\n<Chart data={values} />\n{/* example */}`
+        const example = `import Chart from './Chart.astro'\n<Chart data={values} />\n{/* example */}\n![Chart](./chart.png)`
         const article = await read(`**See** {/* internal */}[source](/en/blog/1/slug/?x=1&y=2) and \`<Chart />\`.
 
 <ColumnChart caption="First" data={a} /> and <ColumnChart caption="second" data={b.filter(row => row.visible)} />
@@ -160,7 +186,7 @@ ${example}
 \`\`\``)
 
         expect(article.querySelector('strong')?.textContent).toBe('See')
-        expect(article.querySelector('a')?.getAttribute('href')).toBe('/en/blog/1/slug/?x=1&y=2')
+        expect(article.querySelector('a')?.getAttribute('href')).toBe('https://site.test/en/blog/1/slug/?x=1&y=2')
         expect(article.querySelector('p')?.textContent).toBe('See source and <Chart />.')
         expect(article.querySelector('p + p')?.textContent).toBe('First and second')
         expect(article.querySelector('pre code')?.textContent).toBe(`${example}\n`)

@@ -36,7 +36,7 @@ export async function GET(context: APIContext) {
     const items = await Promise.all(
         posts.map(async (post) => {
             const absoluteUrl = new URL(post.url, context.site!).href
-            const html = await getPostHtml(post)
+            const html = await getPostHtml(post, absoluteUrl)
             const content = html + `<p><a href="${absoluteUrl}">${t.permalinkLabel}</a></p>`
             const img = getImage(post.heroImage, 'og')
 
