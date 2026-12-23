@@ -5,7 +5,7 @@
  * These two checks require either date arithmetic or multi-paragraph
  * state that is impractical in bash.
  *
- * Checks performed:
+ * Local readability and review rules, not search ranking criteria:
  *   - Passage length (no unbroken prose block >150 words)
  *   - Freshness (publishDate ≥90 days ago → updatedDate required)
  */
@@ -112,7 +112,7 @@ export function checkFile({ body, isBlogPost, publishDate, today, updatedDate }:
         if (wc > PASSAGE_WORD_MAX) {
             const preview = cleaned.split(/\s+/).slice(0, 12).join(' ')
             errors.push(
-                `prose passage too long: ${wc} words (max ${PASSAGE_WORD_MAX}) — add a heading break. Starts: "${preview}…"`
+                `prose passage too long: ${wc} words (max ${PASSAGE_WORD_MAX}) — split the paragraph for readability. Starts: "${preview}…"`
             )
         }
     }
@@ -122,7 +122,7 @@ export function checkFile({ body, isBlogPost, publishDate, today, updatedDate }:
         const ageDays = ageMs / (1000 * 60 * 60 * 24)
         if (ageDays >= FRESHNESS_DAYS && !updatedDate) {
             errors.push(
-                `publishDate is ${Math.floor(ageDays)} days ago with no updatedDate — AI engines treat stale content; add updatedDate or refresh the post`
+                `publishDate is ${Math.floor(ageDays)} days ago with no updatedDate — review time-sensitive claims and record the actual revision date in meta.json`
             )
         }
     }

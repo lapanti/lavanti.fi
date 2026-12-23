@@ -2,13 +2,13 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Draft`
-> **Last updated**: 2026-05-20
+> **Last updated**: 2026-12-23
 
 ---
 
 ## Intent
 
-Blog posts grow stale over time — AI answer engines deprioritise old content, and readers lose trust when facts become outdated. The site already blocks publishing when a post is ≥90 days old with no `updatedDate` (enforced in `mdx-deep.ts`). That gate only covers one staleness case: posts that were never updated. It does not catch posts whose `updatedDate` has itself grown old.
+Time-sensitive claims can go out of date. Age is a cue to check them against primary sources, not proof that a post is wrong or a prediction of search visibility. The site already blocks publishing when a post is ≥90 days old with no `updatedDate` (enforced in `mdx-deep.ts`). That gate does not catch posts whose `updatedDate` has itself grown old.
 
 This feature adds an **informational + CI-actionable** freshness audit:
 
@@ -147,3 +147,4 @@ export const FRESHNESS_STALE_UPDATE_DAYS = 180  // Case B threshold
 |------|--------|
 | 2026-05-19 | Initial draft |
 | 2026-05-20 | Fix Gherkin ordering; clarify Case B Given; resolve GH issue strategy (single persistent issue); clarify ageDays semantics |
+| 2026-12-23 | Clarify the editorial purpose of the age thresholds |

@@ -2,17 +2,15 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-11-05
+> **Last updated**: 2026-12-23
 
 ---
 
 ## Intent
 
-Search engines, LLMs, and answer engines (Google AI Overviews, ChatGPT, Perplexity, Gemini) rely on schema.org structured data to identify and attach authority to real-world entities. Currently lavanti.fi emits a `Person` schema on About pages, but it lacks a stable `@id`, misses key authority signals (Wikipedia, Wikidata, employer, education, localized expertise), and every `BlogPosting.author` is a bare name stub with no entity link. This prevents LLMs from confidently resolving "Lauri Lavanti" as the same entity across pages and external knowledge sources.
+Readers should be able to identify who wrote each post and find the same author's profile across languages. A stable `Person` identifier connects the structured byline to that profile without relying on a name match.
 
-This spec defines: a canonical `Person` entity with a stable `@id`, a `ProfilePage` wrapper for About pages (2025/2026 best practice per Google Search Central), entity-by-id references on all `BlogPosting` author fields, and optional co-author support with auto-rendered bylines.
-
-The goal is maximum E-E-A-T entity reconciliation: LLMs and answer engines should attach Lauri Lavanti as an authority on artificial intelligence, digital independence, technology, and politics.
+This spec defines a canonical `Person` with a stable `@id`, a `ProfilePage` wrapper for About pages, references from `BlogPosting.author`, and optional co-author bylines. The markup describes authorship; it does not establish expertise or guarantee citations in AI answers.
 
 ---
 
@@ -336,3 +334,4 @@ type ResolvedAuthor =
 | 2026-05-23 | Lauri sentinel always required; sentinel gets personJobTitle[lang] role injected when any co-author has a role |
 | 2026-11-05 | Co-author registry `src/content/coAuthors.ts`; meta.json references ids. Italic "Authors: …" sentence replaced by a headed co-author list without Lauri, with role and portrait per item |
 | 2026-09-28 | memberOf becomes an array with Markkinavihreät (`https://markkinavihreat.fi/#organization`); sameAs adds the Markkinavihreät person page (JSON-LD only, not rel="me"); PERSON_ID and About path corrected from `/fi/about/` to `/fi/laurista/` |
+| 2026-12-23 | Distinguish author identity from claims about authority or citation |

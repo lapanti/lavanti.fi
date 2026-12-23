@@ -2,15 +2,15 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-11-05
+> **Last updated**: 2026-12-23
 
 ---
 
 ## Intent
 
-AI crawlers (ChatGPT, Perplexity, Claude, Gemini) discover and index sites by fetching `/llms.txt` — a structured markdown file defined by the [llmstxt.org v0 spec](https://llmstxt.org/). Without it, AI agents have no curated entry point and may index low-priority pages or miss key content entirely.
+`/llms.txt` is an optional Markdown map for people and tools that choose to read it, following the [llmstxt.org proposal](https://llmstxt.org/). Publishing it does not guarantee discovery, indexing or citation. [Google Search does not use it for ranking or generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
 
-This feature publishes `/llms.txt` at site root, generated at build time from the existing MDX post inventory. The file gives AI crawlers a prioritised, human-readable map of the site: pillar pages first, then all published posts grouped by tag (AI content first), then multilingual equivalents.
+This feature publishes `/llms.txt` at site root, generated at build time from the existing MDX post inventory. The order reflects the site's editorial priorities: pillar pages first, then published posts grouped by tag (AI content first), then multilingual equivalents.
 
 The file is generated automatically from frontmatter — no manual curation per post is required.
 
@@ -160,3 +160,4 @@ interface LlmsTxtSection {
 | 2026-07-30 | Updated for the posts content-collection migration: `allMdxPosts`/`src/lib/mdxPosts.ts` references replaced with `getAllPosts()`/`src/lib/posts.ts`; the exported function is now `buildLlmsTxt(posts, site)` (pure) with `GET` awaiting `getAllPosts()` |
 | 2026-09-07 | Synced spec to shipped implementation: blockquote is the election-framed bio (eduskuntavaaliehdokas), pillar links are Etusivu `/fi/`, Aiheet `/fi/blog/`, Laurista `/fi/about/`, Suositukset `/fi/recommendations/` |
 | 2026-11-05 | Post and newsletter links append the description as the llmstxt.org `: notes` summary (#1671) |
+| 2026-12-23 | Clarify that the map is optional and does not establish search visibility |
