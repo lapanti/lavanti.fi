@@ -43,7 +43,7 @@ Everything is automated using GitHub Actions:
 3. **TypeCheck**: Verifies TypeScript types
 4. **Knip**: Finds unused files, dependencies, and exports
 5. **Unit Tests**: Runs `npm run test:coverage` and checks `coverage/lcov.info` for source records before uploading coverage
-6. **SonarCloud**: Imports the uploaded LCOV report during static analysis
+6. **SonarCloud**: Downloads the coverage artifact to `coverage/` before running static analysis
 7. **Deploy**: Deploys to Cloudflare Pages
 8. **E2E Tests**: Runs Playwright tests against the deployed site
 
