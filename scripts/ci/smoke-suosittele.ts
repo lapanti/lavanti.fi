@@ -67,6 +67,13 @@ const verdict = (res: Response, url: URL): Verdict => {
     return { message: 'unexpected redirect: expected the form with virhe=palvelu or virhe=varmistus', outcome: 'fail' }
 }
 
+const transientNetworkCode = (error: unknown) => {
+    const cause = error instanceof Error ? error.cause : null
+    const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : undefined
+
+    return typeof code === 'string' && TRANSIENT_NETWORK.has(code) ? code : null
+}
+
 const probe = async (url: URL, fetchImpl: typeof fetch): Promise<Verdict> => {
     let res: Response
     try {
@@ -80,15 +87,24 @@ const probe = async (url: URL, fetchImpl: typeof fetch): Promise<Verdict> => {
         if (error instanceof Error && error.name === 'TimeoutError') {
             return { message: 'request timed out', outcome: 'retry' }
         }
-        const cause = error instanceof Error ? error.cause : null
-        const code = cause && typeof cause === 'object' && 'code' in cause ? cause.code : undefined
-        if (typeof code !== 'string' || !TRANSIENT_NETWORK.has(code)) throw error
+        const code = transientNetworkCode(error)
+        if (!code) throw error
 
         return { message: `fetch failed (${code})`, outcome: 'retry' }
     }
-    await res.body?.cancel()
 
-    return verdict(res, url)
+    // Status and Location are conclusive even if the connection resets after the headers.
+    const result = verdict(res, url)
+    try {
+        await res.body?.cancel()
+    } catch (error) {
+        const reason =
+            transientNetworkCode(error) ?? (error instanceof Error ? error.name.slice(0, 64) : 'unknown error')
+
+        return { ...result, message: `${result.message}; body cleanup failed (${reason})` }
+    }
+
+    return result
 }
 
 interface SmokeDeps {
