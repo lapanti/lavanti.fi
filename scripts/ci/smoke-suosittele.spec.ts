@@ -10,6 +10,12 @@ const mocks = () => ({
     log: vi.fn<(line: string) => void>(),
     sleep: vi.fn<(ms: number) => Promise<void>>().mockResolvedValue(undefined),
 })
+const interruptedBody = () =>
+    new ReadableStream<Uint8Array>({
+        start(controller) {
+            controller.error(new TypeError('terminated', { cause: { code: 'ECONNRESET' } }))
+        },
+    })
 
 describe('smoke-suosittele', () => {
     it.each([
@@ -60,6 +66,30 @@ describe('smoke-suosittele', () => {
             expect(form.get('photo')).toBeInstanceOf(File)
             expect(form.has('cf-turnstile-response')).toBe(false)
         }
+    })
+
+    it('keeps the 404 retry and subsequent 303 success when the bodies reset after headers', async () => {
+        const deps = mocks()
+        deps.fetchImpl
+            .mockResolvedValueOnce(new Response(interruptedBody(), { status: 404 }))
+            .mockResolvedValueOnce(new Response(interruptedBody(), { headers: { location: passing }, status: 303 }))
+
+        await runSmoke(deployment, deps)
+
+        expect(deps.fetchImpl).toHaveBeenCalledTimes(2)
+        expect(deps.sleep.mock.calls).toEqual([[2000]])
+        expect(deps.log.mock.calls[0][0]).toMatch(/1\/5.*404.*cleanup failed.*ECONNRESET.*retrying/)
+        expect(deps.log.mock.calls[1][0]).toMatch(/2\/5.*photo parsed.*cleanup failed.*ECONNRESET/)
+    })
+
+    it('never retries a photo rejection even if the body resets', async () => {
+        const deps = mocks()
+        const headers = { location: '/fi/suosittele/?virhe=photo#lomake' }
+        deps.fetchImpl.mockResolvedValue(new Response(interruptedBody(), { headers, status: 303 }))
+
+        await expect(runSmoke(deployment, deps)).rejects.toThrow(/virhe=photo.*cleanup failed.*ECONNRESET/)
+        expect(deps.fetchImpl).toHaveBeenCalledOnce()
+        expect(deps.sleep).not.toHaveBeenCalled()
     })
 
     it('fails on a persistent 404 after bounded backoff, without a final sleep', async () => {
