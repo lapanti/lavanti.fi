@@ -40,7 +40,7 @@ function error(message, hits = []) {
     process.exitCode = 1
 }
 
-function seo() {
+function checkRequiredFields() {
     const required = ['pageTitle', 'title', 'description', 'lang', 'slug']
     if (!collection) required.push('layout')
     for (const key of required) {
@@ -51,12 +51,9 @@ function seo() {
     } else if (!collection && isPost && !fields.has('publishDate')) {
         error('missing required frontmatter field: publishDate (required for blog posts)')
     }
+}
 
-    const lang = field('lang')
-    if (locale && lang !== locale) {
-        error(`lang '${lang}' does not match path locale '${locale}' — hreflang will be wrong`)
-    }
-
+function checkSlug() {
     const slug = field('slug')
     if (/[A-Z]/.test(slug)) error(`slug contains uppercase letters: '${slug}'`)
     if (slug.includes('_')) error(`slug contains underscores (use hyphens): '${slug}'`)
@@ -70,6 +67,15 @@ function seo() {
     }
     const folder = basename(dirname(file))
     if (legacyId && slug && slug !== folder) error(`slug '${slug}' does not match folder name '${folder}'`)
+}
+
+function seo() {
+    checkRequiredFields()
+    const lang = field('lang')
+    if (locale && lang !== locale) {
+        error(`lang '${lang}' does not match path locale '${locale}' — hreflang will be wrong`)
+    }
+    checkSlug()
     if (lines.some((line) => /^# [^#]/.test(line))) {
         error('H1 (# heading) found in body — layout already renders the title as H1')
     }
@@ -90,7 +96,7 @@ const vague = [
     'nopeasti|edullinen|edulliset|edullista|äskettäin|viime aikoina',
     'snabbt|prisvärd|prisvärda|prisvärt|nyligen',
 ].join('|')
-const vagueWord = new RegExp(`(?<![\\p{L}\\p{N}_])(?:${vague})(?![\\p{L}\\p{N}_])`, 'iu')
+const vagueWord = new RegExp(String.raw`(?<![\p{L}\p{N}_])(?:${vague})(?![\p{L}\p{N}_])`, 'iu')
 
 function aeo() {
     const count = lines.filter(hasQuestion).length
