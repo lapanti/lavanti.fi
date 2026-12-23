@@ -238,7 +238,7 @@ Feature: Donate with MobilePay online
 ## Data Model
 
 ```sql
--- migrations/0007_donations.sql
+-- migrations/0008_donations.sql
 CREATE TABLE donations (
     id INTEGER PRIMARY KEY,
     mp_reference TEXT NOT NULL UNIQUE,  -- lahjoitus-<lang>-<random>

@@ -6,7 +6,7 @@ name: Volunteer data purge
 # every volunteer row is deleted after 2027-07-31, donation-click rows after 13
 # months, recommendation submissions left unhandled after 50 days, pending and
 # rejected sign adoptions after 50 days and every sign adoption and MobilePay
-# donation after 2027-08-30. The donations table needs migration 0007. Recommendation
+# donation after 2027-08-30. The donations table needs migration 0008. Recommendation
 # photos expire by a 55-day R2 lifecycle rule (set in the dashboard), so with
 # this daily run a row is always gone before its photo and `approve` never
 # meets a pending submission without one; every row stays well under the

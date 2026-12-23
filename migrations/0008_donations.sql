@@ -1,5 +1,5 @@
 -- MobilePay online donations from /lahjoita (spec: .agents/specs/donate/spec.md).
--- Apply after 0006: npx wrangler d1 execute lavanti-fi --remote --file=migrations/0007_donations.sql
+-- Apply after 0007: npx wrangler d1 execute lavanti-fi --remote --file=migrations/0008_donations.sql
 --
 -- One row per captured payment; nothing is stored when a payment starts.
 -- mp_reference: lahjoitus-<lang>-<random>, unique so a replayed webhook or status check adds nothing.
