@@ -1,6 +1,8 @@
 {
     "ci": {
         "assert": {
+            "aggregationMethod": "median",
+            "includePassedAssertions": true,
             "assertions": {
                 "canonical": "error",
                 "categories:accessibility": ["error", { "minScore": 1 }],

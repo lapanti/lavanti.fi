@@ -1,9 +1,7 @@
 name: Production performance audit
 
-# Weekly Lighthouse run against the live site with production-grade budgets
-# (.github/lighthouserc-production.json). The PR gate in main.yml measures
-# cold-cache preview deploys and is deliberately looser — this workflow is the
-# one that asserts production is actually fast (Core Web Vitals feed ranking).
+# Weekly lab measurements, not field data. The PR gate in main.yml allows
+# more headroom for cold-cache previews and samples fewer pages.
 
 on:
   schedule:
@@ -22,6 +20,9 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ".nvmrc"
 
       - name: Run Lighthouse
         id: lighthouse
@@ -35,10 +36,20 @@ jobs:
             https://lavanti.fi/fi/laurista/
             https://lavanti.fi/fi/blog/
             https://lavanti.fi/fi/blog/1/kotihoidon-tuen-kuntalisa/
+            https://lavanti.fi/fi/blog/85/digitaalinen-itsenaisyys-happy-hacking-day/
+            https://lavanti.fi/fi/blog/all/
+            https://lavanti.fi/fi/liity/
           configPath: .github/lighthouserc-production.json
           runs: 3
           uploadArtifacts: true
           temporaryPublicStorage: true
+
+      # Collection or upload failures must not open or close a budget issue.
+      - name: Check the median LCP target and read blocking budgets
+        id: report
+        env:
+          RESULTS_PATH: ${{ steps.lighthouse.outputs.resultsPath }}
+        run: node --experimental-strip-types scripts/ci/lighthouse.ts
 
       - name: Find existing tracking issue
         id: find-issue
@@ -49,24 +60,25 @@ jobs:
           echo "number=$ISSUE" >> "$GITHUB_OUTPUT"
 
       - name: Update or create tracking issue (budgets exceeded)
-        if: steps.lighthouse.outcome == 'failure'
+        if: steps.report.outputs.failed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BODY: |
             <!-- perf-audit-body -->
-            Production Lighthouse run exceeded the budgets in `.github/lighthouserc-production.json`.
+            At least one blocking Lighthouse assertion in `.github/lighthouserc-production.json` failed on production.
 
             - Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-            - Budgets: performance >= 0.90, LCP <= 2500 ms, TBT <= 300 ms, CLS <= 0.1
+            - Blocking performance budgets (median of three runs per metric and URL): ${{ steps.report.outputs.budgets }}
+            - LCP above ${{ steps.report.outputs.lcp_target }} ms is a warning unless it exceeds the blocking limit.
 
-            Median reports per URL are attached as run artifacts (and uploaded to
-            temporary public storage — links in the run log).
+            The `lighthouse-results` artifact contains all runs and the assertions.
+            Temporary links in the run log show one representative run per URL, not the per-metric medians.
 
             _Updated automatically by the [production performance audit](${{ github.server_url }}/${{ github.repository }}/actions/workflows/perf-audit.yml)._
         run: |
           if [ -n "${{ steps.find-issue.outputs.number }}" ]; then
             gh issue edit "${{ steps.find-issue.outputs.number }}" --body "$BODY"
-            gh issue comment "${{ steps.find-issue.outputs.number }}" --body "Audit refreshed $(date -u +%Y-%m-%d) — budgets still exceeded."
+            gh issue comment "${{ steps.find-issue.outputs.number }}" --body "Audit refreshed $(date -u +%Y-%m-%d) — blocking assertions still failing."
           else
             gh issue create \
               --title "Performance audit: production budgets exceeded" \
@@ -75,13 +87,13 @@ jobs:
           fi
 
       - name: Close tracking issue (budgets met)
-        if: steps.lighthouse.outcome == 'success' && steps.find-issue.outputs.number != ''
+        if: steps.lighthouse.outcome == 'success' && steps.report.outputs.failed == 'false' && steps.find-issue.outputs.number != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue comment "${{ steps.find-issue.outputs.number }}" --body "Production is back within budget as of $(date -u +%Y-%m-%d). Closing."
+          gh issue comment "${{ steps.find-issue.outputs.number }}" --body "Production meets the blocking budgets as of $(date -u +%Y-%m-%d). Closing."
           gh issue close "${{ steps.find-issue.outputs.number }}"
 
-      - name: Fail the run when budgets exceeded
-        if: steps.lighthouse.outcome == 'failure'
+      - name: Fail the run on Lighthouse errors
+        if: steps.lighthouse.outcome == 'failure' || steps.report.outputs.failed == 'true'
         run: exit 1
