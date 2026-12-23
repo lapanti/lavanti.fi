@@ -92,3 +92,29 @@ test('volunteer sign-up requires a valid email and consent', async ({ page }) =>
     await consent.uncheck()
     await expect(submit).toBeDisabled()
 })
+
+test('the donation pay button is on the first screen, upright and on its side', async ({ page }) => {
+    await page.route('**/api/lahjoita', (route) => route.fulfill({ json: { enabled: true } }))
+    const pay = page.locator('[data-pay]')
+    for (const path of ['/fi/lahjoita/', '/sv/donera/', '/en/donate/']) {
+        for (const viewport of [
+            { height: 454, width: 320 },
+            { height: 553, width: 375 },
+            { height: 331, width: 844 },
+        ]) {
+            await page.setViewportSize(viewport)
+            await page.goto(path)
+            await expect(pay).toBeVisible()
+            await page.waitForFunction(() => document.fonts.status === 'loaded')
+            const box = (await pay.boundingBox())!
+            expect(box.y + box.height, `${path} ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(
+                viewport.height
+            )
+        }
+        // On its side: the own amount is beside the preset buttons, level with them.
+        const chips = (await page.locator('.chips').boundingBox())!
+        const own = (await page.locator('[data-own]').boundingBox())!
+        expect(own.x).toBeGreaterThanOrEqual(chips.x + chips.width)
+        expect(Math.abs(own.y - chips.y)).toBeLessThanOrEqual(4)
+    }
+})
