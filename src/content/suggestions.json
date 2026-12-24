@@ -24,7 +24,7 @@
   "intro": {
     "artificial-intelligence": {
       "checkedAt": "2026-12-24",
-      "contentHash": "2b12c4092549189edb9bc9fea5003f4e336dc37717dadbcf14e861f573cee3df",
+      "contentHash": "10eacb9bfee8773eeda07ceee8791b7a6ff35bc69b9a9b7885f962e9036c658d",
       "model": "typesafe/jev-1.13-20260917"
     },
     "culture-and-education": {
@@ -33,18 +33,18 @@
       "model": "typesafe/jev-1.13-20260917"
     },
     "digital-independence": {
-      "checkedAt": "2026-12-04",
-      "contentHash": "223b55eefc7fddc57f61fb1c3a68d31f1a6e69c5139183083b86b97942ad0514",
+      "checkedAt": "2026-12-24",
+      "contentHash": "a29b7a8908919b8991707f78f9e44e26bc497df01c8366acbe690a8a513d4344",
       "model": "typesafe/jev-1.13-20260917"
     },
     "digitalisation": {
       "checkedAt": "2026-12-24",
-      "contentHash": "0a59024f392d53483799fa9052164ca0493a29856dd9e97d5547cc54672ce47d",
+      "contentHash": "b104ea0dbe1cc4efd3bd08eff42af59a148c68fa065f3e86ee3d9830d78962ed",
       "model": "typesafe/jev-1.13-20260917"
     },
     "economy": {
       "checkedAt": "2026-12-24",
-      "contentHash": "51494bdd93de35135990c7d82a337910a533fe1ad25311dfb2c215fece04d924",
+      "contentHash": "99f0a091ef482e780777d98a5c2f4a39e4e29604e82b5826020f7d3c5c68716c",
       "model": "typesafe/jev-1.13-20260917"
     },
     "enlightenment": {
@@ -74,12 +74,12 @@
     },
     "national-politics": {
       "checkedAt": "2026-12-24",
-      "contentHash": "8e00f6741ff3530165094a56d7554b104f8978f8a76a329069d82af0168058da",
+      "contentHash": "564ba3e7e78764e2d8ffc350c72fe3b511741c26a797617371813a946fc9b2ac",
       "model": "typesafe/jev-1.13-20260917"
     },
     "parliamentary-elections-2027": {
       "checkedAt": "2026-12-24",
-      "contentHash": "f043769f2ac4243739cb3fc1cf12484cfa426adc237861d40f49cf4af8d7aaab",
+      "contentHash": "f0945466cb96d16c366570be98fce890714a1a36ccce3624236196c04664ae1f",
       "model": "typesafe/jev-1.13-20260917"
     }
   },
@@ -177,6 +177,11 @@
     "post:111": {
       "checkedAt": "2026-12-24",
       "contentHash": "631ee74c186e3d7274e81539c93ed0011c9d7373b026d66007f344205f17e2bf",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:113": {
+      "checkedAt": "2026-12-24",
+      "contentHash": "719aefc6eb7ff67518f4c14a4dd22b967f36ba8764f90d4fc1f307c754e46711",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:115": {
