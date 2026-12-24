@@ -92,10 +92,8 @@ GET  /api/lahjoita/lista             Bearer ADOPTIONS_TOKEN → {donations}, for
   `INSERT OR IGNORE` the row (unique `mp_reference`) → `paid`. A replay or a second settle changes
   nothing.
 - **Direct link:** a GET creates a payment, so link previews would create one per share. Bots are
-  sent to the page: a user agent containing `facebookexternalhit`, `Facebot`, `meta-externalagent`,
-  `WhatsApp`, `Slackbot`, `Twitterbot`, `TelegramBot`, `LinkedInBot`, `Discordbot`, `SkypeUriPreview`,
-  `Googlebot`, `bingbot`, `Applebot`, or the generic `bot`/`crawler`/`spider`/`preview`, or an empty
-  one. A preview the list misses costs one unused payment that expires; nothing is stored. The
+  sent to the page: a user agent that is empty, does not start with `Mozilla/5.0`, or names a
+  crawler, preview or headless browser (`isCrawler` in `src/lib/volunteers.ts`). A preview the list misses costs one unused payment that expires; nothing is stored. The
   response is `no-store`. The return URL is the Finnish page.
 - **Switch:** online mode is on when the four API keys, `MOBILEPAY_WEBHOOK_SECRET` and `DB` are set
   (the adoption's `onlineConfig`). Off → the page hides the amounts and shows the fallback.
@@ -280,6 +278,10 @@ export const settleDonation: (db, config, fetchFn, reference, now) => Promise<'f
 export const handleDonationStart, handleDonationStatus
 ```
 
+- Click count: a click is stored only for a person following a link (`isVisit`): a browser's user
+  agent and `Sec-Fetch-Mode: navigate`. Everyone is redirected. Safari before 16.4 sends no such
+  header, so its visits are not counted. The user agent is never stored. Rows from before the filter
+  include visits by scripts.
 - Click target: migration 0003's `target` gains the values `party` and `direct`. `form` keeps
   meaning a click on `/lahjoita` that lands on the donation page.
 - Copy per locale in `src/content/donate.ts` (page text, button labels, states, `paymentDescription`).

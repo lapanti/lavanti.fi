@@ -59,7 +59,9 @@ describe('references', () => {
 
 describe('GET /lahjoita', () => {
     const get = (query: string, ua = PHONE, headers: Record<string, string> = {}) =>
-        new Request(`https://lavanti.fi/lahjoita${query}`, { headers: { 'User-Agent': ua, ...headers } })
+        new Request(`https://lavanti.fi/lahjoita${query}`, {
+            headers: { 'Sec-Fetch-Mode': 'navigate', 'User-Agent': ua, ...headers },
+        })
 
     it('opens the donation page and counts the click as form', async () => {
         const { calls, env } = online()
@@ -98,6 +100,8 @@ describe('GET /lahjoita', () => {
         ['Slack', 'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)'],
         ['Skype', 'Mozilla/5.0 (Windows NT 6.1; WOW64) SkypeUriPreview Preview/0.5'],
         ['Google', 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'],
+        ['Mastodon', 'Mastodon/4.5.0 (http.rb/5.3.1; +https://mastodon.social/)'],
+        ['Bluesky', 'Bluesky Cardyb/1.1; +mailto:support@bsky.app'],
         ['no user agent', ''],
     ])('gives the %s link preview the page, not a payment', async (_, ua) => {
         const { env } = online()
@@ -105,6 +109,15 @@ describe('GET /lahjoita', () => {
         const res = await handleDonateLink(get('?summa=50', ua), env, mp.fetchFn, NOW, random)
         expect(res.headers.get('Location')).toBe('https://lavanti.fi/fi/lahjoita/?summa=50')
         expect(mp.calls).toHaveLength(0)
+    })
+
+    it('starts the payment in a browser without fetch metadata, but does not count the click', async () => {
+        const { calls, env } = online()
+        const mp = fakeMobilePay({ redirectUrl: LANDING })
+        const old = new Request('https://lavanti.fi/lahjoita?summa=50', { headers: { 'User-Agent': PHONE } })
+        const res = await handleDonateLink(old, env, mp.fetchFn, NOW, random)
+        expect(res.headers.get('Location')).toBe(LANDING)
+        expect(calls).toHaveLength(0)
     })
 
     it('gives a prefetch the page, not a payment', async () => {

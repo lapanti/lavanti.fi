@@ -139,10 +139,10 @@ const withTimeout = async <T>(promise: Promise<T>, ms: number): Promise<T> => {
 
 /**
  * Whether a GET may start a payment: a followed link in a browser. Link previews, prefetches and
- * requests without a user agent get the page, so sharing a link never creates payments.
+ * scripts get the page, so sharing a link never creates payments. Unlike the click count (isVisit),
+ * a browser too old for fetch metadata passes: a donor must not lose the direct link.
  */
-const isDonorVisit = (request: Request): boolean =>
-    (request.headers.get('User-Agent') ?? '') !== '' && !isPrefetch(request) && !isCrawler(request)
+const isDonorVisit = (request: Request): boolean => !isPrefetch(request) && !isCrawler(request)
 
 /**
  * GET /lahjoita — with a valid `?summa=N`, online mode on and a donor's browser: count the click

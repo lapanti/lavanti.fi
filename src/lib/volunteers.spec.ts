@@ -10,6 +10,7 @@ import {
     handlePartyDonate,
     handleSignup,
     handleStats,
+    isVisit,
     MOBILEPAY_URL,
     parseVolunteer,
     suppress,
@@ -39,6 +40,10 @@ const post = (fields: Record<string, string | string[]>) =>
     new Request('https://lavanti.fi/api/liity', { body: form(fields), method: 'POST' })
 
 const NOW = new Date('2026-10-02T12:34:56Z')
+
+const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Instagram 350.0'
+/** A followed link in a phone's browser. */
+const VISIT = { 'Sec-Fetch-Mode': 'navigate', 'User-Agent': PHONE }
 
 describe('utmSlug', () => {
     it('lowercases valid slugs and rejects everything else', () => {
@@ -195,7 +200,9 @@ describe('handlePartyDonate', () => {
     it('logs the hour and campaign link, then redirects to the party form', async () => {
         const { calls, db } = fakeDb()
         const res = await handlePartyDonate(
-            new Request('https://lavanti.fi/lahjoita/puolue?utm_source=Bluesky&utm_campaign=sote&x=1'),
+            new Request('https://lavanti.fi/lahjoita/puolue?utm_source=Bluesky&utm_campaign=sote&x=1', {
+                headers: VISIT,
+            }),
             { DB: db },
             NOW
         )
@@ -205,23 +212,8 @@ describe('handlePartyDonate', () => {
     })
 
     it.each([
-        ['Facebook', 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)'],
-        ['LinkedIn', 'LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)'],
-        ['a generic crawler', 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'],
-    ])('redirects without counting the %s link-preview crawler', async (_, ua) => {
-        const { calls, db } = fakeDb()
-        const res = await handlePartyDonate(
-            new Request('https://lavanti.fi/lahjoita', { headers: { 'User-Agent': ua } }),
-            { DB: db },
-            NOW
-        )
-        expect(res.status).toBe(302)
-        expect(calls).toHaveLength(0)
-    })
-
-    it.each([
-        ['a <link rel=prefetch>', { 'Sec-Fetch-Mode': 'no-cors', 'Sec-Purpose': 'prefetch' }],
-        ['a Safari fetch() prefetch', { 'Sec-Fetch-Mode': 'cors' }],
+        ['a preview crawler', { ...VISIT, 'User-Agent': 'facebookexternalhit/1.1' }],
+        ['a <link rel=prefetch>', { ...VISIT, 'Sec-Fetch-Mode': 'no-cors', 'Sec-Purpose': 'prefetch' }],
     ])('redirects without counting %s', async (_, headers) => {
         const { calls, db } = fakeDb()
         const res = await handlePartyDonate(new Request('https://lavanti.fi/lahjoita', { headers }), { DB: db }, NOW)
@@ -229,28 +221,68 @@ describe('handlePartyDonate', () => {
         expect(calls).toHaveLength(0)
     })
 
-    it('counts a followed link', async () => {
-        const { calls, db } = fakeDb()
-        const headers = { 'Sec-Fetch-Mode': 'navigate' }
-        await handlePartyDonate(new Request('https://lavanti.fi/lahjoita', { headers }), { DB: db }, NOW)
-        expect(calls).toHaveLength(1)
-    })
-
     it('still redirects when the database fails or is missing', async () => {
         const { db } = fakeDb({}, true)
-        expect((await handlePartyDonate(new Request('https://lavanti.fi/lahjoita'), { DB: db }, NOW)).status).toBe(302)
-        expect((await handlePartyDonate(new Request('https://lavanti.fi/lahjoita'), {}, NOW)).status).toBe(302)
+        const visit = () => new Request('https://lavanti.fi/lahjoita', { headers: VISIT })
+        expect((await handlePartyDonate(visit(), { DB: db }, NOW)).status).toBe(302)
+        expect((await handlePartyDonate(visit(), {}, NOW)).status).toBe(302)
+    })
+})
+
+describe('isVisit', () => {
+    const visit = (headers: Record<string, string>) => isVisit(new Request('https://lavanti.fi/mp', { headers }))
+    const navigate = { 'Sec-Fetch-Mode': 'navigate' }
+
+    it.each([
+        ['an Instagram in-app browser', PHONE],
+        [
+            'an Android in-app browser',
+            'Mozilla/5.0 (Linux; Android 15; SM-S911B; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/490.0]',
+        ],
+        ['Firefox', 'Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0'],
+        [
+            'a CUBOT phone',
+            'Mozilla/5.0 (Linux; Android 13; CUBOT NOTE 50) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36',
+        ],
+    ])('counts a followed link in %s', (_, agent) => {
+        expect(visit({ ...navigate, 'User-Agent': agent })).toBe(true)
+    })
+
+    it.each([
+        ['Facebook', 'facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)'],
+        ['LinkedIn', 'LinkedInBot/1.0 (compatible; Mozilla/5.0; Apache-HttpClient +http://www.linkedin.com)'],
+        ['Google', 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'],
+        ['Slack', 'Slackbot-LinkExpanding 1.0 (+https://api.slack.com/robots)'],
+        ['Skype', 'Mozilla/5.0 (Windows NT 6.1; WOW64) SkypeUriPreview Preview/0.5'],
+        ['Bluesky', 'Bluesky Cardyb/1.1; +mailto:support@bsky.app'],
+        ['a Mastodon server', 'Mastodon/4.5.0 (http.rb/5.3.1; +https://mastodon.social/)'],
+        ['a Python script', 'python-requests/2.32.3'],
+        ['a Node script', 'node'],
+        [
+            'headless Chrome',
+            'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36',
+        ],
+        ['no user agent', ''],
+    ])('refuses %s even with a browser navigation header', (_, agent) => {
+        expect(visit({ ...navigate, 'User-Agent': agent })).toBe(false)
+    })
+
+    it.each([
+        ['a script with a copied user agent', {}],
+        ['a Safari fetch() prefetch', { 'Sec-Fetch-Mode': 'cors' }],
+        ['a <link rel=prefetch>', { 'Sec-Fetch-Mode': 'no-cors', 'Sec-Purpose': 'prefetch' }],
+        ['a prerender', { ...navigate, 'Sec-Purpose': 'prefetch;prerender' }],
+    ])('refuses %s', (_, headers) => {
+        expect(visit({ 'User-Agent': PHONE, ...headers })).toBe(false)
     })
 })
 
 describe('handleMobilePay', () => {
-    const phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Instagram 350.0'
-
     it('logs the click as a mobilepay target, then redirects to the MobilePay box', async () => {
         const { calls, db } = fakeDb()
         const res = await handleMobilePay(
             new Request('https://lavanti.fi/mp?utm_source=threads&utm_campaign=lahjoitus-02', {
-                headers: { 'User-Agent': phone },
+                headers: VISIT,
             }),
             { DB: db },
             NOW
@@ -270,18 +302,10 @@ describe('handleMobilePay', () => {
         expect(res.headers.get('Location')).toBe('https://example.test/box')
     })
 
-    it('skips prefetches and crawlers, and still redirects without a database', async () => {
+    it('redirects a script with a copied user agent without counting it, with or without a database', async () => {
         const { calls, db } = fakeDb()
-        await handleMobilePay(
-            new Request('https://lavanti.fi/mp', { headers: { 'Sec-Purpose': 'prefetch' } }),
-            { DB: db },
-            NOW
-        )
-        await handleMobilePay(
-            new Request('https://lavanti.fi/mp', { headers: { 'User-Agent': 'facebookexternalhit/1.1' } }),
-            { DB: db },
-            NOW
-        )
+        const script = new Request('https://lavanti.fi/mp', { headers: { 'User-Agent': PHONE } })
+        expect((await handleMobilePay(script, { DB: db }, NOW)).status).toBe(302)
         expect(calls).toHaveLength(0)
         expect((await handleMobilePay(new Request('https://lavanti.fi/mp'), {}, NOW)).status).toBe(302)
     })
@@ -363,6 +387,7 @@ describe('handleStats', () => {
             total: 4,
         })
         expect(body.donate_clicks).toEqual({
+            bots_excluded: true,
             by_campaign_source: { 'sote / linkedin': 7 },
             by_target: { form: 3, mobilepay: 4 },
             since: '2026-10-01',
