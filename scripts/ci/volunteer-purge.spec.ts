@@ -35,16 +35,20 @@ const purge = (day: string) => {
 
 describe('daily retention purge', () => {
     it.each([
-        ['2027-07-30', 2, 6],
-        ['2027-07-31', 0, 6],
-        ['2027-08-29', 0, 4],
-        ['2027-08-30', 0, 0],
-        ['2027-08-31', 0, 0],
-    ] as const)('purges all rows from the promised day onwards: %s at 03:17 UTC', (day, volunteers, adoptions) => {
-        const db = purge(day)
-        expect(db.prepare('SELECT * FROM volunteers').all()).toHaveLength(volunteers)
-        expect(db.prepare('SELECT * FROM sign_adoptions').all()).toHaveLength(adoptions)
-    })
+        ['2027-07-30', 2, 6, 2],
+        ['2027-07-31', 0, 6, 2],
+        ['2027-08-29', 0, 4, 2],
+        ['2027-08-30', 0, 0, 0],
+        ['2027-08-31', 0, 0, 0],
+    ] as const)(
+        'purges all rows from the promised day onwards: %s at 03:17 UTC',
+        (day, volunteers, adoptions, donations) => {
+            const db = purge(day)
+            expect(db.prepare('SELECT * FROM volunteers').all()).toHaveLength(volunteers)
+            expect(db.prepare('SELECT * FROM sign_adoptions').all()).toHaveLength(adoptions)
+            expect(db.prepare('SELECT * FROM donations').all()).toHaveLength(donations)
+        }
+    )
 
     it('keeps approvals and honours the 50-day and 13-month boundaries before the final purge', () => {
         const db = purge('2027-08-29')

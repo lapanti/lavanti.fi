@@ -4,7 +4,7 @@
 -- One row per captured payment; nothing is stored when a payment starts.
 -- mp_reference: lahjoitus-<lang>-<random>, unique so a replayed webhook or status check adds nothing.
 -- payer_name: the name MobilePay shared (profile scope "name"), for the giver limits.
--- Every row is deleted after 2027-08-30 by volunteer-purge.yml.
+-- Every row is deleted on 2027-08-30 by volunteer-purge.yml.
 
 CREATE TABLE donations (
     id INTEGER PRIMARY KEY,
