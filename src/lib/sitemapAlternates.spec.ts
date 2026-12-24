@@ -57,6 +57,7 @@ describe('createSitemapAlternates', () => {
         const hook = alternates.integration.hooks['astro:build:done']!
         await hook({
             assets: new Map(),
+            collections: {},
             dir: pathToFileURL(`${dir}/`),
             logger: {} as AstroIntegrationLogger,
             pages: [...pages, { pathname: '404/' }],
