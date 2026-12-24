@@ -135,23 +135,23 @@
               - link "Economy":
                 - /url: /en/category/economy/
         - listitem:
-          - 'article "Electricity price: how would the electricity market work going forward?"':
-            - 'link "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks. Electricity price: how would the electricity market work going forward?"':
-              - /url: /en/blog/95/electricity-price-longer-fixed-price-contract/
-              - img "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks."
-              - 'heading "Electricity price: how would the electricity market work going forward?" [level=3]'
+          - article "The benefits of AI do not materialise without the right to switch":
+            - link "An aisle in a server room lined with glowing server cabinets – the benefits of AI need switchable systems The benefits of AI do not materialise without the right to switch":
+              - /url: /en/blog/113/ai-benefits-customer-can-switch/
+              - img "An aisle in a server room lined with glowing server cabinets – the benefits of AI need switchable systems"
+              - heading "The benefits of AI do not materialise without the right to switch" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Electricity price swings sharply in winter, but households are not offered a fixed price beyond two years. Longer contracts should be allowed.
+            - paragraph: AI benefits go to whoever invests in systems and skills. Finland needs a right to switch, a training tax incentive and a technology committee.
           - list:
+            - listitem:
+              - link "AI":
+                - /url: /en/category/artificial-intelligence/
             - listitem:
               - link "Economy":
                 - /url: /en/category/economy/
             - listitem:
-              - link "Infrastructure":
-                - /url: /en/category/infrastructure/
-            - listitem:
-              - link "Marketgreen":
-                - /url: /en/category/marketgreen/
+              - link "Digital independence":
+                - /url: /en/category/digital-independence/
       - paragraph:
         - link "All posts about Economy":
           - /url: /en/category/economy/
