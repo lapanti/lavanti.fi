@@ -23,6 +23,24 @@
             - link "Sivistys":
               - /url: /fi/kategoria/kulttuuri/
       - listitem:
+        - article "Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa":
+          - link "Konesalin käytävä, jonka molemmin puolin palvelinkaappien valot loistavat – tekoälyn hyödyt vaativat vaihdettavat järjestelmät Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa":
+            - /url: /fi/blog/113/tekoalyn-hyodyt-asiakas-saa-vaihtaa/
+            - img "Konesalin käytävä, jonka molemmin puolin palvelinkaappien valot loistavat – tekoälyn hyödyt vaativat vaihdettavat järjestelmät"
+            - heading "Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Tekoälyn hyödyt saa se, joka investoi järjestelmiin ja osaamiseen. Suomi tarvitsee vaihto-oikeuden, koulutuksen verokannustimen ja teknologiavaliokunnan.
+        - list:
+          - listitem:
+            - link "Tekoäly":
+              - /url: /fi/kategoria/tekoaly/
+          - listitem:
+            - link "Talous":
+              - /url: /fi/kategoria/talous/
+          - listitem:
+            - link "Digitaalinen itsenäisyys":
+              - /url: /fi/kategoria/digitaalinen-itsenaisyys/
+      - listitem:
         - 'article "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
           - 'link "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan. Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
             - /url: /fi/blog/95/sahkon-hinta-pidempi-kiintea-sopimus/
@@ -130,18 +148,3 @@
           - listitem:
             - link "Teknologia":
               - /url: /fi/kategoria/teknologia/
-      - listitem:
-        - article "Kannustinloukut puretaan perustulolla, ei lisäehdoilla":
-          - link /Kelan Helsingin toimiston virkailijat työssään vuonna \d+\. Kannustinloukku syntyy tukien rakenteesta, joka pienentää tukea tulojen kasvaessa\. Kannustinloukut puretaan perustulolla, ei lisäehdoilla/:
-            - /url: /fi/blog/102/kannustinloukku-puretaan-perustulolla/
-            - img /Kelan Helsingin toimiston virkailijat työssään vuonna \d+\. Kannustinloukku syntyy tukien rakenteesta, joka pienentää tukea tulojen kasvaessa\./
-            - heading "Kannustinloukut puretaan perustulolla, ei lisäehdoilla" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Kannustinloukku on tilanne, jossa lisätyö ei juuri kasvata käteen jäävää rahaa\. Kelan esimerkissä \d+ \d+ euron palkasta jäi noin \d+ €\. Perustulo poistaa loukun\./
-        - list:
-          - listitem:
-            - link "Perusturva":
-              - /url: /fi/kategoria/perusturva/
-          - listitem:
-            - link "Talous":
-              - /url: /fi/kategoria/talous/

@@ -135,23 +135,23 @@
               - link "Ekonomi":
                 - /url: /sv/kategori/ekonomi/
         - listitem:
-          - 'article "Elpriset: hur skulle elmarknaden fungera även framöver?"':
-            - 'link "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst. Elpriset: hur skulle elmarknaden fungera även framöver?"':
-              - /url: /sv/blog/95/elpriset-langre-fast-avtal/
-              - img "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst."
-              - 'heading "Elpriset: hur skulle elmarknaden fungera även framöver?" [level=3]'
+          - article "Nyttan med AI uppstår inte utan rätten att byta leverantör":
+            - link "En gång i en serverhall med lysande serverskåp på båda sidor – nyttan med AI kräver utbytbara system Nyttan med AI uppstår inte utan rätten att byta leverantör":
+              - /url: /sv/blog/113/ai-nyttan-kunden-far-byta/
+              - img "En gång i en serverhall med lysande serverskåp på båda sidor – nyttan med AI kräver utbytbara system"
+              - heading "Nyttan med AI uppstår inte utan rätten att byta leverantör" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Elpriset varierar kraftigt på vintern, men hushållen erbjuds inte fast pris för längre än två år. Ett längre avtal måste tillåtas.
+            - paragraph: Nyttan med AI går till den som investerar i system och kompetens. Finland behöver en bytesrätt, ett skatteincitament för utbildning och ett teknologiutskott.
           - list:
+            - listitem:
+              - link "AI":
+                - /url: /sv/kategori/artificiell-intelligens/
             - listitem:
               - link "Ekonomi":
                 - /url: /sv/kategori/ekonomi/
             - listitem:
-              - link "Infrastruktur":
-                - /url: /sv/kategori/infrastruktur/
-            - listitem:
-              - link "Marknadsgrön":
-                - /url: /sv/kategori/marknadsgron/
+              - link "Digital självständighet":
+                - /url: /sv/kategori/digital-sjalvstandighet/
       - paragraph:
         - link "Alla inlägg om Ekonomi":
           - /url: /sv/kategori/ekonomi/

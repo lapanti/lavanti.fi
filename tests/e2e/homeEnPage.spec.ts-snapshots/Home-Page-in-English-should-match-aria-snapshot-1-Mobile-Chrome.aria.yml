@@ -144,6 +144,24 @@
             - link "Culture & education":
               - /url: /en/category/culture-and-education/
       - listitem:
+        - article "The benefits of AI do not materialise without the right to switch":
+          - link "An aisle in a server room lined with glowing server cabinets – the benefits of AI need switchable systems The benefits of AI do not materialise without the right to switch":
+            - /url: /en/blog/113/ai-benefits-customer-can-switch/
+            - img "An aisle in a server room lined with glowing server cabinets – the benefits of AI need switchable systems"
+            - heading "The benefits of AI do not materialise without the right to switch" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: AI benefits go to whoever invests in systems and skills. Finland needs a right to switch, a training tax incentive and a technology committee.
+        - list:
+          - listitem:
+            - link "AI":
+              - /url: /en/category/artificial-intelligence/
+          - listitem:
+            - link "Economy":
+              - /url: /en/category/economy/
+          - listitem:
+            - link "Digital independence":
+              - /url: /en/category/digital-independence/
+      - listitem:
         - 'article "Electricity price: how would the electricity market work going forward?"':
           - 'link "Three power line pylons on a snow-covered slope in winter. The electricity price rises in cold spells, when consumption peaks. Electricity price: how would the electricity market work going forward?"':
             - /url: /en/blog/95/electricity-price-longer-fixed-price-contract/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Economy":
               - /url: /en/category/economy/
-      - listitem:
-        - article "Chat control is already in Finland, and the passport register should be abolished":
-          - 'link "Lauri Lavanti looking seriously straight into the camera in front of a board-formed concrete wall, for a post on chat control and the passport register, wearing a navy blazer and a floral shirt. Photo: Markus Isomeri. Chat control is already in Finland, and the passport register should be abolished"':
-            - /url: /en/blog/101/chat-control-and-passport-register/
-            - 'img "Lauri Lavanti looking seriously straight into the camera in front of a board-formed concrete wall, for a post on chat control and the passport register, wearing a navy blazer and a floral shirt. Photo: Markus Isomeri."'
-            - heading "Chat control is already in Finland, and the passport register should be abolished" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Voluntary chat control, the mass scanning of messages, runs until 3 April \d+\. Finland should oppose it; fingerprints belong only on the passport chip\./
-        - list:
-          - listitem:
-            - link "Privacy":
-              - /url: /en/category/privacy/
-          - listitem:
-            - link "Freedom":
-              - /url: /en/category/freedom/
-          - listitem:
-            - link "Technology":
-              - /url: /en/category/technology/
     - link "All posts":
       - /url: /en/blog/all/
     - text: Newsletter
@@ -291,6 +291,7 @@
     - paragraph: Subscribe to my newsletter and get analysis on the latest developments in AI and technology, and their impact on society, straight to your inbox.
     - text: Email
     - textbox "Email"
+    - button "Subscribe"
     - paragraph:
       - text: You can unsubscribe at any time. For more information, read our
       - link "privacy policy":

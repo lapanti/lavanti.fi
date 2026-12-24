@@ -144,6 +144,24 @@
             - link "Bildning":
               - /url: /sv/kategori/kultur/
       - listitem:
+        - article "Nyttan med AI uppstår inte utan rätten att byta leverantör":
+          - link "En gång i en serverhall med lysande serverskåp på båda sidor – nyttan med AI kräver utbytbara system Nyttan med AI uppstår inte utan rätten att byta leverantör":
+            - /url: /sv/blog/113/ai-nyttan-kunden-far-byta/
+            - img "En gång i en serverhall med lysande serverskåp på båda sidor – nyttan med AI kräver utbytbara system"
+            - heading "Nyttan med AI uppstår inte utan rätten att byta leverantör" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Nyttan med AI går till den som investerar i system och kompetens. Finland behöver en bytesrätt, ett skatteincitament för utbildning och ett teknologiutskott.
+        - list:
+          - listitem:
+            - link "AI":
+              - /url: /sv/kategori/artificiell-intelligens/
+          - listitem:
+            - link "Ekonomi":
+              - /url: /sv/kategori/ekonomi/
+          - listitem:
+            - link "Digital självständighet":
+              - /url: /sv/kategori/digital-sjalvstandighet/
+      - listitem:
         - 'article "Elpriset: hur skulle elmarknaden fungera även framöver?"':
           - 'link "Tre kraftledningsstolpar på en snötäckt sluttning på vintern. Elpriset stiger under köldperioder, när förbrukningen är som störst. Elpriset: hur skulle elmarknaden fungera även framöver?"':
             - /url: /sv/blog/95/elpriset-langre-fast-avtal/
@@ -266,24 +284,6 @@
           - listitem:
             - link "Ekonomi":
               - /url: /sv/kategori/ekonomi/
-      - listitem:
-        - article "Chat control gäller redan i Finland, passregistret bör avskaffas":
-          - 'link "Lauri Lavanti tittar allvarligt rakt in i kameran framför en betongvägg, i en text om chat control och passregistret, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri. Chat control gäller redan i Finland, passregistret bör avskaffas"':
-            - /url: /sv/blog/101/chat-control-och-passregistret/
-            - 'img "Lauri Lavanti tittar allvarligt rakt in i kameran framför en betongvägg, i en text om chat control och passregistret, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri."'
-            - heading "Chat control gäller redan i Finland, passregistret bör avskaffas" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: /Frivillig chat control, massgranskning av meddelanden, gäller till 3\.\d+\.\d+\. Finland bör motsätta sig den, och fingeravtryck hör bara hemma i passets chip\./
-        - list:
-          - listitem:
-            - link "Integritetsskydd":
-              - /url: /sv/kategori/integritetsskydd/
-          - listitem:
-            - link "Frihet":
-              - /url: /sv/kategori/frihet/
-          - listitem:
-            - link "Teknologi":
-              - /url: /sv/kategori/teknologi/
     - link "Alla inlägg":
       - /url: /sv/blog/all/
     - text: Nyhetsbrev
@@ -291,6 +291,7 @@
     - paragraph: Prenumerera på mitt nyhetsbrev och få analyser av den senaste utvecklingen inom AI och teknik, samt dess påverkan på samhället, direkt till din inkorg.
     - text: E-post
     - textbox "E-post"
+    - button "Prenumerera"
     - paragraph:
       - text: Du kan avsluta prenumerationen när som helst. För mer information, läs vår
       - link "integritetspolicy":

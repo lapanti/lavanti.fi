@@ -135,23 +135,23 @@
               - link "Talous":
                 - /url: /fi/kategoria/talous/
         - listitem:
-          - 'article "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
-            - 'link "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan. Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?"':
-              - /url: /fi/blog/95/sahkon-hinta-pidempi-kiintea-sopimus/
-              - img "Kolme sähkölinjan pylvästä lumisella rinteellä talvella. Sähkön hinta nousee pakkasilla, kun kulutus on suurimmillaan."
-              - 'heading "Sähkön hinta: miten sähkömarkkinat toimisivat jatkossakin?" [level=3]'
+          - article "Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa":
+            - link "Konesalin käytävä, jonka molemmin puolin palvelinkaappien valot loistavat – tekoälyn hyödyt vaativat vaihdettavat järjestelmät Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa":
+              - /url: /fi/blog/113/tekoalyn-hyodyt-asiakas-saa-vaihtaa/
+              - img "Konesalin käytävä, jonka molemmin puolin palvelinkaappien valot loistavat – tekoälyn hyödyt vaativat vaihdettavat järjestelmät"
+              - heading "Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Sähkön hinta vaihtelee talvella rajusti, mutta kotitaloudelle ei tarjota kiinteää hintaa kahta vuotta pidemmäksi. Pidempi sopimus pitää sallia.
+            - paragraph: Tekoälyn hyödyt saa se, joka investoi järjestelmiin ja osaamiseen. Suomi tarvitsee vaihto-oikeuden, koulutuksen verokannustimen ja teknologiavaliokunnan.
           - list:
+            - listitem:
+              - link "Tekoäly":
+                - /url: /fi/kategoria/tekoaly/
             - listitem:
               - link "Talous":
                 - /url: /fi/kategoria/talous/
             - listitem:
-              - link "Infra":
-                - /url: /fi/kategoria/infra/
-            - listitem:
-              - link "Markkinavihreä":
-                - /url: /fi/kategoria/markkinavihrea/
+              - link "Digitaalinen itsenäisyys":
+                - /url: /fi/kategoria/digitaalinen-itsenaisyys/
       - paragraph:
         - link "Kaikki kirjoitukset aiheesta Talous":
           - /url: /fi/kategoria/talous/
