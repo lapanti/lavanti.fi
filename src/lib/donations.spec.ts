@@ -186,7 +186,7 @@ describe('POST /api/lahjoita', () => {
     it('starts a payment for the chosen amount and stores nothing', async () => {
         const { calls, env } = online()
         const mp = fakeMobilePay({ redirectUrl: LANDING })
-        const res = await handleDonationStart(post({ euros: 30, lang: 'sv' }), env, mp.fetchFn, random)
+        const res = await handleDonationStart(post({ euros: 30, lang: 'sv' }), env, mp.fetchFn, NOW, random)
         expect(await res.json()).toEqual({ redirectUrl: LANDING })
         expect(JSON.parse(mp.calls[1].init.body as string)).toMatchObject({
             amount: { currency: 'EUR', value: 3000 },
@@ -309,6 +309,52 @@ describe('GET /api/lahjoita', () => {
         const res = await handleDonationStatus(status(REFERENCE), env, fakeMobilePay({}, 500).fetchFn, NOW)
         expect(res.status).toBe(503)
         errorLog.mockRestore()
+    })
+})
+
+describe('closing at 00:00 Europe/Helsinki on 30 August 2027', () => {
+    const LAST = new Date('2027-08-29T20:59:59.999Z')
+    const CLOSED = new Date('2027-08-29T21:00:00Z')
+    const enabled = new Request('https://lavanti.fi/api/lahjoita')
+    const link = () =>
+        new Request('https://lavanti.fi/lahjoita?summa=50', {
+            headers: { 'Sec-Fetch-Mode': 'navigate', 'User-Agent': PHONE },
+        })
+    const start = () =>
+        new Request('https://lavanti.fi/api/lahjoita', {
+            body: JSON.stringify({ euros: 30, lang: 'fi' }),
+            method: 'POST',
+        })
+
+    it('starts payments until the last millisecond', async () => {
+        const { env } = online()
+        const { fetchFn } = fakeMobilePay({ redirectUrl: LANDING })
+        expect(await (await handleDonationStatus(enabled, env, fetchFn, LAST)).json()).toEqual({ enabled: true })
+        expect((await handleDonationStart(start(), env, fetchFn, LAST)).status).toBe(200)
+        expect((await handleDonateLink(link(), env, fetchFn, LAST)).headers.get('Location')).toBe(LANDING)
+    })
+
+    it('starts no payment afterwards', async () => {
+        const { env } = online()
+        const mp = fakeMobilePay({ redirectUrl: LANDING })
+        expect(await (await handleDonationStatus(enabled, env, mp.fetchFn, CLOSED)).json()).toEqual({ enabled: false })
+        expect((await handleDonationStart(start(), env, mp.fetchFn, CLOSED)).status).toBe(503)
+        expect((await handleDonateLink(link(), env, mp.fetchFn, CLOSED)).headers.get('Location')).toBe(
+            'https://lavanti.fi/fi/lahjoita/?summa=50'
+        )
+        expect(mp.calls).toHaveLength(0)
+    })
+
+    it('still captures a payment started before closing, but stores no row', async () => {
+        const { calls, env } = online()
+        const mp = fakeMobilePay({
+            aggregate: { authorizedAmount: { value: 5000 }, capturedAmount: { value: 0 } },
+            state: 'AUTHORIZED',
+        })
+        const returned = new Request(`https://lavanti.fi/api/lahjoita?maksu=${REFERENCE}`)
+        expect(await (await handleDonationStatus(returned, env, mp.fetchFn, CLOSED)).json()).toEqual({ state: 'paid' })
+        expect(mp.calls.some((c) => c.url.endsWith('/capture'))).toBe(true)
+        expect(calls).toHaveLength(0)
     })
 })
 

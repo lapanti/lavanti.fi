@@ -2,7 +2,7 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-12-23
+> **Last updated**: 2026-12-24
 
 ---
 
@@ -97,6 +97,9 @@ GET  /api/lahjoita/lista             Bearer ADOPTIONS_TOKEN → {donations}, for
   response is `no-store`. The return URL is the Finnish page.
 - **Switch:** online mode is on when the four API keys, `MOBILEPAY_WEBHOOK_SECRET` and `DB` are set
   (the adoption's `onlineConfig`). Off → the page hides the amounts and shows the fallback.
+- **Closing:** from 00:00 Europe/Helsinki on 2027-08-30 online mode counts as off, so no payment
+  starts. A payment started earlier is still captured, but no row is written: the purge of that day
+  has run or is about to, and an old return URL must not bring a deleted row back.
 
 ---
 
@@ -199,6 +202,17 @@ Feature: Donate with MobilePay online
     When the page asks GET /api/lahjoita
     Then the answer is {enabled: false}
     And the page shows MobilePay 46492, the bank transfer details and the party link, and no amounts
+
+  Scenario: Donations have closed
+    Given online mode is on and it is 2027-08-30 00:00 in Helsinki
+    When the page asks GET /api/lahjoita
+    Then the answer is {enabled: false}
+    And POST /api/lahjoita answers 503 and GET /lahjoita?summa=50 goes to the page, without calling MobilePay
+
+  Scenario: Payment confirmed after closing
+    Given a payment lahjoitus-fi-… is AUTHORIZED and donations have closed
+    When the webhook or the status check settles it
+    Then it is captured, no row is written and the state is "paid"
 
   Scenario: MobilePay fails on start
     Given MobilePay answers 500 to the create call
