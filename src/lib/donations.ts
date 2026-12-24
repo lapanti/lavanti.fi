@@ -9,12 +9,14 @@
  *   part, so the status check needs no token and spam can't fill the database.
  * - A row is written only for a captured payment: amount, locale, the name MobilePay shared and the
  *   capture time. No IP, user agent or campaign link.
+ * - From DONATION_INTAKE_END no payment starts and no row is written, so nothing outlives the purge
+ *   of that day.
  */
 
 import { donateContent } from '../content/donate'
 import { type Lang, LANGS } from '../content/nav'
 import { DONATE_PATH, isValidEuros, parseSumma } from './donationAmounts'
-import { type D1Like, errorMessage, type FetchLike, hasBearer, json, redirect } from './formHandling'
+import { type D1Like, errorMessage, type FetchLike, hasBearer, intakeClosed, json, redirect } from './formHandling'
 import {
     capturePayment,
     createPayment,
@@ -24,12 +26,20 @@ import {
     type MobilePayEnv,
     onlineConfig,
 } from './mobilePay'
+import { helsinkiDayStartUtc } from './publishing'
 import { countClick, isCrawler, isPrefetch, type VolunteerEnv } from './volunteers'
 
 export interface DonationEnv extends MobilePayEnv, VolunteerEnv {
     DB?: D1Like
     MOBILEPAY_WEBHOOK_SECRET?: string
 }
+
+/** The start of the day whose 03:17 UTC purge deletes every donation row. */
+const DONATION_INTAKE_END = Date.parse(helsinkiDayStartUtc('2027-08-30'))
+
+/** The MobilePay config while a payment may start, or null: online mode is off or donations have closed. */
+const startConfig = (env: DonationEnv, now: Date): MobilePayConfig | null =>
+    intakeClosed(DONATION_INTAKE_END, now) ? null : onlineConfig(env)
 
 const RANDOM_LENGTH = 20
 const REFERENCE = /^lahjoitus-(en|fi|sv)-[0-9a-z]{20}$/
@@ -90,7 +100,9 @@ export type DonationState = 'failed' | 'paid' | 'pending'
  * Brings a donation up to date with MobilePay: an authorized payment is captured in full and gets
  * its row. The payment is always read from the API, so a webhook body is never trusted. The row is
  * written after the capture with INSERT OR IGNORE on the unique reference, so a replay, a second
- * status check or a retry after a failed write adds nothing and captures nothing twice.
+ * status check or a retry after a failed write adds nothing and captures nothing twice. Once
+ * donations have closed, a payment still gets captured but no row: reopening an old return URL must
+ * not bring back a purged one.
  */
 export const settleDonation = async (
     db: D1Like,
@@ -108,6 +120,7 @@ export const settleDonation = async (
     if (payment.captured < payment.authorized) {
         await capturePayment(config, fetchFn, reference, payment.authorized - payment.captured)
     }
+    if (intakeClosed(DONATION_INTAKE_END, now)) return 'paid'
     await db
         .prepare(
             'INSERT OR IGNORE INTO donations (mp_reference, cents, lang, payer_name, paid_at) VALUES (?, ?, ?, ?, ?)'
@@ -160,7 +173,7 @@ export const handleDonateLink = async (
     const url = new URL(request.url)
     const page = `${url.origin}${DONATE_PATH.fi}${url.search}`
     const euros = parseSumma(url.searchParams.get('summa'))
-    const config = onlineConfig(env)
+    const config = startConfig(env, now)
 
     if (euros !== null && config && isDonorVisit(request)) {
         try {
@@ -192,7 +205,7 @@ export const handleDonationStatus = async (
     now = new Date()
 ): Promise<Response> => {
     const reference = new URL(request.url).searchParams.get('maksu')
-    if (reference === null) return json({ enabled: onlineConfig(env) !== null })
+    if (reference === null) return json({ enabled: startConfig(env, now) !== null })
     const config = mobilePayConfig(env)
     if (!config || !env.DB) return json({ error: 'palvelu' }, 503)
     if (!langOfReference(reference)) return json({ state: 'failed' })
@@ -210,9 +223,10 @@ export const handleDonationStart = async (
     request: Request,
     env: DonationEnv,
     fetchFn: FetchLike,
+    now = new Date(),
     random?: () => string
 ): Promise<Response> => {
-    const config = onlineConfig(env)
+    const config = startConfig(env, now)
     if (!config) return json({ error: 'palvelu' }, 503)
     let body: Record<string, unknown>
     try {
