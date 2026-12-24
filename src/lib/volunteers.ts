@@ -8,7 +8,9 @@
  * Data rules:
  * - Volunteer rows hold only what the form asks for, plus the consent time and the
  *   campaign link the visitor arrived through. No IP, user agent or cookie is stored.
- * - Donation clicks store the hour and the campaign link only.
+ * - Donation clicks store the hour, the campaign link and the target only. What a request looks
+ *   like (user agent, fetch metadata) decides whether it is stored and is never stored itself:
+ *   the privacy notice lists exactly those three fields.
  * - Stats return counts, never rows; any cell below MIN_CELL is merged into "muu".
  */
 
@@ -202,8 +204,7 @@ export const handleSignup = async (
 /**
  * Whether a request is a speculative fetch rather than a visit. Astro's hover prefetch hits
  * /lahjoita through `<link rel="prefetch">` (`Sec-Purpose: prefetch`, mode `no-cors`) or, in
- * Safari, `fetch()` (mode `cors`); a followed link is always mode `navigate`. Browsers that send
- * no fetch metadata are counted.
+ * Safari, `fetch()` (mode `cors`); a followed link is always mode `navigate`.
  */
 export const isPrefetch = (request: Request): boolean => {
     const mode = request.headers.get('Sec-Fetch-Mode')
@@ -212,13 +213,31 @@ export const isPrefetch = (request: Request): boolean => {
 }
 
 /**
- * Link-preview crawlers fetch a shared URL without fetch metadata, so isPrefetch counts them.
- * A link in a Facebook or LinkedIn post body is fetched once per share by these.
+ * User agents that name themselves as automatic: link previews (fetched once per share, by every
+ * Mastodon server that shows the post), search crawlers and headless browsers. `compatible;` and
+ * a contact URL (`+https://…`) appear in crawler user agents only. CUBOT is a phone brand.
  */
 const CRAWLER =
-    /facebookexternalhit|facebot|meta-externalagent|linkedinbot|twitterbot|slackbot|discordbot|telegrambot|whatsapp|skypeuripreview|bot\b|crawler|spider|preview/i
+    /facebookexternalhit|facebot|meta-externalagent|whatsapp|(?<!cu)bot\b|crawler|spider|preview|headless|compatible;|\+https?:/i
 
-export const isCrawler = (request: Request): boolean => CRAWLER.test(request.headers.get('User-Agent') ?? '')
+/** Every browser's user agent, in-app browsers included, starts with this; scripts' own do not. */
+const BROWSER = /^Mozilla\/5\.0 /
+
+/** Whether the user agent is missing, not a browser's, or names a crawler. */
+export const isCrawler = (request: Request): boolean => {
+    const agent = request.headers.get('User-Agent') ?? ''
+
+    return !BROWSER.test(agent) || CRAWLER.test(agent)
+}
+
+/**
+ * Whether a request is a person following a link: a browser's user agent and `Sec-Fetch-Mode:
+ * navigate`. Browsers have sent that header since Chrome 76, Firefox 90 and Safari 16.4 (March
+ * 2023); a script that copies a browser's user agent usually does not. Visits from an older
+ * Safari are not counted. A real browser driven by a script still is.
+ */
+export const isVisit = (request: Request): boolean =>
+    request.headers.get('Sec-Fetch-Mode') === 'navigate' && !isPrefetch(request) && !isCrawler(request)
 
 /**
  * Where a donate click went: the donation page (`form`, /lahjoita), straight to MobilePay with an
@@ -227,14 +246,14 @@ export const isCrawler = (request: Request): boolean => CRAWLER.test(request.hea
  */
 export type DonateTarget = 'direct' | 'form' | 'mobilepay' | 'party'
 
-/** Logs one click (hour + campaign link + target only); best-effort, never blocks the redirect. */
+/** Logs one visit (hour + campaign link + target only); best-effort, never blocks the redirect. */
 export const countClick = async (
     request: Request,
     env: VolunteerEnv,
     now: Date,
     target: DonateTarget
 ): Promise<void> => {
-    if (!env.DB || isPrefetch(request) || isCrawler(request)) return
+    if (!env.DB || !isVisit(request)) return
     const url = new URL(request.url)
     const hour = `${now.toISOString().slice(0, 13)}:00:00Z`
     try {
@@ -356,6 +375,8 @@ export const handleStats = async (request: Request, env: VolunteerEnv): Promise<
 
     return json({
         donate_clicks: {
+            // Tells the endpoint's readers that new rows are visits (isVisit). Older rows are unfiltered.
+            bots_excluded: true,
             by_campaign_source: suppress(tally(clickLinks.results)),
             by_target: await byTarget(),
             since: sinceDate,
