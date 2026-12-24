@@ -34,17 +34,17 @@
     },
     "digital-independence": {
       "checkedAt": "2026-12-24",
-      "contentHash": "a29b7a8908919b8991707f78f9e44e26bc497df01c8366acbe690a8a513d4344",
+      "contentHash": "b4da33b03b4f12469a2a72a3ea94407dd2ef8100e0f6e10a3923a434769b292a",
       "model": "typesafe/jev-1.13-20260917"
     },
     "digitalisation": {
       "checkedAt": "2026-12-24",
-      "contentHash": "b104ea0dbe1cc4efd3bd08eff42af59a148c68fa065f3e86ee3d9830d78962ed",
+      "contentHash": "6b6c074c91547c29ebdd3d2f003362ac863d45844cb5d4cc07a5ec65a139e6dd",
       "model": "typesafe/jev-1.13-20260917"
     },
     "economy": {
       "checkedAt": "2026-12-24",
-      "contentHash": "99f0a091ef482e780777d98a5c2f4a39e4e29604e82b5826020f7d3c5c68716c",
+      "contentHash": "774e234331065fb800074a96f1a194b060b442ee5e35d254337f60e4be5c07cb",
       "model": "typesafe/jev-1.13-20260917"
     },
     "enlightenment": {
@@ -187,6 +187,11 @@
     "post:115": {
       "checkedAt": "2026-12-24",
       "contentHash": "4fb6c0b3e29d8d6d18fdcfca2968769fc875e55c1cb5dd44d47661ca824f697d",
+      "model": "typesafe/jev-1.13-20260917"
+    },
+    "post:116": {
+      "checkedAt": "2026-12-24",
+      "contentHash": "c5041b863ec7709ca68444908ac12b491fa18ecd59640c43c8f01764e3468123",
       "model": "typesafe/jev-1.13-20260917"
     },
     "post:12": {
