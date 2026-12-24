@@ -285,8 +285,8 @@ export const handleDonationStart, handleDonationStatus
 - Click target: migration 0003's `target` gains the values `party` and `direct`. `form` keeps
   meaning a click on `/lahjoita` that lands on the donation page.
 - Copy per locale in `src/content/donate.ts` (page text, button labels, states, `paymentDescription`).
-- Retention: every `donations` row is deleted after 2027-08-30, the same date as the sign
-  adoptions, by `volunteer-purge.yml`. The MobilePay portal keeps the association's own records.
+- Retention: every `donations` row is deleted on 2027-08-30, the same date as the sign
+  adoptions, by the 03:17 UTC run of `volunteer-purge.yml`; later runs repeat the deletion. The MobilePay portal keeps the association's own records.
 
 ---
 
