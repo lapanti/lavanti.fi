@@ -104,7 +104,7 @@ describe('<Titles />', () => {
 
         const expected = campaignFinance.donationsOpen
             ? { href: '/en/elections/#support', text: 'Support the campaign' }
-            : { href: '#driver', text: 'Explore my platform' }
+            : { href: '#driver', text: 'Explore my goals' }
         const link = getByRole(result, 'link')
 
         expect(link).toHaveAttribute('href', expected.href)
