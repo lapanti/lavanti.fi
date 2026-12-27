@@ -12,7 +12,7 @@ export interface Slogan {
 /** Label for the hero's call-to-action button, linking to the driving-theme section. */
 export const heroCtaLabel: Record<Lang, string> = {
     en: 'Explore my platform',
-    fi: 'Tutustu ohjelmaani',
+    fi: 'Tutustu tavoitteisiini',
     sv: 'Utforska mitt program',
 }
 
