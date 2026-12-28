@@ -135,23 +135,23 @@
               - link "Economy":
                 - /url: /en/category/economy/
         - listitem:
-          - article "The benefits of AI do not materialise without the right to switch":
-            - link "An aisle in a server room lined with glowing server cabinets – the benefits of AI need switchable systems The benefits of AI do not materialise without the right to switch":
-              - /url: /en/blog/113/ai-benefits-customer-can-switch/
-              - img "An aisle in a server room lined with glowing server cabinets – the benefits of AI need switchable systems"
-              - heading "The benefits of AI do not materialise without the right to switch" [level=3]
+          - article "Is it worth reinventing the wheel?":
+            - link "Old wooden cart wheels against a brick wall, open source in municipal services Is it worth reinventing the wheel?":
+              - /url: /en/blog/116/is-it-worth-reinventing-the-wheel/
+              - img "Old wooden cart wheels against a brick wall, open source in municipal services"
+              - heading "Is it worth reinventing the wheel?" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: AI benefits go to whoever invests in systems and skills. Finland needs a right to switch, a training tax incentive and a technology committee.
+            - paragraph: Espoo's eVaka is open source that any municipality can adopt. Why do municipalities still build the same systems separately?
           - list:
-            - listitem:
-              - link "AI":
-                - /url: /en/category/artificial-intelligence/
-            - listitem:
-              - link "Economy":
-                - /url: /en/category/economy/
             - listitem:
               - link "Digital independence":
                 - /url: /en/category/digital-independence/
+            - listitem:
+              - link "Digitalisation":
+                - /url: /en/category/digitalisation/
+            - listitem:
+              - link "Economy":
+                - /url: /en/category/economy/
       - paragraph:
         - link "All posts about Economy":
           - /url: /en/category/economy/
