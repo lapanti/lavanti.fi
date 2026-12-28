@@ -41,8 +41,8 @@ def srgb_to_lab(rgb):
     return 116.0 * f[..., 1] - 16.0, 500.0 * (f[..., 0] - f[..., 1]), 200.0 * (f[..., 1] - f[..., 2])
 
 
-def lab_to_srgb(L, a, b):
-    fy = (L + 16.0) / 116.0
+def lab_to_srgb(light, a, b):
+    fy = (light + 16.0) / 116.0
     f = np.stack([fy + a / 500.0, fy, fy - b / 200.0], axis=-1)
     xyz = np.where(f > 0.206893, f**3, (f - 16.0 / 116.0) / 7.787) * _WHITE
     lin = np.clip(xyz @ np.linalg.inv(_M).T, 0.0, 1.0)
@@ -54,7 +54,7 @@ def _smoothstep(x, zero, full):
     return t * t * (3.0 - 2.0 * t)
 
 
-def skin_mask(L, a, b):
+def skin_mask(light, a, b):
     """Soft 0..1 mask of skin-coloured pixels, unblurred."""
     hue = np.degrees(np.arctan2(b, a))
     chroma = np.hypot(a, b)
@@ -62,14 +62,14 @@ def skin_mask(L, a, b):
         _smoothstep(hue, *HUE_LOW)
         * _smoothstep(hue, *HUE_HIGH)
         * _smoothstep(chroma, *CHROMA_EDGE)
-        * _smoothstep(L, *LIGHT_EDGE)
+        * _smoothstep(light, *LIGHT_EDGE)
     )
 
 
 def tone(rgb, chroma_gain, hue_deg, lightness_gain):
     """rgb: float32 (H, W, 3) in 0..1 → toned float32 (H, W, 3)."""
-    L, a, b = srgb_to_lab(rgb)
-    mask = skin_mask(L, a, b)
+    light, a, b = srgb_to_lab(rgb)
+    mask = skin_mask(light, a, b)
     # Feather the mask so the tone has no hard edge at hairline or collar.
     radius = max(1.0, rgb.shape[1] / 600.0)
     feathered = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius))
@@ -82,8 +82,8 @@ def tone(rgb, chroma_gain, hue_deg, lightness_gain):
     scaled = np.maximum(scaled, chroma) if chroma_gain >= 1 else scaled
     new_chroma = chroma + (scaled - chroma) * mask
     new_hue = np.arctan2(b, a) + np.radians(hue_deg) * mask
-    new_L = L * (1.0 + (lightness_gain - 1.0) * mask)
-    return lab_to_srgb(new_L, new_chroma * np.cos(new_hue), new_chroma * np.sin(new_hue))
+    new_light = light * (1.0 + (lightness_gain - 1.0) * mask)
+    return lab_to_srgb(new_light, new_chroma * np.cos(new_hue), new_chroma * np.sin(new_hue))
 
 
 def main():
