@@ -295,6 +295,7 @@ it('crawls across HTML files and rejects an on-disk redirect stub in both HTML a
         write('fi/blog/1/index.html', '<meta http-equiv="refresh" content="0;url=/fi/blog/1/post/">')
         write('fi/blog/1/post/index.html', '<main id="post"></main>')
         write('_redirects', '/fi/blog/1/ /fi/blog/1/post/ 301')
+        write('_headers', goalsHeaderRules().join('\n'))
         write('llms.txt', '[Post](/fi/blog/1/post/)')
         const clean = crawl()
         expect(clean.status, clean.stderr).toBe(0)
