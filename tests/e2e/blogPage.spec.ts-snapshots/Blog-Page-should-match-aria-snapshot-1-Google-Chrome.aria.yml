@@ -352,9 +352,9 @@
       - list:
         - listitem:
           - article "Kuntavaaleissa ratkaistaan arjen asioita":
-            - link "Valkoiset ulkoportaat, jotka johtavat tielle, joka vie talolle. Kuntavaaleissa ratkaistaan arjen asioita":
+            - link "Puiset ulkoportaat, joissa on valkoiset kaiteet ja jotka johtavat talolle vievälle polulle. Kuntavaaleissa ratkaistaan arjen asioita":
               - /url: /fi/blog/33/kuntavaaleissa-ratkaistaan-arjen-asioita/
-              - img "Valkoiset ulkoportaat, jotka johtavat tielle, joka vie talolle."
+              - img "Puiset ulkoportaat, joissa on valkoiset kaiteet ja jotka johtavat talolle vievälle polulle."
               - heading "Kuntavaaleissa ratkaistaan arjen asioita" [level=3]
             - time: /\d+\.\d+\.\d+/
             - paragraph: "Kuntavaalit saattavat tuntua monimutkaisilta, mutta kyse on arjen asioista: kouluista, päiväkodeista ja liikenneyhteyksistä. Sinulla on vaikutusvaltaa."

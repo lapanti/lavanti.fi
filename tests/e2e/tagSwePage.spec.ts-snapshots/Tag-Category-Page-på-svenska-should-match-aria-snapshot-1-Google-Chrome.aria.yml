@@ -9,9 +9,9 @@
     - list:
       - listitem:
         - article "I kommunalvalet avgörs vardagsfrågor":
-          - link "Vita utomhustrappor som leder till en väg som går till ett hus. I kommunalvalet avgörs vardagsfrågor":
+          - link "Utomhustrappa i trä med vita räcken som leder till en stig mot ett hus. I kommunalvalet avgörs vardagsfrågor":
             - /url: /sv/blog/33/kommunalvalet-avgors-vardagsfragor/
-            - img "Vita utomhustrappor som leder till en väg som går till ett hus."
+            - img "Utomhustrappa i trä med vita räcken som leder till en stig mot ett hus."
             - heading "I kommunalvalet avgörs vardagsfrågor" [level=3]
           - time: /\d+\.\d+\.\d+/
           - paragraph: "Kommunalvalet kan verka komplicerat, men handlar om vardagsfrågor: skolor, daghem och kommunikationer. Du har makt att påverka."

@@ -9,9 +9,9 @@
     - list:
       - listitem:
         - article "Municipal elections decide everyday matters":
-          - link "White outdoor steps leading to a path that goes to a house. Municipal elections decide everyday matters":
+          - link "Wooden outdoor steps with white railings leading to a path that goes to a house. Municipal elections decide everyday matters":
             - /url: /en/blog/33/municipal-elections-decide-everyday-matters/
-            - img "White outdoor steps leading to a path that goes to a house."
+            - img "Wooden outdoor steps with white railings leading to a path that goes to a house."
             - heading "Municipal elections decide everyday matters" [level=3]
           - time: /\d+\.\d+\.\d+/
           - paragraph: "Municipal elections may seem complex, but they decide everyday matters: schools, daycare and transport connections. You have the power to influence them."
