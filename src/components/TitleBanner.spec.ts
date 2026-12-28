@@ -21,9 +21,9 @@ describe('<TitleBanner />', () => {
 
     it('shows the sign in place of the split hero photo when asked', async () => {
         const props = {
-            heroImage: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-hero-pysty-v3',
+            heroImage: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-hero-pysty-v4',
             lang: 'fi',
-            mobileHeroImage: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-hero-vaaka-v2',
+            mobileHeroImage: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-hero-vaaka-v3',
             title,
             variant: 'split',
         }
