@@ -6,7 +6,9 @@
  * reverse-engineered from its pixels:
  *
  * Desktop pysty (1170×2240):
- *   1. Subject matted from the background (rembg, isnet-general-use).
+ *   1. Subject matted from the background (rembg, isnet-general-use), then its
+ *      skin — and only its skin — normalised toward the reference
+ *      (scripts/hero-skin-tone.py).
  *   2. Background graded to dark low-saturation forest green (grayscale + CLUT
  *      ramp, then a slight blend of the original to keep warm hints) — a quiet
  *      backdrop for the white wordmark rendered over the top-left at ≥769px.
@@ -28,7 +30,7 @@
  *   npx tsx scripts/generate-hero-treatments.mts [photoId ...]
  *
  * With no args, generates every configured photo. Outputs
- * {outBase}-hero-pysty.jpg and {outBase}-hero-vaaka.jpg into
+ * {outBase}-hero-pysty-v3.jpg and {outBase}-hero-vaaka-v2.jpg into
  * src/images/originals/. Mattes are cached in node_modules/.cache/hero-mattes/.
  *
  * Requires ImageMagick 7 (`magick`) and the rembg venv at .venv-matting/
@@ -90,9 +92,13 @@ const VAAKA_H = 480
  * the top grade was softened (see RAMP_DARK / TOP_DARKEN_GRAY) — the treated
  * asset ships to Cloudflare Images by slug, so a new slug lets the corrected
  * pixels deploy additively (POST-only, no cache purge) and revert via git. The
- * mobile band keeps `-hero-vaaka` (its wash is unchanged).
+ * `-v3` and the mobile `-hero-vaaka-v2` replaced the whole-subject channel gains
+ * with the skin-only tone (see SkinTone): the old gains cut blue across the
+ * cutout, which turned the white shirt cream-yellow.
  */
-const PYSTY_SLUG_SUFFIX = '-hero-pysty-v2'
+const PYSTY_SLUG_SUFFIX = '-hero-pysty-v3'
+const VAAKA_SLUG_SUFFIX = '-hero-vaaka-v2'
+const SKIN_TONE_SCRIPT = path.join(__dirname, 'hero-skin-tone.py')
 
 interface DesktopConfig {
     /** Horizontal shift of the shared bg+subject layer, px (negative = left). */
@@ -119,9 +125,9 @@ interface MobileConfig {
 /**
  * Per-photo colour normalisation so every hero shares one palette: the shoot
  * spans golden sun and overcast light, so backgrounds get pulled into a common
- * tonal family (shared tone, texture kept) and skin toward the front-page
- * reference's warmth. Values are ImageMagick `-modulate` percentages plus
- * linear channel gains.
+ * tonal family (shared tone, texture kept). Values are ImageMagick `-modulate`
+ * percentages plus linear channel gains. Backgrounds only — a channel gain on
+ * the subject tints its white shirt, so skin uses SkinTone instead.
  */
 interface ToneConfig {
     /** Blue channel gain (warmth: < 1 warms, > 1 cools). */
@@ -155,6 +161,22 @@ function toneArgs(tone: ToneConfig | undefined): string[] {
     ]
 }
 
+/**
+ * Per-photo skin normalisation toward the front-page reference, applied in
+ * CIELAB through a skin-colour mask (scripts/hero-skin-tone.py), so the shirt
+ * and jacket keep the source colours. Tuned against the reference's face skin,
+ * measured through the same mask: chroma ≈ 30, hue ≈ 57°. The untreated sources
+ * sit at chroma ≈ 17; the outdoor set is also ~10° more yellow.
+ */
+interface SkinTone {
+    /** Chroma multiplier (1 = unchanged). */
+    chroma: number
+    /** CIELAB hue rotation in degrees (negative = toward red). */
+    hue: number
+    /** L* multiplier (1 = unchanged). */
+    lightness: number
+}
+
 interface PhotoConfig {
     /** Background finishing tone (applied before the top grade / wash). */
     bgTone?: ToneConfig
@@ -162,8 +184,8 @@ interface PhotoConfig {
     id: string
     outBase: string
     pystySource: string
-    /** Subject-layer tone (skin normalisation toward the reference). */
-    subjectTone?: ToneConfig
+    /** Skin-only tone on the subject layer (normalisation toward the reference). */
+    skinTone?: SkinTone
     vaakaSource: string
     mobile: MobileConfig
 }
@@ -192,7 +214,7 @@ const PHOTOS: PhotoConfig[] = [
         id: 'dipoli-mietteliaana',
         outBase: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-mietteliaana',
         pystySource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-mietteliaana-pysty',
-        subjectTone: { blue: 0.92, brightness: 100, red: 1.06, saturation: 110 },
+        skinTone: { chroma: 1.7, hue: 0, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-mietteliaana-vaaka',
         mobile: { cropX: 83, cropY: 81, scale: 0.66, washStop: 0.55 },
     },
@@ -202,7 +224,7 @@ const PHOTOS: PhotoConfig[] = [
         id: 'dipoli-katse-kameraan',
         outBase: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-katse-kameraan',
         pystySource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-katse-kameraan-pysty',
-        subjectTone: { blue: 0.9, brightness: 101, red: 1.06, saturation: 110 },
+        skinTone: { chroma: 1.65, hue: 0, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-katse-kameraan-vaaka',
         mobile: { cropX: 140, cropY: 34, scale: 0.635, washStop: 0.45 },
     },
@@ -219,7 +241,7 @@ const PHOTOS: PhotoConfig[] = [
         id: 'portailla',
         outBase: 'Lauri-Lavanti-tyoskentelee-portailla',
         pystySource: 'Lauri-Lavanti-kannettavan-tietokoneen-aarella-nelio',
-        subjectTone: { blue: 0.91, brightness: 95, red: 1.06, saturation: 110 },
+        skinTone: { chroma: 1.7, hue: 0, lightness: 0.97 },
         vaakaSource: 'Lauri-Lavanti-tyoskentelee-portailla-vaaka',
         mobile: { cropX: 155, cropY: 0, scale: 0.713, washStop: 0.45 },
     },
@@ -234,7 +256,7 @@ const PHOTOS: PhotoConfig[] = [
         id: 'kerrostalopiha-kadet-taskuissa',
         outBase: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa',
         pystySource: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-vaaka',
-        subjectTone: { blue: 0.91, brightness: 98, red: 1.06, saturation: 110 },
+        skinTone: { chroma: 1.55, hue: -11, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-vaaka',
         mobile: { cropX: 407, cropY: 167, scale: 0.605, washStop: 0.5 },
     },
@@ -246,7 +268,7 @@ const PHOTOS: PhotoConfig[] = [
         id: 'kerrostalopiha-lahikuva',
         outBase: 'Lauri-Lavanti-kerrostalopihalla-lahikuva',
         pystySource: 'Lauri-Lavanti-kerrostalopihalla-lahikuva-vaaka',
-        subjectTone: { blue: 0.91, brightness: 98, red: 1.06, saturation: 110 },
+        skinTone: { chroma: 1.7, hue: -10.5, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-kerrostalopihalla-lahikuva-vaaka',
         mobile: { cropX: 129, cropY: 128, scale: 0.384, washStop: 0.45 },
     },
@@ -257,7 +279,7 @@ const PHOTOS: PhotoConfig[] = [
         id: 'graniittimuuri-kadet-puuskassa',
         outBase: 'Lauri-Lavanti-graniittimuurin-edessa-kadet-puuskassa',
         pystySource: 'Lauri-Lavanti-graniittimuurin-edessa-kadet-puuskassa-vaaka',
-        subjectTone: { blue: 0.91, brightness: 98, red: 1.06, saturation: 110 },
+        skinTone: { chroma: 1.75, hue: -9.5, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-graniittimuurin-edessa-kadet-puuskassa-vaaka',
         mobile: { cropX: 205, cropY: 62, scale: 0.429, washStop: 0.5 },
     },
@@ -267,7 +289,7 @@ const PHOTOS: PhotoConfig[] = [
         id: 'graniittimuuri-kasi-taskussa',
         outBase: 'Lauri-Lavanti-graniittimuurin-edessa-kasi-taskussa',
         pystySource: 'Lauri-Lavanti-graniittimuurin-edessa-kasi-taskussa-vaaka',
-        subjectTone: { blue: 0.91, brightness: 98, red: 1.06, saturation: 110 },
+        skinTone: { chroma: 1.7, hue: -9, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-graniittimuurin-edessa-kasi-taskussa-vaaka',
         mobile: { cropX: 346, cropY: 87, scale: 0.59, washStop: 0.5 },
     },
@@ -312,6 +334,12 @@ function matteSubject(sourceSlug: string): string {
         out,
     ])
     return out
+}
+
+/** Apply a SkinTone to a matted subject PNG in place. */
+function toneSkin(file: string, tone: SkinTone | undefined): void {
+    if (!tone) return
+    run(VENV_PYTHON, [SKIN_TONE_SCRIPT, file, file, String(tone.chroma), String(tone.hue), String(tone.lightness)])
 }
 
 function geometryOffset(x: number, y: number): string {
@@ -428,7 +456,7 @@ function generateDesktop(photo: PhotoConfig, tmpDir: string): string {
     const out = path.join(ORIGINALS_DIR, `${photo.outBase}${PYSTY_SLUG_SUFFIX}.jpg`)
 
     fillMatteHoles(matte, cut)
-    if (photo.subjectTone) magick([cut, ...toneArgs(photo.subjectTone), cut])
+    toneSkin(cut, photo.skinTone)
     placePysty(src, bg, photo.desktop, false)
     if (photo.bgTone) magick([bg, ...toneArgs(photo.bgTone), bg])
     placePysty(cut, subj, photo.desktop, true)
@@ -523,10 +551,10 @@ function generateMobile(photo: PhotoConfig, tmpDir: string): string {
     const bg = path.join(tmpDir, 'bg-vaaka.png')
     const bgWashed = path.join(tmpDir, 'bg-vaaka-washed.png')
     const subj = path.join(tmpDir, 'subj-vaaka.png')
-    const out = path.join(ORIGINALS_DIR, `${photo.outBase}-hero-vaaka.jpg`)
+    const out = path.join(ORIGINALS_DIR, `${photo.outBase}${VAAKA_SLUG_SUFFIX}.jpg`)
 
     fillMatteHoles(matte, cut)
-    if (photo.subjectTone) magick([cut, ...toneArgs(photo.subjectTone), cut])
+    toneSkin(cut, photo.skinTone)
     placeVaaka(src, bg, photo.mobile, false)
     if (photo.bgTone) magick([bg, ...toneArgs(photo.bgTone), bg])
     placeVaaka(cut, subj, photo.mobile, true)
