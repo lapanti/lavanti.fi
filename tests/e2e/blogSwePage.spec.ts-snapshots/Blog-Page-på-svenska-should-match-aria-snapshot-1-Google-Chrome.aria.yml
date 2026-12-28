@@ -135,23 +135,23 @@
               - link "Ekonomi":
                 - /url: /sv/kategori/ekonomi/
         - listitem:
-          - article "Nyttan med AI uppstår inte utan rätten att byta leverantör":
-            - link "En gång i en serverhall med lysande serverskåp på båda sidor – nyttan med AI kräver utbytbara system Nyttan med AI uppstår inte utan rätten att byta leverantör":
-              - /url: /sv/blog/113/ai-nyttan-kunden-far-byta/
-              - img "En gång i en serverhall med lysande serverskåp på båda sidor – nyttan med AI kräver utbytbara system"
-              - heading "Nyttan med AI uppstår inte utan rätten att byta leverantör" [level=3]
+          - article "Lönar det sig att uppfinna hjulet på nytt?":
+            - link "Gamla vagnshjul av trä mot en tegelvägg, öppen källkod i kommunens tjänster Lönar det sig att uppfinna hjulet på nytt?":
+              - /url: /sv/blog/116/lonar-det-sig-att-uppfinna-hjulet-pa-nytt/
+              - img "Gamla vagnshjul av trä mot en tegelvägg, öppen källkod i kommunens tjänster"
+              - heading "Lönar det sig att uppfinna hjulet på nytt?" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Nyttan med AI går till den som investerar i system och kompetens. Finland behöver en bytesrätt, ett skatteincitament för utbildning och ett teknologiutskott.
+            - paragraph: Esbos eVaka är öppen källkod som vilken kommun som helst kan ta i bruk. Varför bygger kommunerna fortfarande samma system var för sig?
           - list:
-            - listitem:
-              - link "AI":
-                - /url: /sv/kategori/artificiell-intelligens/
-            - listitem:
-              - link "Ekonomi":
-                - /url: /sv/kategori/ekonomi/
             - listitem:
               - link "Digital självständighet":
                 - /url: /sv/kategori/digital-sjalvstandighet/
+            - listitem:
+              - link "Digitalisering":
+                - /url: /sv/kategori/digitalisering/
+            - listitem:
+              - link "Ekonomi":
+                - /url: /sv/kategori/ekonomi/
       - paragraph:
         - link "Alla inlägg om Ekonomi":
           - /url: /sv/kategori/ekonomi/

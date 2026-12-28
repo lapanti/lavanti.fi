@@ -135,23 +135,23 @@
               - link "Talous":
                 - /url: /fi/kategoria/talous/
         - listitem:
-          - article "Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa":
-            - link "Konesalin käytävä, jonka molemmin puolin palvelinkaappien valot loistavat – tekoälyn hyödyt vaativat vaihdettavat järjestelmät Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa":
-              - /url: /fi/blog/113/tekoalyn-hyodyt-asiakas-saa-vaihtaa/
-              - img "Konesalin käytävä, jonka molemmin puolin palvelinkaappien valot loistavat – tekoälyn hyödyt vaativat vaihdettavat järjestelmät"
-              - heading "Tekoälyn hyödyt eivät synny ilman oikeutta vaihtaa" [level=3]
+          - article "Kannattaako pyörää keksiä uudestaan?":
+            - link "Vanhoja puisia kärrynpyöriä tiiliseinää vasten, avoin lähdekoodi kunnan palveluissa Kannattaako pyörää keksiä uudestaan?":
+              - /url: /fi/blog/116/kannattaako-pyoraa-keksia-uudestaan/
+              - img "Vanhoja puisia kärrynpyöriä tiiliseinää vasten, avoin lähdekoodi kunnan palveluissa"
+              - heading "Kannattaako pyörää keksiä uudestaan?" [level=3]
             - time: /\d+\.\d+\.\d+/
-            - paragraph: Tekoälyn hyödyt saa se, joka investoi järjestelmiin ja osaamiseen. Suomi tarvitsee vaihto-oikeuden, koulutuksen verokannustimen ja teknologiavaliokunnan.
+            - paragraph: Espoon eVaka on avointa lähdekoodia, jonka mikä tahansa kunta voi ottaa käyttöön. Miksi kunnat rakentavat yhä samoja järjestelmiä erikseen?
           - list:
-            - listitem:
-              - link "Tekoäly":
-                - /url: /fi/kategoria/tekoaly/
-            - listitem:
-              - link "Talous":
-                - /url: /fi/kategoria/talous/
             - listitem:
               - link "Digitaalinen itsenäisyys":
                 - /url: /fi/kategoria/digitaalinen-itsenaisyys/
+            - listitem:
+              - link "Digitalisaatio":
+                - /url: /fi/kategoria/digitalisaatio/
+            - listitem:
+              - link "Talous":
+                - /url: /fi/kategoria/talous/
       - paragraph:
         - link "Kaikki kirjoitukset aiheesta Talous":
           - /url: /fi/kategoria/talous/

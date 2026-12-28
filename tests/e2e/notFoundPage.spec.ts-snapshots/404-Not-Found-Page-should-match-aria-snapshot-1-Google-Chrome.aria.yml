@@ -5,6 +5,24 @@
     - heading "Olisiko se joku seuraavista?" [level=2]
     - list:
       - listitem:
+        - article "Kannattaako pyörää keksiä uudestaan?":
+          - link "Vanhoja puisia kärrynpyöriä tiiliseinää vasten, avoin lähdekoodi kunnan palveluissa Kannattaako pyörää keksiä uudestaan?":
+            - /url: /fi/blog/116/kannattaako-pyoraa-keksia-uudestaan/
+            - img "Vanhoja puisia kärrynpyöriä tiiliseinää vasten, avoin lähdekoodi kunnan palveluissa"
+            - heading "Kannattaako pyörää keksiä uudestaan?" [level=3]
+          - time: /\d+\.\d+\.\d+/
+          - paragraph: Espoon eVaka on avointa lähdekoodia, jonka mikä tahansa kunta voi ottaa käyttöön. Miksi kunnat rakentavat yhä samoja järjestelmiä erikseen?
+        - list:
+          - listitem:
+            - link "Digitaalinen itsenäisyys":
+              - /url: /fi/kategoria/digitaalinen-itsenaisyys/
+          - listitem:
+            - link "Digitalisaatio":
+              - /url: /fi/kategoria/digitalisaatio/
+          - listitem:
+            - link "Talous":
+              - /url: /fi/kategoria/talous/
+      - listitem:
         - article "Koodari vastaan kone":
           - link "Lauri Lavanti tummaa taustaa vasten, yllään bleiseri ja digitaalinen itsenäisyys -paita. Koodari vastaan kone":
             - /url: /fi/blog/72/koodari-vastaan-kone/
@@ -130,21 +148,3 @@
           - listitem:
             - link "Vapaus":
               - /url: /fi/kategoria/vapaus/
-      - listitem:
-        - article "Peli-instituutti ohjaisi rahoituksen kasvaville studioille":
-          - link "Scrabble-pelin puupalikoita puupöydällä, keskellä palikoista muodostettu sana innovation. Peli-instituutti ohjaisi rahoituksen kasvaville studioille":
-            - /url: /fi/blog/83/kansallinen-peli-instituutti/
-            - img "Scrabble-pelin puupalikoita puupöydällä, keskellä palikoista muodostettu sana innovation."
-            - heading "Peli-instituutti ohjaisi rahoituksen kasvaville studioille" [level=3]
-          - time: /\d+\.\d+\.\d+/
-          - paragraph: Suomen peliala on merkittävää kulttuurivientiä, mutta tuki kasautuu suuryrityksille. Peli-instituutti ohjaisi saman rahan pienille ja uusille studioille.
-        - list:
-          - listitem:
-            - link "Sivistys":
-              - /url: /fi/kategoria/kulttuuri/
-          - listitem:
-            - link "Yrittäjyys":
-              - /url: /fi/kategoria/yrittajyys/
-          - listitem:
-            - link "Teknologia":
-              - /url: /fi/kategoria/teknologia/
