@@ -6,9 +6,9 @@
  * reverse-engineered from its pixels:
  *
  * Desktop pysty (1170×2240):
- *   1. Subject matted from the background (rembg, isnet-general-use), then its
- *      skin — and only its skin — normalised toward the reference
- *      (scripts/hero-skin-tone.py).
+ *   1. Subject matted from the background (rembg, isnet-general-use), then
+ *      toned (scripts/hero-skin-tone.py): skin normalised toward the reference
+ *      through a skin mask, plus a tone curve over the whole subject.
  *   2. Background graded to dark low-saturation forest green (grayscale + CLUT
  *      ramp, then a slight blend of the original to keep warm hints) — a quiet
  *      backdrop for the white wordmark rendered over the top-left at ≥769px.
