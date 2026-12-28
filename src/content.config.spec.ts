@@ -22,7 +22,7 @@ const fixtures = {
     },
 }
 
-const parse = (name: keyof typeof collections, dates: Record<string, string> = {}) => {
+const parse = (name: keyof typeof fixtures,dates: Record<string, string> = {}) => {
     const { schema } = collections[name]
     if (!schema || typeof schema === 'function') throw new Error(`Expected a static schema for ${name}`)
 
