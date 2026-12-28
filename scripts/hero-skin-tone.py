@@ -1,14 +1,23 @@
-"""Skin-only colour normalisation for the split-hero subject layer.
+"""Colour normalisation for the split-hero subject layer.
 
-Called by generate-hero-treatments.mts. Scales chroma and rotates hue in CIELAB,
-but only through a soft mask of skin-coloured pixels, so the white shirt and the
-navy jacket keep the source photo's colours. A whole-layer channel gain cannot do
-this: warming the skin that way turns the shirt yellow.
+Called by generate-hero-treatments.mts on the matted subject. Two steps, both in
+CIELAB:
 
-Usage: hero-skin-tone.py IN.png OUT.png CHROMA HUE_DEG LIGHTNESS
-  CHROMA     chroma multiplier inside the mask (1 = unchanged)
-  HUE_DEG    CIELAB hue rotation in degrees (negative = toward red)
-  LIGHTNESS  L* multiplier inside the mask (1 = unchanged)
+1. Skin, through a soft mask of skin-coloured pixels: chroma is pulled toward a
+   target and hue rotated onto a target, both measured from the photo's own
+   skin, so no per-photo tuning is needed. The pull is a power curve rather than
+   a multiplier, which evens the skin out: pale highlights gain more than
+   already-red cheeks. The white shirt and navy jacket fall outside the mask. A
+   whole-layer channel gain cannot do this: warming the skin that way turns the
+   shirt yellow.
+2. The whole subject: a tone curve that rolls off highlights and deepens
+   shadows, matching the front-page reference's contrast (shirt white near
+   L* 94 with fabric detail, near-black jacket).
+
+Usage: hero-skin-tone.py IN.png OUT.png TARGET_CHROMA TARGET_HUE LIGHTNESS
+  TARGET_CHROMA  mean skin chroma to reach
+  TARGET_HUE     mean skin hue to reach, CIELAB degrees
+  LIGHTNESS      L* multiplier inside the skin mask (1 = unchanged)
 """
 
 import sys
@@ -21,10 +30,23 @@ HUE_LOW = (20.0, 35.0)  # degrees; below this is red/magenta
 HUE_HIGH = (105.0, 90.0)  # degrees; above this is yellow-green
 CHROMA_EDGE = (3.0, 8.0)  # excludes neutral fabric and blown highlights
 LIGHT_EDGE = (25.0, 45.0)  # excludes dark hair and deep shadow
-# Scaled chroma is compressed between the knee and the cap so already-red
-# cheeks and ears do not oversaturate when pale foreheads are lifted.
+# Pixels that count as skin proper when measuring the photo's own mean.
+CORE_MASK = 0.6
+CORE_LIGHT = 55.0  # above the beard
+# Exponent of the chroma pull: 1 is a plain multiplier, lower evens more.
+CHROMA_GAMMA = 0.6
+# Share of each pixel's hue offset from the photo's mean that survives: below 1
+# evens hue, so a face redder than the hands does not overshoot the target.
+HUE_SPREAD = 0.7
+# Pulled chroma is compressed between the knee and the cap.
 CHROMA_KNEE = 34.0
 CHROMA_CAP = 46.0
+# Subject tone curve: L* above the knee is scaled by the slope; L* below the
+# shadow pivot is lowered by up to SHADOW_DEPTH (quadratic, full depth at 0).
+HIGHLIGHT_KNEE = 86.0
+HIGHLIGHT_SLOPE = 0.6
+SHADOW_PIVOT = 40.0
+SHADOW_DEPTH = 6.0
 
 _M = np.array(
     [[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.0721750], [0.0193339, 0.1191920, 0.9503041]],
@@ -66,32 +88,46 @@ def skin_mask(light, a, b):
     )
 
 
-def tone(rgb, chroma_gain, hue_deg, lightness_gain):
-    """rgb: float32 (H, W, 3) in 0..1 → toned float32 (H, W, 3)."""
+def tone_curve(light):
+    """Subject-wide L* curve: highlight roll-off and deeper shadows."""
+    rolled = np.where(light > HIGHLIGHT_KNEE, HIGHLIGHT_KNEE + (light - HIGHLIGHT_KNEE) * HIGHLIGHT_SLOPE, light)
+    depth = np.clip(1.0 - rolled / SHADOW_PIVOT, 0.0, 1.0) ** 2 * SHADOW_DEPTH
+    return np.maximum(rolled - depth, 0.0)
+
+
+def tone(rgb, alpha, target_chroma, target_hue, lightness_gain):
+    """rgb: float32 (H, W, 3) in 0..1, alpha: float32 (H, W) → toned (H, W, 3)."""
     light, a, b = srgb_to_lab(rgb)
     mask = skin_mask(light, a, b)
-    # Feather the mask so the tone has no hard edge at hairline or collar.
-    radius = max(1.0, rgb.shape[1] / 600.0)
-    feathered = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius))
-    mask = np.asarray(feathered, dtype=np.float32) / 255.0
-
     chroma = np.hypot(a, b)
-    scaled = chroma * chroma_gain
-    span = CHROMA_CAP - CHROMA_KNEE
-    scaled = np.where(scaled > CHROMA_KNEE, CHROMA_KNEE + span * np.tanh((scaled - CHROMA_KNEE) / span), scaled)
-    scaled = np.maximum(scaled, chroma) if chroma_gain >= 1 else scaled
-    new_chroma = chroma + (scaled - chroma) * mask
-    new_hue = np.arctan2(b, a) + np.radians(hue_deg) * mask
-    new_light = light * (1.0 + (lightness_gain - 1.0) * mask)
-    return lab_to_srgb(new_light, new_chroma * np.cos(new_hue), new_chroma * np.sin(new_hue))
+    hue = np.arctan2(b, a)
+
+    core = (mask > CORE_MASK) & (light > CORE_LIGHT) & (alpha > 0.5)
+    if core.sum() > 1000:
+        pivot = float(chroma[core].mean())
+        mean_hue = float(np.degrees(np.arctan2(b[core].mean(), a[core].mean())))
+        # Feather the mask so the tone has no hard edge at hairline or collar.
+        radius = max(1.0, rgb.shape[1] / 600.0)
+        feathered = Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(radius))
+        mask = np.asarray(feathered, dtype=np.float32) / 255.0
+
+        pulled = target_chroma * (np.maximum(chroma, 1e-3) / pivot) ** CHROMA_GAMMA
+        span = CHROMA_CAP - CHROMA_KNEE
+        pulled = np.where(pulled > CHROMA_KNEE, CHROMA_KNEE + span * np.tanh((pulled - CHROMA_KNEE) / span), pulled)
+        chroma = chroma + (pulled - chroma) * mask
+        evened = np.radians(target_hue) + (hue - np.radians(mean_hue)) * HUE_SPREAD
+        hue = hue + (evened - hue) * mask
+        light = light * (1.0 + (lightness_gain - 1.0) * mask)
+
+    return lab_to_srgb(tone_curve(light), chroma * np.cos(hue), chroma * np.sin(hue))
 
 
 def main():
     src, dst = sys.argv[1], sys.argv[2]
-    chroma_gain, hue_deg, lightness_gain = (float(v) for v in sys.argv[3:6])
+    target_chroma, target_hue, lightness_gain = (float(v) for v in sys.argv[3:6])
     img = Image.open(src).convert("RGBA")
     data = np.asarray(img, dtype=np.float32) / 255.0
-    out = tone(data[..., :3], chroma_gain, hue_deg, lightness_gain)
+    out = tone(data[..., :3], data[..., 3], target_chroma, target_hue, lightness_gain)
     rgba = np.concatenate([out, data[..., 3:]], axis=-1)
     Image.fromarray((rgba * 255.0 + 0.5).astype(np.uint8), "RGBA").save(dst)
 

@@ -30,7 +30,7 @@
  *   npx tsx scripts/generate-hero-treatments.mts [photoId ...]
  *
  * With no args, generates every configured photo. Outputs
- * {outBase}-hero-pysty-v3.jpg and {outBase}-hero-vaaka-v2.jpg into
+ * {outBase}-hero-pysty-v4.jpg and {outBase}-hero-vaaka-v3.jpg into
  * src/images/originals/. Mattes are cached in node_modules/.cache/hero-mattes/.
  *
  * Requires ImageMagick 7 (`magick`) and the rembg venv at .venv-matting/
@@ -94,10 +94,11 @@ const VAAKA_H = 480
  * pixels deploy additively (POST-only, no cache purge) and revert via git. The
  * `-v3` and the mobile `-hero-vaaka-v2` replaced the whole-subject channel gains
  * with the skin-only tone (see SkinTone): the old gains cut blue across the
- * cutout, which turned the white shirt cream-yellow.
+ * cutout, which turned the white shirt cream-yellow. `-v4` / `-hero-vaaka-v3`
+ * measure each photo's own skin, even it out and add the subject tone curve.
  */
-const PYSTY_SLUG_SUFFIX = '-hero-pysty-v3'
-const VAAKA_SLUG_SUFFIX = '-hero-vaaka-v2'
+const PYSTY_SLUG_SUFFIX = '-hero-pysty-v4'
+const VAAKA_SLUG_SUFFIX = '-hero-vaaka-v3'
 const SKIN_TONE_SCRIPT = path.join(__dirname, 'hero-skin-tone.py')
 
 interface DesktopConfig {
@@ -162,20 +163,25 @@ function toneArgs(tone: ToneConfig | undefined): string[] {
 }
 
 /**
- * Per-photo skin normalisation toward the front-page reference, applied in
- * CIELAB through a skin-colour mask (scripts/hero-skin-tone.py), so the shirt
- * and jacket keep the source colours. Tuned against the reference's face skin,
- * measured through the same mask: chroma ≈ 30, hue ≈ 57°. The untreated sources
- * sit at chroma ≈ 17; the outdoor set is also ~10° more yellow.
+ * Skin normalisation toward the front-page reference, applied in CIELAB through
+ * a skin-colour mask (scripts/hero-skin-tone.py), so the shirt and jacket keep
+ * the source colours. The script measures each photo's own mean skin chroma and
+ * hue and moves them onto these targets, so one setting serves every photo.
  */
 interface SkinTone {
-    /** Chroma multiplier (1 = unchanged). */
+    /** Mean skin chroma to reach. */
     chroma: number
-    /** CIELAB hue rotation in degrees (negative = toward red). */
+    /** Mean skin hue to reach, CIELAB degrees. */
     hue: number
-    /** L* multiplier (1 = unchanged). */
+    /** L* multiplier on skin (1 = unchanged). */
     lightness: number
 }
+
+/**
+ * The reference's face skin, measured through the same mask: chroma ≈ 30,
+ * hue ≈ 57°. The untreated sources sit at chroma ≈ 13–19 and hue 55–70°.
+ */
+const SKIN_TONE: SkinTone = { chroma: 29, hue: 57, lightness: 1 }
 
 interface PhotoConfig {
     /** Background finishing tone (applied before the top grade / wash). */
@@ -184,7 +190,7 @@ interface PhotoConfig {
     id: string
     outBase: string
     pystySource: string
-    /** Skin-only tone on the subject layer (normalisation toward the reference). */
+    /** Overrides SKIN_TONE for this photo. */
     skinTone?: SkinTone
     vaakaSource: string
     mobile: MobileConfig
@@ -214,7 +220,6 @@ const PHOTOS: PhotoConfig[] = [
         id: 'dipoli-mietteliaana',
         outBase: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-mietteliaana',
         pystySource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-mietteliaana-pysty',
-        skinTone: { chroma: 1.7, hue: 0, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-mietteliaana-vaaka',
         mobile: { cropX: 83, cropY: 81, scale: 0.66, washStop: 0.55 },
     },
@@ -224,7 +229,6 @@ const PHOTOS: PhotoConfig[] = [
         id: 'dipoli-katse-kameraan',
         outBase: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-katse-kameraan',
         pystySource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-katse-kameraan-pysty',
-        skinTone: { chroma: 1.65, hue: 0, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-dipolissa-kivimuurin-edessa-katse-kameraan-vaaka',
         mobile: { cropX: 140, cropY: 34, scale: 0.635, washStop: 0.45 },
     },
@@ -241,7 +245,11 @@ const PHOTOS: PhotoConfig[] = [
         id: 'portailla',
         outBase: 'Lauri-Lavanti-tyoskentelee-portailla',
         pystySource: 'Lauri-Lavanti-kannettavan-tietokoneen-aarella-nelio',
-        skinTone: { chroma: 1.7, hue: 0, lightness: 0.97 },
+        /* The desktop source shows the hands, which are yellower than the face and
+         * pull the measured mean; a higher hue target lands the face on the shared
+         * hue. The forehead is overexposed, so the mean chroma is low and the
+         * shared chroma target would turn the beard orange. */
+        skinTone: { chroma: 25, hue: 61, lightness: 0.97 },
         vaakaSource: 'Lauri-Lavanti-tyoskentelee-portailla-vaaka',
         mobile: { cropX: 155, cropY: 0, scale: 0.713, washStop: 0.45 },
     },
@@ -256,7 +264,6 @@ const PHOTOS: PhotoConfig[] = [
         id: 'kerrostalopiha-kadet-taskuissa',
         outBase: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa',
         pystySource: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-vaaka',
-        skinTone: { chroma: 1.55, hue: -11, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-vaaka',
         mobile: { cropX: 407, cropY: 167, scale: 0.605, washStop: 0.5 },
     },
@@ -268,7 +275,6 @@ const PHOTOS: PhotoConfig[] = [
         id: 'kerrostalopiha-lahikuva',
         outBase: 'Lauri-Lavanti-kerrostalopihalla-lahikuva',
         pystySource: 'Lauri-Lavanti-kerrostalopihalla-lahikuva-vaaka',
-        skinTone: { chroma: 1.7, hue: -10.5, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-kerrostalopihalla-lahikuva-vaaka',
         mobile: { cropX: 129, cropY: 128, scale: 0.384, washStop: 0.45 },
     },
@@ -279,7 +285,6 @@ const PHOTOS: PhotoConfig[] = [
         id: 'graniittimuuri-kadet-puuskassa',
         outBase: 'Lauri-Lavanti-graniittimuurin-edessa-kadet-puuskassa',
         pystySource: 'Lauri-Lavanti-graniittimuurin-edessa-kadet-puuskassa-vaaka',
-        skinTone: { chroma: 1.75, hue: -9.5, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-graniittimuurin-edessa-kadet-puuskassa-vaaka',
         mobile: { cropX: 205, cropY: 62, scale: 0.429, washStop: 0.5 },
     },
@@ -289,7 +294,6 @@ const PHOTOS: PhotoConfig[] = [
         id: 'graniittimuuri-kasi-taskussa',
         outBase: 'Lauri-Lavanti-graniittimuurin-edessa-kasi-taskussa',
         pystySource: 'Lauri-Lavanti-graniittimuurin-edessa-kasi-taskussa-vaaka',
-        skinTone: { chroma: 1.7, hue: -9, lightness: 1 },
         vaakaSource: 'Lauri-Lavanti-graniittimuurin-edessa-kasi-taskussa-vaaka',
         mobile: { cropX: 346, cropY: 87, scale: 0.59, washStop: 0.5 },
     },
@@ -336,9 +340,8 @@ function matteSubject(sourceSlug: string): string {
     return out
 }
 
-/** Apply a SkinTone to a matted subject PNG in place. */
-function toneSkin(file: string, tone: SkinTone | undefined): void {
-    if (!tone) return
+/** Tone a matted subject PNG in place: skin onto the SkinTone targets, plus the subject tone curve. */
+function toneSkin(file: string, tone: SkinTone): void {
     run(VENV_PYTHON, [SKIN_TONE_SCRIPT, file, file, String(tone.chroma), String(tone.hue), String(tone.lightness)])
 }
 
@@ -456,7 +459,7 @@ function generateDesktop(photo: PhotoConfig, tmpDir: string): string {
     const out = path.join(ORIGINALS_DIR, `${photo.outBase}${PYSTY_SLUG_SUFFIX}.jpg`)
 
     fillMatteHoles(matte, cut)
-    toneSkin(cut, photo.skinTone)
+    toneSkin(cut, photo.skinTone ?? SKIN_TONE)
     placePysty(src, bg, photo.desktop, false)
     if (photo.bgTone) magick([bg, ...toneArgs(photo.bgTone), bg])
     placePysty(cut, subj, photo.desktop, true)
@@ -554,7 +557,7 @@ function generateMobile(photo: PhotoConfig, tmpDir: string): string {
     const out = path.join(ORIGINALS_DIR, `${photo.outBase}${VAAKA_SLUG_SUFFIX}.jpg`)
 
     fillMatteHoles(matte, cut)
-    toneSkin(cut, photo.skinTone)
+    toneSkin(cut, photo.skinTone ?? SKIN_TONE)
     placeVaaka(src, bg, photo.mobile, false)
     if (photo.bgTone) magick([bg, ...toneArgs(photo.bgTone), bg])
     placeVaaka(cut, subj, photo.mobile, true)
