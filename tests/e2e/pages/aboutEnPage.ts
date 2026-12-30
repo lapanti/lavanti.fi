@@ -2,6 +2,7 @@ import type { Locator, Page } from '@playwright/test'
 
 import { expect } from '@playwright/test'
 
+import { checkAboutLayout } from '../helpers/aboutLayout'
 import { AnyPage } from './anyPage'
 
 export class AboutEnPage extends AnyPage {
@@ -24,9 +25,9 @@ export class AboutEnPage extends AnyPage {
     async checkContent() {
         await expect(this.briefPlate).toBeVisible()
 
-        const strips = this.page.locator('main ul.photo-strip')
-        await expect(strips).toHaveCount(2)
-        await expect(this.page.locator('main ul.photo-strip.scroll')).toHaveCount(0)
+        await checkAboutLayout(this.page)
+        // Only the Finnish page carries the JSON-LD Person anchor.
+        await expect(this.page.locator('#person')).toHaveCount(0)
 
         // The CV and the game shelf live on their own pages.
         await expect(this.page.locator('main a[href="/en/about/cv/"]')).toHaveCount(1)

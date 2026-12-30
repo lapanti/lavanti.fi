@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
+import { socialChips } from '../content/social'
+
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
 
 const MAIN_PAGES = {
@@ -13,18 +15,33 @@ const fiCv = read('../content/fi-cv.ts')
 const frontmatterValue = (source: string, key: string) =>
     new RegExp(`^${key}: (['"])(.*)\\1$`, 'm').exec(source)?.[2] ?? ''
 
-/** Hero intro plus body text: no frontmatter, imports, tags, attributes or newsletter plate. */
+/** A quoted JS or JSX string, either quote style; group 2 is its content. */
+const QUOTED = /(['"])((?:(?!\1).)*)\1/g
+
+/**
+ * Hero intro plus everything the body shows a reader: prose, plate eyebrows and headings, the
+ * facts list and the chip labels. Photo captions and the newsletter plate are outside the budget.
+ */
 const readerText = (source: string) => {
     const body = source
         .slice(source.indexOf('\n---\n', 4) + 5)
         .replace(/^import .*$/gm, '')
         .replace(/<NewsletterPlate>[\s\S]*<\/NewsletterPlate>/, '')
-        .replace(/items=\{socialChips\}/g, '')
-        .replace(/\{ href: '[^']*', label: ('[^']*'|"[^"]*") \}/g, '$1')
-        .replace(/<[A-Za-z/][^>]*?>/g, ' ')
-        .replace(/[{}[\]]|items=|\/>/g, ' ')
+    const attributes = [...body.matchAll(/\b(?:eyebrow|heading)="([^"]*)"/g)].map(([, text]) => text)
+    const facts = [...body.matchAll(/<FactsList[\s\S]*?\/>/g)].flatMap(([list]) =>
+        [...list.matchAll(QUOTED)].map(([, , text]) => text)
+    )
+    const chipLabels = [...body.matchAll(/label: (['"])((?:(?!\1).)*)\1/g)].map(([, , text]) => text)
+    const prose = body.replace(/<[A-Za-z/][^>]*?>/g, ' ')
 
-    return `${frontmatterValue(source, 'intro')} ${body}`
+    return [
+        frontmatterValue(source, 'intro'),
+        ...attributes,
+        ...facts,
+        ...chipLabels,
+        ...socialChips.map(({ label }) => label),
+        prose,
+    ].join(' ')
 }
 
 const words = (text: string) => text.split(/\s+/).filter((word) => /\p{L}|\d/u.test(word)).length
