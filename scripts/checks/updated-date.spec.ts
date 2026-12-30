@@ -7,6 +7,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { FIGURES_PATH, FINANCE_PAGES } from '../ci/update-campaign-finance'
 import {
     findOffenders,
+    GAME_PAGES,
+    GAMES_PATH,
     PLEDGE_PAGES,
     PLEDGES_PATH,
     readUpdatedDate,
@@ -253,6 +255,20 @@ describe('findOffenders', () => {
         for (const pledgePage of PLEDGE_PAGES) write(pledgePage, page('2026-09-11', 'Sitoumukset'))
         git('add', '-A')
         expect(staged([PLEDGES_PATH, ...PLEDGE_PAGES])).toEqual([])
+    })
+
+    it('requires the about pages to bump when only the games file changed', () => {
+        write(GAMES_PATH, '[{"rating":4,"title":"Game"}]\n')
+        for (const gamePage of GAME_PAGES) write(gamePage, page('2026-01-01', 'Laurista'))
+        commit('games seed')
+
+        write(GAMES_PATH, '[{"rating":5,"title":"Game"}]\n')
+        git('add', '-A')
+        expect(staged([GAMES_PATH])).toEqual(GAME_PAGES.map((p) => ({ field: p, unit: p })))
+
+        for (const gamePage of GAME_PAGES) write(gamePage, page('2026-09-11', 'Laurista'))
+        git('add', '-A')
+        expect(staged([GAMES_PATH, ...GAME_PAGES])).toEqual([])
     })
 
     it('exempts only the marked edit and accepts a later shared date bump for another edit', () => {

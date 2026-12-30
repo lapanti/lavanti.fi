@@ -3,7 +3,8 @@
  *
  * The entries live in `games.json` (ADR: .agents/adrs/2026-11-27-content-data-json-or-ts.md): add a
  * new game to the end by copying the previous entry, and remove `"status": "playing"` from a game
- * when it is finished. Bump `updatedDate` on the three about pages in the same commit.
+ * when it is finished. Bump `updatedDate` on the three about pages in the same commit;
+ * `scripts/checks/updated-date.ts` enforces it.
  */
 
 import type { Lang } from './nav'

@@ -25,7 +25,7 @@
  *
  * src/content/campaignFinance.ts and src/content/campaignFinanceFigures.json count
  * as content of the three finance pages; src/content/pledges.json as content of the
- * three pledges pages.
+ * three pledges pages; src/content/games.json as content of the three about pages.
  */
 
 import { execFileSync } from 'node:child_process'
@@ -52,6 +52,15 @@ export const PLEDGE_PAGES = [
     'src/pages/en/elections/pledges/index.mdx',
 ] as const
 
+export const GAMES_PATH = 'src/content/games.json'
+
+/** The pages that render the game shelf. */
+export const GAME_PAGES = [
+    'src/pages/fi/laurista/index.mdx',
+    'src/pages/sv/om-lauri/index.mdx',
+    'src/pages/en/about/index.mdx',
+] as const
+
 export interface Offender {
     /** Where the reader-facing content lives: a page path or a post directory. */
     unit: string
@@ -75,9 +84,9 @@ export function unitOf(file: string): { unit: string; field: string } | null {
 }
 
 /**
- * Every unit a changed file belongs to. The campaign finance data module and its
- * figures file have no date of their own: the three finance pages render their
- * figures, so a change to either is a change to each of them.
+ * Every unit a changed file belongs to. The shared data files (campaign finance,
+ * pledges, games) have no date of their own: a change to one is a change to each
+ * of the pages that render it.
  */
 export function unitsOf(file: string): { unit: string; field: string }[] {
     const normalised = file.replace(/\\/g, '/')
@@ -86,6 +95,9 @@ export function unitsOf(file: string): { unit: string; field: string }[] {
     }
     if (normalised === PLEDGES_PATH) {
         return PLEDGE_PAGES.map((page) => ({ field: page, unit: page }))
+    }
+    if (normalised === GAMES_PATH) {
+        return GAME_PAGES.map((page) => ({ field: page, unit: page }))
     }
     const unit = unitOf(file)
 
