@@ -27,12 +27,14 @@ import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro
 import Pillar from '../../../components/frontPage/Pillar.astro'
 import WhoBio from '../../../components/frontPage/WhoBio.astro'
 import FactsList from '../../../components/FactsList.astro'
+import GameShelf from '../../../components/GameShelf.astro'
 import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import PhotoStrip from '../../../components/body/PhotoStrip.astro'
 import Plate from '../../../components/Plate.astro'
 import Prose from '../../../components/Prose.astro'
 import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../content/sv-cv'
 import { aboutPhotosBySection } from '../../../content/aboutPhotos'
+import { games } from '../../../content/games'
 import { personDescription } from '../../../content/person'
 import { socialChips } from '../../../content/social'
 
@@ -146,6 +148,14 @@ import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Bilder" ground="offWhite" heading="På fritiden">
     <PhotoStrip label="På fritiden" lang="sv" photos={aboutPhotosBySection.leisure} />
+</Plate>
+
+<Plate eyebrow="Spel" ground="sand" heading="Min spelhylla" id="spel">
+    <Prose>
+        <p>Nuförtiden spelar jag främst på Nintendo Switch. Jag brukar köpa ett nytt spel och spela igenom det helt innan jag köper följande. Visst misslyckas jag med det ibland och köper ändå ett nytt innan det förra är slut.</p>
+        <p>Jag har också skrivit om spel som politiker: <a href="/sv/blog/83/nationellt-spelinstitut/">ett spelinstitut skulle styra finansieringen till växande studior</a>.</p>
+    </Prose>
+    <GameShelf games={games} lang="sv" />
 </Plate>
 
 <CurriculumVitae

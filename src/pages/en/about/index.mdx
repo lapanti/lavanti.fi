@@ -27,12 +27,14 @@ import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro
 import Pillar from '../../../components/frontPage/Pillar.astro'
 import WhoBio from '../../../components/frontPage/WhoBio.astro'
 import FactsList from '../../../components/FactsList.astro'
+import GameShelf from '../../../components/GameShelf.astro'
 import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import PhotoStrip from '../../../components/body/PhotoStrip.astro'
 import Plate from '../../../components/Plate.astro'
 import Prose from '../../../components/Prose.astro'
 import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../content/en-cv'
 import { aboutPhotosBySection } from '../../../content/aboutPhotos'
+import { games } from '../../../content/games'
 import { personDescription } from '../../../content/person'
 import { socialChips } from '../../../content/social'
 
@@ -146,6 +148,14 @@ import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Photos" ground="offWhite" heading="Off duty">
     <PhotoStrip label="Off duty" lang="en" photos={aboutPhotosBySection.leisure} />
+</Plate>
+
+<Plate eyebrow="Games" ground="sand" heading="My game shelf" id="games">
+    <Prose>
+        <p>These days I mostly play on the Nintendo Switch. My habit is to buy a new game and play it all the way through before I buy the next one. Of course, every now and then I fail and buy a new one before the previous one is finished.</p>
+        <p>I have also written about games as a politician: <a href="/en/blog/83/national-games-institute/">a games institute would steer funding to growing studios</a>.</p>
+    </Prose>
+    <GameShelf games={games} lang="en" />
 </Plate>
 
 <CurriculumVitae
