@@ -233,6 +233,8 @@ Canonical terms:
   have to change direction to see content; show fewer photos instead.
 - **Do not** list a role or a proposal as an achievement. An achievement is a result: something
   passed, collected, founded or won.
+- **Do not** list a result that needs a defence. The 2025 municipal election (third place kept, one
+  seat lost) belongs on the CV page with its context, not among the achievements.
 - **Do not** translate before the FI copy is approved; SV and EN follow the approved FI text.
 - **Do not** use "digitaalinen riippumattomuus" or "lead software developer".
 
@@ -252,7 +254,7 @@ Canonical terms:
 | # | Question | Default if unanswered |
 |---|----------|-----------------------|
 | 1 | Achievement 3 | Founding Markkinavihreät, with the founding year and member count |
-| 2 | Achievement 4 | A budget amendment that passed, with its euro amount; if none passed, the 2025 municipal election result as local chair, with seat numbers |
+| 2 | Achievement 4 | None: the page lists three. Add a fourth only if it needs no explanation: a named target adopted into the Kirkkonummi budget, or member growth of the local association in 2025 with a number |
 | 3 | Which 4–6 positions? | Chosen by the author when the FI copy is written |
 | 4 | Which six photos? | Chosen by the author; the rest stay in `aboutPhotos.ts` unrendered |
 
