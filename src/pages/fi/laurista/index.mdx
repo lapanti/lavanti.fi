@@ -28,11 +28,13 @@ import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro
 import Pillar from '../../../components/frontPage/Pillar.astro'
 import WhoBio from '../../../components/frontPage/WhoBio.astro'
 import FactsList from '../../../components/FactsList.astro'
+import GameShelf from '../../../components/GameShelf.astro'
 import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import Plate from '../../../components/Plate.astro'
 import Prose from '../../../components/Prose.astro'
 import { aboutPhotosBySection } from '../../../content/aboutPhotos'
 import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../content/fi-cv'
+import { games } from '../../../content/games'
 import { personDescription } from '../../../content/person'
 import { socialChips } from '../../../content/social'
 
@@ -146,6 +148,14 @@ import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Kuvat" ground="offWhite" heading="Vapaalla">
     <PhotoStrip label="Vapaalla" lang="fi" photos={aboutPhotosBySection.leisure} />
+</Plate>
+
+<Plate eyebrow="Pelit" ground="sand" heading="Pelihyllyni" id="pelit">
+    <Prose>
+        <p>Pelaan nykyään pääasiassa Nintendo Switchillä. Tapanani on ostaa uusi peli ja pelata se kokonaan läpi ennen kuin ostan seuraavan. Toki aina välillä epäonnistun siinä ja ostan kuitenkin uuden ennen kuin edellinen on loppu.</p>
+        <p>Peleistä olen kirjoittanut myös poliitikkona: <a href="/fi/blog/83/kansallinen-peli-instituutti/">peli-instituutti ohjaisi rahoituksen kasvaville studioille</a>.</p>
+    </Prose>
+    <GameShelf games={games} lang="fi" />
 </Plate>
 
 <CurriculumVitae

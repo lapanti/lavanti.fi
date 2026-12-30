@@ -1,0 +1,81 @@
+---
+import type { Game } from '../content/games'
+import type { Lang } from '../content/nav'
+
+import { typographics } from '../lib/styles'
+import List from './gameShelf/List.astro'
+
+interface Props {
+    /** Oldest first, as in `content/games.ts`. */
+    games: Game[]
+    lang: Lang
+    /** How many played games to show before the rest fold into the disclosure. */
+    recentCount?: number
+}
+
+const labels: Record<Lang, { earlier: string; playing: string; recent: string }> = {
+    en: { earlier: 'Played earlier', playing: 'Playing now', recent: 'Played recently' },
+    fi: { earlier: 'Aiemmin pelatut', playing: 'Nyt kesken', recent: 'Viimeksi pelatut' },
+    sv: { earlier: 'Tidigare spelade', playing: 'Spelar nu', recent: 'Senast spelade' },
+}
+
+const { games, lang, recentCount = 5 } = Astro.props
+
+const newestFirst = [...games].reverse()
+const playing = newestFirst.filter(({ status }) => status === 'playing')
+const played = newestFirst.filter(({ status }) => status !== 'playing')
+const recent = played.slice(0, recentCount)
+const earlier = played.slice(recentCount)
+---
+
+<style
+    define:vars={{
+        headingFontFamily: typographics.text.fontFamily,
+        headingFontWeight: typographics.pillarAnswer.fontWeight,
+    }}
+>
+    h3 {
+        color: var(--colorsDeepForest);
+        font-family: var(--headingFontFamily);
+        font-size: 1.25rem;
+        font-weight: var(--headingFontWeight);
+        line-height: 1.3;
+        margin: 0;
+        padding-top: 2.5rem;
+    }
+
+    summary {
+        color: var(--colorsDarkGreen);
+        cursor: pointer;
+        font-family: var(--headingFontFamily);
+        font-size: 1.0625rem;
+        font-weight: var(--headingFontWeight);
+        margin-top: 1.5rem;
+        padding-block: 0.625rem;
+    }
+</style>
+
+{
+    playing.length > 0 && (
+        <>
+            <h3>{labels[lang].playing}</h3>
+            <List games={playing} lang={lang} />
+        </>
+    )
+}
+{
+    recent.length > 0 && (
+        <>
+            <h3>{labels[lang].recent}</h3>
+            <List games={recent} lang={lang} />
+        </>
+    )
+}
+{
+    earlier.length > 0 && (
+        <details>
+            <summary>{`${labels[lang].earlier} (${earlier.length})`}</summary>
+            <List games={earlier} lang={lang} />
+        </details>
+    )
+}

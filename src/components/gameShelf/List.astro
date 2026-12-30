@@ -1,0 +1,60 @@
+---
+import type { Game } from '../../content/games'
+import type { Lang } from '../../content/nav'
+
+import { typographics } from '../../lib/styles'
+
+interface Props {
+    games: Game[]
+    lang: Lang
+}
+
+const unfinished: Record<Lang, string> = { en: 'unfinished', fi: 'kesken', sv: 'på hälft' }
+
+const { games, lang } = Astro.props
+---
+
+<style
+    define:vars={{
+        titleFontWeight: typographics.pillarAnswer.fontWeight,
+    }}
+>
+    ul {
+        display: grid;
+        gap: 1.25rem;
+        max-width: 672px;
+        padding-top: 1.25rem;
+    }
+
+    li {
+        border-left: 4px solid var(--colorsSand);
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: 1.0625rem;
+        font-weight: var(--textFontWeight);
+        line-height: 1.6;
+        padding: 0.125rem 0 0.125rem 0.75rem;
+    }
+
+    .title {
+        font-weight: var(--titleFontWeight);
+    }
+
+    .score {
+        white-space: nowrap;
+    }
+</style>
+
+<ul>
+    {
+        games.map(({ comment, rating, status, title }) => (
+            <li>
+                <p class="title">
+                    {title}{' '}
+                    <span class="score">{`${rating}/5${status === 'unfinished' ? ` · ${unfinished[lang]}` : ''}`}</span>
+                </p>
+                <p>{comment[lang]}</p>
+            </li>
+        ))
+    }
+</ul>
