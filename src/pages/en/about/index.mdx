@@ -1,10 +1,10 @@
 ---
 layout: '../../../layouts/PageLayout.astro'
 lang: en
-pageTitle: 'Tech expert to parliament – About Lauri'
-title: 'Expertise'
-emphasis: 'to parliament'
-intro: "Lauri Lavanti builds software at a bank and makes decisions on the municipal council. His view of technology is grounded in practical experience and expertise — not hype or watching from the sidelines."
+pageTitle: 'Lauri Lavanti – who I am and what I work for in parliament'
+title: 'Lauri'
+emphasis: 'Lavanti'
+intro: "I build software at a bank and make decisions on the Kirkkonummi municipal council. I am the Greens' candidate in the Uusimaa electoral district in the 2027 parliamentary elections. My view of technology is grounded in practical experience and expertise."
 description: "I work as a lead developer at a bank. I have an MSc from Aalto and am a Kirkkonummi municipal councillor and the Greens' candidate in Uusimaa."
 slug: 'en/about'
 langAlternates:
@@ -20,168 +20,93 @@ plated: true
 variant: 'split'
 ---
 
-import CurriculumVitae from '../../../components/CurriculumVitae.astro'
-import Chips from '../../../components/Chips.astro'
-import Eyebrow from '../../../components/Eyebrow.astro'
-import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro'
-import Pillar from '../../../components/frontPage/Pillar.astro'
-import WhoBio from '../../../components/frontPage/WhoBio.astro'
-import FactsList from '../../../components/FactsList.astro'
-import GameShelf from '../../../components/GameShelf.astro'
-import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import PhotoStrip from '../../../components/body/PhotoStrip.astro'
+import Chips from '../../../components/Chips.astro'
+import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro'
+import FactsList from '../../../components/FactsList.astro'
+import LI from '../../../components/LI.astro'
+import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import Plate from '../../../components/Plate.astro'
 import Prose from '../../../components/Prose.astro'
-import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../content/en-cv'
-import { aboutPhotosBySection } from '../../../content/aboutPhotos'
-import { games } from '../../../content/games'
-import { personDescription } from '../../../content/person'
+import UL from '../../../components/UL.astro'
+import { aboutPhotosByGroup } from '../../../content/aboutPhotos'
 import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Who" ground="offWhite" heading="Lauri in TL;DR-format" id="brief">
     <FactsList
         items={[
             "The Greens' parliamentary candidate in the Uusimaa electoral district in the 2027 elections.",
-            'Combines hands-on technology expertise with economic thinking and societal responsibility.',
-            'Over a decade of experience building secure software, lead developer at a bank.',
             'Municipal councillor in Kirkkonummi, chair of the Green council group.',
-            'Has lived in Kirkkonummi since the age of 3.',
+            'Over a decade of experience building secure software, lead developer at a bank.',
             'Master of Science (Tech.), Information Networks, Aalto University.',
-            'Advocates for digital independence, privacy, and the sensible use of AI.',
-            'Four children.',
+            'Has lived in Kirkkonummi since the age of 3, four children.',
         ]}
     />
 </Plate>
 
-<Plate ground="sand">
-    <Eyebrow>Background</Eyebrow>
+<Plate eyebrow="Politics" ground="sand" heading="Why did I get into politics?">
     <Prose>
-        <p>{personDescription.en}</p>
-        <p>He chairs the Greens council group in Kirkkonummi, and the practical details of his candidacy are on the <a href="/en/elections/">elections page</a>. He has lived in <a href="/en/elections/kirkkonummi/">Kirkkonummi</a> since the age of three and attended comprehensive school, upper secondary school, and vocational school in his home municipality. He focuses on AI, economic policy, <a href="/en/category/entrepreneurship/">entrepreneurship</a>, and digital independence. Digital independence, privacy, and the responsible adoption of AI are all part of the same whole: how we build technological development that is both competitive and sustainable.</p>
-        <p>Lauri wrote more about his candidacy in its <a href="/en/blog/67/my-candidacy-for-parliament/">announcement</a>, and in <a href="/en/blog/107/why-an-engineer-in-parliament/">Why an engineer in Parliament?</a> he explains what an engineer brings to lawmaking. Lauri also has a <a href="https://fi.wikipedia.org/wiki/Lauri_Lavanti">Wikipedia article</a> (in Finnish).</p>
+        <p>Society is rapidly becoming digitalized, but public administration and decision-making do not often keep pace with developments. AI is reshaping work, services, and trust in digital systems. We need people in decision-making positions who understand technology at a practical level.</p>
+        <p>I work as a lead developer and am responsible for the technical solutions of our team's services. I make sure that solutions are not only functional today, but also secure and maintainable tomorrow. My MSc in information networks taught me to view systems as both technical and human wholes. Lawmaking needs the same, because a law is a system that has to work in people's everyday lives.</p>
+        <p>In politics, I focus particularly on AI, economic policy, and digitalisation — as well as on how Finland can remain competitive while safeguarding privacy and digital independence. In my work I am guided by justice, equality, and democracy.</p>
+        <p>I wrote more about my candidacy in its <a href="/en/blog/67/my-candidacy-for-parliament/">announcement</a>, and in <a href="/en/blog/107/why-an-engineer-in-parliament/">Why an engineer in Parliament?</a> I explain how an engineer's training helps a lawmaker.</p>
     </Prose>
 </Plate>
 
-<Plate eyebrow="Photos" ground="offWhite" heading="Roots">
-    <PhotoStrip label="Roots" lang="en" photos={aboutPhotosBySection.roots} />
-</Plate>
-
-<Pillar
-    eyebrow="Work"
-    heading="A technology expert who combines competitive­ness and privacy"
-    tone="oat"
-    vocab={[
-        { href: '/en/category/artificial-intelligence/', label: 'AI' },
-        { href: '/en/category/digitalisation/', label: 'Digitalisation' },
-        { href: '/en/category/economy/', label: 'Economy' },
-        { href: '/en/category/privacy/', label: 'Privacy' },
-    ]}
-    reads={[
-        { href: '/en/blog/57/ai-changes-what-developers-get-paid-for/', label: 'AI changes what developers get paid for' },
-        { href: '/en/blog/60/ai-helps-secure-municipal-services-but-it-isnt-free/', label: 'AI helps secure municipal services, but it is not free' },
-    ]}
->
-    <p class="answer" slot="answer">I work as a lead developer and am responsible for the technical solutions of our team's services. My work focuses on the design, development, and maintenance of demanding systems. I manage technical guidelines, build the team's AI tools, and engage in active dialogue with stakeholders to ensure that solutions meet real needs and stand the test of time.</p>
-    <p class="detail" slot="detail">For me, digitalization is not just a technical issue, but also a social and ethical one. I make sure that solutions are not only functional today, but also secure and maintainable tomorrow. Technology must be safe, functional, and serve people. Finland has been a model country for high technology for decades. AI is reshaping work, services, and trust in digital systems. We need people in decision-making positions who understand technology at a practical level.</p>
-</Pillar>
-
-<Pillar
-    eyebrow="Politics"
-    heading="Why did I get into politics?"
-    tone="peach"
-    vocab={[
-        { href: '/en/category/artificial-intelligence/', label: 'AI' },
-        { href: '/en/category/economy/', label: 'Economic policy' },
-        { href: '/en/category/enlightenment/', label: 'Enlightenment' },
-        { href: '/en/category/freedom/', label: 'Freedom' },
-        { href: '/en/category/digital-independence/', label: 'Digital independence' },
-    ]}
-    reads={[
-        { href: '/en/blog/62/greens-the-true-defenders-of-the-market-economy/', label: 'Greens – The True Defenders of the Market Economy' },
-        { href: '/en/blog/37/education-is-the-municipalitys-most-important-task/', label: "Education is the municipality's most important task" },
-    ]}
->
-    <p class="answer" slot="answer">In politics, I focus particularly on AI, economic policy, and digitalisation — as well as on how Finland can remain competitive while safeguarding privacy and digital independence. Society is rapidly becoming digitalized, but public administration and decision-making do not often keep pace with developments.</p>
-    <p class="detail" slot="detail">I am the Greens' parliamentary candidate in the Uusimaa electoral district in the 2027 elections. My most important civic roles are serving as municipal councillor in Kirkkonummi and chair of the Green council group. I founded <a href="https://markkinavihreat.fi/en/ketka/lauri-lavanti/">Markkinavihreät</a>, a network within the Greens united by a belief that market economics and ambitious environmental policy belong together. We need a better understanding of the opportunities and risks presented by technology, as well as the courage to invest in education and high-productivity technological development.</p>
-</Pillar>
-
-<Pillar
-    eyebrow="Civic action"
-    heading="Digital independence and civic action"
-    tone="aqua"
-    vocab={[
-        { href: '/en/category/digital-independence/', label: 'Digital resilience' },
-        { href: '/en/category/council-motion/', label: 'Council motions' },
-        { href: '/en/category/equality-and-non-discrimination/', label: 'Equality' },
-        { href: '/en/category/green-party/', label: 'Green Party' },
-    ]}
-    reads={[
-        { href: '/en/blog/66/digital-independence-five-plus-one-everyday-choices/', label: 'Digital independence: 5 + 1 choices for everyday life' },
-        { href: '/en/blog/59/council-initiative-strengthening-kirkkonummis-digital-resilience/', label: 'Council initiative: digital resilience' },
-    ]}
->
-    <p class="answer" slot="answer">I am the initiator and driving force of the Digital Independence citizens' initiative. Our initiative calls for legislation ensuring that critical public digital services and data remain in the hands of Finnish and European actors, on servers located in the EU/EEA area. The initiative collected the 50,000 signatures required for parliamentary consideration in July 2026.</p>
-    <p class="detail" slot="detail">Digital independence supports European technological development, reduces dependence on individual vendors, and creates better conditions for domestic software development. It is not an ideology but a practical prerequisite for a functioning society — and it also strengthens democracy and citizens' rights, while creating markets for new business activity. In my work I am guided by justice, equality, and democracy: on my initiative, Kirkkonummi flies the rainbow flag twice a year.</p>
-</Pillar>
-
-<Plate eyebrow="Photos" ground="offWhite" heading="In politics">
-    <PhotoStrip label="In politics" lang="en" photos={aboutPhotosBySection.politics} />
-</Plate>
-
-<Plate eyebrow="Education" ground="offWhite" heading="Multi­disciplinarity and a broad perspective">
+<Plate eyebrow="Results" ground="offWhite" heading="What I have achieved">
     <Prose>
-        <p>By training, I am a Master of Science (Tech.) from the study programme of information networks. The program is based on information technology, but it also covers other subjects such as aesthetics and philosophy. The program has taught me to view systems as both technical and humane entities.</p>
-        <p>My multidisciplinary background has given me the ability to act smoothly as a bridge builder, fostering mutual understanding between different professional groups. I also always examine technology from the perspective of its significance, impact, and responsibility. In practice, that means I can speak with both technical experts and business representatives — and make sure they understand each other.</p>
+        <UL>
+            <LI><strong>Citizens' initiative.</strong> I am the initiator and driving force of the <a href="/en/blog/88/digital-independence-what-it-means/">Digital Independence citizens' initiative</a>. The initiative collected the 50,000 signatures required for parliamentary consideration in July 2026.</LI>
+            <LI><strong>Pride flagging.</strong> On my initiative, Kirkkonummi flies the rainbow flag twice a year. <a href="/en/blog/64/the-flag-is-up-what-does-kirkkonummi-do-next/">The council approved the initiative</a> on 9 March 2026 by 30 votes to 14.</LI>
+            <LI><strong>Markkinavihreät.</strong> I founded Markkinavihreät, a network within the Greens united by a belief that market economics and ambitious environmental policy belong together. The network was formed in early summer 2026, and we already have <a href="https://markkinavihreat.fi/en/ketka/">parliamentary candidates</a> in 11 electoral districts.</LI>
+        </UL>
     </Prose>
 </Plate>
 
-<WhoBio
-    eyebrow="Everyday life"
-    heading="At home and off duty"
-    photographer="Photo: Markus Isomeri"
-    portraitAlt="Lauri Lavanti works on his laptop on the Amfi steps of Aalto University's main building."
-    portraitImage="Lauri-Lavanti-tyoskentelee-portailla-vaaka"
->
-    <p class="bio">My four children are the focus of my free time. Everyday life consists of hobbies, excursions, and moments spent together. Parenting teaches me a lot about emotional skills, interaction, and the importance of continuous practice and development.</p>
-    <p class="bio">Board games, video games, literature, and team sports have been a part of my life for a long time. Even though my busy schedule limits my time, I think it's important to make room for these interests, and I've replaced team sports with active jogging. One of my dearest hobbies has been American football, where I played defensive lineman and long snapper for Aalto Predators and the Helsinki Wolverines. I also had the honour of representing Finland on the student national team, including at the first-ever university-level World Championships in Uppsala.</p>
-</WhoBio>
-
-<Plate eyebrow="Photos" ground="offWhite" heading="Off duty">
-    <PhotoStrip label="Off duty" lang="en" photos={aboutPhotosBySection.leisure} />
-</Plate>
-
-<Plate eyebrow="Games" ground="sand" heading="My game shelf" id="games">
+<Plate eyebrow="Positions" ground="sand" heading="What I work for in parliament">
     <Prose>
-        <p>These days I mostly play on the Nintendo Switch. My habit is to buy a new game and play it all the way through before I buy the next one. Of course, every now and then I fail and buy a new one before the previous one is finished.</p>
-        <p><em>I am taking a break from gaming for the duration of the election campaign. The break began in autumn 2025.</em></p>
-        <p>I have also written about games as a politician: <a href="/en/blog/83/national-games-institute/">a games institute would steer funding to growing studios</a>.</p>
-    </Prose>
-    <GameShelf games={games} lang="en" />
-    <Prose>
-        <p>You can find my computer games on <a href="https://steamcommunity.com/id/laurilavanti/">my Steam profile</a>.</p>
+        <UL>
+            <LI>Critical public digital services and data <a href="/en/blog/82/security-of-supply-ends-at-the-cloud/">remain in the hands of Finnish and European actors</a>.</LI>
+            <LI><a href="/en/blog/101/chat-control-and-passport-register/">Private messages are not scanned</a>, and the use of the passport register is not widened.</LI>
+            <LI><a href="/en/blog/102/basic-income-removes-incentive-traps/">Incentive traps are removed with basic income</a>, not with more conditions.</LI>
+            <LI><a href="/en/blog/74/three-ways-to-make-entrepreneurship-easier/">The threshold for entrepreneurship comes down</a> when the YEL pension scheme is fixed, a bankruptcy can be followed by a fresh start, and hiring a first employee gets easier.</LI>
+            <LI><a href="/en/blog/84/fuel-subsidy-deepens-import-dependency/">Fossil fuels get no new subsidies</a>, and clean electricity becomes Finland's competitive advantage.</LI>
+            <LI><a href="/en/blog/91/central-forest-is-the-first-test-for-a-nature-wise-municipality/">Local nature is preserved</a> as municipalities and cities grow.</LI>
+        </UL>
     </Prose>
 </Plate>
 
-<CurriculumVitae
-    degrees={degrees}
-    degreesTitle={degreesTitle}
-    fiduciaries={fiduciaries}
-    fiduciariesTitle={fiduciariesTitle}
-    jobExperiences={jobExperiences}
-    jobExperiencesTitle={jobExperiencesTitle}
-/>
+<Plate eyebrow="Join in" ground="offWhite" heading="Get involved">
+    <Chips
+        ariaLabel="Ways to support the campaign"
+        items={[
+            { href: '/en/adopt/', label: 'Adopt a sign' },
+            { href: '/en/join/', label: 'Join the campaign' },
+            { href: '/en/donate/', label: 'Donate' },
+        ]}
+    />
+</Plate>
 
-<Plate eyebrow="Elsewhere" ground="sand" heading="Thoughts elsewhere">
+<Plate eyebrow="Everyday life" ground="sand" heading="Roots and everyday life">
+    <Prose>
+        <p>I have lived in <a href="/en/elections/kirkkonummi/">Kirkkonummi</a> since the age of three and attended comprehensive school, upper secondary school, and vocational school in my home municipality. As chair of the youth forum, I helped open Kirkkonummi's first legal graffiti wall.</p>
+    </Prose>
+    <PhotoStrip label="Roots" lang="en" layout="grid" photos={aboutPhotosByGroup.early} />
+    <Prose>
+        <p>My four children are the focus of my free time. Everyday life consists of hobbies, excursions, and moments spent together. Parenting teaches me a lot about emotional skills, interaction, and the importance of continuous practice and development.</p>
+        <p>Board games, video games, literature, and team sports have been a part of my life for a long time. One of my dearest hobbies has been American football, where I played defensive lineman and long snapper for Aalto Predators and the Helsinki Wolverines. I also had the honour of representing Finland on the student national team, including at the first-ever university-level World Championships in Uppsala.</p>
+    </Prose>
+    <PhotoStrip label="Everyday life" lang="en" layout="grid" photos={aboutPhotosByGroup.later} />
+</Plate>
+
+<Plate eyebrow="Elsewhere" ground="offWhite" heading="Thoughts elsewhere">
     <Prose>
         <p>You can find my latest thoughts on my social media accounts.</p>
     </Prose>
-    <Chips
-        ariaLabel="Lauri's social media accounts"
-        items={socialChips}
-    />
+    <Chips ariaLabel="Lauri's social media accounts" items={socialChips} />
     <Prose>
         <p>Beyond my own site, you can find my writing at <a href="https://puheenvuoro.uusisuomi.fi/author/lauri-lavanti/">Uusi Suomi</a>, <a href="https://www.verdelehti.fi/tag/puheenvuoro/">Verde</a>, and local papers such as Länsiväylä. You'll most often find my thoughts in <a href="https://www.kirkkonummensanomat.fi/">Kirkkonummen Sanomat</a>.</p>
-        <p>This site is open source: anyone can read the code and its change history on <a href="https://github.com/lapanti/lavanti.fi">GitHub</a>.</p>
+        <p>My full <a href="/en/about/cv/">CV</a> and my <a href="/en/about/games/">game shelf</a> are on their own pages, and there is also a <a href="https://fi.wikipedia.org/wiki/Lauri_Lavanti">Wikipedia article</a> about me (in Finnish). This site is open source: anyone can read the code and its change history on <a href="https://github.com/lapanti/lavanti.fi">GitHub</a>.</p>
     </Prose>
 </Plate>
 

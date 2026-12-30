@@ -1,10 +1,10 @@
 ---
 layout: '../../../layouts/PageLayout.astro'
 lang: fi
-pageTitle: 'Teknologiaosaaja eduskuntaan – Laurista'
-title: 'Osaamista'
-emphasis: 'eduskuntaan'
-intro: 'Lauri Lavanti rakentaa ohjelmistoja pankissa ja tekee päätöksiä kunnanvaltuustossa. Hänen näkemyksensä teknologiasta ei pohjaa hypeen tai sivusta katsomiseen, vaan käytännön kokemukseen ja osaamiseen.'
+pageTitle: 'Lauri Lavanti – kuka olen ja mitä ajan eduskunnassa'
+title: 'Lauri'
+emphasis: 'Lavanti'
+intro: 'Rakennan ohjelmistoja pankissa ja teen päätöksiä Kirkkonummen kunnanvaltuustossa. Olen Vihreiden ehdokas Uudenmaan vaalipiirissä eduskuntavaaleissa 2027. Näkemykseni teknologiasta perustuu käytännön kokemukseen ja osaamiseen.'
 description: 'Työskentelen pankissa johtavana ohjelmistokehittäjänä. Olen diplomi-insinööri Aallosta, Kirkkonummen kunnanvaltuutettu ja Vihreiden ehdokas Uudellamaalla.'
 slug: 'fi/laurista'
 langAlternates:
@@ -21,167 +21,92 @@ variant: 'split'
 ---
 
 import PhotoStrip from '../../../components/body/PhotoStrip.astro'
-import CurriculumVitae from '../../../components/CurriculumVitae.astro'
 import Chips from '../../../components/Chips.astro'
-import Eyebrow from '../../../components/Eyebrow.astro'
 import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro'
-import Pillar from '../../../components/frontPage/Pillar.astro'
-import WhoBio from '../../../components/frontPage/WhoBio.astro'
 import FactsList from '../../../components/FactsList.astro'
-import GameShelf from '../../../components/GameShelf.astro'
+import LI from '../../../components/LI.astro'
 import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import Plate from '../../../components/Plate.astro'
 import Prose from '../../../components/Prose.astro'
-import { aboutPhotosBySection } from '../../../content/aboutPhotos'
-import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../content/fi-cv'
-import { games } from '../../../content/games'
-import { personDescription } from '../../../content/person'
+import UL from '../../../components/UL.astro'
+import { aboutPhotosByGroup } from '../../../content/aboutPhotos'
 import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Kuka" ground="offWhite" heading="Lauri lyhyesti" id="lyhyesti">
     <FactsList
         items={[
             'Vihreiden eduskuntavaaliehdokas Uudenmaan vaalipiirissä vuoden 2027 eduskuntavaaleissa.',
-            'Yhdistää käytännön teknologiaosaamisen talousajatteluun ja yhteiskunnalliseen vastuuseen.',
-            'Yli vuosikymmenen kokemus turvallisten ohjelmistojen kehittämisestä, johtava ohjelmistokehittäjä pankissa.',
             'Kunnanvaltuutettu Kirkkonummella, Vihreän valtuustoryhmän puheenjohtaja.',
-            'Asunut Kirkkonummella 3-vuotiaasta.',
+            'Yli vuosikymmenen kokemus turvallisten ohjelmistojen kehittämisestä, johtava ohjelmistokehittäjä pankissa.',
             'Informaatioverkostojen diplomi-insinööri Aalto-yliopistosta.',
-            'Ajaa digitaalista itsenäisyyttä, yksityisyyden suojaa ja tekoälyn järkevää käyttöä.',
-            'Neljä lasta.',
+            'Asunut Kirkkonummella 3-vuotiaasta, neljä lasta.',
         ]}
     />
 </Plate>
 
-<Plate ground="sand">
-    <Eyebrow>Tausta</Eyebrow>
+<Plate eyebrow="Politiikka" ground="sand" heading="Miksi olen mukana politiikassa?" id="person">
     <Prose>
-        <p>{personDescription.fi}</p>
-        <p>Hän on Kirkkonummen Vihreän valtuustoryhmän puheenjohtaja, ja ehdokkuuden käytännön tiedot löytyvät <a href="/fi/eduskuntavaalit/">eduskuntavaalisivulta</a>. Hän on asunut <a href="/fi/eduskuntavaalit/kirkkonummi/">Kirkkonummella</a> kolmevuotiaasta asti ja kävi peruskoulun, lukion ja ammattikoulun kotikunnassaan. Hän keskittyy tekoälyyn, talouteen, <a href="/fi/kategoria/yrittajyys/">yrittäjyyteen</a> sekä digitaaliseen itsenäisyyteen. Digitaalinen itsenäisyys, yksityisyyden suoja ja tekoälyn vastuullinen käyttöönotto ovat osa samaa kokonaisuutta: miten rakennamme teknologista kehitystä, joka on sekä kilpailukykyistä että kestävää.</p>
-        <p>Lauri kertoi ehdokkuudestaan tarkemmin sen <a href="/fi/blog/67/ehdokkuuteni-eduskuntavaaleihin/">julkistuksessa</a>, ja kirjoituksessa <a href="/fi/blog/107/insinoori-eduskuntaan/">Miksi insinööri eduskuntaan?</a> hän kertoo, mitä insinööri tuo lainsäädäntöön. Laurista on myös <a href="https://fi.wikipedia.org/wiki/Lauri_Lavanti">Wikipedia-artikkeli</a>.</p>
+        <p>Yhteiskunta digitalisoituu jatkuvasti, mutta julkishallinto ja päätöksenteko eivät usein pysy kehityksen tahdissa. Tekoäly muuttaa työtä, palveluita ja luottamusta digitaalisiin järjestelmiin. Tarvitsemme päättäviin asemiin ihmisiä, jotka ymmärtävät teknologiaa käytännön tasolla.</p>
+        <p>Toimin johtavana ohjelmistokehittäjänä ja vastaan tiimimme palveluiden teknisistä ratkaisuista. Huolehdin siitä, että ratkaisut eivät ole toimivia vain tänään, vaan myös turvallisia ja ylläpidettäviä huomenna. Informaatioverkostojen diplomi-insinöörin koulutus opetti katsomaan järjestelmiä sekä teknisinä että inhimillisinä kokonaisuuksina. Samaa tarvitaan lainsäädännössä, sillä laki on järjestelmä, jonka pitää toimia ihmisten arjessa.</p>
+        <p>Politiikassa keskityn erityisesti tekoälyyn, talouteen ja digitalisaatioon – sekä siihen, miten Suomi pysyy kilpailukykyisenä samalla kun varmistamme yksityisyyden suojan ja digitaalisen itsenäisyyden. Toiminnassani minua ohjaavat oikeudenmukaisuus, tasa-arvo ja demokratia.</p>
+        <p>Kerroin ehdokkuudestani tarkemmin sen <a href="/fi/blog/67/ehdokkuuteni-eduskuntavaaleihin/">julkistuksessa</a>, ja kirjoituksessa <a href="/fi/blog/107/insinoori-eduskuntaan/">Miksi insinööri eduskuntaan?</a> kerron, mitä hyötyä insinöörin koulutuksesta on lainsäätäjälle.</p>
     </Prose>
 </Plate>
 
-<Plate eyebrow="Kuvat" ground="offWhite" heading="Juuret">
-    <PhotoStrip label="Juuret" lang="fi" photos={aboutPhotosBySection.roots} />
-</Plate>
-
-<Pillar
-    eyebrow="Työ"
-    heading="Teknologia­osaaja, joka yhdistää kilpailukyvyn ja yksityisyyden suojan"
-    tone="oat"
-    vocab={[
-        { href: '/fi/kategoria/tekoaly/', label: 'Tekoäly' },
-        { href: '/fi/kategoria/digitalisaatio/', label: 'Digitalisaatio' },
-        { href: '/fi/kategoria/talous/', label: 'Talous' },
-        { href: '/fi/kategoria/yksityisyydensuoja/', label: 'Yksityisyys' },
-    ]}
-    reads={[
-        { href: '/fi/blog/57/tekoaly-ei-korvaa-koodareita-vaan-muuttaa-sen-mista-heille-maksetaan/', label: 'Tekoäly muuttaa kehittäjän palkan perustan' },
-        { href: '/fi/blog/60/tekoaly-auttaa-palvelujen-turvaamisessa-mutta-se-ei-ole-ilmaista/', label: 'Tekoäly auttaa palvelujen turvaamisessa, mutta se ei ole ilmaista' },
-    ]}
->
-    <p class="answer" slot="answer">Toimin johtavana ohjelmistokehittäjänä ja vastaan tiimimme palveluiden teknisistä ratkaisuista. Työni keskiössä ovat vaativien kokonaisuuksien suunnittelu, kehittäminen ja ylläpito. Johdan teknisiä linjauksia, rakennan tiimin tekoälytyökaluja ja käyn aktiivista vuoropuhelua sidosryhmien kanssa, jotta ratkaisut vastaavat todellisia tarpeita ja kestävät aikaa.</p>
-    <p class="detail" slot="detail">Digitalisaatio ei ole minulle vain tekninen kysymys, vaan myös yhteiskunnallinen ja eettinen. Huolehdin siitä, että ratkaisut eivät ole toimivia vain tänään, vaan myös turvallisia ja ylläpidettäviä huomenna. Teknologian tulee olla turvallista, toimivaa ja palvella ihmisiä. Suomi on ollut korkean teknologian mallimaa vuosikymmeniä. Tekoäly muuttaa työtä, palveluita ja luottamusta digitaalisiin järjestelmiin. Tarvitsemme päättäviin asemiin ihmisiä, jotka ymmärtävät teknologiaa käytännön tasolla.</p>
-</Pillar>
-
-<Pillar
-    eyebrow="Politiikka"
-    heading="Miksi olen mukana politiikassa?"
-    tone="peach"
-    vocab={[
-        { href: '/fi/kategoria/tekoaly/', label: 'Tekoäly' },
-        { href: '/fi/kategoria/talous/', label: 'Talous' },
-        { href: '/fi/kategoria/sivistys/', label: 'Sivistys' },
-        { href: '/fi/kategoria/vapaus/', label: 'Vapaus' },
-        { href: '/fi/kategoria/digitaalinen-itsenaisyys/', label: 'Digitaalinen itsenäisyys' },
-    ]}
-    reads={[
-        { href: '/fi/blog/62/vihreat-markkinatalouden-aito-puolustaja/', label: 'Vihreät – Markkinatalouden aito puolustaja' },
-        { href: '/fi/blog/37/koulutus-on-kunnan-tarkein-tehtava/', label: 'Koulutus on kunnan tärkein tehtävä' },
-    ]}
->
-    <p class="answer" slot="answer">Politiikassa keskityn erityisesti tekoälyyn, talouteen ja digitalisaatioon – sekä siihen, miten Suomi pysyy kilpailukykyisenä samalla kun varmistamme yksityisyyden suojan ja digitaalisen itsenäisyyden. Yhteiskunta digitalisoituu jatkuvasti, mutta julkishallinto ja päätöksenteko eivät usein pysy kehityksen tahdissa.</p>
-    <p class="detail" slot="detail">Olen Vihreiden eduskuntavaaliehdokas Uudenmaan vaalipiirissä vuoden 2027 eduskuntavaaleissa. Tärkeimmät luottamustehtäväni ovat Kirkkonummen kunnanvaltuutettuna ja Vihreän valtuustoryhmän puheenjohtajana toimiminen. Perustin <a href="https://markkinavihreat.fi/ketka/lauri-lavanti/">Markkinavihreät</a>, Vihreiden sisällä toimivan verkoston, jota yhdistää usko siihen, että markkinatalous ja kunnianhimoinen ympäristöpolitiikka kuuluvat yhteen. Tarvitsemme parempaa ymmärrystä teknologian mahdollisuuksista ja riskeistä sekä rohkeutta panostaa koulutukseen ja korkean tuottavuuden teknologiseen kehitykseen.</p>
-</Pillar>
-
-<Pillar
-    eyebrow="Kansalaistoiminta"
-    heading="Digitaalinen itsenäisyys ja kansalais­toiminta"
-    tone="aqua"
-    vocab={[
-        { href: '/fi/kategoria/digitaalinen-itsenaisyys/', label: 'Digitaalinen huoltovarmuus' },
-        { href: '/fi/kategoria/valtuustoaloite/', label: 'Valtuustoaloitteet' },
-        { href: '/fi/kategoria/tasa-arvo/', label: 'Tasa-arvo' },
-        { href: '/fi/kategoria/vihreat/', label: 'Vihreät (puolue)' },
-    ]}
-    reads={[
-        { href: '/fi/blog/66/digitaalinen-itsenaisyys-arjen-valinnat/', label: 'Digitaalinen itsenäisyys: 5 + 1 valintaa arkeen' },
-        { href: '/fi/blog/59/valtuustoaloite-kirkkonummen-digitaalisen-huoltovarmuuden-vahvistaminen/', label: 'Valtuustoaloite: Kirkkonummen digitaalisen huoltovarmuuden vahvistaminen' },
-    ]}
->
-    <p class="answer" slot="answer">Olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä. Aloitteemme vaatii, että julkishallinnon kriittiset digitaaliset palvelut ja tiedot pysyvät suomalaisten ja eurooppalaisten toimijoiden käsissä – EU/ETA-alueen palvelimilla. Aloite keräsi eduskuntakäsittelyyn vaadittavat 50 000 allekirjoitusta heinäkuussa 2026.</p>
-    <p class="detail" slot="detail">Digitaalinen itsenäisyys tukee eurooppalaista teknologista kehitystä, vähentää riippuvuutta yksittäisistä toimittajista ja luo paremmat edellytykset kotimaiselle ohjelmistokehitykselle. Se ei ole ideologiaa, vaan käytännön edellytys toimivalle yhteiskunnalle – ja se vahvistaa myös demokratiaa ja kansalaisten oikeuksia, luoden samalla markkinoita uudelle yritystoiminnalle. Toiminnassani minua ohjaavat oikeudenmukaisuus, tasa-arvo ja demokratia: aloitteestani Kirkkonummella liputetaan sateenkaarilipuilla kahdesti vuodessa.</p>
-</Pillar>
-
-<Plate eyebrow="Kuvat" ground="offWhite" heading="Politiikassa">
-    <PhotoStrip label="Politiikassa" lang="fi" photos={aboutPhotosBySection.politics} />
-</Plate>
-
-<Plate eyebrow="Koulutus" ground="offWhite" heading="Monialaisuus ja laaja-alainen näkemys">
+<Plate eyebrow="Näytöt" ground="offWhite" heading="Mitä olen saanut aikaan">
     <Prose>
-        <p>Olen koulutukseltani informaatioverkostojen diplomi-insinööri. Koulutusohjelma rakentuu tietotekniikan päälle, mutta laajentuu tekniikasta muun muassa estetiikkaan ja filosofiaan. Koulutus on opettanut katsomaan järjestelmiä sekä teknisinä että inhimillisinä kokonaisuuksina.</p>
-        <p>Monialaisuus on antanut minulle valmiudet toimia sujuvasti sillanrakentajana rakentamassa yhteistä ymmärrystä eri ammattiryhmien välille. Tarkastelen teknologiaa myös aina merkitysten, vaikutusten ja vastuullisuuden näkökulmasta. Käytännössä se tarkoittaa, että pystyn puhumaan sekä teknisten asiantuntijoiden että liiketoiminnan edustajien kanssa – ja varmistamaan, että ne ymmärtävät toisiaan.</p>
+        <UL>
+            <LI><strong>Kansalaisaloite.</strong> Olen <a href="/fi/blog/88/digitaalinen-itsenaisyys-mita-se-tarkoittaa/">Digitaalinen itsenäisyys -kansalaisaloitteen</a> alullepanija ja vetäjä. Aloite keräsi eduskuntakäsittelyyn vaadittavat 50 000 allekirjoitusta heinäkuussa 2026.</LI>
+            <LI><strong>Pride-liputus.</strong> Aloitteestani Kirkkonummella liputetaan sateenkaarilipuilla kahdesti vuodessa. <a href="/fi/blog/64/lippu-nousi-salkoon-mita-kirkkonummi-tekee-seuraavaksi/">Valtuusto hyväksyi aloitteen</a> 9.3.2026 äänin 30–14.</LI>
+            <LI><strong>Markkinavihreät.</strong> Perustin Markkinavihreät, Vihreiden sisällä toimivan verkoston, jota yhdistää usko siihen, että markkinatalous ja kunnianhimoinen ympäristöpolitiikka kuuluvat yhteen. Verkosto syntyi alkukesästä 2026, ja meillä on <a href="https://markkinavihreat.fi/ketka/">eduskuntavaaliehdokkaita</a> jo 11 vaalipiirissä.</LI>
+        </UL>
     </Prose>
 </Plate>
 
-<WhoBio
-    eyebrow="Arki"
-    heading="Kotona ja vapaalla"
-    photographer="Kuva: Markus Isomeri"
-    portraitAlt="Lauri Lavanti työskentelee kannettavalla tietokoneella Aalto-yliopiston päärakennuksen Amfin portailla."
-    portraitImage="Lauri-Lavanti-tyoskentelee-portailla-vaaka"
->
-    <p class="bio">Vapaa-ajallani keskiössä ovat neljä lastani. Arki koostuu harrastuksista, retkistä ja yhteisistä hetkistä. Vanhemmuus opettaa minulle paljon tunnetaidoista, vuorovaikutuksesta sekä jatkuvan harjoittelun ja kehittymisen tärkeydestä.</p>
-    <p class="bio">Lautapelit, videopelit, kirjallisuus ja joukkueurheilu ovat kulkeneet mukanani pitkään. Vaikka ruuhkavuodet rajaavat aikaa, pidän tärkeänä säilyttää tilaa myös näille kiinnostuksen kohteille, ja olenkin korvannut joukkueurheilua aktiivisella lenkkeilyllä. Yksi rakkaimpia harrastuksiani on ollut amerikkalainen jalkapallo, jossa pelasin puolustuksen linjamiestä sekä tukimiestä Aalto Predatorsissa ja Helsinki Wolverinesissa. Sain myös kunnian edustaa Suomea opiskelijamaajoukkueessa, muun muassa kaikkien aikojen ensimmäisissä yliopistotason MM-kisoissa Uppsalassa.</p>
-</WhoBio>
-
-<Plate eyebrow="Kuvat" ground="offWhite" heading="Vapaalla">
-    <PhotoStrip label="Vapaalla" lang="fi" photos={aboutPhotosBySection.leisure} />
-</Plate>
-
-<Plate eyebrow="Pelit" ground="sand" heading="Pelihyllyni" id="pelit">
+<Plate eyebrow="Kannat" ground="sand" heading="Mitä ajan eduskunnassa">
     <Prose>
-        <p>Pelaan nykyään pääasiassa Nintendo Switchillä. Tapanani on ostaa uusi peli ja pelata se kokonaan läpi ennen kuin ostan seuraavan. Toki aina välillä epäonnistun siinä ja ostan kuitenkin uuden ennen kuin edellinen on loppu.</p>
-        <p><em>Pidän taukoa pelaamisesta vaalikampanjan ajan. Tauko alkoi syksyllä 2025.</em></p>
-        <p>Peleistä olen kirjoittanut myös poliitikkona: <a href="/fi/blog/83/kansallinen-peli-instituutti/">peli-instituutti ohjaisi rahoituksen kasvaville studioille</a>.</p>
-    </Prose>
-    <GameShelf games={games} lang="fi" />
-    <Prose>
-        <p>Tietokonepelini löydät <a href="https://steamcommunity.com/id/laurilavanti/">Steam-profiilistani</a>.</p>
+        <UL>
+            <LI>Julkishallinnon kriittiset digitaaliset palvelut ja tiedot <a href="/fi/blog/82/huoltovarmuus-ei-ulotu-pilveen/">pysyvät suomalaisten ja eurooppalaisten toimijoiden käsissä</a>.</LI>
+            <LI><a href="/fi/blog/101/chat-control-ja-passirekisteri/">Yksityisviestejä ei skannata</a>, eikä passirekisterin käyttöä laajenneta.</LI>
+            <LI><a href="/fi/blog/102/kannustinloukku-puretaan-perustulolla/">Kannustinloukut puretaan perustulolla</a>, ei lisäehdoilla.</LI>
+            <LI><a href="/fi/blog/74/kolme-keinoa-yrittamisen-helpottamiseen/">Yrittämisen kynnys madaltuu</a>, kun YEL korjataan, konkurssin jälkeen saa uuden alun ja ensimmäisen työntekijän palkkaaminen helpottuu.</LI>
+            <LI><a href="/fi/blog/84/bensatuki-syventaisi-tuontiriippuvuutta/">Fossiilisia polttoaineita ei tueta uusilla tuilla</a>, ja puhtaasta sähköstä tehdään Suomen kilpailuetu.</LI>
+            <LI><a href="/fi/blog/91/keskusmetsa-on-luontoviisaan-kunnan-ensimmainen-koe/">Lähiluonto säilytetään</a>, kun kunnat ja kaupungit kasvavat.</LI>
+        </UL>
     </Prose>
 </Plate>
 
-<CurriculumVitae
-    degrees={degrees}
-    degreesTitle={degreesTitle}
-    fiduciaries={fiduciaries}
-    fiduciariesTitle={fiduciariesTitle}
-    jobExperiences={jobExperiences}
-    jobExperiencesTitle={jobExperiencesTitle}
-/>
+<Plate eyebrow="Mukaan" ground="offWhite" heading="Tule mukaan">
+    <Chips
+        ariaLabel="Tapoja tukea kampanjaa"
+        items={[
+            { href: '/fi/adoptoi/', label: 'Adoptoi kyltti' },
+            { href: '/fi/liity/', label: 'Tule mukaan' },
+            { href: '/fi/lahjoita/', label: 'Lahjoita' },
+        ]}
+    />
+</Plate>
 
-<Plate eyebrow="Muualla" ground="sand" heading="Ajatuksia muualla">
+<Plate eyebrow="Arki" ground="sand" heading="Juuret ja arki">
+    <Prose>
+        <p>Olen asunut <a href="/fi/eduskuntavaalit/kirkkonummi/">Kirkkonummella</a> kolmevuotiaasta asti ja käynyt peruskoulun, lukion ja ammattikoulun kotikunnassani. Nuorisofoorumin puheenjohtajana olin avaamassa Kirkkonummen ensimmäistä laillista graffitiseinää.</p>
+    </Prose>
+    <PhotoStrip label="Juuret" lang="fi" layout="grid" photos={aboutPhotosByGroup.early} />
+    <Prose>
+        <p>Vapaa-ajallani keskiössä ovat neljä lastani. Arki koostuu harrastuksista, retkistä ja yhteisistä hetkistä. Vanhemmuus opettaa minulle paljon tunnetaidoista, vuorovaikutuksesta sekä jatkuvan harjoittelun ja kehittymisen tärkeydestä.</p>
+        <p>Lautapelit, videopelit, kirjallisuus ja joukkueurheilu ovat kulkeneet mukanani pitkään. Yksi rakkaimpia harrastuksiani on ollut amerikkalainen jalkapallo, jossa pelasin puolustuksen linjamiehenä sekä tukimiehenä Aalto Predatorsissa ja Helsinki Wolverinesissa. Sain myös kunnian edustaa Suomea opiskelijamaajoukkueessa, muun muassa kaikkien aikojen ensimmäisissä yliopistotason MM-kisoissa Uppsalassa.</p>
+    </Prose>
+    <PhotoStrip label="Arki" lang="fi" layout="grid" photos={aboutPhotosByGroup.later} />
+</Plate>
+
+<Plate eyebrow="Muualla" ground="offWhite" heading="Ajatuksia muualla">
     <Prose>
         <p>Ajankohtaisimmat ajatukseni löydät sosiaalisen median tileiltäni.</p>
     </Prose>
-    <Chips
-        ariaLabel="Laurin sosiaalisen median tilit"
-        items={socialChips}
-    />
+    <Chips ariaLabel="Laurin sosiaalisen median tilit" items={socialChips} />
     <Prose>
         <p>Kirjoituksiani löydät sivujeni lisäksi muun muassa <a href="https://puheenvuoro.uusisuomi.fi/author/lauri-lavanti/">Uudesta Suomesta</a>, <a href="https://www.verdelehti.fi/tag/puheenvuoro/">Verdestä</a> ja paikallislehdistä, kuten Länsiväylästä. Kaikista useimmin löydät ajatuksiani <a href="https://www.kirkkonummensanomat.fi/">Kirkkonummen Sanomista</a>.</p>
-        <p>Tämä sivusto on avointa lähdekoodia: kuka tahansa voi lukea koodin ja muutoshistorian <a href="https://github.com/lapanti/lavanti.fi">GitHubissa</a>.</p>
+        <p>Koko <a href="/fi/laurista/cv/">ansioluetteloni</a> ja <a href="/fi/laurista/pelit/">pelihyllyni</a> ovat omilla sivuillaan, ja minusta on myös <a href="https://fi.wikipedia.org/wiki/Lauri_Lavanti">Wikipedia-artikkeli</a>. Tämä sivusto on avointa lähdekoodia: kuka tahansa voi lukea koodin ja muutoshistorian <a href="https://github.com/lapanti/lavanti.fi">GitHubissa</a>.</p>
     </Prose>
 </Plate>
 

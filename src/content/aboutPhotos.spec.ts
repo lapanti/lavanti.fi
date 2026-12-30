@@ -3,14 +3,14 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { jpegWidth } from '../../tests/jpegWidth'
-import { aboutPhotos, aboutPhotosBySection } from './aboutPhotos'
+import { aboutPhotos, aboutPhotosByGroup } from './aboutPhotos'
 
 const langs = ['en', 'fi', 'sv'] as const
 const originalsDir = path.resolve(__dirname, '../images/originals')
 
 describe('aboutPhotos', () => {
-    it('has twelve photos with unique slugs', () => {
-        expect(aboutPhotos).toHaveLength(12)
+    it('has five photos with unique slugs', () => {
+        expect(aboutPhotos).toHaveLength(5)
         expect(new Set(aboutPhotos.map(({ slug }) => slug)).size).toBe(aboutPhotos.length)
     })
 
@@ -31,20 +31,21 @@ describe('aboutPhotos', () => {
         }
     })
 
-    it('is in chronological order from 2005 to 2026', () => {
+    it('is in chronological order from 2005 to 2020', () => {
         const years = aboutPhotos.map(({ year }) => year)
         expect(years).toEqual([...years].sort((a, b) => a - b))
         expect(years[0]).toBe(2005)
-        expect(years.at(-1)).toBe(2026)
+        expect(years.at(-1)).toBe(2020)
     })
 
-    it('splits into three strips of four, each in chronological order', () => {
-        for (const photos of Object.values(aboutPhotosBySection)) {
-            expect(photos).toHaveLength(4)
+    it('splits into two grids of at most three, each in chronological order', () => {
+        expect(aboutPhotosByGroup.early).toHaveLength(3)
+        expect(aboutPhotosByGroup.later).toHaveLength(2)
+        for (const photos of Object.values(aboutPhotosByGroup)) {
             const years = photos.map(({ year }) => year)
             expect(years).toEqual([...years].sort((a, b) => a - b))
         }
-        expect(Object.values(aboutPhotosBySection).flat()).toHaveLength(aboutPhotos.length)
+        expect(Object.values(aboutPhotosByGroup).flat()).toHaveLength(aboutPhotos.length)
     })
 
     it('credits only the Finland–Japan photo', () => {

@@ -7,13 +7,16 @@ import { personDescription } from './person'
 type Lang = keyof typeof personDescription
 
 const FRONT = { en: 'en/index.mdx', fi: 'fi/index.mdx', sv: 'sv/index.mdx' }
-const ABOUT = { en: 'en/about/index.mdx', fi: 'fi/laurista/index.mdx', sv: 'sv/om-lauri/index.mdx' }
 const ELECTIONS = { en: 'en/elections/index.mdx', fi: 'fi/eduskuntavaalit/index.mdx', sv: 'sv/riksdagsvalet/index.mdx' }
 
 /** Frontmatter is YAML and cannot import, so these copies are literal (front FAQ, elections intro). */
 const LITERAL = [FRONT, ELECTIONS]
-/** Page bodies render the sentence from person.ts (front WhoBio, about background). */
-const IMPORTED = [FRONT, ABOUT]
+/**
+ * Page bodies render the sentence from person.ts (front WhoBio). The about pages are written in
+ * the first person and carry the sentence only in their JSON-LD, which Head.astro reads from
+ * person.ts directly.
+ */
+const IMPORTED = [FRONT]
 
 const read = (page: string) => readFileSync(join(process.cwd(), 'src/pages', page), 'utf8')
 
