@@ -60,7 +60,8 @@ Feature: llms.txt AI crawler entry-point map
     Then there is a section "## Tärkeimmät sivut"
     And it contains a markdown link to /fi/ with label "Etusivu"
     And it contains a markdown link to /fi/blog/ with label "Aiheet"
-    And it contains a markdown link to /fi/about/ with label "Laurista"
+    And it contains a markdown link to /fi/laurista/ with label "Laurista"
+    And it contains a markdown link to /fi/laurista/cv/ with label "Ansioluettelo"
     And it contains a markdown link to /fi/recommendations/ with label "Suositukset"
 
   Scenario: AI tag section appears first among tag sections
@@ -161,3 +162,4 @@ interface LlmsTxtSection {
 | 2026-09-07 | Synced spec to shipped implementation: blockquote is the election-framed bio (eduskuntavaaliehdokas), pillar links are Etusivu `/fi/`, Aiheet `/fi/blog/`, Laurista `/fi/about/`, Suositukset `/fi/recommendations/` |
 | 2026-11-05 | Post and newsletter links append the description as the llmstxt.org `: notes` summary (#1671) |
 | 2026-12-23 | Clarify that the map is optional and does not establish search visibility |
+| 2026-12-30 | Pillar links gain Ansioluettelo `/fi/laurista/cv/`, which moved off the about page |
