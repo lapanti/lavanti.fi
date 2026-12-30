@@ -137,7 +137,7 @@ Feature: About pages
   Scenario: CV page renders the full CV
     Given the CV page in any locale
     Then fiduciaries, work experience and education render in that order from the locale's cv data file
-    And the first body element is a link back to the main about page
+    And the first link in the body leads back to the main about page
 
   Scenario: Game page renders the game shelf
     Given the game page in any locale
@@ -269,12 +269,16 @@ FI source text; SV and EN are translated from the approved FI.
 | `variant`, `plated` | `split`, `true` | `split`, `true` |
 | `heroImage`, `mobileHeroImage`, `alt` | same as the main page | same as the main page |
 | `title` (FI / SV / EN) | Ansioluettelo / Meritförteckning / CV | Pelihyllyni / Min spelhylla / My game shelf |
-| `pageTitle` (FI) | `Lauri Lavannin ansioluettelo` | `Lauri Lavannin pelihylly` |
-| `description` (FI) | Luottamustoimet, työkokemus ja koulutus. | Mitä pelaan ja mitä olen viimeksi pelannut. |
+| `pageTitle` (FI) | `Ansioluettelo: työ, opinnot, luottamustoimet` | `Pelihyllyni: mitä pelaan ja pelasin viimeksi` |
+| `description` | first person; names what the page lists (positions of trust, work, education) | first person; names what the page lists and the campaign break |
+| first plate `heading` (FI) | `Mistä kokemukseni on peräisin?` | `Mitä pelaan?` |
 | `breadcrumbParent` | `about` | `about` |
 | `langAlternates` | all three locales | all three locales |
 
-SV and EN `pageTitle` and `description` are translations of the FI values.
+SV and EN values are translations of the FI values. The site-wide content validators set the
+lengths (`pageTitle` 50–60 characters with the site suffix, `description` 120–160) and require one
+question-format heading per page, which is why each sub-page opens with a headed plate. The
+link back to the main page is the first link in that plate.
 
 ### Canonical terms
 
@@ -294,7 +298,7 @@ SV and EN `pageTitle` and `description` are translations of the FI values.
 | `sidosryhm` | main page | name who: users, customers |
 | `sillanrakentaj` | main page | drop |
 | `/\bei ole [^.]{0,60}, vaan\b/` and `/\bei pohjaa\b/` | main page | state the claim directly |
-| `kandidaat` (meaning job applicants) | cv | `hakijoita` |
+| `kandidaatte` (job applicants; the degree words `kandidaatintyö` and `kandidaattivaihe` stay) | cv | `hakijoita` |
 | `vakiinnuttaen`, `saaden`, `tavaten`, `tasapainottaen` | cv | finite verbs, two sentences |
 | `observability` | cv | `havainnoitavuus` |
 | a `title:` value containing `developer`, `engineer`, `lead` or `trainee` | cv | Finnish titles |
@@ -366,3 +370,4 @@ SV and EN `pageTitle` and `description` are translations of the FI values.
 | 2026-06-03 | Initial draft: reorder sections, add theme sentence and civic section |
 | 2026-12-30 | Rewritten for #1871: short candidate page, CV and game sub-pages, first person, photo grids without sideways scroll, banned wording |
 | 2026-12-30 | Revised after two spec reviews: hero in scope, `#person` anchor, defined "body", recorded achievements, positions and photos, sub-page frontmatter, testable wording checks |
+| 2026-12-30 | Implementation: sub-page `pageTitle`, `description` and opening heading follow the content validators; the applicant ban is narrowed so that degree words stay; the identity-sentence test no longer covers the about pages |

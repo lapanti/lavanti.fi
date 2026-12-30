@@ -46,14 +46,14 @@ The CV section appears on the About page and presents Lauri's fiduciary duties, 
   - Years: `startYear === endYear ? startYear : `${startYear}–${endYear ?? ''} `` — no endYear means "present" (renders as `"2024–"`)
   - `heavy` prop passed to `LI`: `!endYear` — current/ongoing entries are rendered bold
 
-- **Usage:** `src/pages/{lang}/about/index.mdx` imports locale-specific cv data and `CurriculumVitae`, passes all six props explicitly
+- **Usage:** the CV page of each locale (`src/pages/fi/laurista/cv/index.mdx`, `src/pages/sv/om-lauri/cv/index.mdx`, `src/pages/en/about/cv/index.mdx`) imports locale-specific cv data and `CurriculumVitae`, passes all six props explicitly. The about page links to it and does not embed the CV. A change to a data file requires the `updatedDate` bump on that locale's CV page (`scripts/checks/updated-date.ts`)
 
-- **Dependencies:** `CurriculumVitae` ← `src/types/local.ts`. About page MDX ← `src/content/{lang}-cv.ts`. No build-time glob — data is statically imported.
+- **Dependencies:** `CurriculumVitae` ← `src/types/local.ts`. CV page MDX ← `src/content/{lang}-cv.ts`. No build-time glob — data is statically imported.
 
 ### Anti-Patterns
 - Do not add a `CvRow` that sets both `duty` and `title` — only one label is rendered (first truthy wins); the other is silently ignored
 - Do not change the section rendering order in `CurriculumVitae.astro` without updating all three locale data files to match — the section titles are locale-specific
-- Do not add a new locale's CV data file without also creating the About page MDX for that locale and importing from the new file
+- Do not add a new locale's CV data file without also creating the CV page MDX for that locale and importing from the new file
 - Do not use `endYear: 0` to mean "present" — omit `endYear` entirely; `!endYear` is the ongoing-entry signal
 - Do not add CV data to the component itself — all data lives in `src/content/{lang}-cv.ts`
 

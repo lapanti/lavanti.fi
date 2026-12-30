@@ -2,7 +2,14 @@
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
 > **Status**: `Active`
-> **Last updated**: 2026-10-06
+> **Last updated**: 2026-12-30
+
+> **Superseded for the about page (2026-12-30).** The about pages now show five photos in two
+> grids and no scroll row: see [About page bio narrative](../about-bio-narrative.md) § Photos. The
+> strip layout, placement and photo-count scenarios below describe the earlier design. What stays
+> in force here is the `PhotoStrip` contract (the `layout` prop, the scroll row's focus and
+> overflow rules, the join strip) and the caption, alt and source-file rules for
+> `src/content/aboutPhotos.ts`.
 
 ---
 
@@ -133,10 +140,10 @@ Feature: About page photo strips
   Scenario: Content file is complete
     Given src/content/aboutPhotos.ts
     When the unit test runs
-    Then there are exactly twelve entries with unique slugs, four per section
+    Then there are exactly five entries with unique slugs, three in "early" and two in "later"
     And every entry has alt and caption for fi, sv and en
     And every caption in every locale starts with the entry's year
-    And years are non-decreasing in array order and within each section
+    And years are non-decreasing in array order and within each group
     And, where src/images/originals/ exists, every slug has a matching file and max(widths) <= its pixel width
 
   Scenario: Join strip unaffected
@@ -160,10 +167,10 @@ export interface StripPhoto {
 }
 
 // src/content/aboutPhotos.ts
-export type AboutPhotoSection = 'leisure' | 'politics' | 'roots'
-export type TimelinePhoto = StripPhoto & { section: AboutPhotoSection; year: number }
+export type AboutPhotoGroup = 'early' | 'later'
+export type TimelinePhoto = StripPhoto & { group: AboutPhotoGroup; year: number }
 export const aboutPhotos: TimelinePhoto[]                                  // chronological
-export const aboutPhotosBySection: Record<AboutPhotoSection, TimelinePhoto[]>
+export const aboutPhotosByGroup: Record<AboutPhotoGroup, TimelinePhoto[]>
 
 // src/components/body/PhotoStrip.astro
 interface Props {
@@ -245,3 +252,4 @@ None.
 | 2026-10-06 | Initial draft (issue #1564): one 12-photo grid between Background and Pillars |
 | 2026-10-06 | Critic: scroll rows get `tabindex="0"` + `aria-label` (axe scrollable-region-focusable) |
 | 2026-10-06 | Rewritten after visual review: three thematic scroll-snap strips at the page seams; `PhotoStrip` gains the count-based `layout` rule; captions revised by Lauri; Wappu photo recaptioned as the 2015 Athene board photo |
+| 2026-12-30 | About pages moved to five photos in two grids (about-bio-narrative spec); data model follows, the earlier strip scenarios are marked superseded |
