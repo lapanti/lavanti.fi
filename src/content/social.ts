@@ -37,6 +37,7 @@ export const socialProfiles: SocialProfile[] = [
     { footer: true, icon: 'tiktok', title: 'TikTok', url: 'https://www.tiktok.com/@laurilavanti' },
     // Kept out of the footer row by choice — the icon row is already nine wide.
     { footer: false, title: 'Reddit', url: 'https://www.reddit.com/user/laurilavanti/' },
+    { footer: false, title: 'GitHub', url: 'https://github.com/lapanti' },
 ]
 
 /** Every profile, as Chips items. Contact pages append their localised RSS chip. */
