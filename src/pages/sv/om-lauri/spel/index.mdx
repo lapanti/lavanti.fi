@@ -1,0 +1,39 @@
+---
+layout: '../../../../layouts/PageLayout.astro'
+lang: sv
+pageTitle: 'Lauri Lavantis spelhylla – vad jag spelar och har spelat'
+title: 'Min spelhylla'
+description: 'Min spelhylla: vad jag spelar på Nintendo Switch, vad jag senast har spelat och hur jag betygsätter spelen. Jag tar en paus från spelandet under valkampanjen.'
+slug: 'sv/om-lauri/spel'
+langAlternates:
+    en: '/en/about/games/'
+    fi: '/fi/laurista/pelit/'
+    sv: '/sv/om-lauri/spel/'
+updatedDate: '2026-12-30'
+type: 'WebPage'
+breadcrumbParent: 'about'
+breadcrumbName: 'Min spelhylla'
+heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
+mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
+alt: 'Lauri Lavanti sitter på en utomhustrappa med en bärbar dator i knäet, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri.'
+plated: true
+variant: 'split'
+---
+
+import GameShelf from '../../../../components/GameShelf.astro'
+import Plate from '../../../../components/Plate.astro'
+import Prose from '../../../../components/Prose.astro'
+import { games } from '../../../../content/games'
+
+<Plate eyebrow="Spel" ground="sand" heading="Vad spelar jag?">
+    <Prose>
+        <p><a href="/sv/om-lauri/">Tillbaka till sidan Om Lauri</a></p>
+        <p>Nuförtiden spelar jag främst på Nintendo Switch. Jag brukar köpa ett nytt spel och spela igenom det helt innan jag köper följande. Visst misslyckas jag med det ibland och köper ändå ett nytt innan det förra är slut.</p>
+        <p><em>Jag tar en paus från spelandet under valkampanjen. Pausen började hösten 2025.</em></p>
+        <p>Jag har också skrivit om spel som politiker: <a href="/sv/blog/83/nationellt-spelinstitut/">ett spelinstitut skulle styra finansieringen till växande studior</a>.</p>
+    </Prose>
+    <GameShelf games={games} lang="sv" />
+    <Prose>
+        <p>Mina datorspel hittar du på <a href="https://steamcommunity.com/id/laurilavanti/">min Steam-profil</a>.</p>
+    </Prose>
+</Plate>

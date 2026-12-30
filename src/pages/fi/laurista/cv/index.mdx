@@ -1,0 +1,42 @@
+---
+layout: '../../../../layouts/PageLayout.astro'
+lang: fi
+pageTitle: 'Ansioluettelo: työ, opinnot, luottamustoimet'
+title: 'Ansioluettelo'
+description: 'Ansioluetteloni: luottamustoimeni Kirkkonummen kunnanvaltuustossa ja järjestöissä, työkokemukseni ohjelmistokehittäjänä ja koulutukseni Aalto-yliopistossa.'
+slug: 'fi/laurista/cv'
+langAlternates:
+    en: '/en/about/cv/'
+    fi: '/fi/laurista/cv/'
+    sv: '/sv/om-lauri/cv/'
+updatedDate: '2026-12-30'
+type: 'WebPage'
+breadcrumbParent: 'about'
+breadcrumbName: 'Ansioluettelo'
+heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
+mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
+alt: 'Lauri Lavanti istuu ulkoportailla kannettava tietokone sylissään, yllään tummansininen pikkutakki ja kukkakuvioinen paita. Kuva: Markus Isomeri.'
+plated: true
+variant: 'split'
+---
+
+import CurriculumVitae from '../../../../components/CurriculumVitae.astro'
+import Plate from '../../../../components/Plate.astro'
+import Prose from '../../../../components/Prose.astro'
+import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../../content/fi-cv'
+
+<Plate eyebrow="Kokemus" ground="sand" heading="Mistä kokemukseni on peräisin?">
+    <Prose>
+        <p><a href="/fi/laurista/">Takaisin sivulle Laurista</a></p>
+        <p>Tälle sivulle olen koonnut luottamustoimeni, työkokemukseni ja koulutukseni.</p>
+    </Prose>
+</Plate>
+
+<CurriculumVitae
+    degrees={degrees}
+    degreesTitle={degreesTitle}
+    fiduciaries={fiduciaries}
+    fiduciariesTitle={fiduciariesTitle}
+    jobExperiences={jobExperiences}
+    jobExperiencesTitle={jobExperiencesTitle}
+/>

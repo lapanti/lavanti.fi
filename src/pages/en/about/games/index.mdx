@@ -1,0 +1,39 @@
+---
+layout: '../../../../layouts/PageLayout.astro'
+lang: en
+pageTitle: "Lauri Lavanti's game shelf – what I play and have played"
+title: 'My game shelf'
+description: 'My game shelf: what I play on the Nintendo Switch, what I played last and how I rate the games. I am taking a break from gaming during the election campaign.'
+slug: 'en/about/games'
+langAlternates:
+    en: '/en/about/games/'
+    fi: '/fi/laurista/pelit/'
+    sv: '/sv/om-lauri/spel/'
+updatedDate: '2026-12-30'
+type: 'WebPage'
+breadcrumbParent: 'about'
+breadcrumbName: 'My game shelf'
+heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
+mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
+alt: 'Lauri Lavanti sits on outdoor stone steps with a laptop on his lap, wearing a navy blazer and a floral shirt. Photo: Markus Isomeri.'
+plated: true
+variant: 'split'
+---
+
+import GameShelf from '../../../../components/GameShelf.astro'
+import Plate from '../../../../components/Plate.astro'
+import Prose from '../../../../components/Prose.astro'
+import { games } from '../../../../content/games'
+
+<Plate eyebrow="Games" ground="sand" heading="What am I playing?">
+    <Prose>
+        <p><a href="/en/about/">Back to About Lauri</a></p>
+        <p>These days I mostly play on the Nintendo Switch. My habit is to buy a new game and play it all the way through before I buy the next one. Of course, every now and then I fail and buy a new one before the previous one is finished.</p>
+        <p><em>I am taking a break from gaming for the duration of the election campaign. The break began in autumn 2025.</em></p>
+        <p>I have also written about games as a politician: <a href="/en/blog/83/national-games-institute/">a games institute would steer funding to growing studios</a>.</p>
+    </Prose>
+    <GameShelf games={games} lang="en" />
+    <Prose>
+        <p>You can find my computer games on <a href="https://steamcommunity.com/id/laurilavanti/">my Steam profile</a>.</p>
+    </Prose>
+</Plate>
