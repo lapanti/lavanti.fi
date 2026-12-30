@@ -23,6 +23,7 @@ const PILLAR_LINKS = [
     { label: 'Miksi insinööri eduskuntaan?', url: '/fi/blog/107/insinoori-eduskuntaan/' },
     { label: 'Aiheet', url: '/fi/blog/' },
     { label: 'Laurista', url: '/fi/laurista/' },
+    { label: 'Ansioluettelo', url: '/fi/laurista/cv/' },
     { label: 'Suositukset', url: '/fi/suositukset/' },
     { label: 'Uutiskirjeen arkisto', url: '/fi/uutiskirje/arkisto/' },
 ]

@@ -127,6 +127,10 @@ describe('buildLlmsTxt — pillar pages section', () => {
         expect(content).toContain('[Laurista](https://lavanti.fi/fi/laurista/)')
     })
 
+    it('links the CV page next to Laurista', () => {
+        expect(content).toContain('[Ansioluettelo](https://lavanti.fi/fi/laurista/cv/)')
+    })
+
     it('links Suositukset to /fi/suositukset/ with trailing slash', () => {
         expect(content).toContain('[Suositukset](https://lavanti.fi/fi/suositukset/)')
     })
