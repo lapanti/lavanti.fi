@@ -34,14 +34,15 @@ available to readers and machines without standing between a voter and the argum
 - `scripts/checks/updated-date.ts`: `games.json` maps to the three game pages; the CV data files
   map to the three CV pages
 - `llms.txt`: adds the FI CV page next to the existing about link
-- Redirects for the old in-page game anchor are not possible (fragments never reach the server);
-  the main page keeps a visible link to the game page instead
+- Photos on the main page: grid layout only, at most two strips of three photos
 - Pride wording on the Kirkkonummi pages (fi/sv/en): the flagging happens twice a year
 
 ### Out of scope
 - `PERSON_ID` and the shape of the `Person` / `ProfilePage` JSON-LD ([jsonld-person](./seo/jsonld-person.md))
 - `CurriculumVitae` and `GameShelf` component internals and the `CvRow` type
 - New photos, new hero images, new components other than what a sub-page route needs
+- The `scroll` layout of `PhotoStrip` itself; it stays in the component, unused on the about pages
+- The old `#pelit` anchor on the main page; it is dropped without a replacement
 - Main navigation: the sub-pages are not added to the header or footer menus
 - Front page and elections page copy
 - Newsletter signup component
@@ -104,10 +105,11 @@ Feature: About pages
     And the page emits ProfilePage JSON-LD with mainEntity @id https://lavanti.fi/fi/laurista/#person
     And a visible link to the Wikipedia article is present
 
-  Scenario: One photo strip
-    Given the main about page in any locale
-    Then exactly one PhotoStrip is rendered, in the "Roots and everyday life" section
-    And it contains all about photos in chronological order
+  Scenario: Photos never scroll sideways
+    Given the main about page in any locale at any viewport width
+    Then at most two PhotoStrips are rendered
+    And each has at most three photos and uses the grid layout
+    And no element inside main scrolls horizontally
 
   # ── Sub-pages ────────────────────────────────────────────────────────────────
 
@@ -172,7 +174,7 @@ No new data types. Existing data moves with its component:
 |------|-------------|
 | `src/content/{fi,sv,en}-cv.ts` | CV page of that locale |
 | `src/content/games.json` | Three game pages |
-| `src/content/aboutPhotos.ts` | Main page, one strip, sorted by `year` |
+| `src/content/aboutPhotos.ts` | Main page: up to six selected photos in two grids (roots and everyday life; politics) |
 | `personDescription` (`src/content/person.ts`) | JSON-LD and meta only |
 
 Sub-page frontmatter follows the [Pages Spec](./pages/spec.md): `type: 'WebPage'`, own `slug`,
@@ -208,8 +210,8 @@ Canonical terms:
 - [Pages Spec](./pages/spec.md) — MDX page structure, frontmatter schema, layouts
 - [CV Spec](./cv/spec.md) — component and data files; its "Usage" line moves to the CV pages
 - [Person JSON-LD](./seo/jsonld-person.md) — `PERSON_ID`, `ProfilePage`, visible Wikipedia link
-- [About photo strips](./pages/about-photo-timeline.md) — three thematic strips become one
-  chronological strip; that spec is updated in the same change
+- [About photo strips](./pages/about-photo-timeline.md) — three scroll strips of four become at
+  most two grids of three; that spec is updated in the same change
 - [llms.txt](./seo/llms-txt.md) — pillar links gain the CV page
 
 ---
@@ -227,18 +229,32 @@ Canonical terms:
   education and digital rights together.
 - **Do not** repeat a fact. Candidacy, council role and Kirkkonummi roots are each stated once.
 - **Do not** add sub-pages to the main navigation; they are detail pages.
+- **Do not** put a horizontally scrolling row on the page. A reader scrolling down should never
+  have to change direction to see content; show fewer photos instead.
+- **Do not** list a role or a proposal as an achievement. An achievement is a result: something
+  passed, collected, founded or won.
 - **Do not** translate before the FI copy is approved; SV and EN follow the approved FI text.
 - **Do not** use "digitaalinen riippumattomuus" or "lead software developer".
 
 ---
 
+## Decisions
+
+| # | Decision | Date |
+|---|----------|------|
+| 1 | The body says "pankissa"; the employer is named only on the CV page | 2026-12-30 |
+| 2 | No horizontal scroll for photos; fewer photos in grids | 2026-12-30 |
+| 3 | The `#pelit` anchor is dropped | 2026-12-30 |
+| 4 | Achievements 1 and 2: the citizens' initiative (50,000 signatures, July 2026) and the Pride flagging initiative (approved 30–14 on 9 March 2026) | 2026-12-30 |
+
 ## Open questions
 
 | # | Question | Default if unanswered |
 |---|----------|-----------------------|
-| 1 | Name the employer in the main page body? | Keep "pankissa"; the CV page names it |
-| 2 | Which 3–4 achievements? | Citizens' initiative (50,000 signatures, July 2026); Pride flagging initiative (approved 30–14 on 9 March 2026); Greens' budget work in Kirkkonummi since 2025; 2025 municipal election result as local chair |
+| 1 | Achievement 3 | Founding Markkinavihreät, with the founding year and member count |
+| 2 | Achievement 4 | A budget amendment that passed, with its euro amount; if none passed, the 2025 municipal election result as local chair, with seat numbers |
 | 3 | Which 4–6 positions? | Chosen by the author when the FI copy is written |
+| 4 | Which six photos? | Chosen by the author; the rest stay in `aboutPhotos.ts` unrendered |
 
 ---
 
@@ -247,4 +263,4 @@ Canonical terms:
 | Date | Change |
 |------|--------|
 | 2026-06-03 | Initial draft: reorder sections, add theme sentence and civic section |
-| 2026-12-30 | Rewritten for #1871: short candidate page, CV and game sub-pages, first person, one photo strip, banned wording |
+| 2026-12-30 | Rewritten for #1871: short candidate page, CV and game sub-pages, first person, photo grids without sideways scroll, banned wording |
