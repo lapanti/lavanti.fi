@@ -8,45 +8,45 @@
     - text: Who
     - heading "Lauri in TL;DR-format" [level=2]
     - list:
-      - listitem: /The Greens' parliamentary candidate in the Uusimaa electoral district in the \d+ elections\./
+      - listitem: /Greens' candidate for parliament in Uusimaa in \d+\./
       - listitem: Municipal councillor in Kirkkonummi, chair of the Green council group.
-      - listitem: Over a decade of experience building secure software, lead developer at a bank.
-      - listitem: Master of Science (Tech.), Information Networks, Aalto University.
-      - listitem: Has lived in Kirkkonummi since the age of 3, four children.
+      - listitem: Over a decade building secure software, lead developer at a bank.
+      - listitem: MSc (Tech.) in Information Networks, Aalto University.
+      - listitem: In Kirkkonummi since age 3, four children.
     - text: Politics
     - heading "Why did I get into politics?" [level=2]
-    - paragraph: Society is rapidly becoming digitalized, but public administration and decision-making do not often keep pace with developments. AI is reshaping work, services, and trust in digital systems. We need people in decision-making positions who understand technology at a practical level.
-    - paragraph: I work as a lead developer and am responsible for the technical solutions of our team’s services. I make sure that solutions are not only functional today, but also secure and maintainable tomorrow. My MSc in information networks taught me to view systems as both technical and human wholes. Lawmaking needs the same, because a law is a system that has to work in people’s everyday lives.
-    - paragraph: In politics, I focus particularly on AI, economic policy, and digitalisation — as well as on how Finland can remain competitive while safeguarding privacy and digital independence. In my work I am guided by justice, equality, and democracy.
+    - paragraph: Society keeps digitalising, but public administration and decision-making often fail to keep pace. AI is reshaping work, services and trust in digital systems. We need decision-makers who understand technology in practice.
+    - paragraph: "As a lead developer I am responsible for the technical solutions of our team’s services. I make sure they work today and stay secure and maintainable tomorrow. My MSc in information networks taught me to see systems as both technical and human. Lawmaking needs the same: a law is a system that has to work in people’s everyday lives."
+    - paragraph: In politics I focus on AI, the economy and digitalisation, and on how Finland stays competitive while safeguarding privacy and digital independence. I am guided by justice, equality and democracy.
     - paragraph:
-      - text: I wrote more about my candidacy in its
+      - text: More on my candidacy is in the
       - link "announcement":
         - /url: /en/blog/67/my-candidacy-for-parliament/
       - text: ", and in"
       - link "Why an engineer in Parliament?":
         - /url: /en/blog/107/why-an-engineer-in-parliament/
-      - text: I explain how an engineer’s training helps a lawmaker.
+      - text: explains how an engineer’s training helps a lawmaker.
     - text: Results
     - heading "What I have achieved" [level=2]
     - list:
       - listitem:
         - text: —
         - strong: Citizens’ initiative.
-        - text: I am the initiator and driving force of the
+        - text: I started and lead the
         - link "Digital Independence citizens’ initiative":
           - /url: /en/blog/88/digital-independence-what-it-means/
-        - text: /\. The initiative collected the \d+,\d+ signatures required for parliamentary consideration in July \d+\./
+        - text: /\. In July \d+ it collected the \d+,\d+ signatures required for parliamentary consideration\./
       - listitem:
         - text: —
         - strong: Pride flagging.
-        - text: On my initiative, Kirkkonummi flies the rainbow flag twice a year.
-        - link "The council approved the initiative":
+        - text: "On my initiative, Kirkkonummi flies the rainbow flag twice a year: in Helsinki Pride week and in the September week of the parishes’ rainbow service."
+        - link "The council approved it":
           - /url: /en/blog/64/the-flag-is-up-what-does-kirkkonummi-do-next/
         - text: /on 9 March \d+ by \d+ votes to \d+\./
       - listitem:
         - text: —
         - strong: Markkinavihreät.
-        - text: /I founded Markkinavihreät, a network within the Greens united by a belief that market economics and ambitious environmental policy belong together\. The network was formed in early summer \d+, and we already have/
+        - text: /I founded Markkinavihreät, a network within the Greens built on the belief that market economics and ambitious environmental policy belong together\. It was formed in early summer \d+ and already has/
         - link "parliamentary candidates":
           - /url: https://markkinavihreat.fi/ketka/
         - text: /in \d+ electoral districts\./
@@ -55,24 +55,24 @@
     - list:
       - listitem:
         - text: — Critical public digital services and data
-        - link "remain in the hands of Finnish and European actors":
+        - link "stay in Finnish and European hands":
           - /url: /en/blog/82/security-of-supply-ends-at-the-cloud/
         - text: .
       - listitem:
         - text: —
         - link "Private messages are not scanned":
           - /url: /en/blog/101/chat-control-and-passport-register/
-        - text: ", and the use of the passport register is not widened."
+        - text: ", and use of the passport register is not widened."
       - listitem:
         - text: —
         - link "Incentive traps are removed with basic income":
           - /url: /en/blog/102/basic-income-removes-incentive-traps/
-        - text: ", not with more conditions."
+        - text: ", not more conditions."
       - listitem:
         - text: —
-        - link "The threshold for entrepreneurship comes down":
+        - link "Starting a business gets easier":
           - /url: /en/blog/74/three-ways-to-make-entrepreneurship-easier/
-        - text: when the YEL pension scheme is fixed, a bankruptcy can be followed by a fresh start, and hiring a first employee gets easier.
+        - text: when the YEL pension scheme is fixed, bankruptcy allows a fresh start and hiring a first employee is simpler.
       - listitem:
         - text: —
         - link "Fossil fuels get no new subsidies":
@@ -83,25 +83,25 @@
         - link "Local nature is preserved":
           - /url: /en/blog/91/central-forest-is-the-first-test-for-a-nature-wise-municipality/
         - text: as municipalities and cities grow.
-    - text: Join in
+    - text: Join
     - heading "Get involved" [level=2]
     - list "Ways to support the campaign":
       - listitem:
         - link "Adopt a sign":
           - /url: /en/adopt/
       - listitem:
-        - link "Join the campaign":
+        - link "Join in":
           - /url: /en/join/
       - listitem:
         - link "Donate":
           - /url: /en/donate/
-    - text: Everyday life
+    - text: Life
     - heading "Roots and everyday life" [level=2]
     - paragraph:
       - text: I have lived in
       - link "Kirkkonummi":
         - /url: /en/elections/kirkkonummi/
-      - text: since the age of three and attended comprehensive school, upper secondary school, and vocational school in my home municipality. As chair of the youth forum, I helped open Kirkkonummi’s first legal graffiti wall.
+      - text: since I was three and went to comprehensive, upper secondary and vocational school here. As chair of the youth forum, I helped open Kirkkonummi’s first legal graffiti wall.
     - list:
       - listitem:
         - figure /\d+ – On the way to the island cottage/:
@@ -115,8 +115,8 @@
         - figure /\d+ – Military service/:
           - img "Lauri Lavanti in a green beret and camouflage uniform in front of a red-brick barracks wall."
           - text: ""
-    - paragraph: My four children are the focus of my free time. Everyday life consists of hobbies, excursions, and moments spent together. Parenting teaches me a lot about emotional skills, interaction, and the importance of continuous practice and development.
-    - paragraph: Board games, video games, literature, and team sports have been a part of my life for a long time. One of my dearest hobbies has been American football, where I played defensive lineman and long snapper for Aalto Predators and the Helsinki Wolverines. I also had the honour of representing Finland on the student national team, including at the first-ever university-level World Championships in Uppsala.
+    - paragraph: My free time centres on my four children. Everyday life is hobbies, excursions and time together. Parenting teaches me a lot about emotional skills, interaction and the value of continuous practice.
+    - paragraph: "Board games, video games, literature and team sports have long been part of my life. One of my dearest hobbies has been American football: I played defensive lineman and long snapper for Aalto Predators and the Helsinki Wolverines. I also had the honour of representing Finland on the student national team, including at the first university World Championships in Uppsala."
     - list:
       - listitem:
         - 'figure /\d+ – Finland student national team, Finland–Japan Photo: Jari Turunen/':
@@ -128,7 +128,7 @@
           - text: ""
     - text: Elsewhere
     - heading "Thoughts elsewhere" [level=2]
-    - paragraph: You can find my latest thoughts on my social media accounts.
+    - paragraph: My latest thoughts are on social media.
     - list "Lauri's social media accounts":
       - listitem:
         - link "Mastodon":
@@ -161,13 +161,13 @@
         - link "GitHub":
           - /url: https://github.com/lapanti
     - paragraph:
-      - text: Beyond my own site, you can find my writing at
+      - text: Beyond this site, I write for
       - link "Uusi Suomi":
         - /url: https://puheenvuoro.uusisuomi.fi/author/lauri-lavanti/
       - text: ","
       - link "Verde":
         - /url: https://www.verdelehti.fi/tag/puheenvuoro/
-      - text: ", and local papers such as Länsiväylä. You’ll most often find my thoughts in"
+      - text: and local papers such as Länsiväylä, and most often for
       - link "Kirkkonummen Sanomat":
         - /url: https://www.kirkkonummensanomat.fi/
       - text: .
@@ -178,10 +178,10 @@
       - text: and my
       - link "game shelf":
         - /url: /en/about/games/
-      - text: are on their own pages, and there is also a
+      - text: have their own pages, and there is a
       - link "Wikipedia article":
         - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
-      - text: "about me (in Finnish). This site is open source: anyone can read the code and its change history on"
+      - text: "about me, in Finnish. This site is open source: anyone can read its code and history on"
       - link "GitHub":
         - /url: https://github.com/lapanti/lavanti.fi
       - text: .

@@ -9,18 +9,18 @@
     - heading "Lauri i korthet" [level=2]
     - list:
       - listitem: /De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet \d+\./
-      - listitem: Kommunfullmäktigeledamot i Kyrkslätt, ordförande för Gröna fullmäktigegruppen.
+      - listitem: Kommunfullmäktigeledamot i Kyrkslätt, ordförande för De Grönas fullmäktigegrupp.
       - listitem: Över ett decennium av erfarenhet av att bygga säker mjukvara, ledande programutvecklare på en bank.
       - listitem: Diplomingenjör i informationsnätverk, Aalto-universitetet.
       - listitem: Bott i Kyrkslätt sedan 3 års ålder, fyra barn.
     - text: Politik
     - heading "Varför gick jag in i politiken?" [level=2]
-    - paragraph: Samhället digitaliseras kontinuerligt, men den offentliga förvaltningen och beslutsfattandet hänger inte ofta med i utvecklingen. AI förändrar arbete, tjänster och förtroendet för digitala system. Vi behöver människor i beslutsfattande positioner som förstår teknologi på en praktisk nivå.
+    - paragraph: Samhället digitaliseras kontinuerligt, men den offentliga förvaltningen och beslutsfattandet hänger ofta inte med i utvecklingen. AI förändrar arbete, tjänster och förtroendet för digitala system. Vi behöver beslutsfattare som förstår teknologi i praktiken.
     - paragraph: Jag arbetar som ledande programutvecklare och ansvarar för de tekniska lösningarna i vårt teams tjänster. Jag ser till att lösningarna inte bara fungerar idag, utan också är säkra och underhållbara imorgon. Utbildningen till diplomingenjör i informationsnätverk lärde mig att se system som både tekniska och mänskliga helheter. Detsamma behövs i lagstiftningen, eftersom en lag är ett system som ska fungera i människors vardag.
     - paragraph: I politiken fokuserar jag särskilt på AI, ekonomisk politik och digitalisering – samt på hur Finland kan förbli konkurrenskraftigt samtidigt som vi säkerställer integritetsskydd och digital självständighet. I mitt arbete vägleds jag av rättvisa, jämlikhet och demokrati.
     - paragraph:
-      - text: Jag berättade mer om min kandidatur i dess
-      - link "offentliggörande":
+      - text: Mer om min kandidatur finns i
+      - link "offentliggörandet":
         - /url: /sv/blog/67/min-kandidatur-i-riksdagsvalet/
       - text: ", och i texten"
       - link "Varför en ingenjör till riksdagen?":
@@ -35,11 +35,11 @@
         - text: Jag är initiativtagare och drivande kraft bakom
         - link "medborgarinitiativet Digital självständighet":
           - /url: /sv/blog/88/digital-sjalvstandighet-vad-betyder-det/
-        - text: /\. Initiativet samlade in de \d+ \d+ underskrifter som krävs för riksdagsbehandling i juli \d+\./
+        - text: /\. I juli \d+ samlade initiativet in de \d+ \d+ underskrifter som krävs för riksdagsbehandling\./
       - listitem:
         - text: —
         - strong: Prideflaggning.
-        - text: På mitt initiativ hissar Kyrkslätt regnbågsflaggan två gånger om året.
+        - text: "På mitt initiativ hissar Kyrkslätt regnbågsflaggan två gånger om året: under Helsingfors Pride-veckan och i september under veckan för församlingarnas regnbågsmässa."
         - link "Fullmäktige godkände initiativet":
           - /url: /sv/blog/64/flaggan-hissades-vad-gor-kyrkslatt-nasta/
         - text: /den 9 mars \d+ med rösterna \d+–\d+\./
@@ -128,7 +128,7 @@
           - text: ""
     - text: Annanstans
     - heading "Tankar på andra platser" [level=2]
-    - paragraph: Mina senaste tankar hittar du på mina sociala medier-konton.
+    - paragraph: Mina senaste tankar hittar du i sociala medier.
     - list "Lauris konton i sociala medier":
       - listitem:
         - link "Mastodon":
@@ -161,13 +161,13 @@
         - link "GitHub":
           - /url: https://github.com/lapanti
     - paragraph:
-      - text: Utöver min egen webbplats hittar du mina texter bland annat i
+      - text: Utöver den här webbplatsen skriver jag bland annat i
       - link "Uusi Suomi":
         - /url: https://puheenvuoro.uusisuomi.fi/author/lauri-lavanti/
       - text: ","
       - link "Verde":
         - /url: https://www.verdelehti.fi/tag/puheenvuoro/
-      - text: och lokaltidningar som Länsiväylä. Oftast hittar du mina tankar i
+      - text: och lokaltidningar som Länsiväylä, oftast i
       - link "Kirkkonummen Sanomat":
         - /url: https://www.kirkkonummensanomat.fi/
       - text: .
@@ -178,7 +178,7 @@
       - text: och min
       - link "spelhylla":
         - /url: /sv/om-lauri/spel/
-      - text: finns på egna sidor, och det finns också en
+      - text: finns på egna sidor, och det finns en
       - link "Wikipedia-artikel":
         - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
       - text: "om mig (på finska). Den här webbplatsen har öppen källkod: vem som helst kan läsa koden och ändringshistoriken på"
