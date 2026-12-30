@@ -48,7 +48,8 @@ export class AboutSubPage extends AnyPage {
         expect(breadcrumbs.join('')).toContain(`https://lavanti.fi${aboutHref[this.lang]}`)
 
         if (this.kind === 'cv') {
-            await expect(this.page.getByRole('heading', { level: 2 })).toHaveCount(4)
+            // The opening plate and the three CV sections; the footer has headings of its own.
+            await expect(this.page.locator('main h2')).toHaveCount(4)
         } else {
             await expect(this.page.locator('main a[href^="https://steamcommunity.com/"]')).toHaveCount(1)
         }
