@@ -1,10 +1,10 @@
 ---
 layout: '../../../layouts/PageLayout.astro'
 lang: sv
-pageTitle: 'Teknikexpert till riksdagen – Om Lauri'
-title: 'Kompetens'
-emphasis: 'till riksdagen'
-intro: 'Lauri Lavanti bygger mjukvara på en bank och fattar beslut i kommunfullmäktige. Hans syn på teknologi är grundad i praktisk erfarenhet och kompetens – inte i hype eller att stå vid sidlinjen.'
+pageTitle: 'Lauri Lavanti – vem jag är och vad jag driver i riksdagen'
+title: 'Lauri'
+emphasis: 'Lavanti'
+intro: 'Jag bygger mjukvara på en bank och fattar beslut i kommunfullmäktige i Kyrkslätt. Jag är De Grönas kandidat i Nylands valkrets i riksdagsvalet 2027. Min syn på teknologi är grundad i praktisk erfarenhet och kompetens.'
 description: 'Jag är ledande programutvecklare på en bank, diplomingenjör från Aalto-universitetet, kommunfullmäktigeledamot i Kyrkslätt och De Grönas kandidat i Nyland.'
 slug: 'sv/om-lauri'
 langAlternates:
@@ -20,168 +20,93 @@ plated: true
 variant: 'split'
 ---
 
-import CurriculumVitae from '../../../components/CurriculumVitae.astro'
-import Chips from '../../../components/Chips.astro'
-import Eyebrow from '../../../components/Eyebrow.astro'
-import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro'
-import Pillar from '../../../components/frontPage/Pillar.astro'
-import WhoBio from '../../../components/frontPage/WhoBio.astro'
-import FactsList from '../../../components/FactsList.astro'
-import GameShelf from '../../../components/GameShelf.astro'
-import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import PhotoStrip from '../../../components/body/PhotoStrip.astro'
+import Chips from '../../../components/Chips.astro'
+import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro'
+import FactsList from '../../../components/FactsList.astro'
+import LI from '../../../components/LI.astro'
+import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import Plate from '../../../components/Plate.astro'
 import Prose from '../../../components/Prose.astro'
-import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../content/sv-cv'
-import { aboutPhotosBySection } from '../../../content/aboutPhotos'
-import { games } from '../../../content/games'
-import { personDescription } from '../../../content/person'
+import UL from '../../../components/UL.astro'
+import { aboutPhotosByGroup } from '../../../content/aboutPhotos'
 import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Vem" ground="offWhite" heading="Lauri i korthet" id="brief">
     <FactsList
         items={[
             'De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet 2027.',
-            'Förenar praktisk teknologikompetens med ekonomiskt tänkande och samhällsansvar.',
-            'Över ett decennium av erfarenhet av att bygga säker mjukvara, ledande programutvecklare på en bank.',
             'Kommunfullmäktigeledamot i Kyrkslätt, ordförande för Gröna fullmäktigegruppen.',
-            'Bott i Kyrkslätt sedan 3 års ålder.',
+            'Över ett decennium av erfarenhet av att bygga säker mjukvara, ledande programutvecklare på en bank.',
             'Diplomingenjör i informationsnätverk, Aalto-universitetet.',
-            'Driver för digital självständighet, integritetsskydd och ett förnuftigt användande av AI.',
-            'Fyra barn.',
+            'Bott i Kyrkslätt sedan 3 års ålder, fyra barn.',
         ]}
     />
 </Plate>
 
-<Plate ground="sand">
-    <Eyebrow>Bakgrund</Eyebrow>
+<Plate eyebrow="Politik" ground="sand" heading="Varför gick jag in i politiken?">
     <Prose>
-        <p>{personDescription.sv}</p>
-        <p>Han är ordförande för De Grönas fullmäktigegrupp i Kyrkslätt, och praktisk information om kandidaturen finns på <a href="/sv/riksdagsvalet/">riksdagsvalssidan</a>. Han har bott i <a href="/sv/riksdagsvalet/kyrkslatt/">Kyrkslätt</a> sedan tre års ålder och gick grundskolan, gymnasiet och yrkesskolan i sin hemkommun. Han fokuserar på AI, ekonomisk politik, <a href="/sv/kategori/foretagande/">företagande</a> samt digital självständighet. Digital självständighet, integritetsskydd och ansvarsfull implementering av AI är delar av samma helhet: hur vi bygger teknologisk utveckling som är både konkurrenskraftig och hållbar.</p>
-        <p>Lauri berättade mer om sin kandidatur i dess <a href="/sv/blog/67/min-kandidatur-i-riksdagsvalet/">offentliggörande</a>, och i texten <a href="/sv/blog/107/en-ingenjor-till-riksdagen/">Varför en ingenjör till riksdagen?</a> berättar han vad en ingenjör tillför lagstiftningen. Lauri har också en <a href="https://fi.wikipedia.org/wiki/Lauri_Lavanti">Wikipedia-artikel</a> (på finska).</p>
+        <p>Samhället digitaliseras kontinuerligt, men den offentliga förvaltningen och beslutsfattandet hänger inte ofta med i utvecklingen. AI förändrar arbete, tjänster och förtroendet för digitala system. Vi behöver människor i beslutsfattande positioner som förstår teknologi på en praktisk nivå.</p>
+        <p>Jag arbetar som ledande programutvecklare och ansvarar för de tekniska lösningarna i vårt teams tjänster. Jag ser till att lösningarna inte bara fungerar idag, utan också är säkra och underhållbara imorgon. Utbildningen till diplomingenjör i informationsnätverk lärde mig att se system som både tekniska och mänskliga helheter. Detsamma behövs i lagstiftningen, eftersom en lag är ett system som ska fungera i människors vardag.</p>
+        <p>I politiken fokuserar jag särskilt på AI, ekonomisk politik och digitalisering – samt på hur Finland kan förbli konkurrenskraftigt samtidigt som vi säkerställer integritetsskydd och digital självständighet. I mitt arbete vägleds jag av rättvisa, jämlikhet och demokrati.</p>
+        <p>Jag berättade mer om min kandidatur i dess <a href="/sv/blog/67/min-kandidatur-i-riksdagsvalet/">offentliggörande</a>, och i texten <a href="/sv/blog/107/en-ingenjor-till-riksdagen/">Varför en ingenjör till riksdagen?</a> berättar jag vilken nytta en lagstiftare har av en ingenjörsutbildning.</p>
     </Prose>
 </Plate>
 
-<Plate eyebrow="Bilder" ground="offWhite" heading="Rötter">
-    <PhotoStrip label="Rötter" lang="sv" photos={aboutPhotosBySection.roots} />
-</Plate>
-
-<Pillar
-    eyebrow="Arbete"
-    heading="En teknologi­expert som förenar konkurrens­kraft och integritets­skydd"
-    tone="oat"
-    vocab={[
-        { href: '/sv/kategori/artificiell-intelligens/', label: 'AI' },
-        { href: '/sv/kategori/digitalisering/', label: 'Digitalisering' },
-        { href: '/sv/kategori/ekonomi/', label: 'Ekonomi' },
-        { href: '/sv/kategori/integritetsskydd/', label: 'Integritetsskydd' },
-    ]}
-    reads={[
-        { href: '/sv/blog/57/ai-forandrar-vad-utvecklare-far-betalt-for/', label: 'AI förändrar vad utvecklare får betalt för' },
-        { href: '/sv/blog/60/ai-hjalper-till-att-sakra-kommunala-tjanster-men-det-kostar/', label: 'AI hjälper till att trygga kommunala tjänster, men det är inte gratis' },
-    ]}
->
-    <p class="answer" slot="answer">Jag arbetar som ledande programutvecklare och ansvarar för de tekniska lösningarna i vårt teams tjänster. I mitt arbete står planering, utveckling och underhåll av krävande helheter i centrum. Jag leder tekniska riktlinjer, bygger teamets AI-verktyg och för en aktiv dialog med intressenter för att säkerställa att lösningarna motsvarar verkliga behov och håller över tid.</p>
-    <p class="detail" slot="detail">Digitalisering är inte bara en teknisk fråga för mig, utan också en samhällelig och etisk. Jag ser till att lösningarna inte bara fungerar idag, utan också är säkra och underhållbara imorgon. Teknologin ska vara säker, funktionell och tjäna människan. Finland har varit ett föregångsland inom högteknologi i decennier. AI förändrar arbete, tjänster och förtroendet för digitala system. Vi behöver människor i beslutsfattande positioner som förstår teknologi på en praktisk nivå.</p>
-</Pillar>
-
-<Pillar
-    eyebrow="Politik"
-    heading="Varför gick jag in i politiken?"
-    tone="peach"
-    vocab={[
-        { href: '/sv/kategori/artificiell-intelligens/', label: 'AI' },
-        { href: '/sv/kategori/ekonomi/', label: 'Ekonomi' },
-        { href: '/sv/kategori/bildning/', label: 'Lärande' },
-        { href: '/sv/kategori/frihet/', label: 'Frihet' },
-        { href: '/sv/kategori/digital-sjalvstandighet/', label: 'Digital självständighet' },
-    ]}
-    reads={[
-        { href: '/sv/blog/62/de-grona-marknadsekonomiets-sanna-forsvarare/', label: 'De gröna – Marknadsekonomins sanna försvarare' },
-        { href: '/sv/blog/37/utbildning-ar-kommunens-viktigaste-uppgift/', label: 'Utbildning är kommunens viktigaste uppgift' },
-    ]}
->
-    <p class="answer" slot="answer">I politiken fokuserar jag särskilt på AI, ekonomisk politik och digitalisering – samt på hur Finland kan förbli konkurrenskraftigt samtidigt som vi säkerställer integritetsskydd och digital självständighet. Samhället digitaliseras kontinuerligt, men den offentliga förvaltningen och beslutsfattandet hänger inte ofta med i utvecklingen.</p>
-    <p class="detail" slot="detail">Jag är De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet 2027. Mina viktigaste förtroendeuppdrag är att vara kommunfullmäktigeledamot i Kyrkslätt och ordförande för Gröna fullmäktigegruppen. Jag grundade <a href="https://markkinavihreat.fi/sv/ketka/lauri-lavanti/">Markkinavihreät</a> (de marknadsgröna), ett nätverk inom De Gröna som förenas av tron att marknadsekonomi och ambitiös miljöpolitik går hand i hand. Vi behöver bättre förståelse för teknologins möjligheter och risker samt mod att satsa på utbildning och högproduktiv teknologisk utveckling.</p>
-</Pillar>
-
-<Pillar
-    eyebrow="Medborgaraktivism"
-    heading="Digital själv­ständighet och medborgar­initiativ"
-    tone="aqua"
-    vocab={[
-        { href: '/sv/kategori/digital-sjalvstandighet/', label: 'Digital försörjningsberedskap' },
-        { href: '/sv/kategori/fullmaktigeinitiativ/', label: 'Fullmäktigeinitiativ' },
-        { href: '/sv/kategori/jamlikhet/', label: 'Jämlikhet' },
-        { href: '/sv/kategori/de-grona/', label: 'De Gröna' },
-    ]}
-    reads={[
-        { href: '/sv/blog/66/digital-sjalvstandighet-vardagens-val/', label: 'Digital självständighet: 5 + 1 val för vardagen' },
-        { href: '/sv/blog/59/fullmaktigemotion-starka-kyrkslatt-digital-forsorjningsberedskap/', label: 'Fullmäktigemotion: digital beredskap' },
-    ]}
->
-    <p class="answer" slot="answer">Jag är initiativtagare och drivande kraft bakom medborgarinitiativet Digital självständighet. Vårt initiativ kräver lagstiftning som säkerställer att kritiska offentliga digitala tjänster och data förblir i händerna på finska och europeiska aktörer – på servrar inom EU/EES-området. Initiativet samlade in de 50 000 underskrifter som krävs för riksdagsbehandling i juli 2026.</p>
-    <p class="detail" slot="detail">Digital självständighet stöder europeisk teknologisk utveckling, minskar beroendet av enskilda leverantörer och skapar bättre förutsättningar för inhemsk mjukvaruutveckling. Det är inte en ideologi utan en praktisk förutsättning för ett fungerande samhälle – och det stärker också demokratin och medborgarnas rättigheter, samtidigt som det skapar marknader för ny företagsverksamhet. I mitt arbete vägleds jag av rättvisa, jämlikhet och demokrati: på mitt initiativ hissar Kyrkslätt regnbågsflaggan två gånger om året.</p>
-</Pillar>
-
-<Plate eyebrow="Bilder" ground="offWhite" heading="I politiken">
-    <PhotoStrip label="I politiken" lang="sv" photos={aboutPhotosBySection.politics} />
-</Plate>
-
-<Plate eyebrow="Utbildning" ground="offWhite" heading="Mång­disciplinär och bred syn">
+<Plate eyebrow="Resultat" ground="offWhite" heading="Vad jag har åstadkommit">
     <Prose>
-        <p>Jag är utbildad diplomingenjör i informationsnätverk. Utbildningsprogrammet bygger på datateknik, men breddas från teknik till bland annat estetik och filosofi. Utbildningen har lärt mig att se system som både tekniska och mänskliga helheter.</p>
-        <p>Mångdisciplinariteten har gett mig förmågan att smidigt fungera som brobyggare och bygga gemensam förståelse mellan olika yrkesgrupper. Jag granskar teknologin alltid också ur perspektiven av betydelse, påverkan och ansvar. I praktiken innebär det att jag kan kommunicera med både tekniska experter och företrädare för näringslivet – och säkerställa att de förstår varandra.</p>
+        <UL>
+            <LI><strong>Medborgarinitiativ.</strong> Jag är initiativtagare och drivande kraft bakom <a href="/sv/blog/88/digital-sjalvstandighet-vad-betyder-det/">medborgarinitiativet Digital självständighet</a>. Initiativet samlade in de 50 000 underskrifter som krävs för riksdagsbehandling i juli 2026.</LI>
+            <LI><strong>Prideflaggning.</strong> På mitt initiativ hissar Kyrkslätt regnbågsflaggan två gånger om året. <a href="/sv/blog/64/flaggan-hissades-vad-gor-kyrkslatt-nasta/">Fullmäktige godkände initiativet</a> den 9 mars 2026 med rösterna 30–14.</LI>
+            <LI><strong>Markkinavihreät.</strong> Jag grundade Markkinavihreät (de marknadsgröna), ett nätverk inom De Gröna som förenas av tron att marknadsekonomi och ambitiös miljöpolitik går hand i hand. Nätverket kom till på försommaren 2026, och vi har redan <a href="https://markkinavihreat.fi/sv/ketka/">riksdagskandidater</a> i 11 valkretsar.</LI>
+        </UL>
     </Prose>
 </Plate>
 
-<WhoBio
-    eyebrow="Vardag"
-    heading="Hemma och på fritiden"
-    photographer="Foto: Markus Isomeri"
-    portraitAlt="Lauri Lavanti jobbar på sin bärbara dator i Amfi-trapporna i Aalto-universitetets huvudbyggnad."
-    portraitImage="Lauri-Lavanti-tyoskentelee-portailla-vaaka"
->
-    <p class="bio">På fritiden står mina fyra barn i centrum. Vardagen består av hobbyer, utflykter och gemensamma stunder. Föräldraskapet lär mig mycket om emotionella färdigheter, interaktion och vikten av ständig övning och utveckling.</p>
-    <p class="bio">Brädspel, datorspel, litteratur och lagsport har följt med mig länge. Även om de hektiska åren begränsar tiden, tycker jag det är viktigt att bevara utrymme även för dessa intressen, och jag har ersatt lagsport med aktiv löpning. Ett av mina käraste fritidsintressen har varit amerikansk fotboll, där jag spelade defensive lineman och long snapper för Aalto Predators och Helsinki Wolverines. Jag hade också äran att representera Finland i studentlandslaget, bland annat vid de allra första VM på universitetsnivå i Uppsala.</p>
-</WhoBio>
-
-<Plate eyebrow="Bilder" ground="offWhite" heading="På fritiden">
-    <PhotoStrip label="På fritiden" lang="sv" photos={aboutPhotosBySection.leisure} />
-</Plate>
-
-<Plate eyebrow="Spel" ground="sand" heading="Min spelhylla" id="spel">
+<Plate eyebrow="Ståndpunkter" ground="sand" heading="Vad jag driver i riksdagen">
     <Prose>
-        <p>Nuförtiden spelar jag främst på Nintendo Switch. Jag brukar köpa ett nytt spel och spela igenom det helt innan jag köper följande. Visst misslyckas jag med det ibland och köper ändå ett nytt innan det förra är slut.</p>
-        <p><em>Jag tar en paus från spelandet under valkampanjen. Pausen började hösten 2025.</em></p>
-        <p>Jag har också skrivit om spel som politiker: <a href="/sv/blog/83/nationellt-spelinstitut/">ett spelinstitut skulle styra finansieringen till växande studior</a>.</p>
-    </Prose>
-    <GameShelf games={games} lang="sv" />
-    <Prose>
-        <p>Mina datorspel hittar du på <a href="https://steamcommunity.com/id/laurilavanti/">min Steam-profil</a>.</p>
+        <UL>
+            <LI>Den offentliga förvaltningens kritiska digitala tjänster och data <a href="/sv/blog/82/forsorjningsberedskapen-nar-inte-molnet/">förblir i händerna på finska och europeiska aktörer</a>.</LI>
+            <LI><a href="/sv/blog/101/chat-control-och-passregistret/">Privata meddelanden skannas inte</a>, och användningen av passregistret utvidgas inte.</LI>
+            <LI><a href="/sv/blog/102/incitamentsfallorna-rivs-med-basinkomst/">Incitamentsfällorna rivs med basinkomst</a>, inte med fler villkor.</LI>
+            <LI><a href="/sv/blog/74/tre-satt-att-underlatta-foretagande/">Tröskeln för företagande sänks</a> när FöPL rättas till, en konkurs får följas av en ny start och det blir lättare att anställa den första arbetstagaren.</LI>
+            <LI><a href="/sv/blog/84/bensinstod-fordjupar-importberoendet/">Fossila bränslen får inga nya stöd</a>, och ren el görs till Finlands konkurrensfördel.</LI>
+            <LI><a href="/sv/blog/91/centralskogen-ar-den-naturkloka-kommunens-forsta-prov/">Närnaturen bevaras</a> när kommuner och städer växer.</LI>
+        </UL>
     </Prose>
 </Plate>
 
-<CurriculumVitae
-    degrees={degrees}
-    degreesTitle={degreesTitle}
-    fiduciaries={fiduciaries}
-    fiduciariesTitle={fiduciariesTitle}
-    jobExperiences={jobExperiences}
-    jobExperiencesTitle={jobExperiencesTitle}
-/>
+<Plate eyebrow="Delta" ground="offWhite" heading="Kom med">
+    <Chips
+        ariaLabel="Sätt att stödja kampanjen"
+        items={[
+            { href: '/sv/adoptera/', label: 'Adoptera en skylt' },
+            { href: '/sv/bli-med/', label: 'Kom med' },
+            { href: '/sv/donera/', label: 'Donera' },
+        ]}
+    />
+</Plate>
 
-<Plate eyebrow="Annanstans" ground="sand" heading="Tankar på andra platser">
+<Plate eyebrow="Vardag" ground="sand" heading="Rötter och vardag">
+    <Prose>
+        <p>Jag har bott i <a href="/sv/riksdagsvalet/kyrkslatt/">Kyrkslätt</a> sedan tre års ålder och gick grundskolan, gymnasiet och yrkesskolan i min hemkommun. Som ordförande för ungdomsforumet var jag med och öppnade Kyrkslätts första lagliga graffitivägg.</p>
+    </Prose>
+    <PhotoStrip label="Rötter" lang="sv" layout="grid" photos={aboutPhotosByGroup.early} />
+    <Prose>
+        <p>På fritiden står mina fyra barn i centrum. Vardagen består av hobbyer, utflykter och gemensamma stunder. Föräldraskapet lär mig mycket om emotionella färdigheter, interaktion och vikten av ständig övning och utveckling.</p>
+        <p>Brädspel, datorspel, litteratur och lagsport har följt med mig länge. Ett av mina käraste fritidsintressen har varit amerikansk fotboll, där jag spelade defensive lineman och long snapper för Aalto Predators och Helsinki Wolverines. Jag hade också äran att representera Finland i studentlandslaget, bland annat vid de allra första VM på universitetsnivå i Uppsala.</p>
+    </Prose>
+    <PhotoStrip label="Vardag" lang="sv" layout="grid" photos={aboutPhotosByGroup.later} />
+</Plate>
+
+<Plate eyebrow="Annanstans" ground="offWhite" heading="Tankar på andra platser">
     <Prose>
         <p>Mina senaste tankar hittar du på mina sociala medier-konton.</p>
     </Prose>
-    <Chips
-        ariaLabel="Lauris konton i sociala medier"
-        items={socialChips}
-    />
+    <Chips ariaLabel="Lauris konton i sociala medier" items={socialChips} />
     <Prose>
         <p>Utöver min egen webbplats hittar du mina texter bland annat i <a href="https://puheenvuoro.uusisuomi.fi/author/lauri-lavanti/">Uusi Suomi</a>, <a href="https://www.verdelehti.fi/tag/puheenvuoro/">Verde</a> och lokaltidningar som Länsiväylä. Oftast hittar du mina tankar i <a href="https://www.kirkkonummensanomat.fi/">Kirkkonummen Sanomat</a>.</p>
-        <p>Den här webbplatsen har öppen källkod: vem som helst kan läsa koden och ändringshistoriken på <a href="https://github.com/lapanti/lavanti.fi">GitHub</a>.</p>
+        <p>Hela min <a href="/sv/om-lauri/cv/">meritförteckning</a> och min <a href="/sv/om-lauri/spel/">spelhylla</a> finns på egna sidor, och det finns också en <a href="https://fi.wikipedia.org/wiki/Lauri_Lavanti">Wikipedia-artikel</a> om mig (på finska). Den här webbplatsen har öppen källkod: vem som helst kan läsa koden och ändringshistoriken på <a href="https://github.com/lapanti/lavanti.fi">GitHub</a>.</p>
     </Prose>
 </Plate>
 

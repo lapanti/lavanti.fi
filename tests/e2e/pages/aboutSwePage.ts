@@ -23,5 +23,14 @@ export class AboutSwePage extends AnyPage {
 
     async checkContent() {
         await expect(this.briefPlate).toBeVisible()
+
+        const strips = this.page.locator('main ul.photo-strip')
+        await expect(strips).toHaveCount(2)
+        await expect(this.page.locator('main ul.photo-strip.scroll')).toHaveCount(0)
+
+        // The CV and the game shelf live on their own pages.
+        await expect(this.page.locator('main a[href="/sv/om-lauri/cv/"]')).toHaveCount(1)
+        await expect(this.page.locator('main a[href="/sv/om-lauri/spel/"]')).toHaveCount(1)
+        await expect(this.page.locator('main .chips a').first()).toHaveAttribute('href', '/sv/adoptera/')
     }
 }

@@ -48,7 +48,8 @@ export const personJobTitle: Record<Lang, string> = {
 
 /*
  * The tunnistelause: the approved one-sentence bio from the campaign consistency guide, verbatim.
- * The front, about and elections pages repeat it word for word (person.spec.ts enforces that).
+ * The front and elections pages repeat it word for word (person.spec.ts enforces that); the about
+ * pages carry it in their JSON-LD only.
  */
 export const personDescription: Record<Lang, string> = {
     en: "Lauri Lavanti is the Greens' parliamentary candidate in Uusimaa for the 2027 elections, a Kirkkonummi municipal councillor and lead developer with an MSc from Aalto. He works to build a digitally independent Finland where the economy, education, and freedom work together in the age of AI.",
