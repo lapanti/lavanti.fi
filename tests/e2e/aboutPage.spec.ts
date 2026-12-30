@@ -12,6 +12,13 @@ test.describe('About Page', () => {
         await aboutPage.checkContent()
     })
 
+    test('should reach the first call to action early', async ({ page }) => {
+        const aboutPage = new AboutPage(page)
+        await aboutPage.goTo()
+
+        await aboutPage.checkFirstCallToActionIsEarly()
+    })
+
     test('should show the slim signal band below the hero', async ({ page }) => {
         const aboutPage = new AboutPage(page)
         await aboutPage.goTo()

@@ -43,9 +43,20 @@ export class AboutSubPage extends AnyPage {
             )
         }
 
-        const breadcrumbs = await this.page.locator('script[type="application/ld+json"]').allTextContents()
-        expect(breadcrumbs.join('')).toContain('BreadcrumbList')
-        expect(breadcrumbs.join('')).toContain(`https://lavanti.fi${aboutHref[this.lang]}`)
+        // Home → About → this page: the middle item must be the about page itself.
+        const trail = await this.page.evaluate(() => {
+            const nodes = [...document.querySelectorAll('script[type="application/ld+json"]')].flatMap((script) => {
+                const data = JSON.parse(script.textContent ?? '{}')
+
+                return data['@graph'] ?? [data]
+            })
+            const list = nodes.find((node) => node['@type'] === 'BreadcrumbList')
+
+            return (list?.itemListElement ?? []).map((item: { item?: string }) => item.item)
+        })
+        expect(trail).toHaveLength(3)
+        expect(trail[1]).toBe(`https://lavanti.fi${aboutHref[this.lang]}`)
+        expect(trail[2]).toBe(`https://lavanti.fi${aboutSubPages[this.kind][this.lang]}`)
 
         if (this.kind === 'cv') {
             // The opening plate and the three CV sections; the footer has headings of its own.
