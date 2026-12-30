@@ -1,7 +1,7 @@
 # Spec: About pages — short candidate page with CV and game sub-pages
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
-> **Status**: `Draft`
+> **Status**: `Active`
 > **Last updated**: 2026-12-30
 
 ---
