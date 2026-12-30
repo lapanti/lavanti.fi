@@ -1,48 +1,108 @@
 - main:
   - 'img "Lauri Lavanti istuu ulkoportailla kannettava tietokone sylissään, yllään tummansininen pikkutakki ja kukkakuvioinen paita. Kuva: Markus Isomeri."'
-  - heading "Osaamista eduskuntaan" [level=1]:
+  - heading "Lauri Lavanti" [level=1]:
     - text: ""
-    - emphasis: eduskuntaan
-  - paragraph: Lauri Lavanti rakentaa ohjelmistoja pankissa ja tekee päätöksiä kunnanvaltuustossa. Hänen näkemyksensä teknologiasta ei pohjaa hypeen tai sivusta katsomiseen, vaan käytännön kokemukseen ja osaamiseen.
+    - emphasis: Lavanti
+  - paragraph: /Rakennan ohjelmistoja pankissa ja teen päätöksiä Kirkkonummen kunnanvaltuustossa\. Olen Vihreiden ehdokas Uudenmaan vaalipiirissä eduskuntavaaleissa \d+\. Näkemykseni teknologiasta perustuu käytännön kokemukseen ja osaamiseen\./
   - article:
     - text: Kuka
     - heading "Lauri lyhyesti" [level=2]
     - list:
       - listitem: /Vihreiden eduskuntavaaliehdokas Uudenmaan vaalipiirissä vuoden \d+ eduskuntavaaleissa\./
-      - listitem: Yhdistää käytännön teknologiaosaamisen talousajatteluun ja yhteiskunnalliseen vastuuseen.
-      - listitem: Yli vuosikymmenen kokemus turvallisten ohjelmistojen kehittämisestä, johtava ohjelmistokehittäjä pankissa.
       - listitem: Kunnanvaltuutettu Kirkkonummella, Vihreän valtuustoryhmän puheenjohtaja.
-      - listitem: Asunut Kirkkonummella 3-vuotiaasta.
+      - listitem: Yli vuosikymmenen kokemus turvallisten ohjelmistojen kehittämisestä, johtava ohjelmistokehittäjä pankissa.
       - listitem: Informaatioverkostojen diplomi-insinööri Aalto-yliopistosta.
-      - listitem: Ajaa digitaalista itsenäisyyttä, yksityisyyden suojaa ja tekoälyn järkevää käyttöä.
-      - listitem: Neljä lasta.
-    - text: Tausta
-    - paragraph: /Lauri Lavanti on Vihreiden eduskuntavaaliehdokas Uudenmaan vaalipiirissä eduskuntavaaleissa \d+, Kirkkonummen kunnanvaltuutettu, johtava ohjelmistokehittäjä ja diplomi-insinööri Aallosta\. Hänen tavoitteenaan on digitaalisesti itsenäinen Suomi, jossa talous, sivistys ja vapaus toimivat yhdessä tekoälyn aikakaudella\./
+      - listitem: Asunut Kirkkonummella 3-vuotiaasta, neljä lasta.
+    - text: Politiikka
+    - heading "Miksi olen mukana politiikassa?" [level=2]
+    - paragraph: Yhteiskunta digitalisoituu jatkuvasti, mutta julkishallinto ja päätöksenteko eivät usein pysy kehityksen tahdissa. Tekoäly muuttaa työtä, palveluita ja luottamusta digitaalisiin järjestelmiin. Tarvitsemme päättäviin asemiin ihmisiä, jotka ymmärtävät teknologiaa käytännön tasolla.
+    - paragraph: Toimin johtavana ohjelmistokehittäjänä ja vastaan tiimimme palveluiden teknisistä ratkaisuista. Huolehdin siitä, että ratkaisut eivät ole toimivia vain tänään, vaan myös turvallisia ja ylläpidettäviä huomenna. Informaatioverkostojen diplomi-insinöörin koulutus opetti katsomaan järjestelmiä sekä teknisinä että inhimillisinä kokonaisuuksina. Samaa tarvitaan lainsäädännössä, sillä laki on järjestelmä, jonka pitää toimia ihmisten arjessa.
+    - paragraph: Politiikassa keskityn erityisesti tekoälyyn, talouteen ja digitalisaatioon – sekä siihen, miten Suomi pysyy kilpailukykyisenä samalla kun varmistamme yksityisyyden suojan ja digitaalisen itsenäisyyden. Toiminnassani minua ohjaavat oikeudenmukaisuus, tasa-arvo ja demokratia.
     - paragraph:
-      - text: Hän on Kirkkonummen Vihreän valtuustoryhmän puheenjohtaja, ja ehdokkuuden käytännön tiedot löytyvät
-      - link "eduskuntavaalisivulta":
-        - /url: /fi/eduskuntavaalit/
-      - text: . Hän on asunut
-      - link "Kirkkonummella":
-        - /url: /fi/eduskuntavaalit/kirkkonummi/
-      - text: kolmevuotiaasta asti ja kävi peruskoulun, lukion ja ammattikoulun kotikunnassaan. Hän keskittyy tekoälyyn, talouteen,
-      - link "yrittäjyyteen":
-        - /url: /fi/kategoria/yrittajyys/
-      - text: "sekä digitaaliseen itsenäisyyteen. Digitaalinen itsenäisyys, yksityisyyden suoja ja tekoälyn vastuullinen käyttöönotto ovat osa samaa kokonaisuutta: miten rakennamme teknologista kehitystä, joka on sekä kilpailukykyistä että kestävää."
-    - paragraph:
-      - text: Lauri kertoi ehdokkuudestaan tarkemmin sen
+      - text: Kerroin ehdokkuudestani tarkemmin sen
       - link "julkistuksessa":
         - /url: /fi/blog/67/ehdokkuuteni-eduskuntavaaleihin/
       - text: ", ja kirjoituksessa"
       - link "Miksi insinööri eduskuntaan?":
         - /url: /fi/blog/107/insinoori-eduskuntaan/
-      - text: hän kertoo, mitä insinööri tuo lainsäädäntöön. Laurista on myös
-      - link "Wikipedia-artikkeli":
-        - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
-      - text: .
-    - text: Kuvat
-    - heading "Juuret" [level=2]
-    - list "Juuret":
+      - text: kerron, mitä hyötyä insinöörin koulutuksesta on lainsäätäjälle.
+    - text: Näytöt
+    - heading "Mitä olen saanut aikaan" [level=2]
+    - list:
+      - listitem:
+        - text: —
+        - strong: Kansalaisaloite.
+        - text: Olen
+        - link "Digitaalinen itsenäisyys -kansalaisaloitteen":
+          - /url: /fi/blog/88/digitaalinen-itsenaisyys-mita-se-tarkoittaa/
+        - text: /alullepanija ja vetäjä\. Aloite keräsi eduskuntakäsittelyyn vaadittavat \d+ \d+ allekirjoitusta heinäkuussa \d+\./
+      - listitem:
+        - text: —
+        - strong: Pride-liputus.
+        - text: Aloitteestani Kirkkonummella liputetaan sateenkaarilipuilla kahdesti vuodessa.
+        - link "Valtuusto hyväksyi aloitteen":
+          - /url: /fi/blog/64/lippu-nousi-salkoon-mita-kirkkonummi-tekee-seuraavaksi/
+        - text: /9\.\d+\.\d+ äänin \d+–\d+\./
+      - listitem:
+        - text: —
+        - strong: Markkinavihreät.
+        - text: /Perustin Markkinavihreät, Vihreiden sisällä toimivan verkoston, jota yhdistää usko siihen, että markkinatalous ja kunnianhimoinen ympäristöpolitiikka kuuluvat yhteen\. Verkosto syntyi alkukesästä \d+, ja meillä on/
+        - link "eduskuntavaaliehdokkaita":
+          - /url: https://markkinavihreat.fi/ketka/
+        - text: /jo \d+ vaalipiirissä\./
+    - text: Kannat
+    - heading "Mitä ajan eduskunnassa" [level=2]
+    - list:
+      - listitem:
+        - text: — Julkishallinnon kriittiset digitaaliset palvelut ja tiedot
+        - link "pysyvät suomalaisten ja eurooppalaisten toimijoiden käsissä":
+          - /url: /fi/blog/82/huoltovarmuus-ei-ulotu-pilveen/
+        - text: .
+      - listitem:
+        - text: —
+        - link "Yksityisviestejä ei skannata":
+          - /url: /fi/blog/101/chat-control-ja-passirekisteri/
+        - text: ", eikä passirekisterin käyttöä laajenneta."
+      - listitem:
+        - text: —
+        - link "Kannustinloukut puretaan perustulolla":
+          - /url: /fi/blog/102/kannustinloukku-puretaan-perustulolla/
+        - text: ", ei lisäehdoilla."
+      - listitem:
+        - text: —
+        - link "Yrittämisen kynnys madaltuu":
+          - /url: /fi/blog/74/kolme-keinoa-yrittamisen-helpottamiseen/
+        - text: ", kun YEL korjataan, konkurssin jälkeen saa uuden alun ja ensimmäisen työntekijän palkkaaminen helpottuu."
+      - listitem:
+        - text: —
+        - link "Fossiilisia polttoaineita ei tueta uusilla tuilla":
+          - /url: /fi/blog/84/bensatuki-syventaisi-tuontiriippuvuutta/
+        - text: ", ja puhtaasta sähköstä tehdään Suomen kilpailuetu."
+      - listitem:
+        - text: —
+        - link "Lähiluonto säilytetään":
+          - /url: /fi/blog/91/keskusmetsa-on-luontoviisaan-kunnan-ensimmainen-koe/
+        - text: ", kun kunnat ja kaupungit kasvavat."
+    - text: Mukaan
+    - heading "Tule mukaan" [level=2]
+    - list "Tapoja tukea kampanjaa":
+      - listitem:
+        - link "Adoptoi kyltti":
+          - /url: /fi/adoptoi/
+      - listitem:
+        - link "Tule mukaan":
+          - /url: /fi/liity/
+      - listitem:
+        - link "Lahjoita":
+          - /url: /fi/lahjoita/
+    - text: Arki
+    - heading "Juuret ja arki" [level=2]
+    - paragraph:
+      - text: Olen asunut
+      - link "Kirkkonummella":
+        - /url: /fi/eduskuntavaalit/kirkkonummi/
+      - text: kolmevuotiaasta asti ja käynyt peruskoulun, lukion ja ammattikoulun kotikunnassani. Nuorisofoorumin puheenjohtajana olin avaamassa Kirkkonummen ensimmäistä laillista graffitiseinää.
+    - list:
       - listitem:
         - figure /\d+ – Matkalla saareen mökille/:
           - img "Poika punaisessa pelastusliivissä istuu veneessä ja katsoo tyyntä merta, taustalla metsäinen ranta."
@@ -52,133 +112,12 @@
           - img "Pitkähiuksinen teini soittaa bassoa yksin pimeällä lavalla, vieressä nuottiteline."
           - text: ""
       - listitem:
-        - figure /\d+ – Ylioppilas/:
-          - img "Lauri Lavanti valkoisessa ylioppilaslakissa ja harmaassa puvussa hymyilee raidallisen markiisin alla lakkiaispäivänä."
-          - text: ""
-      - listitem:
         - figure /\d+ – Varusmiespalvelus/:
           - img "Lauri Lavanti vihreässä baskerissa ja maastopuvussa punatiilisen kasarmin seinän edessä."
           - text: ""
-    - text: Työ
-    - heading "Teknologiaosaaja, joka yhdistää kilpailukyvyn ja yksityisyyden suojan" [level=2]
-    - paragraph: Toimin johtavana ohjelmistokehittäjänä ja vastaan tiimimme palveluiden teknisistä ratkaisuista. Työni keskiössä ovat vaativien kokonaisuuksien suunnittelu, kehittäminen ja ylläpito. Johdan teknisiä linjauksia, rakennan tiimin tekoälytyökaluja ja käyn aktiivista vuoropuhelua sidosryhmien kanssa, jotta ratkaisut vastaavat todellisia tarpeita ja kestävät aikaa.
-    - list:
-      - listitem:
-        - link "Tekoäly":
-          - /url: /fi/kategoria/tekoaly/
-      - listitem:
-        - link "Digitalisaatio":
-          - /url: /fi/kategoria/digitalisaatio/
-      - listitem:
-        - link "Talous":
-          - /url: /fi/kategoria/talous/
-      - listitem:
-        - link "Yksityisyys":
-          - /url: /fi/kategoria/yksityisyydensuoja/
-    - paragraph: Digitalisaatio ei ole minulle vain tekninen kysymys, vaan myös yhteiskunnallinen ja eettinen. Huolehdin siitä, että ratkaisut eivät ole toimivia vain tänään, vaan myös turvallisia ja ylläpidettäviä huomenna. Teknologian tulee olla turvallista, toimivaa ja palvella ihmisiä. Suomi on ollut korkean teknologian mallimaa vuosikymmeniä. Tekoäly muuttaa työtä, palveluita ja luottamusta digitaalisiin järjestelmiin. Tarvitsemme päättäviin asemiin ihmisiä, jotka ymmärtävät teknologiaa käytännön tasolla.
-    - list:
-      - listitem:
-        - link "Tekoäly muuttaa kehittäjän palkan perustan":
-          - /url: /fi/blog/57/tekoaly-ei-korvaa-koodareita-vaan-muuttaa-sen-mista-heille-maksetaan/
-      - listitem:
-        - link "Tekoäly auttaa palvelujen turvaamisessa, mutta se ei ole ilmaista":
-          - /url: /fi/blog/60/tekoaly-auttaa-palvelujen-turvaamisessa-mutta-se-ei-ole-ilmaista/
-    - text: Politiikka
-    - heading "Miksi olen mukana politiikassa?" [level=2]
-    - paragraph: Politiikassa keskityn erityisesti tekoälyyn, talouteen ja digitalisaatioon – sekä siihen, miten Suomi pysyy kilpailukykyisenä samalla kun varmistamme yksityisyyden suojan ja digitaalisen itsenäisyyden. Yhteiskunta digitalisoituu jatkuvasti, mutta julkishallinto ja päätöksenteko eivät usein pysy kehityksen tahdissa.
-    - list:
-      - listitem:
-        - link "Tekoäly":
-          - /url: /fi/kategoria/tekoaly/
-      - listitem:
-        - link "Talous":
-          - /url: /fi/kategoria/talous/
-      - listitem:
-        - link "Sivistys":
-          - /url: /fi/kategoria/sivistys/
-      - listitem:
-        - link "Vapaus":
-          - /url: /fi/kategoria/vapaus/
-      - listitem:
-        - link "Digitaalinen itsenäisyys":
-          - /url: /fi/kategoria/digitaalinen-itsenaisyys/
-    - paragraph:
-      - text: /Olen Vihreiden eduskuntavaaliehdokas Uudenmaan vaalipiirissä vuoden \d+ eduskuntavaaleissa\. Tärkeimmät luottamustehtäväni ovat Kirkkonummen kunnanvaltuutettuna ja Vihreän valtuustoryhmän puheenjohtajana toimiminen\. Perustin/
-      - link "Markkinavihreät":
-        - /url: https://markkinavihreat.fi/ketka/lauri-lavanti/
-      - text: ", Vihreiden sisällä toimivan verkoston, jota yhdistää usko siihen, että markkinatalous ja kunnianhimoinen ympäristöpolitiikka kuuluvat yhteen. Tarvitsemme parempaa ymmärrystä teknologian mahdollisuuksista ja riskeistä sekä rohkeutta panostaa koulutukseen ja korkean tuottavuuden teknologiseen kehitykseen."
-    - list:
-      - listitem:
-        - link "Vihreät – Markkinatalouden aito puolustaja":
-          - /url: /fi/blog/62/vihreat-markkinatalouden-aito-puolustaja/
-      - listitem:
-        - link "Koulutus on kunnan tärkein tehtävä":
-          - /url: /fi/blog/37/koulutus-on-kunnan-tarkein-tehtava/
-    - text: Kansalaistoiminta
-    - heading "Digitaalinen itsenäisyys ja kansalaistoiminta" [level=2]
-    - paragraph: /Olen Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä\. Aloitteemme vaatii, että julkishallinnon kriittiset digitaaliset palvelut ja tiedot pysyvät suomalaisten ja eurooppalaisten toimijoiden käsissä – EU\/ETA-alueen palvelimilla\. Aloite keräsi eduskuntakäsittelyyn vaadittavat \d+ \d+ allekirjoitusta heinäkuussa \d+\./
-    - list:
-      - listitem:
-        - link "Digitaalinen huoltovarmuus":
-          - /url: /fi/kategoria/digitaalinen-itsenaisyys/
-      - listitem:
-        - link "Valtuustoaloitteet":
-          - /url: /fi/kategoria/valtuustoaloite/
-      - listitem:
-        - link "Tasa-arvo":
-          - /url: /fi/kategoria/tasa-arvo/
-      - listitem:
-        - link "Vihreät (puolue)":
-          - /url: /fi/kategoria/vihreat/
-    - paragraph: "Digitaalinen itsenäisyys tukee eurooppalaista teknologista kehitystä, vähentää riippuvuutta yksittäisistä toimittajista ja luo paremmat edellytykset kotimaiselle ohjelmistokehitykselle. Se ei ole ideologiaa, vaan käytännön edellytys toimivalle yhteiskunnalle – ja se vahvistaa myös demokratiaa ja kansalaisten oikeuksia, luoden samalla markkinoita uudelle yritystoiminnalle. Toiminnassani minua ohjaavat oikeudenmukaisuus, tasa-arvo ja demokratia: aloitteestani Kirkkonummella liputetaan sateenkaarilipuilla kahdesti vuodessa."
-    - list:
-      - listitem:
-        - 'link "Digitaalinen itsenäisyys: 5 + 1 valintaa arkeen"':
-          - /url: /fi/blog/66/digitaalinen-itsenaisyys-arjen-valinnat/
-      - listitem:
-        - 'link "Valtuustoaloite: Kirkkonummen digitaalisen huoltovarmuuden vahvistaminen"':
-          - /url: /fi/blog/59/valtuustoaloite-kirkkonummen-digitaalisen-huoltovarmuuden-vahvistaminen/
-    - text: Kuvat
-    - heading "Politiikassa" [level=2]
-    - list "Politiikassa":
-      - listitem:
-        - figure /\d+ – Ensimmäistä kertaa ehdolla kuntavaaleissa/:
-          - img "Lauri Lavanti vaaleassa t-paidassa kädet puuskassa hymyilee syksyisessä koivu- ja kuusimetsässä."
-          - text: ""
-      - listitem:
-        - figure /\d+ – Matkalla perusturvajaoston kokoukseen/:
-          - img "Lähikuva Lauri Lavannista lippis päässä Kirkkonummen kunnantalon kyltin edessä."
-          - text: ""
-      - listitem:
-        - figure /\d+ – Ehdolla ensimmäisissä aluevaaleissa/:
-          - img "Lauri Lavanti tummassa takissa seisoo vihreällä pellolla, taustalla syksyisiä puita."
-          - text: ""
-      - listitem:
-        - figure /\d+ – Puoluekokous Turussa/:
-          - 'img "Urheiluhalli puoluekokouskäytössä: rivejä edustajien pöytiä, lava suurine näyttöineen ja vihreitä koristeita."'
-          - text: ""
-    - text: Koulutus
-    - heading "Monialaisuus ja laaja-alainen näkemys" [level=2]
-    - paragraph: Olen koulutukseltani informaatioverkostojen diplomi-insinööri. Koulutusohjelma rakentuu tietotekniikan päälle, mutta laajentuu tekniikasta muun muassa estetiikkaan ja filosofiaan. Koulutus on opettanut katsomaan järjestelmiä sekä teknisinä että inhimillisinä kokonaisuuksina.
-    - paragraph: Monialaisuus on antanut minulle valmiudet toimia sujuvasti sillanrakentajana rakentamassa yhteistä ymmärrystä eri ammattiryhmien välille. Tarkastelen teknologiaa myös aina merkitysten, vaikutusten ja vastuullisuuden näkökulmasta. Käytännössä se tarkoittaa, että pystyn puhumaan sekä teknisten asiantuntijoiden että liiketoiminnan edustajien kanssa – ja varmistamaan, että ne ymmärtävät toisiaan.
-    - text: Arki
-    - heading "Kotona ja vapaalla" [level=2]
     - paragraph: Vapaa-ajallani keskiössä ovat neljä lastani. Arki koostuu harrastuksista, retkistä ja yhteisistä hetkistä. Vanhemmuus opettaa minulle paljon tunnetaidoista, vuorovaikutuksesta sekä jatkuvan harjoittelun ja kehittymisen tärkeydestä.
-    - paragraph: Lautapelit, videopelit, kirjallisuus ja joukkueurheilu ovat kulkeneet mukanani pitkään. Vaikka ruuhkavuodet rajaavat aikaa, pidän tärkeänä säilyttää tilaa myös näille kiinnostuksen kohteille, ja olenkin korvannut joukkueurheilua aktiivisella lenkkeilyllä. Yksi rakkaimpia harrastuksiani on ollut amerikkalainen jalkapallo, jossa pelasin puolustuksen linjamiestä sekä tukimiestä Aalto Predatorsissa ja Helsinki Wolverinesissa. Sain myös kunnian edustaa Suomea opiskelijamaajoukkueessa, muun muassa kaikkien aikojen ensimmäisissä yliopistotason MM-kisoissa Uppsalassa.
-    - 'figure "Kuva: Markus Isomeri"':
-      - img "Lauri Lavanti työskentelee kannettavalla tietokoneella Aalto-yliopiston päärakennuksen Amfin portailla."
-      - text: ""
-    - text: Kuvat
-    - heading "Vapaalla" [level=2]
-    - list "Vapaalla":
-      - listitem:
-        - figure /\d+ – Athenen \(informaatioverkostojen kilta\) hallituksessa vastuussa ulkomaalaisista opiskelijoista/:
-          - img "Lauri Lavanti tupsulakissa ja haalarimerkkien peittämissä vihreissä opiskelijahaalareissa pihalla wappuna."
-          - text: ""
-      - listitem:
-        - figure /\d+ – Amerikkalainen jalkapallo/:
-          - img "Lauri Lavanti silmämustalla ja lippis takaperin, amerikkalainen jalkapallo rintaa vasten."
-          - text: ""
+    - paragraph: Lautapelit, videopelit, kirjallisuus ja joukkueurheilu ovat kulkeneet mukanani pitkään. Yksi rakkaimpia harrastuksiani on ollut amerikkalainen jalkapallo, jossa pelasin puolustuksen linjamiehenä sekä tukimiehenä Aalto Predatorsissa ja Helsinki Wolverinesissa. Sain myös kunnian edustaa Suomea opiskelijamaajoukkueessa, muun muassa kaikkien aikojen ensimmäisissä yliopistotason MM-kisoissa Uppsalassa.
+    - list:
       - listitem:
         - 'figure /\d+ – Opiskelijamaajoukkueessa, Suomi–Japani Kuva: Jari Turunen/':
           - img /Lauri Lavanti tummansinisessä pelipaidassa numero \d+ ja kypärässä juoksee kentälle, taustalla cheerleadereita\./
@@ -187,133 +126,6 @@
         - figure /\d+ – Potkupyöräharjoituksia esikoisen kanssa/:
           - img "Lauri Lavanti vihreässä takissa kumartuu pienen keltahaalarisen ja kypäräpäisen lapsen puoleen potkupyörällä pihalla."
           - text: ""
-    - heading "Luottamustoimet" [level=2]
-    - list:
-      - listitem:
-        - text: /Kunnanvaltuutettu Kirkkonummen kunta · \d+–/
-        - list:
-          - listitem: Valtuustossa päätämme kunnan strategian, talousarvion eli budjetin sekä päätämme kriittisistä ja suuremmista asioista, kuten koulurakennuksista.
-      - listitem:
-        - text: /Vihreän valtuustoryhmän puheenjohtaja Kirkkonummen kunta · \d+–/
-        - list:
-          - listitem: Vastuussa ryhmän kantojen koordinoinnista ja työn johtamisesta valtuustossa.
-      - listitem:
-        - text: /Kuntakehityslautakunnan jäsen Kirkkonummen kunta · \d+–/
-        - list:
-          - listitem: Kuntakehityslautakunta päättää kunnan maankäytöstä ja kaavoituksesta sekä tieinfran ylläpidosta.
-      - listitem:
-        - text: /Puheenjohtaja Kirkkonummen Vihreät · \d+/
-        - list:
-          - listitem: /Johdin Kirkkonummen Vihreät läpi vuoden \d+ kuntavaalien — vakiinnuttaen asemamme Kirkkonummen kolmanneksi suurimpana puolueena ja saaden merkittävästi uusia jäseniä\./
-          - listitem: Rakensin ja johdin ehdokaslistaa; tein tiivistä yhteistyötä vaalipäällikön kanssa strategiassa ja toteutuksessa.
-          - listitem: Kehitin organisaatiota ja toimintatapoja vähemmän riippuvaiseksi yksittäisistä ihmisistä.
-      - listitem: /Toimitilapalvelujen lautakunnan varajäsen Kirkkonummen kunta · \d+–\d+/
-      - listitem: /Hallituksen varajäsen Kirkkonummen Vihreät · \d+–\d+/
-      - listitem: /Länsi-Uudenmaan pelastuslaitos -liikelaitoksen johtokunnan varajäsen Länsi-Uudenmaan hyvinvointialue · \d+–\d+/
-      - listitem: /Suomenkielisen kasvatus- ja koulutuslautakunnan varajäsen Kirkkonummen kunta · \d+–\d+/
-      - listitem: /Perusturvajaoston jäsen Kirkkonummen kunta · \d+–\d+/
-      - listitem:
-        - text: /KV-kapteeni Informaatioverkostojen kilta Athene · \d+/
-        - list:
-          - listitem: Ensimmäinen Athenen hallituksen jäsen, joka vastasi kansainvälisistä opiskelijoista — rooli oli uusi, koska koulutusohjelmamme oli juuri avautunut maisteritason kansainvälisille opiskelijoille.
-          - listitem: Rakensin killan sisäisiä käytäntöjä kansainvälisten opiskelijoiden tukemiseksi.
-          - listitem: Koordinoin työtä kansainvälisten palveluiden yhdenmukaistamiseksi Aallon teknisten koulutusohjelmien kiltojen välillä.
-      - listitem:
-        - text: /Kapteeni Aalto Predators · \d+–\d+/
-        - list:
-          - listitem: Rakensin joukkuehenkeä, toimintatapojamme sekä johdin esimerkillä.
-      - listitem:
-        - text: /Hallituksen puheenjohtaja Aalto Predators · \d+–\d+/
-        - list:
-          - listitem: Johdatin joukkueen sarjan toisiksi viimeiseltä paikalta yliopiston mestaruuteen kauteni aikana.
-          - listitem: Aloitin otteluiden suoratoiston — lähetys trendasi Redditissä ja johti yhden selostajamme haastatteluun yhdysvaltalaisessa aamuradio-ohjelmassa.
-          - listitem: Kehitin rekrytointia kilpailullisten tulosten ohella.
-      - listitem:
-        - text: /Hallituksen jäsen, sihteeri ja viestintävastaava Aalto Predators · \d+/
-        - list:
-          - listitem: Rakensin joukkueen ulkoisen viestinnän tyhjästä — otteluraportit, sosiaalisen median sekä nettisivut.
-          - listitem: Hoidin hallinnon ja pöytäkirjat sihteerinä.
-      - listitem:
-        - text: /Nuorisofoorumin hallituksen puheenjohtaja Kirkkonummen kunta · \d+/
-        - list:
-          - listitem: Johdin hallituksen päätöksentekoa, mukaan lukien Kirkkonummen ensimmäisen (ja Suomen kolmannen) laillisen graffitiseinän avaamisen.
-    - heading "Työkokemus" [level=2]
-    - list:
-      - listitem:
-        - text: /Lead developer OP \(Helsinki\) · \d+–/
-        - list:
-          - listitem: "Vastaan tiimin palveluiden teknisestä suunnasta: arkkitehtuurista, keskeisistä teknologiavalinnoista ja markkinoilletulonopeuden sekä pitkän aikavälin ylläpidettävyyden välisistä kompromisseista."
-          - listitem: Johdan tiimin teknistä päätöksentekoprosessia ja toimintatapoja — mukaan lukien uusien teknologioiden (tekoäly/ML-työkalut, observability, tietoturva) arviointia ennen käyttöönottoa.
-          - listitem: Rakennan tiimin pitkän aikavälin osaamista ja visiota, jotta tiimi pysyy elinvoimaisena vaatimusten muuttuessa.
-          - listitem: Kehitän tiimin päivittäisessä käytössä olevia tekoälytyökaluja.
-      - listitem:
-        - text: /Team Lead Verkkokauppa\.com \(Helsinki\) · \d+–\d+/
-        - list:
-          - listitem: Vastasin tiimin teknisestä suunnasta ja arkkitehtuuripäätöksistä.
-          - listitem: Vein toimintatapojen kehittämistä eteenpäin koko IT-organisaatiossa, en pelkästään omassa tiimissäni.
-          - listitem: "Johdin tiimin kehittäjärekrytointia: haastatteluja, palkkauspäätöksiä ja uusien kehittäjien perehdytystä koodikantaan ja prosesseihin."
-      - listitem:
-        - text: /Software developer Verkkokauppa\.com \(Helsinki\) · \d+–\d+/
-        - list:
-          - listitem: Johdin tiimin prosessia koodipohjan parantamiseksi ja synkronoimiseksi tiimien välillä.
-          - listitem: Toimin kehittäjätiimin ja tuoteomistajan välissä — autoin muodostamaan liiketoiminnan tavoitteista kehityskelpoisia aihioita ja haastoin tavoitteita silloin, kun tekniset edellytykset sitä vaativat.
-          - listitem: Vastasin yhdessä muiden kanssa kehittäjärekrytoinnista. Huolehdin uusien tiimin jäsenten perehdyttämisestä järjestelmiimme.
-      - listitem:
-        - text: /Software developer Gofore \(Helsinki\) · \d+/
-        - list:
-          - listitem: Goforen ostettua Solinorin jatkoin jonkin aikaa samassa projektissa. Myöhemmin siirryin vastaavaan tehtävään eri teollisuudenalalle.
-          - listitem: Vastasin PaaS:n frontend-teknologiapäätöksistä, tasapainottaen liiketoiminnan tavoitteita alustan pitkän aikavälin ylläpidettävyyden kanssa.
-          - listitem: Tein kehittäjärekrytointia asiakasorganisaatiolle — haastattelin kandidaatteja ja perehdytin uusia tiimiläisiä.
-      - listitem:
-        - text: /Software developer Solinor \(Helsinki\) · \d+–\d+/
-        - list:
-          - listitem: Konsulttina suuressa Platform-as-a-Service -projektissa; suurimman osan toimeksiantoa toimin frontend-puolen teknologiavastaavana tiiviissä yhteistyössä backend-tiimin ja asiakkaan tuoteomistajien sekä arkkitehtien kanssa.
-          - listitem: Vastasin PaaS:n frontend-teknologiapäätöksistä, tasapainottaen liiketoiminnan tavoitteita alustan pitkän aikavälin ylläpidettävyyden kanssa.
-          - listitem: Tein kehittäjärekrytointia sekä Solinorille että asiakasorganisaatiolle — haastattelin kandidaatteja ja perehdytin uusia tiimiläisiä.
-          - listitem: Osallistuin Solinorin yritystason toimintatapojen kehittämiseen.
-      - listitem:
-        - text: /Software engineer Zalando \(Helsinki\) · \d+–\d+/
-        - list:
-          - listitem: Frontend-kehittäjänä Zalandon muotialan asiantuntijoiden sisäisten työkalujen rakentamisessa. Tein työkalusta myös diplomityöni — ontologiaeditori muotialan asiantuntijoille.
-          - listitem: Suunnittelin ja rakensin tyhjästä visualisointi- ja hallintatyökalun tietograafille React, TypeScript, D3 ja PIXI.js -teknologioilla — asiantuntijat käyttävät sitä Zalandon katalogia ohjaavan muotiontologian ylläpitoon.
-          - listitem: Toimin monialaisen ketterän tiimin jäsenenä ja johdin frontend-rekrytointia.
-      - listitem:
-        - text: /Software developer Futurice \(Helsinki\) · \d+–\d+/
-        - list:
-          - listitem: Ohjelmistokehittäjänä useissa asiakasprojekteissa — Android-kuluttajasovelluksesta B2B-alustoihin — monialaisissa ketterissä tiimeissä.
-          - listitem: "Viimeinen projekti: tech lead projektissa, jota tehtiin jaetulla tiimillä Helsingin ja Tukholman toimistojen välillä. Matkustin itse toimistojen väliä usein, tavaten aina myös asiakkaita Tukholman päässä."
-          - listitem: Kaikissa projekteissa aktiivinen asiakkaiden liiketoimintojen edustajien suuntaan, jotta saimme yhteensovitettua tekniset realiteetit ja asiakkaiden tavoitteet.
-      - listitem:
-        - text: /Software developer Pulmaton Solutions Oy \(Helsinki\) · \d+/
-        - list:
-          - listitem: Ohjelmistokehittäjä yrityksen päätuotteessa — pilvipalveluna toteutetussa talousraportointityökalussa, Java-taustajärjestelmällä ja HTML/JavaScript/CSS-käyttöliittymällä.
-      - listitem:
-        - text: /Seasonal trainee Nokia Solutions & Networks \(Espoo\) · \d+/
-        - list:
-          - listitem: Harjoittelija rakentamassa sisäistä tikettijärjestelmää tuoteomistajien Scrum-prosessin tueksi — toteutettu Pythonilla.
-      - listitem:
-        - text: /Varusmiespalvelus Puolustusvoimat \(Helsinki\) · \d+–\d+/
-        - list:
-          - listitem: Aloitin palveluksen sotilaspoliisikomppaniassa Riihimäellä ja siirryin peruskoulutuskauden jälkeen Santahaminaan sisällöntuottajaksi Maanpuolustuskorkeakoululle.
-          - listitem: Kävin graafikkokoulutuksen Panssariprikaatissa ja taitoin muun muassa Maanpuolustuskorkeakoulun valintaoppaan (Adobe Photoshop, InDesign ja Illustrator).
-          - listitem: Kotiuduin Kaartin jääkärinä.
-    - heading "Koulutus" [level=2]
-    - list:
-      - listitem:
-        - text: /Diplomi-insinööri \(informaatioverkostot\) Aalto-yliopisto \(Espoo\) · \d+–\d+/
-        - list:
-          - listitem: "Laaja pääaine ICT in business — valittu perinteisen sivuaineen sijaan saadakseni enemmän syvyyttä teknologian, liiketoiminnan ja päätöksenteon risteyskohtaan. Ohjelma antoi minulle työkalupakin, jota olen käyttänyt jokaisessa roolissani sen jälkeen: monimutkaisten järjestelmien nopea ymmärtäminen, niiden vaikutuksien hahmottaminen ja teknologian sekä liiketoiminnan välinen tulkkaus."
-          - listitem: "Diplomityö: tapaustutkimus ontologiaeditorin suunnittelusta ja toteutuksesta muotialan asiantuntijoille — tehty Zalandolla, jossa rakensin työkalun."
-          - listitem: Kandidaattivaiheen pääaine käyttökokemus ja käytettävyys, joka opetti katsomaan järjestelmiä ja vaatimuksia käyttäjän silmin järjestelmän teknisyydestä riippumatta.
-          - listitem: Kandidaattivaiheen sivuaine tietoverkkojen sovellukset, joka antoi matalan tason tietotekniikan perusteet, joita olen hyödyntänyt jokaisessa pankki-, vähittäiskauppa- ja alustaroolissani.
-          - listitem: "Kandidaatintyö: droonien (tuolloin vielä \"nelikoptereiden\") käyttö varastonhallinnassa."
-      - listitem:
-        - text: /Datanomi Omnia ammattiopisto \(Kirkkonummi\) · \d+–\d+/
-        - list:
-          - listitem: Datanomi, informaatioverkostot ja -teknologiat, suoritettu osana niin kutsuttua kolmoistutkintoa — täysimittainen lukio, ammatillinen perustutkinto ja ylioppilastutkinto samanaikaisesti.
-          - listitem: Lukiossa painotus matematiikassa ja yhteiskuntaopissa. Ammatillinen osuus kattoi tietoverkot ja -teknologiat.
-          - listitem: Halusin saada valmiin ammatin sekä teknistä syvyyttä ylioppilastutkinnon tarjoamien mahdollisuuksien lisäksi.
-      - listitem: /Ylioppilas Masalan lukio \(Kirkkonummi\) · \d+–\d+/
     - text: Muualla
     - heading "Ajatuksia muualla" [level=2]
     - paragraph: Ajankohtaisimmat ajatukseni löydät sosiaalisen median tileiltäni.
@@ -345,6 +157,9 @@
       - listitem:
         - link "Reddit":
           - /url: https://www.reddit.com/user/laurilavanti/
+      - listitem:
+        - link "GitHub":
+          - /url: https://github.com/lapanti
     - paragraph:
       - text: Kirjoituksiani löydät sivujeni lisäksi muun muassa
       - link "Uudesta Suomesta":
@@ -356,10 +171,25 @@
       - link "Kirkkonummen Sanomista":
         - /url: https://www.kirkkonummensanomat.fi/
       - text: .
+    - paragraph:
+      - text: Koko
+      - link "ansioluetteloni":
+        - /url: /fi/laurista/cv/
+      - text: ja
+      - link "pelihyllyni":
+        - /url: /fi/laurista/pelit/
+      - text: ovat omilla sivuillaan, ja minusta on myös
+      - link "Wikipedia-artikkeli":
+        - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
+      - text: ". Tämä sivusto on avointa lähdekoodia: kuka tahansa voi lukea koodin ja muutoshistorian"
+      - link "GitHubissa":
+        - /url: https://github.com/lapanti/lavanti.fi
+      - text: .
     - heading "Tilaa uutiskirje" [level=2]
     - paragraph: Tilaamalla uutiskirjeeni saat sähköpostiisi analyysejä tuoreimmista kehityskuluista tekoälyn ja teknologian saralla sekä arvioita niiden vaikutuksista yhteiskuntaan.
     - text: Sähköposti
     - textbox "Sähköposti"
+    - button "Tilaa"
     - paragraph:
       - text: Voit perua uutiskirjeen koska tahansa. Lisätietoja varten lue
       - link "tietosuojaseloste":

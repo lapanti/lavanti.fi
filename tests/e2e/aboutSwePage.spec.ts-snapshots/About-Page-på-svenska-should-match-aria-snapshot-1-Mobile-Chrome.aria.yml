@@ -1,48 +1,108 @@
 - main:
   - 'img "Lauri Lavanti sitter på en utomhustrappa med en bärbar dator i knäet, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri."'
-  - heading "Kompetens till riksdagen" [level=1]:
+  - heading "Lauri Lavanti" [level=1]:
     - text: ""
-    - emphasis: till riksdagen
-  - paragraph: Lauri Lavanti bygger mjukvara på en bank och fattar beslut i kommunfullmäktige. Hans syn på teknologi är grundad i praktisk erfarenhet och kompetens – inte i hype eller att stå vid sidlinjen.
+    - emphasis: Lavanti
+  - paragraph: /Jag bygger mjukvara på en bank och fattar beslut i kommunfullmäktige i Kyrkslätt\. Jag är De Grönas kandidat i Nylands valkrets i riksdagsvalet \d+\. Min syn på teknologi är grundad i praktisk erfarenhet och kompetens\./
   - article:
     - text: Vem
     - heading "Lauri i korthet" [level=2]
     - list:
       - listitem: /De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet \d+\./
-      - listitem: Förenar praktisk teknologikompetens med ekonomiskt tänkande och samhällsansvar.
-      - listitem: Över ett decennium av erfarenhet av att bygga säker mjukvara, ledande programutvecklare på en bank.
       - listitem: Kommunfullmäktigeledamot i Kyrkslätt, ordförande för Gröna fullmäktigegruppen.
-      - listitem: Bott i Kyrkslätt sedan 3 års ålder.
+      - listitem: Över ett decennium av erfarenhet av att bygga säker mjukvara, ledande programutvecklare på en bank.
       - listitem: Diplomingenjör i informationsnätverk, Aalto-universitetet.
-      - listitem: Driver för digital självständighet, integritetsskydd och ett förnuftigt användande av AI.
-      - listitem: Fyra barn.
-    - text: Bakgrund
-    - paragraph: /Lauri Lavanti är De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet \d+, kommunfullmäktigeledamot i Kyrkslätt, ledande programutvecklare och diplomingenjör från Aalto-universitetet\. Hans mål är ett digitalt självständigt Finland där ekonomi, bildning och frihet fungerar tillsammans i AI-tidevarvet\./
+      - listitem: Bott i Kyrkslätt sedan 3 års ålder, fyra barn.
+    - text: Politik
+    - heading "Varför gick jag in i politiken?" [level=2]
+    - paragraph: Samhället digitaliseras kontinuerligt, men den offentliga förvaltningen och beslutsfattandet hänger inte ofta med i utvecklingen. AI förändrar arbete, tjänster och förtroendet för digitala system. Vi behöver människor i beslutsfattande positioner som förstår teknologi på en praktisk nivå.
+    - paragraph: Jag arbetar som ledande programutvecklare och ansvarar för de tekniska lösningarna i vårt teams tjänster. Jag ser till att lösningarna inte bara fungerar idag, utan också är säkra och underhållbara imorgon. Utbildningen till diplomingenjör i informationsnätverk lärde mig att se system som både tekniska och mänskliga helheter. Detsamma behövs i lagstiftningen, eftersom en lag är ett system som ska fungera i människors vardag.
+    - paragraph: I politiken fokuserar jag särskilt på AI, ekonomisk politik och digitalisering – samt på hur Finland kan förbli konkurrenskraftigt samtidigt som vi säkerställer integritetsskydd och digital självständighet. I mitt arbete vägleds jag av rättvisa, jämlikhet och demokrati.
     - paragraph:
-      - text: Han är ordförande för De Grönas fullmäktigegrupp i Kyrkslätt, och praktisk information om kandidaturen finns på
-      - link "riksdagsvalssidan":
-        - /url: /sv/riksdagsvalet/
-      - text: . Han har bott i
-      - link "Kyrkslätt":
-        - /url: /sv/riksdagsvalet/kyrkslatt/
-      - text: sedan tre års ålder och gick grundskolan, gymnasiet och yrkesskolan i sin hemkommun. Han fokuserar på AI, ekonomisk politik,
-      - link "företagande":
-        - /url: /sv/kategori/foretagande/
-      - text: "samt digital självständighet. Digital självständighet, integritetsskydd och ansvarsfull implementering av AI är delar av samma helhet: hur vi bygger teknologisk utveckling som är både konkurrenskraftig och hållbar."
-    - paragraph:
-      - text: Lauri berättade mer om sin kandidatur i dess
+      - text: Jag berättade mer om min kandidatur i dess
       - link "offentliggörande":
         - /url: /sv/blog/67/min-kandidatur-i-riksdagsvalet/
       - text: ", och i texten"
       - link "Varför en ingenjör till riksdagen?":
         - /url: /sv/blog/107/en-ingenjor-till-riksdagen/
-      - text: berättar han vad en ingenjör tillför lagstiftningen. Lauri har också en
-      - link "Wikipedia-artikel":
-        - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
-      - text: (på finska).
-    - text: Bilder
-    - heading "Rötter" [level=2]
-    - list "Rötter":
+      - text: berättar jag vilken nytta en lagstiftare har av en ingenjörsutbildning.
+    - text: Resultat
+    - heading "Vad jag har åstadkommit" [level=2]
+    - list:
+      - listitem:
+        - text: —
+        - strong: Medborgarinitiativ.
+        - text: Jag är initiativtagare och drivande kraft bakom
+        - link "medborgarinitiativet Digital självständighet":
+          - /url: /sv/blog/88/digital-sjalvstandighet-vad-betyder-det/
+        - text: /\. Initiativet samlade in de \d+ \d+ underskrifter som krävs för riksdagsbehandling i juli \d+\./
+      - listitem:
+        - text: —
+        - strong: Prideflaggning.
+        - text: På mitt initiativ hissar Kyrkslätt regnbågsflaggan två gånger om året.
+        - link "Fullmäktige godkände initiativet":
+          - /url: /sv/blog/64/flaggan-hissades-vad-gor-kyrkslatt-nasta/
+        - text: /den 9 mars \d+ med rösterna \d+–\d+\./
+      - listitem:
+        - text: —
+        - strong: Markkinavihreät.
+        - text: /Jag grundade Markkinavihreät \(de marknadsgröna\), ett nätverk inom De Gröna som förenas av tron att marknadsekonomi och ambitiös miljöpolitik går hand i hand\. Nätverket kom till på försommaren \d+, och vi har redan/
+        - link "riksdagskandidater":
+          - /url: https://markkinavihreat.fi/ketka/
+        - text: /i \d+ valkretsar\./
+    - text: Ståndpunkter
+    - heading "Vad jag driver i riksdagen" [level=2]
+    - list:
+      - listitem:
+        - text: — Den offentliga förvaltningens kritiska digitala tjänster och data
+        - link "förblir i händerna på finska och europeiska aktörer":
+          - /url: /sv/blog/82/forsorjningsberedskapen-nar-inte-molnet/
+        - text: .
+      - listitem:
+        - text: —
+        - link "Privata meddelanden skannas inte":
+          - /url: /sv/blog/101/chat-control-och-passregistret/
+        - text: ", och användningen av passregistret utvidgas inte."
+      - listitem:
+        - text: —
+        - link "Incitamentsfällorna rivs med basinkomst":
+          - /url: /sv/blog/102/incitamentsfallorna-rivs-med-basinkomst/
+        - text: ", inte med fler villkor."
+      - listitem:
+        - text: —
+        - link "Tröskeln för företagande sänks":
+          - /url: /sv/blog/74/tre-satt-att-underlatta-foretagande/
+        - text: när FöPL rättas till, en konkurs får följas av en ny start och det blir lättare att anställa den första arbetstagaren.
+      - listitem:
+        - text: —
+        - link "Fossila bränslen får inga nya stöd":
+          - /url: /sv/blog/84/bensinstod-fordjupar-importberoendet/
+        - text: ", och ren el görs till Finlands konkurrensfördel."
+      - listitem:
+        - text: —
+        - link "Närnaturen bevaras":
+          - /url: /sv/blog/91/centralskogen-ar-den-naturkloka-kommunens-forsta-prov/
+        - text: när kommuner och städer växer.
+    - text: Delta
+    - heading "Kom med" [level=2]
+    - list "Sätt att stödja kampanjen":
+      - listitem:
+        - link "Adoptera en skylt":
+          - /url: /sv/adoptera/
+      - listitem:
+        - link "Kom med":
+          - /url: /sv/bli-med/
+      - listitem:
+        - link "Donera":
+          - /url: /sv/donera/
+    - text: Vardag
+    - heading "Rötter och vardag" [level=2]
+    - paragraph:
+      - text: Jag har bott i
+      - link "Kyrkslätt":
+        - /url: /sv/riksdagsvalet/kyrkslatt/
+      - text: sedan tre års ålder och gick grundskolan, gymnasiet och yrkesskolan i min hemkommun. Som ordförande för ungdomsforumet var jag med och öppnade Kyrkslätts första lagliga graffitivägg.
+    - list:
       - listitem:
         - figure /\d+ – På väg till stugan på ön/:
           - img "En pojke i röd flytväst sitter i en båt och ser ut över ett stilla hav, med en skogsklädd strand bakom."
@@ -52,133 +112,12 @@
           - img "En tonåring med långt hår spelar basgitarr ensam på en mörk scen, med ett notställ bredvid."
           - text: ""
       - listitem:
-        - figure /\d+ – Student/:
-          - img "Lauri Lavanti i vit studentmössa och grå kostym ler under en randig markis på studentdagen."
-          - text: ""
-      - listitem:
         - figure /\d+ – Värnplikt/:
           - img "Lauri Lavanti i grön basker och kamouflageuniform framför en kasernvägg i rött tegel."
           - text: ""
-    - text: Arbete
-    - heading "En teknologiexpert som förenar konkurrenskraft och integritetsskydd" [level=2]
-    - paragraph: Jag arbetar som ledande programutvecklare och ansvarar för de tekniska lösningarna i vårt teams tjänster. I mitt arbete står planering, utveckling och underhåll av krävande helheter i centrum. Jag leder tekniska riktlinjer, bygger teamets AI-verktyg och för en aktiv dialog med intressenter för att säkerställa att lösningarna motsvarar verkliga behov och håller över tid.
-    - list:
-      - listitem:
-        - link "AI":
-          - /url: /sv/kategori/artificiell-intelligens/
-      - listitem:
-        - link "Digitalisering":
-          - /url: /sv/kategori/digitalisering/
-      - listitem:
-        - link "Ekonomi":
-          - /url: /sv/kategori/ekonomi/
-      - listitem:
-        - link "Integritetsskydd":
-          - /url: /sv/kategori/integritetsskydd/
-    - paragraph: Digitalisering är inte bara en teknisk fråga för mig, utan också en samhällelig och etisk. Jag ser till att lösningarna inte bara fungerar idag, utan också är säkra och underhållbara imorgon. Teknologin ska vara säker, funktionell och tjäna människan. Finland har varit ett föregångsland inom högteknologi i decennier. AI förändrar arbete, tjänster och förtroendet för digitala system. Vi behöver människor i beslutsfattande positioner som förstår teknologi på en praktisk nivå.
-    - list:
-      - listitem:
-        - link "AI förändrar vad utvecklare får betalt för":
-          - /url: /sv/blog/57/ai-forandrar-vad-utvecklare-far-betalt-for/
-      - listitem:
-        - link "AI hjälper till att trygga kommunala tjänster, men det är inte gratis":
-          - /url: /sv/blog/60/ai-hjalper-till-att-sakra-kommunala-tjanster-men-det-kostar/
-    - text: Politik
-    - heading "Varför gick jag in i politiken?" [level=2]
-    - paragraph: I politiken fokuserar jag särskilt på AI, ekonomisk politik och digitalisering – samt på hur Finland kan förbli konkurrenskraftigt samtidigt som vi säkerställer integritetsskydd och digital självständighet. Samhället digitaliseras kontinuerligt, men den offentliga förvaltningen och beslutsfattandet hänger inte ofta med i utvecklingen.
-    - list:
-      - listitem:
-        - link "AI":
-          - /url: /sv/kategori/artificiell-intelligens/
-      - listitem:
-        - link "Ekonomi":
-          - /url: /sv/kategori/ekonomi/
-      - listitem:
-        - link "Lärande":
-          - /url: /sv/kategori/bildning/
-      - listitem:
-        - link "Frihet":
-          - /url: /sv/kategori/frihet/
-      - listitem:
-        - link "Digital självständighet":
-          - /url: /sv/kategori/digital-sjalvstandighet/
-    - paragraph:
-      - text: /Jag är De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet \d+\. Mina viktigaste förtroendeuppdrag är att vara kommunfullmäktigeledamot i Kyrkslätt och ordförande för Gröna fullmäktigegruppen\. Jag grundade/
-      - link "Markkinavihreät":
-        - /url: https://markkinavihreat.fi/sv/ketka/lauri-lavanti/
-      - text: (de marknadsgröna), ett nätverk inom De Gröna som förenas av tron att marknadsekonomi och ambitiös miljöpolitik går hand i hand. Vi behöver bättre förståelse för teknologins möjligheter och risker samt mod att satsa på utbildning och högproduktiv teknologisk utveckling.
-    - list:
-      - listitem:
-        - link "De gröna – Marknadsekonomins sanna försvarare":
-          - /url: /sv/blog/62/de-grona-marknadsekonomiets-sanna-forsvarare/
-      - listitem:
-        - link "Utbildning är kommunens viktigaste uppgift":
-          - /url: /sv/blog/37/utbildning-ar-kommunens-viktigaste-uppgift/
-    - text: Medborgaraktivism
-    - heading "Digital självständighet och medborgarinitiativ" [level=2]
-    - paragraph: /Jag är initiativtagare och drivande kraft bakom medborgarinitiativet Digital självständighet\. Vårt initiativ kräver lagstiftning som säkerställer att kritiska offentliga digitala tjänster och data förblir i händerna på finska och europeiska aktörer – på servrar inom EU\/EES-området\. Initiativet samlade in de \d+ \d+ underskrifter som krävs för riksdagsbehandling i juli \d+\./
-    - list:
-      - listitem:
-        - link "Digital försörjningsberedskap":
-          - /url: /sv/kategori/digital-sjalvstandighet/
-      - listitem:
-        - link "Fullmäktigeinitiativ":
-          - /url: /sv/kategori/fullmaktigeinitiativ/
-      - listitem:
-        - link "Jämlikhet":
-          - /url: /sv/kategori/jamlikhet/
-      - listitem:
-        - link "De Gröna":
-          - /url: /sv/kategori/de-grona/
-    - paragraph: "Digital självständighet stöder europeisk teknologisk utveckling, minskar beroendet av enskilda leverantörer och skapar bättre förutsättningar för inhemsk mjukvaruutveckling. Det är inte en ideologi utan en praktisk förutsättning för ett fungerande samhälle – och det stärker också demokratin och medborgarnas rättigheter, samtidigt som det skapar marknader för ny företagsverksamhet. I mitt arbete vägleds jag av rättvisa, jämlikhet och demokrati: på mitt initiativ hissar Kyrkslätt regnbågsflaggan två gånger om året."
-    - list:
-      - listitem:
-        - 'link "Digital självständighet: 5 + 1 val för vardagen"':
-          - /url: /sv/blog/66/digital-sjalvstandighet-vardagens-val/
-      - listitem:
-        - 'link "Fullmäktigemotion: digital beredskap"':
-          - /url: /sv/blog/59/fullmaktigemotion-starka-kyrkslatt-digital-forsorjningsberedskap/
-    - text: Bilder
-    - heading "I politiken" [level=2]
-    - list "I politiken":
-      - listitem:
-        - figure /\d+ – Kandiderar för första gången i kommunalvalet/:
-          - img "Lauri Lavanti i ljus t-shirt med armarna i kors ler i en höstlig björk- och granskog."
-          - text: ""
-      - listitem:
-        - figure /\d+ – På väg till grundtrygghetssektionens möte/:
-          - img "Närbild på Lauri Lavanti i keps framför Kyrkslätts kommunhus skylt."
-          - text: ""
-      - listitem:
-        - figure /\d+ – Kandidat i det första välfärdsområdesvalet/:
-          - img "Lauri Lavanti i mörk jacka står på en grön åker med höstträd bakom sig."
-          - text: ""
-      - listitem:
-        - figure /\d+ – Partikongressen i Åbo/:
-          - 'img "En idrottshall uppställd för partikongress: rader av delegatbord, en scen med stor skärm och gröna dekorationer."'
-          - text: ""
-    - text: Utbildning
-    - heading "Mångdisciplinär och bred syn" [level=2]
-    - paragraph: Jag är utbildad diplomingenjör i informationsnätverk. Utbildningsprogrammet bygger på datateknik, men breddas från teknik till bland annat estetik och filosofi. Utbildningen har lärt mig att se system som både tekniska och mänskliga helheter.
-    - paragraph: Mångdisciplinariteten har gett mig förmågan att smidigt fungera som brobyggare och bygga gemensam förståelse mellan olika yrkesgrupper. Jag granskar teknologin alltid också ur perspektiven av betydelse, påverkan och ansvar. I praktiken innebär det att jag kan kommunicera med både tekniska experter och företrädare för näringslivet – och säkerställa att de förstår varandra.
-    - text: Vardag
-    - heading "Hemma och på fritiden" [level=2]
     - paragraph: På fritiden står mina fyra barn i centrum. Vardagen består av hobbyer, utflykter och gemensamma stunder. Föräldraskapet lär mig mycket om emotionella färdigheter, interaktion och vikten av ständig övning och utveckling.
-    - paragraph: Brädspel, datorspel, litteratur och lagsport har följt med mig länge. Även om de hektiska åren begränsar tiden, tycker jag det är viktigt att bevara utrymme även för dessa intressen, och jag har ersatt lagsport med aktiv löpning. Ett av mina käraste fritidsintressen har varit amerikansk fotboll, där jag spelade defensive lineman och long snapper för Aalto Predators och Helsinki Wolverines. Jag hade också äran att representera Finland i studentlandslaget, bland annat vid de allra första VM på universitetsnivå i Uppsala.
-    - 'figure "Foto: Markus Isomeri"':
-      - img "Lauri Lavanti jobbar på sin bärbara dator i Amfi-trapporna i Aalto-universitetets huvudbyggnad."
-      - text: ""
-    - text: Bilder
-    - heading "På fritiden" [level=2]
-    - list "På fritiden":
-      - listitem:
-        - figure /\d+ – I styrelsen för Athene, informationsnätverkens gille, ansvarig för utländska studerande/:
-          - img "Lauri Lavanti i teknologmössa och grön studentoverall full av märken, på en gård under valborg."
-          - text: ""
-      - listitem:
-        - figure /\d+ – Amerikansk fotboll/:
-          - img "Lauri Lavanti med svart under ögonen och keps bakochfram, kramar en amerikansk fotboll mot bröstet."
-          - text: ""
+    - paragraph: Brädspel, datorspel, litteratur och lagsport har följt med mig länge. Ett av mina käraste fritidsintressen har varit amerikansk fotboll, där jag spelade defensive lineman och long snapper för Aalto Predators och Helsinki Wolverines. Jag hade också äran att representera Finland i studentlandslaget, bland annat vid de allra första VM på universitetsnivå i Uppsala.
+    - list:
       - listitem:
         - 'figure /\d+ – I studentlandslaget, Finland–Japan Foto: Jari Turunen/':
           - img /Lauri Lavanti i marinblå tröja med nummer \d+ och hjälm springer in på planen, med cheerleaders suddigt bakom\./
@@ -187,133 +126,6 @@
         - figure /\d+ – Springcykelövningar med äldsta barnet/:
           - img "Lauri Lavanti i grön jacka böjer sig över ett litet barn i gul overall och hjälm på en springcykel på en gård."
           - text: ""
-    - heading "Förtroendeuppdrag" [level=2]
-    - list:
-      - listitem:
-        - text: /Kommunfullmäktigeledamot Kyrkslätt kommun · \d+–/
-        - list:
-          - listitem: I fullmäktige beslutar vi om kommunstrategin, budgeten samt kritiska och större frågor, såsom skolbyggnader.
-      - listitem:
-        - text: /Ordförande för Gröna fullmäktigegruppen Kyrkslätt kommun · \d+–/
-        - list:
-          - listitem: Ansvarig för att samordna gruppens ställningstaganden och leda dess arbete i fullmäktige.
-      - listitem:
-        - text: /Ledamot i kommunutvecklingsnämnden Kyrkslätt kommun · \d+–/
-        - list:
-          - listitem: Kommunutvecklingsnämnden beslutar om markanvändning och planläggning i kommunen, samt om underhållet av väginfrastrukturen.
-      - listitem:
-        - text: /Ordförande Kyrkslätts Gröna · \d+/
-        - list:
-          - listitem: /Ledde Kyrkslätts Gröna genom kommunalvalet \d+ — befäste partiets ställning som det tredje största partiet i Kyrkslätt med betydande tillväxt i medlemsantal\./
-          - listitem: Byggde och ledde hela kandidatlistan; samarbetade direkt med valledaren om strategi och genomförande.
-          - listitem: Förbättrade organisationen och arbetssätten för att minska beroendet av enskilda personer.
-      - listitem: /Ersättare i nämnden för lokalservice Kyrkslätt kommun · \d+–\d+/
-      - listitem: /Ersättare i styrelsen Kyrkslätts Gröna · \d+–\d+/
-      - listitem: /Ersättare i direktionen för Västra Nylands räddningsverk Västra Nylands välfärdsområde · \d+–\d+/
-      - listitem: /Ersättare i finska fostrings- och utbildningsnämnden Kyrkslätt kommun · \d+–\d+/
-      - listitem: /Ledamot i grundtrygghetssektionen Kyrkslätt kommun · \d+–\d+/
-      - listitem:
-        - text: /Kapten för internationella frågor Gillet Athene för informationsnätverk · \d+/
-        - list:
-          - listitem: Första styrelseledamot i Athene med ansvar för internationella studenter — rollen var ny eftersom studieprogrammet nyligen hade öppnats för internationella studenter på magisternivå.
-          - listitem: Byggde upp gillet interna rutiner för att stödja internationella studenter.
-          - listitem: Samordnade mellan gillen för att anpassa hur Aaltos tekniska studieprogram betjänar internationella studenter, inte bara inom Athene.
-      - listitem:
-        - text: /Lagkapten Aalto Predators · \d+–\d+/
-        - list:
-          - listitem: Byggde laganda och våra arbetssätt, och ledde genom att föregå med gott exempel.
-      - listitem:
-        - text: /Styrelseordförande Aalto Predators · \d+–\d+/
-        - list:
-          - listitem: Tog laget från näst sista plats i serien till universitätsmästare under min tid.
-          - listitem: Startade direktsändning av våra matcher — sändningen trendade på Reddit och resulterade i en intervju med en av våra kommentatorer i ett amerikanskt morgonradioprogram.
-          - listitem: Byggde upp rekryteringen parallellt med tävlingsresultaten.
-      - listitem:
-        - text: /Styrelseledamot, sekreterare och kommunikationsansvarig Aalto Predators · \d+/
-        - list:
-          - listitem: Byggde lagets externa kommunikation från grunden — matchrapporter, sociala medier och webbplats.
-          - listitem: Skötte styrelseadministration och protokollföring som sekreterare.
-      - listitem:
-        - text: /Ordförande för ungdomsforumets styrelse Kyrkslätt kommun · \d+/
-        - list:
-          - listitem: Ledde styrelsens beslutsfattande, inklusive öppnandet av Kyrkslätts första (och Finlands tredje) lagliga graffitivägg.
-    - heading "Arbetserfarenhet" [level=2]
-    - list:
-      - listitem:
-        - text: /Lead developer OP \(Helsingfors\) · \d+–/
-        - list:
-          - listitem: "Ansvarar för den tekniska färdplanen för teamets tjänster: arkitektur, viktiga teknikval och avvägningar mellan time-to-market och långsiktig underhållbarhet."
-          - listitem: Leder teamets process för tekniskt beslutsfattande och arbetssätt — inklusive hur vi utvärderar ny teknik (AI/ML-verktyg, observability, säkerhetsläge) innan vi tar den i bruk.
-          - listitem: Driver långsiktigt kompetens- och visionsarbete för att hålla teamet livskraftigt när kraven förändras.
-          - listitem: Bygger de AI-verktyg som teamet använder dagligen.
-      - listitem:
-        - text: /Team Lead Verkkokauppa\.com \(Helsingfors\) · \d+–\d+/
-        - list:
-          - listitem: Ansvarade för teamets tekniska inriktning och arkitekturbeslut.
-          - listitem: Drev förbättringar av arbetssätten i hela IT-organisationen, inte bara i det närmaste teamet.
-          - listitem: "Ledde utvecklarrekryteringen för teamet: intervjuer, anställningar och introduktion av nya utvecklare i kodbasen och processerna."
-      - listitem:
-        - text: /Software developer Verkkokauppa\.com \(Helsingfors\) · \d+–\d+/
-        - list:
-          - listitem: Ledde teamets process för att förbättra och synkronisera kodbasen mellan team.
-          - listitem: Arbetade mellan utvecklarteamet och produktägaren — hjälpte till att forma affärsmål till genomförbara initiativ och ifrågasatte mål när tekniska förutsättningar krävde det.
-          - listitem: Delade ansvar för utvecklarrekrytering. Skötte introduktionen av nya teammedlemmar i våra system.
-      - listitem:
-        - text: /Software developer Gofore \(Helsingfors\) · \d+/
-        - list:
-          - listitem: Efter att Gofore köpte Solinor fortsatte jag ett tag på samma projekt. Därefter bytte jag till ett liknande projekt inom en annan bransch.
-          - listitem: Ansvarade för frontend-teknikbeslut för PaaS:en, med balans mellan affärsmål och plattformens långsiktiga underhållbarhet.
-          - listitem: Genomförde utvecklarrekrytering för kundorganisationen — intervjuade kandidater och introducerade nya teammedlemmar.
-      - listitem:
-        - text: /Software developer Solinor \(Helsingfors\) · \d+–\d+/
-        - list:
-          - listitem: Konsult i ett stort Platform-as-a-Service-projekt; under större delen av uppdraget var jag teknisk ledare på frontendsidan i nära samarbete med backendteamet och kundens produktägare samt arkitekter.
-          - listitem: Ansvarade för frontend-teknikbeslut för PaaS:en, med balans mellan affärsmål och plattformens långsiktiga underhållbarhet.
-          - listitem: Genomförde utvecklarrekrytering för både Solinor och kundorganisationen — intervjuade kandidater och introducerade nya teammedlemmar.
-          - listitem: Bidrog till Solinors företagsövergripande förbättringar av arbetssätten.
-      - listitem:
-        - text: /Software engineer Zalando \(Helsingfors\) · \d+–\d+/
-        - list:
-          - listitem: Frontend-utvecklare som byggde interna verktyg för Zalandos modedomänexperter — det här verktyget blev också ämnet för mitt diplomarbete, en ontologiredigerare för modedomänexperter.
-          - listitem: Designade och byggde ett visualiserings- och hanteringsverktyg för kunskapsgrafen från grunden med React, TypeScript, D3 och PIXI.js — används av domänexperter för att underhålla den modeontologi som driver Zalandos katalog.
-          - listitem: Arbetade i ett tvärfunktionellt agilt team och ledde frontend-rekryteringen.
-      - listitem:
-        - text: /Software developer Futurice \(Helsingfors\) · \d+–\d+/
-        - list:
-          - listitem: Mjukvaruutvecklare i flera kundprojekt — från en Android-konsumentapp till B2B-plattformar — i tvärfunktionella agila team.
-          - listitem: "Sista projektet: teknisk ledare i ett projekt som levererades av ett team uppdelat mellan kontoren i Helsingfors och Stockholm. Jag reste själv ofta mellan kontoren och träffade alltid även kunder på Stockholmssidan."
-          - listitem: Aktiv gentemot kundernas affärsrepresentanter genomgående i alla projekt, för att förena tekniska realiteter med kundernas mål.
-      - listitem:
-        - text: /Software developer Pulmaton Solutions Oy \(Helsingfors\) · \d+/
-        - list:
-          - listitem: Mjukvaruutvecklare på företagets huvudprodukt — ett molnbaserat ekonomirapporteringsverktyg med Java-backend och HTML/JavaScript/CSS-gränssnitt.
-      - listitem:
-        - text: /Seasonal trainee Nokia Solutions & Networks \(Esbo\) · \d+/
-        - list:
-          - listitem: Praktikant som byggde ett internt ärendehanteringssystem för produktägare i en Scrum-baserad process — implementerat i Python.
-      - listitem:
-        - text: /Beväringstjänst Försvarsmakten \(Helsingfors\) · \d+–\d+/
-        - list:
-          - listitem: Inledde tjänstgöringen i militärpoliskompaniet i Riihimäki och flyttade efter grundutbildningsperioden till Sandhamn som innehållsproducent för Försvarshögskolan.
-          - listitem: Genomgick grafikerutbildning vid Pansarbrigaden och ombröt bland annat Försvarshögskolans antagningsguide (Adobe Photoshop, InDesign och Illustrator).
-          - listitem: Hemförlovades som gardesjägare.
-    - heading "Utbildning" [level=2]
-    - list:
-      - listitem:
-        - text: /Diplomingenjör \(informationsnätverk\) Aalto-universitetet \(Esbo\) · \d+–\d+/
-        - list:
-          - listitem: "Utvidgat huvudämne i ICT in Business — valt framför ett traditionellt biämne för att få mer djup i skärningspunkten mellan teknik, affärsliv och beslutsfattande. Programmet gav mig den verktygslåda jag har använt i varje roll sedan dess: snabb förståelse för komplexa system, kartläggning av hur de interagerar med sin omgivning och förmåga att fungera som översättningslager mellan teknik och affärsverksamhet."
-          - listitem: "Masteruppsats: fallstudie om design och utveckling av ett ontologiredigeringsverktyg för modedomänexperter — gjord på Zalando, där jag byggde verktyget."
-          - listitem: Kandidatens huvudämne användarupplevelse och användbarhet, som lärde mig att se system och krav genom användarens ögon, oavsett hur tekniskt systemet är.
-          - listitem: Kandidatens biämne tillämpningar av datanät, som gav mig grundläggande kunskaper på låg nivå inom IT som jag har använt i varje roll inom bank, detaljhandel och plattformar sedan dess.
-          - listitem: "Kandidatarbete: användning av drönare (då fortfarande kallade \"quadcoptrar\") för lagerhantering."
-      - listitem:
-        - text: /Datanomi Omnia yrkesinstitut \(Kyrkslätt\) · \d+–\d+/
-        - list:
-          - listitem: Datanomi, informationsnätverk och -teknologier, avlagd som en del av en så kallad trippelexamen — fullständigt gymnasium, yrkesexamen och studentexamen samtidigt.
-          - listitem: I gymnasiet låg tyngdpunkten på matematik och samhällskunskap. Den yrkesmässiga delen täckte datanät och -teknologier.
-          - listitem: Jag ville få en färdig yrkesexamen samt tekniskt djup, utöver det studentexamen erbjuder.
-      - listitem: /Student Masaby gymnasium \(Kyrkslätt\) · \d+–\d+/
     - text: Annanstans
     - heading "Tankar på andra platser" [level=2]
     - paragraph: Mina senaste tankar hittar du på mina sociala medier-konton.
@@ -345,6 +157,9 @@
       - listitem:
         - link "Reddit":
           - /url: https://www.reddit.com/user/laurilavanti/
+      - listitem:
+        - link "GitHub":
+          - /url: https://github.com/lapanti
     - paragraph:
       - text: Utöver min egen webbplats hittar du mina texter bland annat i
       - link "Uusi Suomi":
@@ -356,10 +171,25 @@
       - link "Kirkkonummen Sanomat":
         - /url: https://www.kirkkonummensanomat.fi/
       - text: .
+    - paragraph:
+      - text: Hela min
+      - link "meritförteckning":
+        - /url: /sv/om-lauri/cv/
+      - text: och min
+      - link "spelhylla":
+        - /url: /sv/om-lauri/spel/
+      - text: finns på egna sidor, och det finns också en
+      - link "Wikipedia-artikel":
+        - /url: https://fi.wikipedia.org/wiki/Lauri_Lavanti
+      - text: "om mig (på finska). Den här webbplatsen har öppen källkod: vem som helst kan läsa koden och ändringshistoriken på"
+      - link "GitHub":
+        - /url: https://github.com/lapanti/lavanti.fi
+      - text: .
     - heading "Prenumerera på nyhetsbrevet" [level=2]
     - paragraph: Prenumerera på mitt nyhetsbrev och få analyser av den senaste utvecklingen inom AI och teknik, samt dess påverkan på samhället, direkt till din inkorg.
     - text: E-post
     - textbox "E-post"
+    - button "Prenumerera"
     - paragraph:
       - text: Du kan avsluta prenumerationen när som helst. För mer information, läs vår
       - link "integritetspolicy":
