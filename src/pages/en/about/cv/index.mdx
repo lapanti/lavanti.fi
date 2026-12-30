@@ -1,0 +1,42 @@
+---
+layout: '../../../../layouts/PageLayout.astro'
+lang: en
+pageTitle: "Lauri Lavanti's CV – work, education and positions of trust"
+title: 'CV'
+description: 'My CV: positions of trust on the Kirkkonummi municipal council and in associations, my work as a software developer, and my studies at Aalto University.'
+slug: 'en/about/cv'
+langAlternates:
+    en: '/en/about/cv/'
+    fi: '/fi/laurista/cv/'
+    sv: '/sv/om-lauri/cv/'
+updatedDate: '2026-12-30'
+type: 'WebPage'
+breadcrumbParent: 'about'
+breadcrumbName: 'CV'
+heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
+mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
+alt: 'Lauri Lavanti sits on outdoor stone steps with a laptop on his lap, wearing a navy blazer and a floral shirt. Photo: Markus Isomeri.'
+plated: true
+variant: 'split'
+---
+
+import CurriculumVitae from '../../../../components/CurriculumVitae.astro'
+import Plate from '../../../../components/Plate.astro'
+import Prose from '../../../../components/Prose.astro'
+import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../../content/en-cv'
+
+<Plate eyebrow="Experience" ground="sand" heading="Where does my experience come from?">
+    <Prose>
+        <p><a href="/en/about/">Back to About Lauri</a></p>
+        <p>This page brings together my positions of trust, my work experience and my education.</p>
+    </Prose>
+</Plate>
+
+<CurriculumVitae
+    degrees={degrees}
+    degreesTitle={degreesTitle}
+    fiduciaries={fiduciaries}
+    fiduciariesTitle={fiduciariesTitle}
+    jobExperiences={jobExperiences}
+    jobExperiencesTitle={jobExperiencesTitle}
+/>

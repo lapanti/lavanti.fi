@@ -1,0 +1,42 @@
+---
+layout: '../../../../layouts/PageLayout.astro'
+lang: sv
+pageTitle: 'Lauri Lavantis meritförteckning: arbete, utbildning, uppdrag'
+title: 'Merit­förteckning'
+description: 'Min meritförteckning: förtroendeuppdrag i Kyrkslätts kommunfullmäktige och i föreningar, arbete som programutvecklare och utbildning vid Aalto-universitetet.'
+slug: 'sv/om-lauri/cv'
+langAlternates:
+    en: '/en/about/cv/'
+    fi: '/fi/laurista/cv/'
+    sv: '/sv/om-lauri/cv/'
+updatedDate: '2026-12-30'
+type: 'WebPage'
+breadcrumbParent: 'about'
+breadcrumbName: 'Meritförteckning'
+heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
+mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
+alt: 'Lauri Lavanti sitter på en utomhustrappa med en bärbar dator i knäet, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri.'
+plated: true
+variant: 'split'
+---
+
+import CurriculumVitae from '../../../../components/CurriculumVitae.astro'
+import Plate from '../../../../components/Plate.astro'
+import Prose from '../../../../components/Prose.astro'
+import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../../content/sv-cv'
+
+<Plate eyebrow="Erfarenhet" ground="sand" heading="Var kommer min erfarenhet ifrån?">
+    <Prose>
+        <p><a href="/sv/om-lauri/">Tillbaka till sidan Om Lauri</a></p>
+        <p>På den här sidan har jag samlat mina förtroendeuppdrag, min arbetserfarenhet och min utbildning.</p>
+    </Prose>
+</Plate>
+
+<CurriculumVitae
+    degrees={degrees}
+    degreesTitle={degreesTitle}
+    fiduciaries={fiduciaries}
+    fiduciariesTitle={fiduciariesTitle}
+    jobExperiences={jobExperiences}
+    jobExperiencesTitle={jobExperiencesTitle}
+/>

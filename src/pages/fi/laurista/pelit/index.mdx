@@ -1,0 +1,39 @@
+---
+layout: '../../../../layouts/PageLayout.astro'
+lang: fi
+pageTitle: 'Pelihyllyni: mitä pelaan ja pelasin viimeksi'
+title: 'Pelihyllyni'
+description: 'Pelihyllyni: mitä pelaan Nintendo Switchillä, mitä olen viimeksi pelannut ja miten arvioin pelit. Pidän pelaamisesta taukoa vaalikampanjan ajan.'
+slug: 'fi/laurista/pelit'
+langAlternates:
+    en: '/en/about/games/'
+    fi: '/fi/laurista/pelit/'
+    sv: '/sv/om-lauri/spel/'
+updatedDate: '2026-12-30'
+type: 'WebPage'
+breadcrumbParent: 'about'
+breadcrumbName: 'Pelihyllyni'
+heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
+mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
+alt: 'Lauri Lavanti istuu ulkoportailla kannettava tietokone sylissään, yllään tummansininen pikkutakki ja kukkakuvioinen paita. Kuva: Markus Isomeri.'
+plated: true
+variant: 'split'
+---
+
+import GameShelf from '../../../../components/GameShelf.astro'
+import Plate from '../../../../components/Plate.astro'
+import Prose from '../../../../components/Prose.astro'
+import { games } from '../../../../content/games'
+
+<Plate eyebrow="Pelit" ground="sand" heading="Mitä pelaan?">
+    <Prose>
+        <p><a href="/fi/laurista/">Takaisin sivulle Laurista</a></p>
+        <p>Pelaan nykyään pääasiassa Nintendo Switchillä. Tapanani on ostaa uusi peli ja pelata se kokonaan läpi ennen kuin ostan seuraavan. Toki aina välillä epäonnistun siinä ja ostan kuitenkin uuden ennen kuin edellinen on loppu.</p>
+        <p><em>Pidän taukoa pelaamisesta vaalikampanjan ajan. Tauko alkoi syksyllä 2025.</em></p>
+        <p>Peleistä olen kirjoittanut myös poliitikkona: <a href="/fi/blog/83/kansallinen-peli-instituutti/">peli-instituutti ohjaisi rahoituksen kasvaville studioille</a>.</p>
+    </Prose>
+    <GameShelf games={games} lang="fi" />
+    <Prose>
+        <p>Tietokonepelini löydät <a href="https://steamcommunity.com/id/laurilavanti/">Steam-profiilistani</a>.</p>
+    </Prose>
+</Plate>
