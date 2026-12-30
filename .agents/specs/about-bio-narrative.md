@@ -41,7 +41,9 @@ available to readers and machines without standing between a voter and the argum
 - Kirkkonummi pages (fi/sv/en): state when the Pride flag flies (twice a year)
 - Same-change updates to the specs this one overrides: [CV](./cv/spec.md) (Usage),
   [About photo strips](./pages/about-photo-timeline.md), [llms.txt](./seo/llms-txt.md)
-- Unit, aria-snapshot and screenshot baselines for the twelve touched or new pages
+- Unit tests for the contract; aria-snapshot and screenshot baselines for the three main pages.
+  The sub-pages have E2E render, accessibility and overflow tests but no goldens: the game shelf
+  changes with every entry. The Kirkkonummi pages have no E2E spec of their own
 
 ### Out of scope
 - `PERSON_ID` and the shape of the `Person` / `ProfilePage` JSON-LD
@@ -186,7 +188,7 @@ Feature: About pages
   Scenario: Build and tests pass
     When npm run build, npm run check, npm run lint, npm run test and npm run test:e2e are executed
     Then all succeed
-    And aria snapshots and screenshot baselines are regenerated for the twelve pages and committed
+    And aria snapshots and screenshot baselines are regenerated for the three main pages and committed
 ```
 
 ---
@@ -322,8 +324,9 @@ link back to the main page is the first link in that plate.
 - **Do not** render `personDescription` in the hero or body. Its third-person sentence repeats on
   several pages and readers take it for boilerplate; it exists for JSON-LD and meta.
 - **Do not** set `type: 'ProfilePage'` on a sub-page. There is one Person entity page per locale.
-- **Do not** describe job duties on the main page. State what the experience lets Lauri do for the
-  reader; the duties live on the CV page.
+- **Do not** list job duties on the main page; they live on the CV page. The approved copy
+  (decision 12) keeps two sentences on the current role in section 2, because they carry the
+  argument of that section. Add no more.
 - **Do not** repeat a fact. Candidacy, council role and Kirkkonummi roots are each stated once in
   the body; the facts list may state them once more.
 - **Do not** list a role or a proposal as an achievement. An achievement is a result: something
@@ -371,3 +374,4 @@ link back to the main page is the first link in that plate.
 | 2026-12-30 | Rewritten for #1871: short candidate page, CV and game sub-pages, first person, photo grids without sideways scroll, banned wording |
 | 2026-12-30 | Revised after two spec reviews: hero in scope, `#person` anchor, defined "body", recorded achievements, positions and photos, sub-page frontmatter, testable wording checks |
 | 2026-12-30 | Implementation: sub-page `pageTitle`, `description` and opening heading follow the content validators; the applicant ban is narrowed so that degree words stay; the identity-sentence test no longer covers the about pages |
+| 2026-12-30 | Implementation review: goldens cover the three main pages only; the job-duty rule yields to the approved copy; the main pages name both Pride occasions; the word budget test counts facts, headings and chip labels |

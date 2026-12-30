@@ -98,5 +98,5 @@ The CV section appears on the About page and presents Lauri's fiduciary duties, 
 
 **Scenario: New locale added**
 - Given: A new locale `de` is added to the site
-- When: The About page for `de` is created
-- Then: A new `src/content/de-cv.ts` must be created with all three sections; the German About page imports from it; `CurriculumVitae` does not change
+- When: The CV page for `de` is created
+- Then: A new `src/content/de-cv.ts` must be created with all three sections; the German CV page imports from it; `CurriculumVitae` does not change
