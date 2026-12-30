@@ -4,6 +4,9 @@
   - heading "Lauri Lavanti" [level=2]
   - list:
     - listitem:
+      - link "Elections":
+        - /url: /en/elections/
+    - listitem:
       - link "About Lauri":
         - /url: /en/about/
     - listitem:
@@ -13,11 +16,14 @@
       - link "Writing":
         - /url: /en/blog/
     - listitem:
-      - link "Contact":
-        - /url: /en/contact/
+      - link "Campaign finance":
+        - /url: /en/elections/campaign-finance/
     - listitem:
-      - link "Newsletter":
-        - /url: /en/newsletter/
+      - link "Running from Kirkkonummi":
+        - /url: /en/elections/kirkkonummi/
+    - listitem:
+      - link "Site source code":
+        - /url: https://github.com/lapanti/lavanti.fi
   - heading "Languages" [level=2]
   - list:
     - listitem:
@@ -35,6 +41,18 @@
       - link "lauri@lavanti.fi":
         - /url: mailto:lauri@lavanti.fi
     - listitem:
+      - link "Contact":
+        - /url: /en/contact/
+    - listitem:
+      - link "Newsletter":
+        - /url: /en/newsletter/
+    - listitem:
+      - link "Newsletter archive":
+        - /url: /en/newsletter/archive/
+    - listitem:
+      - link "For media":
+        - /url: /en/media/
+    - listitem:
       - link "Privacy policy":
         - /url: /en/privacy-policy/
   - list:
@@ -49,6 +67,10 @@
     - listitem:
       - link "Lauri Lavanti on Threads (opens in new tab)":
         - /url: https://www.threads.com/@laurilavanti
+        - img
+    - listitem:
+      - link "Lauri Lavanti on YouTube (opens in new tab)":
+        - /url: https://www.youtube.com/@laurilavanti
         - img
     - listitem:
       - link "Lauri Lavanti on LinkedIn (opens in new tab)":
@@ -77,3 +99,6 @@
     - link "CC BY-SA 4.0":
       - /url: https://creativecommons.org/licenses/by-sa/4.0/
     - text: .
+  - link /\d+% privacy-first analytics by Simple Analytics/:
+    - /url: https://www.simpleanalytics.com/lavanti.fi?utm_source=lavanti.fi&utm_content=badge
+    - text: ""

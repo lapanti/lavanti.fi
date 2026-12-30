@@ -16,17 +16,11 @@
       - link "Kirjoitukset":
         - /url: /fi/blog/
     - listitem:
-      - link "Ota yhteyttä":
-        - /url: /fi/yhteystiedot/
-    - listitem:
-      - link "Uutiskirje":
-        - /url: /fi/uutiskirje/
-    - listitem:
-      - link "Uutiskirjeen arkisto":
-        - /url: /fi/uutiskirje/arkisto/
-    - listitem:
       - link "Vaalirahoitus":
         - /url: /fi/eduskuntavaalit/vaalirahoitus/
+    - listitem:
+      - link "Ehdolla Kirkkonummelta":
+        - /url: /fi/eduskuntavaalit/kirkkonummi/
     - listitem:
       - link "Sivuston lähdekoodi":
         - /url: https://github.com/lapanti/lavanti.fi
@@ -46,6 +40,15 @@
     - listitem:
       - link "lauri@lavanti.fi":
         - /url: mailto:lauri@lavanti.fi
+    - listitem:
+      - link "Ota yhteyttä":
+        - /url: /fi/yhteystiedot/
+    - listitem:
+      - link "Uutiskirje":
+        - /url: /fi/uutiskirje/
+    - listitem:
+      - link "Uutiskirjeen arkisto":
+        - /url: /fi/uutiskirje/arkisto/
     - listitem:
       - link "Medialle":
         - /url: /fi/media/
@@ -96,3 +99,6 @@
     - link "CC BY-SA 4.0":
       - /url: https://creativecommons.org/licenses/by-sa/4.0/
     - text: .
+  - link /\d+% privacy-first analytics by Simple Analytics/:
+    - /url: https://www.simpleanalytics.com/lavanti.fi?utm_source=lavanti.fi&utm_content=badge
+    - text: ""
