@@ -19,6 +19,14 @@ describe('pageBreadcrumbs', () => {
         ])
     })
 
+    it('puts an about sub-page under the about page of its locale', () => {
+        expect(pageBreadcrumbs('sv', 'sv/om-lauri/cv', 'Meritförteckning', 'about')).toEqual([
+            { name: 'Hem', url: 'https://lavanti.fi/sv/' },
+            { name: 'Om Lauri', url: 'https://lavanti.fi/sv/om-lauri/' },
+            { name: 'Meritförteckning', url: 'https://lavanti.fi/sv/om-lauri/cv/' },
+        ])
+    })
+
     it('puts a page under the localised election page', () => {
         expect(pageBreadcrumbs('en', 'en/elections/campaign-finance', 'Campaign finance', 'elections')).toEqual([
             { name: 'Home', url: 'https://lavanti.fi/en/' },
