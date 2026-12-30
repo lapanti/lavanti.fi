@@ -40,7 +40,7 @@ desktop row (3) renders as a scroll row; three or fewer keep the grid. The join 
   next cell always peeks
 - Three `Plate` sections (eyebrow + heading per locale) each wrapping a `PhotoStrip` of four photos
 - `src/content/aboutPhotos.ts` with slug, trilingual alt + caption, `widths`, optional photographer,
-  `section`, `year`; `aboutPhotosBySection` derived from it
+  `group`, `year`; `aboutPhotosByGroup` derived from it
 - `StripPhoto` type moved to `src/content/photoStrips.ts`; `joinPhotos.ts` and `PhotoStrip.astro`
   import it from there
 - Ten new Cloudflare Images assets (originals in `src/images/originals/`, gitignored); two
