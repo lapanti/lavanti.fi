@@ -37,7 +37,9 @@ interface Props {
 const { lang = 'fi' } = Astro.props
 const getAriaLabel = footerAriaLabel[lang]
 const columnLabels = footerColumnLabels[lang]
-const siteLinks = navLinks[lang].filter((link) => !link.switchToLang)
+const footerNavLinks = navLinks[lang].filter((link) => !link.switchToLang)
+const siteLinks = footerNavLinks.filter((link) => link.footerColumn !== 'contact')
+const contactLinks = footerNavLinks.filter((link) => link.footerColumn === 'contact')
 
 const year = new Date().getFullYear()
 
@@ -77,7 +79,8 @@ const licenseText: Record<Lang, string> = {
 
     .foot-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+        /* the language names are short; the site column needs the room to keep its labels on one line */
+        grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr) auto;
         gap: 2rem;
         padding-bottom: 1.5rem;
     }
@@ -146,7 +149,7 @@ const licenseText: Record<Lang, string> = {
 
     @media (max-width: 1199px) {
         .foot-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
         }
 
         .party {
@@ -212,10 +215,6 @@ const licenseText: Record<Lang, string> = {
                                 </li>
                             ))
                         }
-                        {
-                            /* Footer-only by design: the archive is for readers who already care; the nav stays the signup funnel. */
-                        }
-                        <li><a href={archivePath(lang)}>{footerNewsletterArchiveLabel[lang]}</a></li>
                         <li><a href={footerCampaignFinanceHref[lang]}>{footerCampaignFinanceLabel[lang]}</a></li>
                         <li><a href={footerLocalCandidateHref[lang]}>{footerLocalCandidateLabel[lang]}</a></li>
                         <li><a href={footerSourceCodeUrl}>{footerSourceCodeLabel[lang]}</a></li>
@@ -237,6 +236,17 @@ const licenseText: Record<Lang, string> = {
                     <h2>{columnLabels.contact}</h2>
                     <ul>
                         <li><a href={`mailto:${personEmail}`}>{personEmail}</a></li>
+                        {
+                            contactLinks.map((link) => (
+                                <li>
+                                    <a href={link.href}>{link.label}</a>
+                                </li>
+                            ))
+                        }
+                        {
+                            /* Footer-only by design: the archive is for readers who already care; the nav stays the signup funnel. */
+                        }
+                        <li><a href={archivePath(lang)}>{footerNewsletterArchiveLabel[lang]}</a></li>
                         <li><a href={`/${lang}/media/`}>{footerMediaLabel[lang]}</a></li>
                         <li><a href={footerPrivacyPolicyHref[lang]}>{footerPrivacyPolicyLabel[lang]}</a></li>
                     </ul>

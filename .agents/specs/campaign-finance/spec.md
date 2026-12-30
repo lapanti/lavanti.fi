@@ -179,7 +179,7 @@ Feature: Campaign finance transparency page
   Scenario: Discoverability
     Given the built site
     When the footer, llms.txt and sitemap are inspected
-    Then the footer site column carries a footer-only <li> for the finance page after the newsletter-archive item, in every locale, without touching nav.ts
+    Then the footer site column carries a footer-only <li> for the finance page after the `navLinks` items, in every locale, without touching nav.ts
     And llms.txt lists /fi/eduskuntavaalit/vaalirahoitus/ under the pillar links
     And the sitemap lists all three URLs with lastmod equal to updatedDate
 

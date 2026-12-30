@@ -34,6 +34,8 @@ export const mainNavLabel: Record<Lang, string> = {
 }
 
 export interface NavLink {
+    /** Footer column for the link; the site column when unset. The header ignores it. */
+    footerColumn?: 'contact'
     href: string
     label: string
     switchToLang?: Lang
@@ -52,8 +54,8 @@ export const navLinks: Record<Lang, NavLink[]> = {
         { href: aboutHref.en, label: 'About Lauri', title: 'About Lauri' },
         { href: '/en/recommendations/', label: 'Endorsements', title: 'Endorsements for Lauri' },
         { href: '/en/blog/', label: 'Writing', title: 'Writing' },
-        { href: '/en/contact/', label: 'Contact', title: 'Contact info' },
-        { href: '/en/newsletter/', label: 'Newsletter', title: 'Newsletter' },
+        { footerColumn: 'contact', href: '/en/contact/', label: 'Contact', title: 'Contact info' },
+        { footerColumn: 'contact', href: '/en/newsletter/', label: 'Newsletter', title: 'Newsletter' },
         { href: '/fi/', label: 'FI', switchToLang: 'fi', title: 'Suomeksi' },
         { href: '/sv/', label: 'SV', switchToLang: 'sv', title: 'På svenska' },
         { href: '/en/', label: 'EN', switchToLang: 'en', title: 'In English' },
@@ -63,8 +65,8 @@ export const navLinks: Record<Lang, NavLink[]> = {
         { href: aboutHref.fi, label: 'Laurista', title: 'Laurista' },
         { href: '/fi/suositukset/', label: 'Suositukset', title: 'Suosituksia Laurista' },
         { href: '/fi/blog/', label: 'Kirjoitukset', title: 'Kirjoitukset' },
-        { href: '/fi/yhteystiedot/', label: 'Ota yhteyttä', title: 'Ota yhteyttä' },
-        { href: '/fi/uutiskirje/', label: 'Uutiskirje', title: 'Uutiskirje' },
+        { footerColumn: 'contact', href: '/fi/yhteystiedot/', label: 'Ota yhteyttä', title: 'Ota yhteyttä' },
+        { footerColumn: 'contact', href: '/fi/uutiskirje/', label: 'Uutiskirje', title: 'Uutiskirje' },
         { href: '/fi/', label: 'FI', switchToLang: 'fi', title: 'Suomeksi' },
         { href: '/sv/', label: 'SV', switchToLang: 'sv', title: 'På svenska' },
         { href: '/en/', label: 'EN', switchToLang: 'en', title: 'In English' },
@@ -74,8 +76,8 @@ export const navLinks: Record<Lang, NavLink[]> = {
         { href: aboutHref.sv, label: 'Om Lauri', title: 'Om Lauri' },
         { href: '/sv/rekommendationer/', label: 'Rekommendationer', title: 'Rekommendationer om Lauri' },
         { href: '/sv/blog/', label: 'Inlägg', title: 'Inlägg' },
-        { href: '/sv/kontakt/', label: 'Kontakt', title: 'Kontaktuppgifter' },
-        { href: '/sv/nyhetsbrev/', label: 'Nyhetsbrev', title: 'Nyhetsbrev' },
+        { footerColumn: 'contact', href: '/sv/kontakt/', label: 'Kontakt', title: 'Kontaktuppgifter' },
+        { footerColumn: 'contact', href: '/sv/nyhetsbrev/', label: 'Nyhetsbrev', title: 'Nyhetsbrev' },
         { href: '/fi/', label: 'FI', switchToLang: 'fi', title: 'Suomeksi' },
         { href: '/sv/', label: 'SV', switchToLang: 'sv', title: 'På svenska' },
         { href: '/en/', label: 'EN', switchToLang: 'en', title: 'In English' },
