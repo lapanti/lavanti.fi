@@ -1,110 +1,182 @@
-# Spec: About Page — Bio with Narrative Frame
+# Spec: About pages — short candidate page with CV and game sub-pages
 
 > **Pattern**: [The Spec](https://asdlc.io/patterns/the-spec) — Living document, permanent source of truth.
-> **Status**: `Active`
-> **Last updated**: 2026-06-03
+> **Status**: `Draft`
+> **Last updated**: 2026-12-30
 
 ---
 
 ## Intent
 
-The About page currently presents credentials in CV order (job title → education → political role → personal life) with no opening frame that tells the reader *why* Lauri's combination of skills is distinctive. A visitor arriving from a search result or social link cannot immediately answer: "Why is this person worth listening to?"
+The about page answers one question for a reader who is choosing a candidate: why this one. Most
+readers decide in the first two screens and read a fraction of the words, so the page states who
+Lauri is, what he has achieved and what he works for before anything else, and offers a next step.
 
-The current About page was written by a comms expert — the prose quality and outcome framing in the existing sections must be preserved. The change is primarily structural:
+Before this spec the page was 1,829 words (about 28 mobile screens). The CV took about 40 % of the
+length and the reasons to vote about 16 %. The only call to action in the body sat at screen 26,
+and the strongest evidence first appeared at screen 7. The body switched between third and first
+person, and repeated the same three facts three times each.
 
-The change is primarily structural: reorder existing H2 sections from Tech → Education → Politics → Leisure into Tech → Politics → Civic → Education → Leisure, add one new theme sentence above the first H2, add a new "Civic & community" section (currently missing), and reorder `SummaryBox` bullet rows to lead with the narrative theme. All existing comms-expert prose is preserved verbatim.
-
-The final copy must use canonical terminology. Key constraints: use **johtava ohjelmistokehittäjä** (FI) / **lead developer** (EN) / **ledande programutvecklare** (SV); party is **Vihreät** / **Greens** / **De Gröna**.
+The page is therefore split. The main page is a short first-person candidate page. The full CV and
+the game shelf each get their own sub-page, linked from the main page, so the detail stays
+available to readers and machines without standing between a voter and the argument.
 
 ---
 
 ## Scope
 
 ### In scope
-- One new theme sentence added above the first H2 in all three locales — all other existing prose preserved verbatim
-- Existing H2 sections reordered from Tech → Education → Politics → Leisure to Tech → Politics → Civic → Education → Leisure in all three locales
-- New "Civic & community" H2 section added in all three locales (digital independence citizen initiative), written to match existing voice/style
-- `SummaryBox` `summaryRows` reordered to lead with narrative theme; existing bullet text preserved where possible
-- "Home and leisure" section retained after credential sections in all three locales
-- `updatedDate` frontmatter field bumped to the implementation date in all three files
-- Aria snapshots updated after content changes (`npm run test:e2e -- --update-snapshots`)
+- Main about page in three locales: `/fi/laurista/`, `/sv/om-lauri/`, `/en/about/`
+- CV sub-page in three locales: `/fi/laurista/cv/`, `/sv/om-lauri/cv/`, `/en/about/cv/`
+- Game shelf sub-page in three locales: `/fi/laurista/pelit/`, `/sv/om-lauri/spel/`, `/en/about/games/`
+- Section order, word budget, voice and calls to action of the main page
+- Language fixes in the FI body and `src/content/fi-cv.ts` (see Data Model § Banned wording)
+- `scripts/checks/updated-date.ts`: `games.json` maps to the three game pages; the CV data files
+  map to the three CV pages
+- `llms.txt`: adds the FI CV page next to the existing about link
+- Redirects for the old in-page game anchor are not possible (fragments never reach the server);
+  the main page keeps a visible link to the game page instead
+- Pride wording on the Kirkkonummi pages (fi/sv/en): the flagging happens twice a year
 
 ### Out of scope
-- `CurriculumVitae` component at page bottom — kept as data layer, not modified
-- Frontmatter `description`, `title`, `pageTitle`, `faq` fields — no change
-- `SummaryBox` component implementation — only the `summaryRows` prop values change
-- New components, new MDX imports, or structural changes to the page layout
-- Any changes to `src/content/{fi,en,sv}-cv.ts` source data files
-- Screenshot snapshots — only aria snapshots are updated; screenshot baselines regenerate on next full CI run
-- Social media bios, schema.org data, or any other page outside the three about MDX files
+- `PERSON_ID` and the shape of the `Person` / `ProfilePage` JSON-LD ([jsonld-person](./seo/jsonld-person.md))
+- `CurriculumVitae` and `GameShelf` component internals and the `CvRow` type
+- New photos, new hero images, new components other than what a sub-page route needs
+- Main navigation: the sub-pages are not added to the header or footer menus
+- Front page and elections page copy
+- Newsletter signup component
 
 ---
 
 ## Contract
 
 ```gherkin
-Feature: About page bio with narrative frame
+Feature: About pages
 
-  Scenario: Theme sentence is first prose on each locale's page
-    Given a visitor navigates to any locale's /about/ page
-    When the page loads
-    Then the first paragraph after the SummaryBox is a theme sentence anchoring Lauri's practitioner+politician position
-    And that paragraph appears before any H2 element
+  # ── Main page ────────────────────────────────────────────────────────────────
 
-  Scenario: Four credential H2 sections appear in domain order
-    Given a visitor is on any locale's /about/ page
-    When the page loads
-    Then exactly four credential H2 headings appear after the theme paragraph and before the Leisure section, in this order:
-      1. Technology heading (references lead developer role at bank)
-      2. Politics heading (references Kirkkonummi councillor role)
-      3. Civic heading (references digital independence initiative or civic work)
-      4. Education heading (references Aalto MSc / information networks)
-    And the Technology, Politics, and Education sections contain the existing comms-expert prose unchanged
+  Scenario: Sections appear in the fixed order
+    Given a visitor opens the main about page in any locale
+    Then the body sections appear in this order:
+      | # | Section                         |
+      | 1 | Who and why I am standing       |
+      | 2 | What I have achieved            |
+      | 3 | What I work for                 |
+      | 4 | Roots and everyday life         |
+      | 5 | Calls to action                 |
+      | 6 | Elsewhere (social, CV, games)   |
+      | 7 | Newsletter signup               |
 
-  Scenario: Home and leisure section is retained
-    Given a visitor is on any locale's /about/ page
-    When the visitor reads to the end of the prose body (before the CV component)
-    Then a section heading and body about home life and leisure is present
+  Scenario: The page fits the word budget
+    Given the main about page in any locale
+    When the visible words inside main are counted, excluding photo captions and the newsletter signup
+    Then the count is at most 650
 
-  Scenario: SummaryBox leads with narrative theme, not job title
-    Given a visitor is on any locale's /about/ page
-    When the SummaryBox is expanded
-    Then the first summaryRow reflects the practitioner+politician combination or the "what code means for society" theme
-    And the first summaryRow does NOT start with the job title alone (e.g. not "Johtava ohjelmistokehittäjä pankissa" as the first bullet)
+  Scenario: Achievements carry evidence
+    Given the "What I have achieved" section
+    Then it lists 3 or 4 items
+    And each item contains a number or a date
+    And each item links to a page or post that backs it
 
-  Scenario: Canonical terminology used in new prose
-    Given the new theme sentence and civic section have been written
-    When inspected for terminology
-    Then FI new prose uses "johtava ohjelmistokehittäjä" not "ohjelmistokehittäjä" alone
-    And EN new prose uses "lead developer" not "lead software developer"
-    And SV new prose uses "ledande programutvecklare"
-    And new prose uses "digitaalinen itsenäisyys" not "digitaalinen riippumattomuus"
+  Scenario: Positions are concrete and linked
+    Given the "What I work for" section
+    Then it lists 4 to 6 positions of one sentence each
+    And each position links to a post or a category page
+    And the list is not limited to technology topics
 
-  Scenario: All locales build without error
-    Given the three about MDX files have been updated
-    When npm run build is executed
-    Then the build succeeds with no errors or type-check failures
+  Scenario: The body is in first person
+    Given the main about page in any locale
+    Then no visible body sentence refers to Lauri in the third person
+    And personDescription is not rendered in the visible body
 
-  Scenario: Aria snapshots pass after update
-    Given the about pages have been updated
-    When npm run test:e2e is run with --update-snapshots
-    Then new aria snapshots are saved for all three locale about pages
-    When npm run test:e2e is run without --update-snapshots
-    Then all aria snapshot tests pass for all three about pages
+  Scenario: Calls to action are in the body
+    Given the main about page in any locale
+    Then the body contains a link to the elections page, the join page and the donate page
+    And all three appear before the "Elsewhere" section
+
+  Scenario: Sub-pages are reachable from the main page
+    Given the main about page in any locale
+    Then the body links to the CV page and the game page of the same locale
+
+  Scenario: Entity anchor and structured data are unchanged
+    Given the FI main about page
+    Then /fi/laurista/#person resolves to an element on the page
+    And the page emits ProfilePage JSON-LD with mainEntity @id https://lavanti.fi/fi/laurista/#person
+    And a visible link to the Wikipedia article is present
+
+  Scenario: One photo strip
+    Given the main about page in any locale
+    Then exactly one PhotoStrip is rendered, in the "Roots and everyday life" section
+    And it contains all about photos in chronological order
+
+  # ── Sub-pages ────────────────────────────────────────────────────────────────
+
+  Scenario: CV page renders the full CV
+    Given a visitor opens the CV page in any locale
+    Then fiduciaries, work experience and education render in that order from the locale's cv data file
+    And the page links back to the main about page
+
+  Scenario: Game page renders the game shelf
+    Given a visitor opens the game page in any locale
+    Then the game shelf renders from games.json
+    And the note about the campaign break is present
+    And the page links back to the main about page
+
+  Scenario: Sub-pages are indexable and cross-linked by language
+    Given any CV or game page
+    Then it is in the sitemap
+    And it declares hreflang alternates for fi, sv and en
+    And its JSON-LD type is WebPage, not ProfilePage
+
+  Scenario: CV and game content are absent from the main page
+    Given the main about page in any locale
+    Then no CurriculumVitae and no GameShelf component is rendered
+
+  # ── Checks ───────────────────────────────────────────────────────────────────
+
+  Scenario: Game list change requires a game page date bump
+    Given a commit changes src/content/games.json
+    And updatedDate is not bumped on all three game pages
+    When the updated-date check runs
+    Then it fails and lists the three game pages
+    And it does not list the main about pages
+
+  Scenario: CV data change requires a CV page date bump
+    Given a commit changes src/content/fi-cv.ts
+    And updatedDate is not bumped on /fi/laurista/cv/
+    When the updated-date check runs
+    Then it fails and lists that page
+
+  Scenario: Banned wording is gone
+    Given the FI main about page and src/content/fi-cv.ts
+    Then none of the strings in Data Model § Banned wording occur
+
+  Scenario: Pride wording is consistent
+    Given the main about pages and the Kirkkonummi pages in all locales
+    Then every mention of Pride flagging says twice a year
+    And none says annual
+
+  Scenario: Build and tests pass
+    When npm run build, npm run check, npm run lint and npm run test are executed
+    Then all succeed
+    And aria snapshots for the nine pages pass after one update run
 ```
 
 ---
 
 ## Data Model
 
-No new data types. All content is inline MDX prose + `summaryRows` string array prop on `SummaryBox`.
+No new data types. Existing data moves with its component:
 
-```typescript
-// SummaryBox summaryRows — string[] prop, one bullet per entry
-// New narrative order (all locales): theme-first, then tech outcome,
-// politics, education, family — not CV title order
-summaryRows: string[]
-```
+| Data | Rendered on |
+|------|-------------|
+| `src/content/{fi,sv,en}-cv.ts` | CV page of that locale |
+| `src/content/games.json` | Three game pages |
+| `src/content/aboutPhotos.ts` | Main page, one strip, sorted by `year` |
+| `personDescription` (`src/content/person.ts`) | JSON-LD and meta only |
+
+Sub-page frontmatter follows the [Pages Spec](./pages/spec.md): `type: 'WebPage'`, own `slug`,
+`langAlternates` for all three locales, `updatedDate`.
 
 Canonical terms:
 
@@ -114,24 +186,59 @@ Canonical terms:
 | Party | Vihreät | Greens | De Gröna |
 | Role | Kirkkonummen kunnanvaltuutettu, Vihreän valtuustoryhmän pj. | Kirkkonummi councillor, Green group chair | fullmäktigeledamot i Kyrkslätt, ordförande för De Grönas fullmäktigegrupp |
 | Education | DI (Aalto-yliopisto) | MSc (Aalto University) | DI (Aalto-universitetet) |
+| Concept | digitaalinen itsenäisyys | digital independence | digital självständighet |
+
+### Banned wording (FI)
+
+| String | Where | Use instead |
+|--------|-------|-------------|
+| `sidosryhmien kanssa` | body | name who: users, customers |
+| `sillanrakentajana rakentamassa` | body | one verb, or drop |
+| `ei ole ideologiaa, vaan` | body | state the claim directly |
+| `ei pohjaa hypeen` | body | drop |
+| `kandidaatteja` (job applicants) | cv | `hakijoita` |
+| `vakiinnuttaen`, `saaden`, `tavaten`, `tasapainottaen` | cv | finite verbs, two sentences |
+| `Lead developer`, `Team Lead`, `Software developer`, `Software engineer`, `Seasonal trainee` | cv titles | Finnish titles |
+| `observability` | cv | `havainnoitavuus` |
 
 ---
 
 ## Dependencies
 
-- [Pages Spec](./pages/spec.md) — MDX page structure, frontmatter schema, layout constraints
+- [Pages Spec](./pages/spec.md) — MDX page structure, frontmatter schema, layouts
+- [CV Spec](./cv/spec.md) — component and data files; its "Usage" line moves to the CV pages
+- [Person JSON-LD](./seo/jsonld-person.md) — `PERSON_ID`, `ProfilePage`, visible Wikipedia link
+- [About photo strips](./pages/about-photo-timeline.md) — three thematic strips become one
+  chronological strip; that spec is updated in the same change
+- [llms.txt](./seo/llms-txt.md) — pillar links gain the CV page
 
 ---
 
 ## Anti-patterns
 
-- **Do not** rewrite existing section prose — the Technology, Politics, Education, and Leisure sections were written by a comms expert; only reorder them and add the one theme sentence and the new Civic section.
-- **Do not** remove the `CurriculumVitae` component — it is the structured data layer; removing it strips machine-readable credentials used by JSON-LD and search engines.
-- **Do not** put the theme sentence inside the `SummaryBox` — it must appear as visible prose in the reading flow before any interactive widget.
-- **Do not** use "digitaalinen riippumattomuus" — the canonical form is "digitaalinen itsenäisyys".
-- **Do not** use "lead software developer" in English — the canonical form is "lead developer".
-- **Do not** update screenshot baselines in this PR — content changes will produce different screenshots; commit only aria snapshots and let CI regenerate screenshots on the next full run.
-- **Do not** change the `faq` frontmatter entries — they are tuned independently for AEO and out of scope for this change.
+- **Do not** delete the CV or game data to hit the word budget — move it to its sub-page.
+- **Do not** render `personDescription` in the body. Its third-person sentence repeats on several
+  pages and readers take it for boilerplate; it exists for JSON-LD and meta.
+- **Do not** move or rename the `#person` anchor, and do not set `type: 'ProfilePage'` on a sub-page.
+  There is one Person entity page per locale.
+- **Do not** describe job duties in the main page. State what the experience lets Lauri do for the
+  reader; the duties live on the CV page.
+- **Do not** list positions for one audience only. The list covers economy, climate and nature,
+  education and digital rights together.
+- **Do not** repeat a fact. Candidacy, council role and Kirkkonummi roots are each stated once.
+- **Do not** add sub-pages to the main navigation; they are detail pages.
+- **Do not** translate before the FI copy is approved; SV and EN follow the approved FI text.
+- **Do not** use "digitaalinen riippumattomuus" or "lead software developer".
+
+---
+
+## Open questions
+
+| # | Question | Default if unanswered |
+|---|----------|-----------------------|
+| 1 | Name the employer in the main page body? | Keep "pankissa"; the CV page names it |
+| 2 | Which 3–4 achievements? | Citizens' initiative (50,000 signatures, July 2026); Pride flagging initiative (approved 30–14 on 9 March 2026); Greens' budget work in Kirkkonummi since 2025; 2025 municipal election result as local chair |
+| 3 | Which 4–6 positions? | Chosen by the author when the FI copy is written |
 
 ---
 
@@ -139,4 +246,5 @@ Canonical terms:
 
 | Date | Change |
 |------|--------|
-| 2026-06-03 | Initial draft |
+| 2026-06-03 | Initial draft: reorder sections, add theme sentence and civic section |
+| 2026-12-30 | Rewritten for #1871: short candidate page, CV and game sub-pages, first person, one photo strip, banned wording |
