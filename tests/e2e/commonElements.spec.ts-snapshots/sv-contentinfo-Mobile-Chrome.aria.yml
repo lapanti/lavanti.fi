@@ -16,11 +16,14 @@
       - link "Inlägg":
         - /url: /sv/blog/
     - listitem:
-      - link "Kontakt":
-        - /url: /sv/kontakt/
+      - link "Valfinansiering":
+        - /url: /sv/riksdagsvalet/valfinansiering/
     - listitem:
-      - link "Nyhetsbrev":
-        - /url: /sv/nyhetsbrev/
+      - link "Kandidat från Kyrkslätt":
+        - /url: /sv/riksdagsvalet/kyrkslatt/
+    - listitem:
+      - link "Webbplatsens källkod":
+        - /url: https://github.com/lapanti/lavanti.fi
   - heading "Språk" [level=2]
   - list:
     - listitem:
@@ -37,6 +40,15 @@
     - listitem:
       - link "lauri@lavanti.fi":
         - /url: mailto:lauri@lavanti.fi
+    - listitem:
+      - link "Kontakt":
+        - /url: /sv/kontakt/
+    - listitem:
+      - link "Nyhetsbrev":
+        - /url: /sv/nyhetsbrev/
+    - listitem:
+      - link "Nyhetsbrevsarkiv":
+        - /url: /sv/nyhetsbrev/arkiv/
     - listitem:
       - link "För media":
         - /url: /sv/media/
@@ -55,6 +67,10 @@
     - listitem:
       - link "Lauri Lavanti på Threads (öppnas i ny flik)":
         - /url: https://www.threads.com/@laurilavanti
+        - img
+    - listitem:
+      - link "Lauri Lavanti på YouTube (öppnas i ny flik)":
+        - /url: https://www.youtube.com/@laurilavanti
         - img
     - listitem:
       - link "Lauri Lavanti på LinkedIn (öppnas i ny flik)":
@@ -83,3 +99,6 @@
     - link "CC BY-SA 4.0":
       - /url: https://creativecommons.org/licenses/by-sa/4.0/
     - text: .
+  - link /\d+% privacy-first analytics by Simple Analytics/:
+    - /url: https://www.simpleanalytics.com/lavanti.fi?utm_source=lavanti.fi&utm_content=badge
+    - text: ""
