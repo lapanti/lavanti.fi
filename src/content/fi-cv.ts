@@ -155,8 +155,8 @@ export const jobExperiences = [
         company: 'Gofore',
         description: [
             'Goforen ostettua Solinorin jatkoin jonkin aikaa samassa projektissa. Myöhemmin siirryin vastaavaan tehtävään eri teollisuudenalalle.',
-            'Vastasin edelleen alustan frontend-teknologiapäätöksistä.',
-            'Jatkoin kehittäjärekrytointia asiakasorganisaatiolle: haastattelin hakijoita ja perehdytin uusia tiimiläisiä.',
+            'Vastasin PaaS:n frontend-teknologiapäätöksistä ja sovitin yhteen liiketoiminnan tavoitteet ja alustan pitkän aikavälin ylläpidettävyyden.',
+            'Tein kehittäjärekrytointia asiakasorganisaatiolle — haastattelin hakijoita ja perehdytin uusia tiimiläisiä.',
         ],
         endYear: 2019,
         location: 'Helsinki',
