@@ -14,9 +14,9 @@ interface Props {
 }
 
 const labels: Record<Lang, { earlier: string; playing: string; recent: string }> = {
-    en: { earlier: 'Played earlier', playing: 'Playing now', recent: 'Played recently' },
+    en: { earlier: 'Played earlier', playing: 'In progress', recent: 'Played recently' },
     fi: { earlier: 'Aiemmin pelatut', playing: 'Nyt kesken', recent: 'Viimeksi pelatut' },
-    sv: { earlier: 'Tidigare spelade', playing: 'Spelar nu', recent: 'Senast spelade' },
+    sv: { earlier: 'Tidigare spelade', playing: 'På hälft just nu', recent: 'Senast spelade' },
 }
 
 const { games, lang, recentCount = 5 } = Astro.props
