@@ -77,7 +77,7 @@ Feature: About pages
       | 2 | Who and why I am standing     | prose                                          |
       | 3 | What I have achieved          | list of exactly 3 items                        |
       | 4 | What I work for               | list of exactly 6 positions                    |
-      | 5 | Calls to action               | elections, join, donate                        |
+      | 5 | Calls to action               | adopt a sign, join, donate                     |
       | 6 | Roots and everyday life       | prose and two photo grids                      |
       | 7 | Elsewhere                     | social chips, CV link, game link, Wikipedia    |
       | 8 | Newsletter signup             | existing component                             |
@@ -114,7 +114,7 @@ Feature: About pages
 
   Scenario: Calls to action are in the body
     Given the main about page in any locale
-    Then section 5 links to the elections page, the join page and the donate page of that locale
+    Then section 5 links to the adopt-a-sign page, the join page and the donate page of that locale
 
   Scenario: Sub-pages are reachable from the main page
     Given the main about page in any locale
@@ -225,10 +225,10 @@ Both strips pass `layout="grid"` explicitly.
 |---|-------------|----------------|------|
 | 1 | Started and leads the Digital Independence citizens' initiative | 50,000 signatures, July 2026 | post 88 |
 | 2 | Initiative for Pride flagging in Kirkkonummi | approved 30–14 on 9 March 2026 | post 64 |
-| 3 | Founded Markkinavihreät | early summer 2026; 21 candidates in the 2027 parliamentary election | `https://markkinavihreat.fi/ketka/` |
+| 3 | Founded Markkinavihreät | early summer 2026; parliamentary candidates in 11 electoral districts | `https://markkinavihreat.fi/ketka/` |
 
-The member count of Markkinavihreät is never published. The candidate count is re-checked against
-the linked page on the implementation date.
+Neither the member count nor the candidate count of Markkinavihreät is published; the page gives
+the number of electoral districts.
 
 ### Positions
 
@@ -239,7 +239,7 @@ the linked page on the implementation date.
 | 3 | Incentive traps are removed with basic income | 102 |
 | 4 | Lower the threshold for entrepreneurship | 74 |
 | 5 | No new fossil subsidies; clean electricity as a competitive advantage | 84 |
-| 6 | Nature first in Keskusmetsä: paths, not a paved and lit route through the forest | 91 |
+| 6 | Local nature is kept as towns grow (worded generally, not Kirkkonummi-specific) | 91 |
 
 "Post N" is the post in `src/content/posts/N/`, linked by its slug in the page's locale.
 
@@ -256,7 +256,7 @@ FI source text; SV and EN are translated from the approved FI.
 
 | Field | FI constraint |
 |-------|---------------|
-| `title` + `emphasis` | Drafted with `/write`, approved by the author; not "Osaamista eduskuntaan" and no "osaaja" compound |
+| `title` + `emphasis` | `Lauri` + `Lavanti` in all locales |
 | `pageTitle` | Starts with `Lauri Lavanti`; no "Teknologiaosaaja" (third person is allowed in `pageTitle` and `description` only) |
 | `intro` | First person, at most 40 words, names the candidacy, the district and the party |
 | `description` | At most 155 characters; names Kirkkonummi, the party and the district |
@@ -348,12 +348,14 @@ SV and EN `pageTitle` and `description` are translations of the FI values.
 | 8 | Six positions, as in Data Model; nature is included, AI in the curriculum is not | 2026-12-30 |
 | 9 | The facts list stays, at 4–5 items | 2026-12-30 |
 | 10 | Pride flagging occasions, as in Data Model | 2026-12-30 |
+| 11 | Hero title is the name; the first call to action is the sign adoption page, not the elections page | 2026-12-30 |
+| 12 | FI copy approved by the author | 2026-12-30 |
 
 ## Open questions
 
 | # | Question | Blocks |
 |---|----------|--------|
-| 1 | Hero title and intro wording | Hero, after `/write` drafts it and the author approves |
+| – | None | – |
 
 ---
 
