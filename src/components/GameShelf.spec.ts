@@ -39,9 +39,9 @@ describe('<GameShelf />', () => {
     })
 
     it.each([
-        { lang: 'en', playing: 'Playing now', recent: 'Played recently', score: '3/5 · unfinished', text: 'Fun.' },
+        { lang: 'en', playing: 'In progress', recent: 'Played recently', score: '3/5 · unfinished', text: 'Fun.' },
         { lang: 'fi', playing: 'Nyt kesken', recent: 'Viimeksi pelatut', score: '3/5 · kesken', text: 'Hauska.' },
-        { lang: 'sv', playing: 'Spelar nu', recent: 'Senast spelade', score: '3/5 · på hälft', text: 'Roligt.' },
+        { lang: 'sv', playing: 'På hälft just nu', recent: 'Senast spelade', score: '3/5 · på hälft', text: 'Roligt.' },
     ])('should render the $lang copy', async ({ lang, playing, recent, score, text }) => {
         const result = await renderAstroComponent(GameShelf, { props: { games, lang } })
 
