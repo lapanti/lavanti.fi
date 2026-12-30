@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { FIGURES_PATH, FINANCE_PAGES } from '../ci/update-campaign-finance'
 import {
+    CV_PAGES,
     findOffenders,
     GAME_PAGES,
     GAMES_PATH,
@@ -257,7 +258,7 @@ describe('findOffenders', () => {
         expect(staged([PLEDGES_PATH, ...PLEDGE_PAGES])).toEqual([])
     })
 
-    it('requires the about pages to bump when only the games file changed', () => {
+    it('requires the game pages to bump when only the games file changed', () => {
         write(GAMES_PATH, '[{"rating":4,"title":"Game"}]\n')
         for (const gamePage of GAME_PAGES) write(gamePage, page('2026-01-01', 'Laurista'))
         commit('games seed')
@@ -270,6 +271,23 @@ describe('findOffenders', () => {
         git('add', '-A')
         expect(staged([GAMES_PATH, ...GAME_PAGES])).toEqual([])
     })
+
+    it.each(Object.entries(CV_PAGES))(
+        'requires only the CV page of %s to bump when that file changed',
+        (data, cvPage) => {
+            write(data, 'export const degrees = []\n')
+            write(cvPage, page('2026-01-01', 'CV'))
+            commit('cv seed')
+
+            write(data, 'export const degrees = [1]\n')
+            git('add', '-A')
+            expect(staged([data])).toEqual([{ field: cvPage, unit: cvPage }])
+
+            write(cvPage, page('2026-09-11', 'CV'))
+            git('add', '-A')
+            expect(staged([data, cvPage])).toEqual([])
+        }
+    )
 
     it('exempts only the marked edit and accepts a later shared date bump for another edit', () => {
         const exempt = 'src/pages/fi/typography/index.mdx'
