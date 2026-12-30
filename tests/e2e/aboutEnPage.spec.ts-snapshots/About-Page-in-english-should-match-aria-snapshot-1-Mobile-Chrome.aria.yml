@@ -62,7 +62,7 @@
         - text: —
         - link "Private messages are not scanned":
           - /url: /en/blog/101/chat-control-and-passport-register/
-        - text: ", and use of the passport register is not widened."
+        - text: ", and the passport register is abolished."
       - listitem:
         - text: —
         - link "Incentive traps are removed with basic income":
@@ -77,7 +77,10 @@
         - text: —
         - link "Fossil fuels get no new subsidies":
           - /url: /en/blog/84/fuel-subsidy-deepens-import-dependency/
-        - text: ", and clean electricity becomes Finland’s competitive advantage."
+        - text: ", and"
+        - link "clean electricity becomes Finland’s competitive advantage":
+          - /url: /en/blog/65/finland-can-turn-electrification-into-a-competitive-edge/
+        - text: .
       - listitem:
         - text: —
         - link "Local nature is preserved":
@@ -116,7 +119,7 @@
           - img "Lauri Lavanti in a green beret and camouflage uniform in front of a red-brick barracks wall."
           - text: ""
     - paragraph: My free time centres on my four children. Everyday life is hobbies, excursions and time together. Parenting teaches me a lot about emotional skills, interaction and the value of continuous practice.
-    - paragraph: "Board games, video games, literature and team sports have long been part of my life. One of my dearest hobbies has been American football: I played defensive lineman and long snapper for Aalto Predators and the Helsinki Wolverines. I also had the honour of representing Finland on the student national team, including at the first university World Championships in Uppsala."
+    - paragraph: "Board games, video games, literature and team sports have long been part of my life. One of my dearest hobbies has been American football: I played defensive lineman and linebacker for Aalto Predators and the Helsinki Wolverines. I also had the honour of representing Finland on the student national team, including at the first university World Championships in Uppsala."
     - list:
       - listitem:
         - 'figure /\d+ – Finland student national team, Finland–Japan Photo: Jari Turunen/':
