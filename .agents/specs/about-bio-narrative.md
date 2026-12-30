@@ -103,7 +103,8 @@ Feature: About pages
   Scenario: Positions are the six recorded ones
     Given the "What I work for" section in any locale
     Then it lists the six positions in Data Model § Positions, in that order
-    And each position is one sentence with one link to its post
+    And each position is one sentence with one link to its post, except position 5, which links
+      each of its two halves to its own post
 
   Scenario: Hero and body are in first person
     Given the FI main about page
@@ -237,10 +238,10 @@ the number of electoral districts.
 | # | Position | Post |
 |---|----------|------|
 | 1 | Critical public-sector data and services stay in European hands | 82 |
-| 2 | No scanning of private messages; no wider use of the passport register | 101 |
+| 2 | No scanning of private messages; the passport register is abolished | 101 |
 | 3 | Incentive traps are removed with basic income | 102 |
 | 4 | Lower the threshold for entrepreneurship | 74 |
-| 5 | No new fossil subsidies; clean electricity as a competitive advantage | 84 |
+| 5 | No new fossil subsidies; clean electricity as a competitive advantage | 84 for the first half, 65 for the second |
 | 6 | Local nature is kept as towns grow (worded generally, not Kirkkonummi-specific) | 91 |
 
 "Post N" is the post in `src/content/posts/N/`, linked by its slug in the page's locale.
@@ -375,3 +376,4 @@ link back to the main page is the first link in that plate.
 | 2026-12-30 | Revised after two spec reviews: hero in scope, `#person` anchor, defined "body", recorded achievements, positions and photos, sub-page frontmatter, testable wording checks |
 | 2026-12-30 | Implementation: sub-page `pageTitle`, `description` and opening heading follow the content validators; the applicant ban is narrowed so that degree words stay; the identity-sentence test no longer covers the about pages |
 | 2026-12-30 | Implementation review: goldens cover the three main pages only; the job-duty rule yields to the approved copy; the main pages name both Pride occasions; the word budget test counts facts, headings and chip labels |
+| 2026-12-30 | Author decisions after review: position 2 states abolition of the passport register, as post 101 does; position 5 links its second half to post 65; playing position is linebacker in SV and EN |
