@@ -62,7 +62,7 @@
         - text: —
         - link "Privata meddelanden skannas inte":
           - /url: /sv/blog/101/chat-control-och-passregistret/
-        - text: ", och användningen av passregistret utvidgas inte."
+        - text: ", och passregistret avskaffas."
       - listitem:
         - text: —
         - link "Incitamentsfällorna rivs med basinkomst":
@@ -77,7 +77,10 @@
         - text: —
         - link "Fossila bränslen får inga nya stöd":
           - /url: /sv/blog/84/bensinstod-fordjupar-importberoendet/
-        - text: ", och ren el görs till Finlands konkurrensfördel."
+        - text: ", och"
+        - link "ren el görs till Finlands konkurrensfördel":
+          - /url: /sv/blog/65/finland-kan-gora-elektrifieringen-till-en-konkurrensfordel/
+        - text: .
       - listitem:
         - text: —
         - link "Närnaturen bevaras":
@@ -116,7 +119,7 @@
           - img "Lauri Lavanti i grön basker och kamouflageuniform framför en kasernvägg i rött tegel."
           - text: ""
     - paragraph: På fritiden står mina fyra barn i centrum. Vardagen består av hobbyer, utflykter och gemensamma stunder. Föräldraskapet lär mig mycket om emotionella färdigheter, interaktion och vikten av ständig övning och utveckling.
-    - paragraph: Brädspel, datorspel, litteratur och lagsport har följt med mig länge. Ett av mina käraste fritidsintressen har varit amerikansk fotboll, där jag spelade defensive lineman och long snapper för Aalto Predators och Helsinki Wolverines. Jag hade också äran att representera Finland i studentlandslaget, bland annat vid de allra första VM på universitetsnivå i Uppsala.
+    - paragraph: Brädspel, datorspel, litteratur och lagsport har följt med mig länge. Ett av mina käraste fritidsintressen har varit amerikansk fotboll, där jag spelade defensive lineman och linebacker för Aalto Predators och Helsinki Wolverines. Jag hade också äran att representera Finland i studentlandslaget, bland annat vid de allra första VM på universitetsnivå i Uppsala.
     - list:
       - listitem:
         - 'figure /\d+ – I studentlandslaget, Finland–Japan Foto: Jari Turunen/':

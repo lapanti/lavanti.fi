@@ -62,7 +62,7 @@
         - text: —
         - link "Yksityisviestejä ei skannata":
           - /url: /fi/blog/101/chat-control-ja-passirekisteri/
-        - text: ", eikä passirekisterin käyttöä laajenneta."
+        - text: ", ja passirekisteri lakkautetaan."
       - listitem:
         - text: —
         - link "Kannustinloukut puretaan perustulolla":
@@ -77,7 +77,10 @@
         - text: —
         - link "Fossiilisia polttoaineita ei tueta uusilla tuilla":
           - /url: /fi/blog/84/bensatuki-syventaisi-tuontiriippuvuutta/
-        - text: ", ja puhtaasta sähköstä tehdään Suomen kilpailuetu."
+        - text: ", ja"
+        - link "puhtaasta sähköstä tehdään Suomen kilpailuetu":
+          - /url: /fi/blog/65/suomi-voi-tehda-sahkoistymisesta-kilpailuedun/
+        - text: .
       - listitem:
         - text: —
         - link "Lähiluonto säilytetään":
