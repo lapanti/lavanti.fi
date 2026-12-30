@@ -25,7 +25,8 @@
  *
  * src/content/campaignFinance.ts and src/content/campaignFinanceFigures.json count
  * as content of the three finance pages; src/content/pledges.json as content of the
- * three pledges pages; src/content/games.json as content of the three about pages.
+ * three pledges pages; src/content/games.json as content of the three game pages;
+ * src/content/{fi,sv,en}-cv.ts as content of the CV page of that locale.
  */
 
 import { execFileSync } from 'node:child_process'
@@ -56,10 +57,17 @@ export const GAMES_PATH = 'src/content/games.json'
 
 /** The pages that render the game shelf. */
 export const GAME_PAGES = [
-    'src/pages/fi/laurista/index.mdx',
-    'src/pages/sv/om-lauri/index.mdx',
-    'src/pages/en/about/index.mdx',
+    'src/pages/fi/laurista/pelit/index.mdx',
+    'src/pages/sv/om-lauri/spel/index.mdx',
+    'src/pages/en/about/games/index.mdx',
 ] as const
+
+/** Each locale's CV data file and the one page that renders it. */
+export const CV_PAGES: Readonly<Record<string, string>> = {
+    'src/content/en-cv.ts': 'src/pages/en/about/cv/index.mdx',
+    'src/content/fi-cv.ts': 'src/pages/fi/laurista/cv/index.mdx',
+    'src/content/sv-cv.ts': 'src/pages/sv/om-lauri/cv/index.mdx',
+}
 
 export interface Offender {
     /** Where the reader-facing content lives: a page path or a post directory. */
@@ -85,7 +93,7 @@ export function unitOf(file: string): { unit: string; field: string } | null {
 
 /**
  * Every unit a changed file belongs to. The shared data files (campaign finance,
- * pledges, games) have no date of their own: a change to one is a change to each
+ * pledges, games, CVs) have no date of their own: a change to one is a change to each
  * of the pages that render it.
  */
 export function unitsOf(file: string): { unit: string; field: string }[] {
@@ -99,6 +107,8 @@ export function unitsOf(file: string): { unit: string; field: string }[] {
     if (normalised === GAMES_PATH) {
         return GAME_PAGES.map((page) => ({ field: page, unit: page }))
     }
+    const cvPage = CV_PAGES[normalised]
+    if (cvPage) return [{ field: cvPage, unit: cvPage }]
     const unit = unitOf(file)
 
     return unit ? [unit] : []
