@@ -18,7 +18,7 @@ export const TOP_LIST_LENGTH = 5
 interface Book {
     author: string
     comment: Record<Lang, string>
-    /** The title of the edition in each language. */
+    /** The title of the edition in each language; the original title where no translation is known. */
     title: Record<Lang, string>
 }
 

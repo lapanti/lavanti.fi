@@ -292,7 +292,7 @@ FI source text; SV and EN are translated from the approved FI.
 | `variant`, `plated` | `split`, `true` | `split`, `true` |
 | `heroImage`, `mobileHeroImage`, `alt` | same as the main page | same as the main page |
 | `title` (FI / SV / EN) | Ansioluettelo / Meritförteckning / CV | Hyllyni / Min hylla / My shelf |
-| `pageTitle` (FI) | `Ansioluettelo: työ, opinnot, luottamustoimet` | `Pelihyllyni: mitä pelaan ja pelasin viimeksi` |
+| `pageTitle` (FI) | `Ansioluettelo: työ, opinnot, luottamustoimet` | `Hyllyni: suosikkikirjani ja suosikkipelini` |
 | `description` | first person; names what the page lists (positions of trust, work, education) | first person; names what the page lists and the campaign break |
 | first plate `heading` (FI) | `Mistä kokemukseni on peräisin?` | `Mitä pelaan?` |
 | `breadcrumbParent` | `about` | `about` |
