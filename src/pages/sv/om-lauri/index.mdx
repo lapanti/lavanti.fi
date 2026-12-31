@@ -18,6 +18,8 @@ mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
 alt: 'Lauri Lavanti sitter på en utomhustrappa med en bärbar dator i knäet, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri.'
 plated: true
 variant: 'split'
+ctaHref: '#med'
+ctaLabel: 'Kom med'
 ---
 
 import PhotoStrip from '../../../components/body/PhotoStrip.astro'
@@ -34,6 +36,7 @@ import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Vem" ground="offWhite" heading="Lauri i korthet" id="brief">
     <FactsList
+        columns={2}
         items={[
             'De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet 2027.',
             'Kommunfullmäktigeledamot i Kyrkslätt, ordförande för De Grönas fullmäktigegrupp.',
@@ -54,8 +57,8 @@ import { socialChips } from '../../../content/social'
 </Plate>
 
 <Plate eyebrow="Resultat" ground="offWhite" heading="Vad jag har åstadkommit">
-    <Prose>
-        <UL>
+    <Prose wide>
+        <UL columns={3}>
             <LI><strong>Medborgarinitiativ.</strong> Jag är initiativtagare och drivande kraft bakom <a href="/sv/blog/88/digital-sjalvstandighet-vad-betyder-det/">medborgarinitiativet Digital självständighet</a>. I juli 2026 samlade initiativet in de 50 000 underskrifter som krävs för riksdagsbehandling.</LI>
             <LI><strong>Prideflaggning.</strong> På mitt initiativ hissar Kyrkslätt regnbågsflaggan två gånger om året: under Helsingfors Pride-veckan och i september under veckan för församlingarnas regnbågsmässa. <a href="/sv/blog/64/flaggan-hissades-vad-gor-kyrkslatt-nasta/">Fullmäktige godkände initiativet</a> den 9 mars 2026 med rösterna 30–14.</LI>
             <LI><strong>Markkinavihreät.</strong> Jag grundade Markkinavihreät (de marknadsgröna), ett nätverk inom De Gröna som förenas av tron att marknadsekonomi och ambitiös miljöpolitik går hand i hand. Nätverket kom till på försommaren 2026, och vi har redan <a href="https://markkinavihreat.fi/ketka/">riksdagskandidater</a> i 11 valkretsar.</LI>
@@ -63,9 +66,9 @@ import { socialChips } from '../../../content/social'
     </Prose>
 </Plate>
 
-<Plate eyebrow="Ståndpunkter" ground="sand" heading="Vad jag driver i riksdagen">
-    <Prose>
-        <UL>
+<Plate eyebrow="Ståndpunkter" ground="aqua" heading="Vad jag driver i riksdagen">
+    <Prose wide>
+        <UL columns={2}>
             <LI>Den offentliga förvaltningens kritiska digitala tjänster och data <a href="/sv/blog/82/forsorjningsberedskapen-nar-inte-molnet/">förblir i händerna på finska och europeiska aktörer</a>.</LI>
             <LI><a href="/sv/blog/101/chat-control-och-passregistret/">Privata meddelanden skannas inte</a>, och passregistret avskaffas.</LI>
             <LI><a href="/sv/blog/102/incitamentsfallorna-rivs-med-basinkomst/">Incitamentsfällorna rivs med basinkomst</a>, inte med fler villkor.</LI>
@@ -76,7 +79,7 @@ import { socialChips } from '../../../content/social'
     </Prose>
 </Plate>
 
-<Plate eyebrow="Delta" ground="offWhite" heading="Kom med">
+<Plate eyebrow="Delta" ground="peach" heading="Kom med" id="med">
     <Chips
         ariaLabel="Sätt att stödja kampanjen"
         items={[
@@ -84,6 +87,7 @@ import { socialChips } from '../../../content/social'
             { href: '/sv/bli-med/', label: 'Kom med' },
             { href: '/sv/donera/', label: 'Donera' },
         ]}
+        variant="buttons"
     />
 </Plate>
 
@@ -91,12 +95,12 @@ import { socialChips } from '../../../content/social'
     <Prose>
         <p>Jag har bott i <a href="/sv/riksdagsvalet/kyrkslatt/">Kyrkslätt</a> sedan tre års ålder och gick grundskolan, gymnasiet och yrkesskolan i min hemkommun. Som ordförande för ungdomsforumet var jag med och öppnade Kyrkslätts första lagliga graffitivägg.</p>
     </Prose>
-    <PhotoStrip label="Rötter" lang="sv" layout="grid" photos={aboutPhotosByGroup.early} />
+    <PhotoStrip label="Rötter" lang="sv" dense layout="grid" photos={aboutPhotosByGroup.early} />
     <Prose>
         <p>På fritiden står mina fyra barn i centrum. Vardagen består av hobbyer, utflykter och gemensamma stunder. Föräldraskapet lär mig mycket om emotionella färdigheter, interaktion och vikten av ständig övning och utveckling.</p>
         <p>Brädspel, datorspel, litteratur och lagsport har följt med mig länge. Ett av mina käraste fritidsintressen har varit amerikansk fotboll, där jag spelade defensive lineman och linebacker för Aalto Predators och Helsinki Wolverines. Jag hade också äran att representera Finland i studentlandslaget, bland annat vid de allra första VM på universitetsnivå i Uppsala.</p>
     </Prose>
-    <PhotoStrip label="Vardag" lang="sv" layout="grid" photos={aboutPhotosByGroup.later} />
+    <PhotoStrip label="Vardag" lang="sv" dense layout="grid" photos={aboutPhotosByGroup.later} />
 </Plate>
 
 <Plate eyebrow="Annanstans" ground="offWhite" heading="Tankar på andra platser">

@@ -59,7 +59,10 @@ describe('about pages', () => {
         expect(frontmatterValue(source, 'description').length).toBeLessThanOrEqual(155)
         expect(words(frontmatterValue(source, 'intro'))).toBeLessThanOrEqual(40)
         expect(source).not.toMatch(/CurriculumVitae|GameShelf|personDescription/)
-        expect(source.match(/<PhotoStrip [^>]*layout="grid"/g)).toHaveLength(2)
+        expect(source.match(/<PhotoStrip [^>]*dense layout="grid"/g)).toHaveLength(2)
+        expect(source.match(/variant="buttons"/g)).toHaveLength(1)
+        expect(source).toMatch(/ctaHref: '#(mukaan|med|join)'/)
+        expect(source.match(/ground="(aqua|peach)"/g)).toEqual(['ground="aqua"', 'ground="peach"'])
         expect(source.match(/<PhotoStrip /g)).toHaveLength(2)
     })
 
