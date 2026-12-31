@@ -3,6 +3,7 @@ layout: '../../../../layouts/PageLayout.astro'
 lang: sv
 pageTitle: 'Min hylla: favoritböcker och favoritspel'
 title: 'Min hylla'
+intro: 'På den här sidan berättar jag vad jag läser och spelar. Först kommer mina fem favoritböcker och fem favoritspel, sist spelen jag har spelat på Switch, med betyg.'
 description: 'Min hylla: mina fem favoritböcker och fem favoritspel samt de Switch-spel jag har spelat, med betyg. Jag tar en paus från spelandet under valkampanjen.'
 slug: 'sv/om-lauri/hylla'
 langAlternates:
@@ -38,7 +39,6 @@ import { topBooks, topGames } from '../../../../content/topLists'
 
 <Plate eyebrow="Spel" ground="sand" heading="Vad spelar jag?">
     <Prose>
-        <p><a href="/sv/om-lauri/">Tillbaka till sidan Om Lauri</a></p>
         <p>Nuförtiden spelar jag främst på Nintendo Switch. Jag brukar köpa ett nytt spel och spela igenom det helt innan jag köper följande. Visst misslyckas jag med det ibland och köper ändå ett nytt innan det förra är slut.</p>
         <p><em>Jag tar en paus från spelandet under valkampanjen. Pausen började hösten 2025.</em></p>
         <p>Jag har också skrivit om spel som politiker: <a href="/sv/blog/83/nationellt-spelinstitut/">ett spelinstitut skulle styra finansieringen till växande studior</a>.</p>
@@ -46,5 +46,6 @@ import { topBooks, topGames } from '../../../../content/topLists'
     <GameShelf games={games} lang="sv" />
     <Prose>
         <p>Mina datorspel hittar du på <a href="https://steamcommunity.com/id/laurilavanti/">min Steam-profil</a>.</p>
+        <p><a href="/sv/om-lauri/">Tillbaka till sidan Om Lauri</a></p>
     </Prose>
 </Plate>

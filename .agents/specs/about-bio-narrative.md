@@ -156,8 +156,9 @@ Feature: About pages
 
   Scenario: Game page renders the game shelf
     Given the game page in any locale
-    Then the body renders, in order: a link back to the main about page, the existing game prose
-      including the campaign-break note, the GameShelf from games.json, and the Steam profile link
+    Then the hero intro says what the page lists
+    And the game plate renders, in order: the existing game prose including the campaign-break note,
+      the GameShelf from games.json, the Steam profile link and a link back to the main about page
 
   Scenario: Top lists open the game page once they are filled
     Given the game page in any locale
@@ -402,4 +403,5 @@ link back to the main page is the first link in that plate.
 | 2026-12-31 | Game sub-page moved to a content-neutral address (`hylly`, `hylla`, `shelf`) so that books and board games can join it later without a redirect |
 | 2026-12-31 | Top five lists of books and games (`TopLists`, `topLists.json`), rendered on the three game pages once filled; the pages are renamed from game shelf to shelf |
 | 2026-12-31 | Books get their own data file, `books.json`, with ratings, so that the full reading list can be added to it later |
+| 2026-12-31 | The game pages get a hero intro, and their link back to the main about page moves to the end |
 | 2026-12-31 | Visual emphasis after an independent design review: hero button, button-style calls to action, two accent plates, columns on wide screens, dense photo grids, list text in body colour |
