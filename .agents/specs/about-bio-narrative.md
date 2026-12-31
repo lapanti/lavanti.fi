@@ -45,6 +45,18 @@ available to readers and machines without standing between a voter and the argum
   The sub-pages have E2E render, accessibility and overflow tests but no goldens: the game shelf
   changes with every entry. The Kirkkonummi pages have no E2E spec of their own
 
+- Visual emphasis on the main pages, from an independent design review:
+  - the hero carries a button that jumps to the call-to-action section
+  - the three calls to action are site buttons (`Chips` `variant="buttons"`), the first one solid
+  - positions sit on an `aqua` plate and calls to action on a `peach` plate (`Plate` accent
+    grounds, which take the ground's ink pair for heading, eyebrow and body text)
+  - on screens of 1200 px and wider the facts and positions run in two columns and the
+    achievements in three (`FactsList` `columns`, `UL` `columns`, `Prose` `wide`); running text
+    keeps its measure
+  - photo grids are `dense`: two columns on phones with the first photo full width when the count
+    is odd, and no empty cell on wider screens
+  - list items in `Prose` take the body text colour
+
 ### Out of scope
 - `PERSON_ID` and the shape of the `Person` / `ProfilePage` JSON-LD
 - `CurriculumVitae` and `GameShelf` component internals and the `CvRow` type
@@ -378,3 +390,4 @@ link back to the main page is the first link in that plate.
 | 2026-12-30 | Implementation review: goldens cover the three main pages only; the job-duty rule yields to the approved copy; the main pages name both Pride occasions; the word budget test counts facts, headings and chip labels |
 | 2026-12-30 | Author decisions after review: position 2 states abolition of the passport register, as post 101 does; position 5 links its second half to post 65; playing position is linebacker in SV and EN |
 | 2026-12-31 | Game sub-page moved to a content-neutral address (`hylly`, `hylla`, `shelf`) so that books and board games can join it later without a redirect |
+| 2026-12-31 | Visual emphasis after an independent design review: hero button, button-style calls to action, two accent plates, columns on wide screens, dense photo grids, list text in body colour |

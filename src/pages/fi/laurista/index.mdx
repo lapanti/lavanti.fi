@@ -18,6 +18,8 @@ mobileHeroImage: Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3
 alt: 'Lauri Lavanti istuu ulkoportailla kannettava tietokone sylissään, yllään tummansininen pikkutakki ja kukkakuvioinen paita. Kuva: Markus Isomeri.'
 plated: true
 variant: 'split'
+ctaHref: '#mukaan'
+ctaLabel: 'Tule mukaan'
 ---
 
 import PhotoStrip from '../../../components/body/PhotoStrip.astro'
@@ -34,6 +36,7 @@ import { socialChips } from '../../../content/social'
 
 <Plate eyebrow="Kuka" ground="offWhite" heading="Lauri lyhyesti" id="lyhyesti">
     <FactsList
+        columns={2}
         items={[
             'Vihreiden eduskuntavaaliehdokas Uudenmaan vaalipiirissä vuoden 2027 eduskuntavaaleissa.',
             'Kunnanvaltuutettu Kirkkonummella, Vihreän valtuustoryhmän puheenjohtaja.',
@@ -54,8 +57,8 @@ import { socialChips } from '../../../content/social'
 </Plate>
 
 <Plate eyebrow="Näytöt" ground="offWhite" heading="Mitä olen saanut aikaan">
-    <Prose>
-        <UL>
+    <Prose wide>
+        <UL columns={3}>
             <LI><strong>Kansalaisaloite.</strong> Olen <a href="/fi/blog/88/digitaalinen-itsenaisyys-mita-se-tarkoittaa/">Digitaalinen itsenäisyys -kansalaisaloitteen</a> alullepanija ja vetäjä. Aloite keräsi eduskuntakäsittelyyn vaadittavat 50 000 allekirjoitusta heinäkuussa 2026.</LI>
             <LI><strong>Pride-liputus.</strong> Aloitteestani Kirkkonummella liputetaan sateenkaarilipuilla kahdesti vuodessa: Helsinki Pride -viikolla ja syyskuussa seurakuntien sateenkaarimessun viikolla. <a href="/fi/blog/64/lippu-nousi-salkoon-mita-kirkkonummi-tekee-seuraavaksi/">Valtuusto hyväksyi aloitteen</a> 9.3.2026 äänin 30–14.</LI>
             <LI><strong>Markkinavihreät.</strong> Perustin Markkinavihreät, Vihreiden sisällä toimivan verkoston, jota yhdistää usko siihen, että markkinatalous ja kunnianhimoinen ympäristöpolitiikka kuuluvat yhteen. Verkosto syntyi alkukesästä 2026, ja meillä on <a href="https://markkinavihreat.fi/ketka/">eduskuntavaaliehdokkaita</a> jo 11 vaalipiirissä.</LI>
@@ -63,9 +66,9 @@ import { socialChips } from '../../../content/social'
     </Prose>
 </Plate>
 
-<Plate eyebrow="Kannat" ground="sand" heading="Mitä ajan eduskunnassa">
-    <Prose>
-        <UL>
+<Plate eyebrow="Kannat" ground="aqua" heading="Mitä ajan eduskunnassa">
+    <Prose wide>
+        <UL columns={2}>
             <LI>Julkishallinnon kriittiset digitaaliset palvelut ja tiedot <a href="/fi/blog/82/huoltovarmuus-ei-ulotu-pilveen/">pysyvät suomalaisten ja eurooppalaisten toimijoiden käsissä</a>.</LI>
             <LI><a href="/fi/blog/101/chat-control-ja-passirekisteri/">Yksityisviestejä ei skannata</a>, ja passirekisteri lakkautetaan.</LI>
             <LI><a href="/fi/blog/102/kannustinloukku-puretaan-perustulolla/">Kannustinloukut puretaan perustulolla</a>, ei lisäehdoilla.</LI>
@@ -76,7 +79,7 @@ import { socialChips } from '../../../content/social'
     </Prose>
 </Plate>
 
-<Plate eyebrow="Mukaan" ground="offWhite" heading="Tule mukaan">
+<Plate eyebrow="Mukaan" ground="peach" heading="Tule mukaan" id="mukaan">
     <Chips
         ariaLabel="Tapoja tukea kampanjaa"
         items={[
@@ -84,6 +87,7 @@ import { socialChips } from '../../../content/social'
             { href: '/fi/liity/', label: 'Tule mukaan' },
             { href: '/fi/lahjoita/', label: 'Lahjoita' },
         ]}
+        variant="buttons"
     />
 </Plate>
 
@@ -91,12 +95,12 @@ import { socialChips } from '../../../content/social'
     <Prose>
         <p>Olen asunut <a href="/fi/eduskuntavaalit/kirkkonummi/">Kirkkonummella</a> kolmevuotiaasta asti ja käynyt peruskoulun, lukion ja ammattikoulun kotikunnassani. Nuorisofoorumin puheenjohtajana olin avaamassa Kirkkonummen ensimmäistä laillista graffitiseinää.</p>
     </Prose>
-    <PhotoStrip label="Juuret" lang="fi" layout="grid" photos={aboutPhotosByGroup.early} />
+    <PhotoStrip label="Juuret" lang="fi" dense layout="grid" photos={aboutPhotosByGroup.early} />
     <Prose>
         <p>Vapaa-ajallani keskiössä ovat neljä lastani. Arki koostuu harrastuksista, retkistä ja yhteisistä hetkistä. Vanhemmuus opettaa minulle paljon tunnetaidoista, vuorovaikutuksesta sekä jatkuvan harjoittelun ja kehittymisen tärkeydestä.</p>
         <p>Lautapelit, videopelit, kirjallisuus ja joukkueurheilu ovat kulkeneet mukanani pitkään. Yksi rakkaimpia harrastuksiani on ollut amerikkalainen jalkapallo, jossa pelasin puolustuksen linjamiehenä sekä tukimiehenä Aalto Predatorsissa ja Helsinki Wolverinesissa. Sain myös kunnian edustaa Suomea opiskelijamaajoukkueessa, muun muassa kaikkien aikojen ensimmäisissä yliopistotason MM-kisoissa Uppsalassa.</p>
     </Prose>
-    <PhotoStrip label="Arki" lang="fi" layout="grid" photos={aboutPhotosByGroup.later} />
+    <PhotoStrip label="Arki" lang="fi" dense layout="grid" photos={aboutPhotosByGroup.later} />
 </Plate>
 
 <Plate eyebrow="Muualla" ground="offWhite" heading="Ajatuksia muualla">
