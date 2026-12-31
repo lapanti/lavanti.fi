@@ -39,6 +39,14 @@ describe('pickGames', () => {
         expect(picked[0].comment).toBe(comment)
     })
 
+    it('should take a game that is not on the shelf with its own comment', () => {
+        const own = { en: 'Epic.', fi: 'Eeppinen.', sv: 'Episk.' }
+
+        expect(pickGames([{ comment: own, title: 'Peli D' }], shelf)).toEqual([
+            { comment: own, title: { en: 'Peli D', fi: 'Peli D', sv: 'Peli D' } },
+        ])
+    })
+
     it('should fail on a title that is not on the shelf', () => {
         expect(() => pickGames(['Peli C'], shelf)).toThrow('"Peli C" is not a title in games.json')
     })

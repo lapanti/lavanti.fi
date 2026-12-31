@@ -2,7 +2,7 @@
 layout: '../../../../layouts/PageLayout.astro'
 lang: sv
 pageTitle: 'Lauri Lavantis spelhylla – vad jag spelar och har spelat'
-title: 'Min spelhylla'
+title: 'Min hylla'
 description: 'Min spelhylla: vad jag spelar på Nintendo Switch, vad jag senast har spelat och hur jag betygsätter spelen. Jag tar en paus från spelandet under valkampanjen.'
 slug: 'sv/om-lauri/hylla'
 langAlternates:
@@ -12,7 +12,7 @@ langAlternates:
 updatedDate: '2026-12-31'
 type: 'WebPage'
 breadcrumbParent: 'about'
-breadcrumbName: 'Min spelhylla'
+breadcrumbName: 'Min hylla'
 heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
 mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
 alt: 'Lauri Lavanti sitter på en utomhustrappa med en bärbar dator i knäet, klädd i en marinblå kavaj och en blommig skjorta. Foto: Markus Isomeri.'
@@ -23,7 +23,18 @@ variant: 'split'
 import GameShelf from '../../../../components/GameShelf.astro'
 import Plate from '../../../../components/Plate.astro'
 import Prose from '../../../../components/Prose.astro'
+import TopLists from '../../../../components/TopLists.astro'
 import { games } from '../../../../content/games'
+import { topBooks, topGames } from '../../../../content/topLists'
+
+<TopLists
+    books={topBooks}
+    booksHeading="Böcker"
+    games={topGames}
+    gamesHeading="Spel"
+    heading="Vilka är mina favoriter?"
+    lang="sv"
+/>
 
 <Plate eyebrow="Spel" ground="sand" heading="Vad spelar jag?">
     <Prose>

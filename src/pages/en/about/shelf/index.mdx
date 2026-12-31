@@ -2,7 +2,7 @@
 layout: '../../../../layouts/PageLayout.astro'
 lang: en
 pageTitle: "Lauri Lavanti's game shelf – what I play and have played"
-title: 'My game shelf'
+title: 'My shelf'
 description: 'My game shelf: what I play on the Nintendo Switch, what I played last and how I rate the games. I am taking a break from gaming during the election campaign.'
 slug: 'en/about/shelf'
 langAlternates:
@@ -12,7 +12,7 @@ langAlternates:
 updatedDate: '2026-12-31'
 type: 'WebPage'
 breadcrumbParent: 'about'
-breadcrumbName: 'My game shelf'
+breadcrumbName: 'My shelf'
 heroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4'
 mobileHeroImage: 'Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3'
 alt: 'Lauri Lavanti sits on outdoor stone steps with a laptop on his lap, wearing a navy blazer and a floral shirt. Photo: Markus Isomeri.'
@@ -23,7 +23,18 @@ variant: 'split'
 import GameShelf from '../../../../components/GameShelf.astro'
 import Plate from '../../../../components/Plate.astro'
 import Prose from '../../../../components/Prose.astro'
+import TopLists from '../../../../components/TopLists.astro'
 import { games } from '../../../../content/games'
+import { topBooks, topGames } from '../../../../content/topLists'
+
+<TopLists
+    books={topBooks}
+    booksHeading="Books"
+    games={topGames}
+    gamesHeading="Games"
+    heading="What are my favourites?"
+    lang="en"
+/>
 
 <Plate eyebrow="Games" ground="sand" heading="What am I playing?">
     <Prose>
