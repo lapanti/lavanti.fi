@@ -5,7 +5,8 @@ import PlateHeading from './PlateHeading.astro'
 
 interface Props {
     eyebrow?: string
-    ground?: 'sand' | 'offWhite' | 'gray' | 'oat' | 'white'
+    /** `aqua` and `peach` are accent grounds: heading, eyebrow and body text take the ground's ink pair. */
+    ground?: 'aqua' | 'gray' | 'oat' | 'offWhite' | 'peach' | 'sand' | 'white'
     heading?: string
     /** 1 on a page without a banner (PageLayout `bare`): the page heading, at a smaller size. */
     headingLevel?: 1 | 2
@@ -16,18 +17,28 @@ interface Props {
 }
 
 const { eyebrow, ground = 'sand', heading, headingLevel = 2, id, labelledBy, tight = false } = Astro.props
+const accent = {
+    aqua: { ink: colors.aquaInk, inkSoft: colors.aquaInkSoft },
+    peach: { ink: colors.peachInk, inkSoft: colors.peachInkSoft },
+}[ground as string]
+const ink = accent?.ink ?? colors.forestGreen
 const groundColor = {
+    aqua: colors.aquaBlue,
     gray: colors.gray,
     oat: colors.oat,
     offWhite: colors.offWhite,
+    peach: colors.peach,
     sand: colors.lightSand,
     white: colors.white,
 }[ground]
 ---
 
-<style define:vars={{ groundColor }}>
+<style define:vars={{ groundColor, ink }}>
     .plate {
         background: var(--groundColor);
+    }
+    .plate--accent :global(.prose) {
+        color: var(--ink);
     }
     @media (max-width: 768px) {
         .plate--tight {
@@ -46,14 +57,18 @@ const groundColor = {
     }
 </style>
 
-<section aria-labelledby={labelledBy} class:list={['plate', 'section', { 'plate--tight': tight }]} id={id}>
+<section
+    aria-labelledby={labelledBy}
+    class:list={['plate', 'section', { 'plate--accent': accent, 'plate--tight': tight }]}
+    id={id}
+>
     <div class="sheet">
         <div class="inner">
-            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+            {eyebrow && <Eyebrow color={accent?.inkSoft}>{eyebrow}</Eyebrow>}
             {
                 heading && (
                     <PlateHeading
-                        color={colors.forestGreen}
+                        color={ink}
                         level={headingLevel}
                         sizes={headingLevel === 1 ? ['32px', '48px'] : ['48px', '58px']}
                     >

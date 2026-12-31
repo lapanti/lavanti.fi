@@ -2,9 +2,12 @@
 interface Props {
     ariaLabel?: string
     items: Array<{ href: string; label: string }>
+    /** `buttons` renders calls to action as site buttons, the first one solid. */
+    variant?: 'buttons' | 'chips'
 }
 
-const { ariaLabel, items } = Astro.props
+const { ariaLabel, items, variant = 'chips' } = Astro.props
+const buttons = variant === 'buttons'
 ---
 
 <style>
@@ -15,7 +18,12 @@ const { ariaLabel, items } = Astro.props
         padding-top: 1.25rem;
     }
 
-    .chips a {
+    .chips--buttons {
+        gap: 0.75rem;
+        padding-top: 1.5rem;
+    }
+
+    .chips:not(.chips--buttons) a {
         background: var(--colorsWhite);
         border: 2px solid var(--colorsSand);
         color: var(--colorsDeepForest);
@@ -35,22 +43,26 @@ const { ariaLabel, items } = Astro.props
             transform var(--dur-fast) var(--ease);
     }
 
-    .chips a:hover {
+    .chips:not(.chips--buttons) a:hover {
         background: var(--colorsDeepForest);
         border-color: var(--colorsDeepForest);
         color: var(--colorsLightSand);
     }
 
-    .chips a:active {
+    .chips:not(.chips--buttons) a:active {
         transform: translate(calc(var(--press) / 2), calc(var(--press) / 2));
     }
 </style>
 
-<ul aria-label={ariaLabel} class="chips">
+<ul aria-label={ariaLabel} class:list={['chips', { 'chips--buttons': buttons }]}>
     {
-        items.map((item) => (
+        items.map((item, index) => (
             <li>
-                <a href={item.href} rel={item.href.startsWith('http') ? 'noopener' : undefined}>
+                <a
+                    class:list={buttons ? ['btn', { 'btn--solid': index === 0 }] : undefined}
+                    href={item.href}
+                    rel={item.href.startsWith('http') ? 'noopener' : undefined}
+                >
                     {item.label}
                 </a>
             </li>
