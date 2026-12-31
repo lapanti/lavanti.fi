@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { FIGURES_PATH, FINANCE_PAGES } from '../ci/update-campaign-finance'
 import {
+    BOOKS_PATH,
     CV_PAGES,
     findOffenders,
     GAME_PAGES,
@@ -259,19 +260,22 @@ describe('findOffenders', () => {
         expect(staged([PLEDGES_PATH, ...PLEDGE_PAGES])).toEqual([])
     })
 
-    it.each([GAMES_PATH, TOP_LISTS_PATH])('requires the game pages to bump when only %s changed', (data) => {
-        write(data, '[{"rating":4,"title":"Game"}]\n')
-        for (const gamePage of GAME_PAGES) write(gamePage, page('2026-01-01', 'Laurista'))
-        commit('games seed')
+    it.each([BOOKS_PATH, GAMES_PATH, TOP_LISTS_PATH])(
+        'requires the game pages to bump when only %s changed',
+        (data) => {
+            write(data, '[{"rating":4,"title":"Game"}]\n')
+            for (const gamePage of GAME_PAGES) write(gamePage, page('2026-01-01', 'Laurista'))
+            commit('games seed')
 
-        write(data, '[{"rating":5,"title":"Game"}]\n')
-        git('add', '-A')
-        expect(staged([data])).toEqual(GAME_PAGES.map((p) => ({ field: p, unit: p })))
+            write(data, '[{"rating":5,"title":"Game"}]\n')
+            git('add', '-A')
+            expect(staged([data])).toEqual(GAME_PAGES.map((p) => ({ field: p, unit: p })))
 
-        for (const gamePage of GAME_PAGES) write(gamePage, page('2026-09-11', 'Laurista'))
-        git('add', '-A')
-        expect(staged([data, ...GAME_PAGES])).toEqual([])
-    })
+            for (const gamePage of GAME_PAGES) write(gamePage, page('2026-09-11', 'Laurista'))
+            git('add', '-A')
+            expect(staged([data, ...GAME_PAGES])).toEqual([])
+        }
+    )
 
     it.each(Object.entries(CV_PAGES))(
         'requires only the CV page of %s to bump when that file changed',
