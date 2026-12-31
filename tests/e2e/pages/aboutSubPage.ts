@@ -33,8 +33,9 @@ export class AboutSubPage extends AnyPage {
     }
 
     async checkContent() {
-        // The first link of the body leads back to the about page of the same locale.
-        await expect(this.page.locator('main .prose a').first()).toHaveAttribute('href', aboutHref[this.lang])
+        // The CV page opens with a link back to the about page of the same locale; the game page ends with it.
+        const links = this.page.locator('main .prose a')
+        await expect(this.kind === 'cv' ? links.first() : links.last()).toHaveAttribute('href', aboutHref[this.lang])
 
         for (const [lang, href] of Object.entries(aboutSubPages[this.kind])) {
             await expect(this.page.locator(`head link[rel="alternate"][hreflang="${lang}"]`)).toHaveAttribute(

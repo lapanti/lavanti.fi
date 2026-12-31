@@ -297,14 +297,15 @@ FI source text; SV and EN are translated from the approved FI.
 | `title` (FI / SV / EN) | Ansioluettelo / Meritförteckning / CV | Hyllyni / Min hylla / My shelf |
 | `pageTitle` (FI) | `Ansioluettelo: työ, opinnot, luottamustoimet` | `Hyllyni: suosikkikirjani ja suosikkipelini` |
 | `description` | first person; names what the page lists (positions of trust, work, education) | first person; names what the page lists and the campaign break |
-| first plate `heading` (FI) | `Mistä kokemukseni on peräisin?` | `Mitä pelaan?` |
+| first plate `heading` (FI) | `Mistä kokemukseni on peräisin?` | `Mitkä ovat suosikkini?` |
 | `breadcrumbParent` | `about` | `about` |
 | `langAlternates` | all three locales | all three locales |
 
 SV and EN values are translations of the FI values. The site-wide content validators set the
 lengths (`pageTitle` 50–60 characters with the site suffix, `description` 120–160) and require one
 question-format heading per page, which is why each sub-page opens with a headed plate. The
-link back to the main page is the first link in that plate.
+link back to the main page is the first link in that plate on the CV page and the last link of the
+body on the game page.
 
 ### Canonical terms
 

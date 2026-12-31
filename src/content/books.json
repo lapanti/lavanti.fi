@@ -4,7 +4,7 @@
         "comment": {
             "en": "I find myself returning to this book year after year. An incredibly fine and moving story, all within a single volume.",
             "fi": "Huomaan palaavani tähän kirjaan vuodesta toiseen. Saatu yksiin kansiin uskomattoman hieno ja koskettava tarina.",
-            "sv": "Jag märker att jag återvänder till den här boken år efter år. En otroligt fin och gripande berättelse i ett enda band."
+            "sv": "Jag märker att jag återvänder till den här boken år efter år. En otroligt fin och gripande fristående berättelse."
         },
         "rating": 5,
         "title": {
@@ -58,7 +58,7 @@
     {
         "author": "Paulo Coelho",
         "comment": {
-            "en": "I read it at just the right moment, on the hardest threshold of my teens, and it struck deep in my soul.",
+            "en": "I read it at just the right moment, at the hardest point of my teens, and it struck deep in my soul.",
             "fi": "Luin juuri sopivasti teini-iän tiukimmassa kynnyksessä, ja osui syvälle sieluun.",
             "sv": "Jag läste den precis i rätt tid, på tonårens svåraste tröskel, och den träffade djupt i själen."
         },
@@ -66,7 +66,7 @@
         "title": {
             "en": "Warrior of the Light: A Manual",
             "fi": "Valon soturin käsikirja",
-            "sv": "Manual do guerreiro da luz"
+            "sv": "Ljusets krigare: en handbok"
         }
     }
 ]
