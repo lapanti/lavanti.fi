@@ -4,19 +4,19 @@ exports[`<Section /> > should render 1`] = `
 <section
   class="plate section"
   data-astro-cid-b3zjniq2=""
-  style="--groundColor: rgb(235, 235, 236);"
+  style="--groundColor: rgb(235, 235, 236);--ink: rgb(22, 62, 53);"
 >
    
   <div
     class="sheet"
     data-astro-cid-b3zjniq2=""
-    style="--groundColor: rgb(235, 235, 236);"
+    style="--groundColor: rgb(235, 235, 236);--ink: rgb(22, 62, 53);"
   >
      
     <div
       class="inner"
       data-astro-cid-b3zjniq2=""
-      style="--groundColor: rgb(235, 235, 236);"
+      style="--groundColor: rgb(235, 235, 236);--ink: rgb(22, 62, 53);"
     >
           
       <h2

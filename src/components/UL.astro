@@ -1,9 +1,11 @@
 ---
 interface Props {
+    /** Inside a wide `Prose`: lay the items out in this many columns on wide screens. */
+    columns?: 2 | 3
     style?: string
 }
 
-const { style } = Astro.props
+const { columns, style } = Astro.props
 ---
 
 <style>
@@ -18,7 +20,19 @@ const { style } = Astro.props
         gap: 0.75rem;
         grid-column-start: auto;
     }
+
+    @media (min-width: 1200px) {
+        :global(.prose) ul.columns-2 {
+            column-gap: 3rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        :global(.prose) ul.columns-3 {
+            column-gap: 2.5rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
 </style>
-<ul style={style}>
+<ul class:list={[columns && `columns-${columns}`]} style={style}>
     <slot />
 </ul>

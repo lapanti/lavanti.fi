@@ -1,4 +1,17 @@
+---
+interface Props {
+    /** No measure: for a list laid out in columns. Running text keeps the default measure. */
+    wide?: boolean
+}
+
+const { wide = false } = Astro.props
+---
+
 <style>
+    .prose--wide {
+        max-width: none !important;
+    }
+
     .prose {
         color: var(--colorsTextPrimary);
         font-family: var(--textFontFamily);
@@ -41,4 +54,4 @@
     }
 </style>
 
-<div class="prose"><slot /></div>
+<div class:list={['prose', { 'prose--wide': wide }]}><slot /></div>

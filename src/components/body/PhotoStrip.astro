@@ -15,9 +15,14 @@ interface Props {
      */
     layout?: 'grid' | 'scroll'
     photos: StripPhoto[]
+    /**
+     * Grid only: two columns on phones, with the first photo full width when the count is odd, and
+     * on wider screens as many columns as there are photos, up to three.
+     */
+    dense?: boolean
 }
 
-const { label, lang, layout = Astro.props.photos.length > 3 ? 'scroll' : 'grid', photos } = Astro.props
+const { dense = false, label, lang, layout = Astro.props.photos.length > 3 ? 'scroll' : 'grid', photos } = Astro.props
 const scroll = layout === 'scroll'
 
 const creditPrefix: Record<Lang, string> = { en: 'Photo', fi: 'Kuva', sv: 'Foto' }
@@ -77,6 +82,23 @@ const creditPrefix: Record<Lang, string> = { en: 'Photo', fi: 'Kuva', sv: 'Foto'
         }
     }
 
+    @media (max-width: 768px) {
+        ul.dense {
+            gap: var(--sizes1);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        ul.dense li:first-child:nth-last-child(odd) {
+            grid-column: span 2;
+        }
+    }
+
+    @media (min-width: 769px) {
+        ul.dense.pair {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
     /* One scroll-snapped row; the partly visible last cell signals that the row scrolls. */
     ul.scroll {
         display: flex;
@@ -106,7 +128,11 @@ const creditPrefix: Record<Lang, string> = { en: 'Photo', fi: 'Kuva', sv: 'Foto'
     }
 </style>
 
-<ul aria-label={scroll ? label : undefined} class:list={['photo-strip', layout]} tabindex={scroll ? 0 : undefined}>
+<ul
+    aria-label={scroll ? label : undefined}
+    class:list={['photo-strip', layout, { dense: dense && !scroll, pair: dense && photos.length === 2 }]}
+    tabindex={scroll ? 0 : undefined}
+>
     {
         photos.map((photo) => {
             const img = getImageSrcset(photo.slug, 'body', photo.widths)
@@ -118,7 +144,7 @@ const creditPrefix: Record<Lang, string> = { en: 'Photo', fi: 'Kuva', sv: 'Foto'
                             alt={photo.alt[lang]}
                             height={img.height}
                             loading="lazy"
-                            sizes="(max-width: 768px) 100vw, 33vw"
+                            sizes={dense ? '(max-width: 768px) 50vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
                             src={img.src}
                             srcset={img.srcset}
                             width={img.width}
