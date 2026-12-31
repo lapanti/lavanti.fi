@@ -24,6 +24,8 @@ interface Props {
 
 const { dense = false, label, lang, layout = Astro.props.photos.length > 3 ? 'scroll' : 'grid', photos } = Astro.props
 const scroll = layout === 'scroll'
+const pair = dense && photos.length === 2
+const imageSizes = dense ? `(max-width: 768px) 50vw, ${pair ? '50vw' : '33vw'}` : '(max-width: 768px) 100vw, 33vw'
 
 const creditPrefix: Record<Lang, string> = { en: 'Photo', fi: 'Kuva', sv: 'Foto' }
 ---
@@ -130,7 +132,7 @@ const creditPrefix: Record<Lang, string> = { en: 'Photo', fi: 'Kuva', sv: 'Foto'
 
 <ul
     aria-label={scroll ? label : undefined}
-    class:list={['photo-strip', layout, { dense: dense && !scroll, pair: dense && photos.length === 2 }]}
+    class:list={['photo-strip', layout, { dense: dense && !scroll, pair }]}
     tabindex={scroll ? 0 : undefined}
 >
     {
@@ -144,7 +146,7 @@ const creditPrefix: Record<Lang, string> = { en: 'Photo', fi: 'Kuva', sv: 'Foto'
                             alt={photo.alt[lang]}
                             height={img.height}
                             loading="lazy"
-                            sizes={dense ? '(max-width: 768px) 50vw, 50vw' : '(max-width: 768px) 100vw, 33vw'}
+                            sizes={imageSizes}
                             src={img.src}
                             srcset={img.srcset}
                             width={img.width}
