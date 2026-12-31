@@ -3,6 +3,7 @@ layout: '../../../../layouts/PageLayout.astro'
 lang: en
 pageTitle: 'My shelf: my favourite books and games'
 title: 'My shelf'
+intro: 'On this page I share what I read and play. First come my five favourite books and five favourite games, and last the games I have played on the Switch, with ratings.'
 description: 'My shelf: my five favourite books and games, and the Switch games I have played, with ratings. I am taking a break from gaming during the election campaign.'
 slug: 'en/about/shelf'
 langAlternates:
@@ -38,7 +39,6 @@ import { topBooks, topGames } from '../../../../content/topLists'
 
 <Plate eyebrow="Games" ground="sand" heading="What am I playing?">
     <Prose>
-        <p><a href="/en/about/">Back to About Lauri</a></p>
         <p>These days I mostly play on the Nintendo Switch. My habit is to buy a new game and play it all the way through before I buy the next one. Of course, every now and then I fail and buy a new one before the previous one is finished.</p>
         <p><em>I am taking a break from gaming for the duration of the election campaign. The break began in autumn 2025.</em></p>
         <p>I have also written about games as a politician: <a href="/en/blog/83/national-games-institute/">a games institute would steer funding to growing studios</a>.</p>
@@ -46,5 +46,6 @@ import { topBooks, topGames } from '../../../../content/topLists'
     <GameShelf games={games} lang="en" />
     <Prose>
         <p>You can find my computer games on <a href="https://steamcommunity.com/id/laurilavanti/">my Steam profile</a>.</p>
+        <p><a href="/en/about/">Back to About Lauri</a></p>
     </Prose>
 </Plate>
