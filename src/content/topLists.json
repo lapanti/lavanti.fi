@@ -1,4 +1,17 @@
 {
     "books": [],
-    "games": []
+    "games": [
+        "Star Wars: Knights of the Old Republic",
+        "The Witcher 3: Wild Hunt",
+        {
+            "comment": {
+                "en": "Perhaps the most captivating story of all, right through the whole trilogy.",
+                "fi": "Ehkä kaikkein mukaansatempaavin tarina läpi koko trilogian.",
+                "sv": "Kanske den allra mest medryckande berättelsen, genom hela trilogin."
+            },
+            "title": "Mass Effect Trilogy"
+        },
+        "The Legend of Zelda: Breath of the Wild",
+        "Star Wars Episode I: Racer"
+    ]
 }
