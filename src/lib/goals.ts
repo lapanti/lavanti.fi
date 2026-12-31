@@ -383,6 +383,92 @@ export const wrapTables = (html: string, label: string): string =>
         .replace(/<table\b/g, `<div class="table-scroll" role="region" aria-label="${label}" tabindex="0"><table`)
         .replace(/<\/table>/g, '</table></div>')
 
+/** One row of the summary table that opens the costing body. */
+export interface FiscalSummaryRow {
+    label: string
+    /** The amount as the author wrote it, such as "−4,11". */
+    text: string
+    /** The bold bottom line. */
+    total: boolean
+    value: number
+}
+
+export interface FiscalSummary {
+    /** The body ahead of the summary table: the opening paragraph. */
+    lead: string
+    /** The body after the summary table. */
+    rest: string
+    rows: FiscalSummaryRow[]
+    /** The header of the amount column, such as "mrd € vuodessa". */
+    unit: string
+}
+
+const stripTags = (html: string): string => html.replace(/<[^>]+>/g, '').trim()
+
+const rowCells = (table: string): string[][] =>
+    [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) =>
+        [...(row[1] ?? '').matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/g)].map((cell) => cell[1] ?? '')
+    )
+
+/**
+ * Lifts the summary table out of the costing body, so the page can draw it as a chart.
+ * The table counts only when it comes before the first section heading and every amount
+ * parses; otherwise the body stays as it is and the table renders as a table.
+ */
+export const splitFiscalSummary = (html: string): FiscalSummary | undefined => {
+    const table = /<table\b[\s\S]*?<\/table>/.exec(html)
+    const firstHeading = html.search(/<h2\b/)
+
+    if (!table || (firstHeading !== -1 && table.index > firstHeading)) {
+        return undefined
+    }
+
+    const [head = [], ...body] = rowCells(table[0])
+    const rows = body.map(([label = '', amount = '']) => ({
+        label: stripTags(label),
+        text: stripTags(amount),
+        total: /<strong\b/.test(label),
+        value: Number(stripTags(amount).replace('−', '-').replace(',', '.')),
+    }))
+
+    if (rows.length === 0 || rows.some((row) => Number.isNaN(row.value))) {
+        return undefined
+    }
+
+    return {
+        lead: html.slice(0, table.index),
+        rest: html.slice(table.index + table[0].length),
+        rows,
+        unit: stripTags(head[1] ?? ''),
+    }
+}
+
+/**
+ * Folds each `##` section of a body into a closed `<details>`, with the heading as its
+ * summary. A section that opens with a table also shows that table's header amount, so
+ * the reader sees the total without opening the rows.
+ */
+export const foldSections = (html: string): string =>
+    html
+        .split(/(?=<h2\b)/)
+        .map((section) => {
+            const heading = /^<h2\b[^>]*>[\s\S]*?<\/h2>/.exec(section)
+
+            if (!heading) {
+                return section
+            }
+
+            const body = section.slice(heading[0].length)
+            const total =
+                /^\s*<table\b[^>]*>\s*<thead>\s*<tr>\s*<th\b[^>]*>[\s\S]*?<\/th>\s*<th\b[^>]*>([\s\S]*?)<\/th>/.exec(
+                    body
+                )
+            const amount = total ? `<span class="goal-fold-total">${stripTags(total[1] ?? '')}</span>` : ''
+
+            return `<details class="goal-fold"><summary>${heading[0]}${amount}</summary>${body}</details>`
+        })
+        .join('')
+
 let cache: Promise<GoalsSites> | undefined
 
 /*
