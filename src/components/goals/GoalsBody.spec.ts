@@ -26,6 +26,17 @@ describe('<GoalsBody />', () => {
         expect(plain.querySelector('p')).toBeNull()
     })
 
+    it('should fold the sections on request, with the heading as the control', async () => {
+        const plain = await renderAstroComponent(GoalsBody, { props: { html, tableLabel: 'Laskelma' } })
+        const folded = await renderAstroComponent(GoalsBody, { props: { fold: true, html, tableLabel: 'Laskelma' } })
+        const section = folded.querySelector('details.goal-fold')
+
+        expect(plain.querySelector('details')).toBeNull()
+        expect(section?.hasAttribute('open')).toBe(false)
+        expect(section?.querySelector('summary h2')?.textContent).toBe('Method')
+        expect(section?.querySelector('.table-scroll table')).not.toBeNull()
+    })
+
     it('should keep the heading levels by default and shift them on request', async () => {
         const plain = await renderAstroComponent(GoalsBody, { props: { html, tableLabel: 'Laskelma' } })
         const shifted = await renderAstroComponent(GoalsBody, { props: { html, shift: 1, tableLabel: 'Laskelma' } })

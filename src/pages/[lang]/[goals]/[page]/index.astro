@@ -5,6 +5,7 @@ import type { GoalsPage } from '../../../../lib/goals'
 import GoalsAliases from '../../../../components/goals/GoalsAliases.astro'
 import GoalsBody from '../../../../components/goals/GoalsBody.astro'
 import GoalsDownloads from '../../../../components/goals/GoalsDownloads.astro'
+import GoalsFiscalSummary from '../../../../components/goals/GoalsFiscalSummary.astro'
 import GoalsSources from '../../../../components/goals/GoalsSources.astro'
 import GoalsTheme from '../../../../components/goals/GoalsTheme.astro'
 import GoalsThemeNav from '../../../../components/goals/GoalsThemeNav.astro'
@@ -15,7 +16,14 @@ import { goalsHero, goalsLabels } from '../../../../content/goals'
 import { LANGS } from '../../../../content/nav'
 import PageLayout from '../../../../layouts/PageLayout.astro'
 import { breadcrumbLabels } from '../../../../lib/breadcrumbs'
-import { getGoalsSites, goalsPageHead, goalsPagePath, goalsPages, goalsPageTitle } from '../../../../lib/goals'
+import {
+    getGoalsSites,
+    goalsPageHead,
+    goalsPagePath,
+    goalsPages,
+    goalsPageTitle,
+    splitFiscalSummary,
+} from '../../../../lib/goals'
 import {
     GOALS_SEGMENTS,
     goalsMarkdownPath,
@@ -60,6 +68,7 @@ const section = breadcrumbLabels.goals[lang]
 
 const hubHref = goalsPagePath(site, { kind: 'hub' })
 const fiscalHref = goalsPagePath(site, { kind: 'fiscal' })
+const fiscalSummary = page.kind === 'fiscal' && site.fiscal ? splitFiscalSummary(site.fiscal.html) : undefined
 const title = goalsPageTitle(site, page)
 
 const themeIndex = page.kind === 'theme' ? site.themes.findIndex((theme) => theme.id === page.id) : -1
@@ -274,9 +283,16 @@ const heading =
             {page.kind === 'fiscal' && site.fiscal && (
                 <Plate ground="white">
                     <GoalsAliases ids={[site.fiscal.anchor, ...site.fiscal.aliases]} />
+                    {fiscalSummary && (
+                        <Fragment>
+                            <GoalsBody html={fiscalSummary.lead} tableLabel={site.fiscal.title} />
+                            <GoalsFiscalSummary lang={lang} rows={fiscalSummary.rows} unit={fiscalSummary.unit} />
+                        </Fragment>
+                    )}
                     <GoalsBody
+                        fold
                         footnotes={{ anchor: site.fiscal.anchor, label: t.source }}
-                        html={site.fiscal.html}
+                        html={fiscalSummary?.rest ?? site.fiscal.html}
                         tableLabel={site.fiscal.title}
                     />
 

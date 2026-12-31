@@ -7,6 +7,7 @@ import {
     assertGoalsStructure,
     buildGoalsSite,
     buildGoalsSites,
+    foldSections,
     goalsAiLinks,
     goalsAlternates,
     goalsBands,
@@ -23,6 +24,7 @@ import {
     linkFootnotes,
     RESERVED_THEME_SLUGS,
     shiftHeadings,
+    splitFiscalSummary,
     toGoalsUnit,
     withRelatedPosts,
     wrapTables,
@@ -270,6 +272,59 @@ describe('HTML helpers', () => {
     it('shifts headings down and caps them at h6', () => {
         expect(shiftHeadings('<h2 id="a">A</h2><h6>B</h6>', 1)).toBe('<h3 id="a">A</h3><h6>B</h6>')
         expect(shiftHeadings('<h2>A</h2>', 0)).toBe('<h2>A</h2>')
+    })
+
+    describe('splitFiscalSummary', () => {
+        const table =
+            '<table><thead><tr><th>Yhteenveto</th><th>mrd € vuodessa</th></tr></thead><tbody>' +
+            '<tr><td>Menoleikkaukset</td><td>6,53</td></tr><tr><td>Menolisäykset</td><td>−4,11</td></tr>' +
+            '<tr><td><strong>Julkinen talous vahvistuu</strong></td><td><strong>2,42</strong></td></tr></tbody></table>'
+
+        it('lifts the opening table out as rows and keeps the body on both sides of it', () => {
+            expect(splitFiscalSummary(`<p>Lede.</p>${table}<p>After.</p><h2>Rows</h2>`)).toEqual({
+                lead: '<p>Lede.</p>',
+                rest: '<p>After.</p><h2>Rows</h2>',
+                rows: [
+                    { label: 'Menoleikkaukset', text: '6,53', total: false, value: 6.53 },
+                    { label: 'Menolisäykset', text: '−4,11', total: false, value: -4.11 },
+                    { label: 'Julkinen talous vahvistuu', text: '2,42', total: true, value: 2.42 },
+                ],
+                unit: 'mrd € vuodessa',
+            })
+        })
+
+        it('leaves the body alone without a table ahead of the first section', () => {
+            expect(splitFiscalSummary('<p>Lede.</p>')).toBeUndefined()
+            expect(splitFiscalSummary(`<p>Lede.</p><h2>Rows</h2>${table}`)).toBeUndefined()
+        })
+
+        it('leaves the body alone when an amount does not parse or the table has no rows', () => {
+            expect(splitFiscalSummary(table.replace('6,53', 'noin kuusi'))).toBeUndefined()
+            expect(splitFiscalSummary('<table><thead><tr><th>A</th></tr></thead></table>')).toBeUndefined()
+        })
+    })
+
+    describe('foldSections', () => {
+        it('folds each section under its heading and keeps what comes before the first one', () => {
+            expect(foldSections('<p>Lede.</p><h2 id="a">A</h2><p>One.</p><h2>B</h2><p>Two.</p>')).toBe(
+                '<p>Lede.</p>' +
+                    '<details class="goal-fold"><summary><h2 id="a">A</h2></summary><p>One.</p></details>' +
+                    '<details class="goal-fold"><summary><h2>B</h2></summary><p>Two.</p></details>'
+            )
+        })
+
+        it('shows the header amount of a table that opens the section', () => {
+            const rows =
+                '<table><thead><tr><th>Leikkaukset</th><th style="text-align:right">6,53</th></tr></thead></table>'
+
+            expect(foldSections(`<h2>Leikkaukset</h2>\n${rows}`)).toBe(
+                `<details class="goal-fold"><summary><h2>Leikkaukset</h2><span class="goal-fold-total">6,53</span></summary>\n${rows}</details>`
+            )
+        })
+
+        it('returns a body without sections unchanged', () => {
+            expect(foldSections('<p>Lede.</p>')).toBe('<p>Lede.</p>')
+        })
     })
 
     it('wraps a table in a focusable, labelled scroll region', () => {

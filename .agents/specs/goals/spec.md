@@ -21,6 +21,7 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
     - `groups` are in-page sections of the theme's goals. When a theme has groups, every goal of it names one in `group`; a goal of a theme without groups has `group: null`. Page order is group by group, and by `order` inside a group. A group id is a fragment id like any anchor.
 - `hub`, `story`, `closing`, `fiscal`: `title`, `description`; `hub` also `lede` (the campaign story, shown under the title), `storyShort` and `emphasis` (exactly "Teknologiaa omilla ehdoillamme"). Body headings start at `##`; no paragraph over 140 words. A page unit may cite `sources` with `[^n]` markers under the same matching rule as a goal; its sources are listed under the body.
 - Every unit's `aliases` render as empty anchors where the unit is shown. A theme page and the costing page also carry the unit's own `anchor`, which their h1 does not. An alias equal to one of the theme's own group ids is not rendered separately: the group heading carries the id, so a link to a theme that became a group lands on the group.
+- The costing page shows the bottom line first. A table that comes before the first `##` heading of the fiscal unit is its summary: the page draws it as a figure (the bold row in large type, the positive rows as one bar with each row's share of their sum, negative rows listed without a share) instead of a table. If an amount does not parse, the table renders as a table. Every `##` section of the costing page is a closed `<details>` with the heading as its summary; a section that opens with a table also shows that table's header amount there, and the header row itself is visually hidden. The sections open for print. The full-text page, the Markdown and the PDF keep the plain body.
 
 ### Architecture
 
@@ -34,7 +35,7 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
 | Markdown files | `src/lib/goalsMarkdown.ts` |
 | `_headers` noindex rules (Astro integration) | `src/lib/goalsIntegration.ts` |
 | Labels FI/SV/EN (tier labels included), pillar tones, hero image | `src/content/goals.ts` |
-| Components | `src/components/goals/` (`GoalBlock`, `GoalsBody`, `GoalsTheme`, `GoalsThemeCards`, `GoalsThemeNav`, `GoalsJumpList`, `GoalsDownloads`, `GoalsAliases`, `GoalsSources`, `GoalsTierBand`, `GoalsLinkList`; `tones.ts`) |
+| Components | `src/components/goals/` (`GoalBlock`, `GoalsBody`, `GoalsTheme`, `GoalsThemeCards`, `GoalsThemeNav`, `GoalsJumpList`, `GoalsDownloads`, `GoalsAliases`, `GoalsSources`, `GoalsTierBand`, `GoalsLinkList`, `GoalsFiscalSummary`; `tones.ts`, `printFolds.client.ts`) |
 | Pillar and goal blocks of the home and election pages | `src/components/frontPage/Pillar.astro` (`goalsPillar`), `Synthesis.astro` (`lang`) |
 | Routes | `src/pages/[lang]/[goals]/index.astro`, `[goals]/[page]/index.astro`, `[goals].md.ts`, `[goals]/[page].md.ts` |
 | PDF | `scripts/goals-pdf.ts` (`npm run goals:pdf`, after the build) |

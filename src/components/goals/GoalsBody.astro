@@ -3,11 +3,14 @@
  * The rendered Markdown body of a goals unit (hub, story, closing, fiscal, a theme's lede)
  * in the site's prose type. The body arrives as HTML, so the elements are styled from here
  * rather than through the MDX components.
+ * printFolds.client.ts opens the folded sections for print; it is bundled once per page.
  */
-import { linkFootnotes, shiftHeadings, wrapTables } from '../../lib/goals'
+import { foldSections, linkFootnotes, shiftHeadings, wrapTables } from '../../lib/goals'
 import { typographics } from '../../lib/styles'
 
 interface Props {
+    /** Fold each `##` section into a closed disclosure: the costing page, whose rows few readers need. */
+    fold?: boolean
     /** Set when the body cites numbered sources: `[^n]` becomes a link to source n of the unit at `anchor`. */
     footnotes?: { anchor: string; label: string }
     /** The unit's rendered HTML. */
@@ -20,8 +23,9 @@ interface Props {
     tableLabel: string
 }
 
-const { footnotes, html, lead, shift = 0, tableLabel } = Astro.props
+const { fold = false, footnotes, html, lead, shift = 0, tableLabel } = Astro.props
 const linked = footnotes ? linkFootnotes(html, footnotes.anchor, footnotes.label) : html
+const sectioned = fold ? foldSections(linked) : linked
 ---
 
 <style
@@ -137,6 +141,67 @@ const linked = footnotes ? linkFootnotes(html, footnotes.anchor, footnotes.label
         white-space: nowrap;
     }
 
+    /* A folded section: the heading is the control, the total sits at the row's end. */
+    .goals-body :global(.goal-fold) {
+        border-top: 1px solid var(--colorsSand);
+        margin-top: 0;
+    }
+
+    .goals-body :global(.goal-fold:last-of-type) {
+        border-bottom: 1px solid var(--colorsSand);
+    }
+
+    .goals-body :global(.goal-fold > summary) {
+        align-items: baseline;
+        cursor: pointer;
+        display: flex;
+        gap: 0.75rem;
+        justify-content: space-between;
+        list-style: none;
+        min-height: 2.75rem;
+        padding: 0.875rem 0;
+    }
+
+    .goals-body :global(.goal-fold > summary::-webkit-details-marker) {
+        display: none;
+    }
+
+    .goals-body :global(.goal-fold > summary :is(h2, h3, h4, h5, h6)) {
+        flex: 1;
+        margin: 0;
+    }
+
+    .goals-body :global(.goal-fold > summary :is(h2, h3, h4, h5, h6)::before) {
+        content: '+';
+        display: inline-block;
+        width: 1.25rem;
+    }
+
+    .goals-body :global(.goal-fold[open] > summary :is(h2, h3, h4, h5, h6)::before) {
+        content: '−';
+    }
+
+    .goals-body :global(.goal-fold-total) {
+        color: var(--colorsForestGreen);
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* The summary already states the heading and total of the table that opens the section. */
+    .goals-body :global(.goal-fold > summary + .table-scroll thead) {
+        clip-path: inset(50%);
+        height: 1px;
+        overflow: hidden;
+        position: absolute;
+        white-space: nowrap;
+        width: 1px;
+    }
+
+    .goals-body :global(.goal-fold > :not(summary)) {
+        margin: 0 0 1.25rem;
+    }
+
     @media print {
         .goals-body {
             max-width: none;
@@ -154,5 +219,7 @@ const linked = footnotes ? linkFootnotes(html, footnotes.anchor, footnotes.label
 
 <div class="goals-body">
     {lead && <p>{lead}</p>}
-    <Fragment set:html={wrapTables(shiftHeadings(linked, shift), tableLabel)} />
+    <Fragment set:html={wrapTables(shiftHeadings(sectioned, shift), tableLabel)} />
 </div>
+
+<script src="./printFolds.client.ts"></script>
