@@ -57,9 +57,9 @@ export const GAMES_PATH = 'src/content/games.json'
 
 /** The pages that render the game shelf. */
 export const GAME_PAGES = [
-    'src/pages/fi/laurista/pelit/index.mdx',
-    'src/pages/sv/om-lauri/spel/index.mdx',
-    'src/pages/en/about/games/index.mdx',
+    'src/pages/fi/laurista/hylly/index.mdx',
+    'src/pages/sv/om-lauri/hylla/index.mdx',
+    'src/pages/en/about/shelf/index.mdx',
 ] as const
 
 /** Each locale's CV data file and the one page that renders it. */

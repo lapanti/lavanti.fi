@@ -32,7 +32,7 @@ export class AboutPage extends AnyPage {
 
         // The CV and the game shelf live on their own pages.
         await expect(this.page.locator('main a[href="/fi/laurista/cv/"]')).toHaveCount(1)
-        await expect(this.page.locator('main a[href="/fi/laurista/pelit/"]')).toHaveCount(1)
+        await expect(this.page.locator('main a[href="/fi/laurista/hylly/"]')).toHaveCount(1)
         await expect(this.page.locator('main .chips a').first()).toHaveAttribute('href', '/fi/adoptoi/')
     }
 

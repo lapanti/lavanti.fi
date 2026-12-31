@@ -10,7 +10,7 @@ export type AboutSubPageKind = 'cv' | 'games'
 
 const aboutSubPages: Record<AboutSubPageKind, Record<Lang, string>> = {
     cv: { en: '/en/about/cv/', fi: '/fi/laurista/cv/', sv: '/sv/om-lauri/cv/' },
-    games: { en: '/en/about/games/', fi: '/fi/laurista/pelit/', sv: '/sv/om-lauri/spel/' },
+    games: { en: '/en/about/shelf/', fi: '/fi/laurista/hylly/', sv: '/sv/om-lauri/hylla/' },
 }
 
 export class AboutSubPage extends AnyPage {

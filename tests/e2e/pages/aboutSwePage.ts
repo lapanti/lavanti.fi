@@ -31,7 +31,7 @@ export class AboutSwePage extends AnyPage {
 
         // The CV and the game shelf live on their own pages.
         await expect(this.page.locator('main a[href="/sv/om-lauri/cv/"]')).toHaveCount(1)
-        await expect(this.page.locator('main a[href="/sv/om-lauri/spel/"]')).toHaveCount(1)
+        await expect(this.page.locator('main a[href="/sv/om-lauri/hylla/"]')).toHaveCount(1)
         await expect(this.page.locator('main .chips a').first()).toHaveAttribute('href', '/sv/adoptera/')
     }
 }

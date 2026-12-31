@@ -29,7 +29,7 @@ available to readers and machines without standing between a voter and the argum
 - Main about page in three locales: `/fi/laurista/`, `/sv/om-lauri/`, `/en/about/`, including its
   frontmatter `title`, `emphasis`, `intro`, `pageTitle` and `description`
 - CV sub-page in three locales: `/fi/laurista/cv/`, `/sv/om-lauri/cv/`, `/en/about/cv/`
-- Game sub-page in three locales: `/fi/laurista/pelit/`, `/sv/om-lauri/spel/`, `/en/about/games/`
+- Game sub-page in three locales: `/fi/laurista/hylly/`, `/sv/om-lauri/hylla/`, `/en/about/shelf/`
 - An `id="person"` anchor on the FI main page ([jsonld-person](./seo/jsonld-person.md) requires it;
   it is missing today)
 - `src/content/aboutPhotos.ts`: a selection of five photos in two groups (see Data Model)
@@ -377,3 +377,4 @@ link back to the main page is the first link in that plate.
 | 2026-12-30 | Implementation: sub-page `pageTitle`, `description` and opening heading follow the content validators; the applicant ban is narrowed so that degree words stay; the identity-sentence test no longer covers the about pages |
 | 2026-12-30 | Implementation review: goldens cover the three main pages only; the job-duty rule yields to the approved copy; the main pages name both Pride occasions; the word budget test counts facts, headings and chip labels |
 | 2026-12-30 | Author decisions after review: position 2 states abolition of the passport register, as post 101 does; position 5 links its second half to post 65; playing position is linebacker in SV and EN |
+| 2026-12-31 | Game sub-page moved to a content-neutral address (`hylly`, `hylla`, `shelf`) so that books and board games can join it later without a redirect |
