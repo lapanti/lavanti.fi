@@ -2,7 +2,6 @@
     "books": [],
     "games": [
         "Star Wars: Knights of the Old Republic",
-        "The Witcher 3: Wild Hunt",
         {
             "comment": {
                 "en": "Perhaps the most captivating story of all, right through the whole trilogy.",
@@ -11,6 +10,7 @@
             },
             "title": "Mass Effect Trilogy"
         },
+        "The Witcher 3: Wild Hunt",
         "The Legend of Zelda: Breath of the Wild",
         "Star Wars Episode I: Racer"
     ]
