@@ -8,10 +8,6 @@ const { wide = false } = Astro.props
 ---
 
 <style>
-    .prose--wide {
-        max-width: none !important;
-    }
-
     .prose {
         color: var(--colorsTextPrimary);
         font-family: var(--textFontFamily);
@@ -20,6 +16,10 @@ const { wide = false } = Astro.props
         line-height: var(--textLineHeight);
         max-width: 672px;
         padding-top: 1.5rem;
+    }
+
+    .prose.prose--wide {
+        max-width: none;
     }
 
     :global(.prose a) {
