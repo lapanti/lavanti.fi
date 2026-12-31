@@ -25,7 +25,8 @@
  *
  * src/content/campaignFinance.ts and src/content/campaignFinanceFigures.json count
  * as content of the three finance pages; src/content/pledges.json as content of the
- * three pledges pages; src/content/games.json as content of the three game pages;
+ * three pledges pages; src/content/games.json and
+ * src/content/topLists.json as content of the three game pages;
  * src/content/{fi,sv,en}-cv.ts as content of the CV page of that locale.
  */
 
@@ -54,8 +55,9 @@ export const PLEDGE_PAGES = [
 ] as const
 
 export const GAMES_PATH = 'src/content/games.json'
+export const TOP_LISTS_PATH = 'src/content/topLists.json'
 
-/** The pages that render the game shelf. */
+/** The pages that render the game shelf and the top lists. */
 export const GAME_PAGES = [
     'src/pages/fi/laurista/hylly/index.mdx',
     'src/pages/sv/om-lauri/hylla/index.mdx',
@@ -93,7 +95,7 @@ export function unitOf(file: string): { unit: string; field: string } | null {
 
 /**
  * Every unit a changed file belongs to. The shared data files (campaign finance,
- * pledges, games, CVs) have no date of their own: a change to one is a change to each
+ * pledges, games, top lists, CVs) have no date of their own: a change to one is a change to each
  * of the pages that render it.
  */
 export function unitsOf(file: string): { unit: string; field: string }[] {
@@ -104,7 +106,7 @@ export function unitsOf(file: string): { unit: string; field: string }[] {
     if (normalised === PLEDGES_PATH) {
         return PLEDGE_PAGES.map((page) => ({ field: page, unit: page }))
     }
-    if (normalised === GAMES_PATH) {
+    if (normalised === GAMES_PATH || normalised === TOP_LISTS_PATH) {
         return GAME_PAGES.map((page) => ({ field: page, unit: page }))
     }
     const cvPage = CV_PAGES[normalised]

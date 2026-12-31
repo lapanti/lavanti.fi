@@ -34,7 +34,7 @@ available to readers and machines without standing between a voter and the argum
   it is missing today)
 - `src/content/aboutPhotos.ts`: a selection of five photos in two groups (see Data Model)
 - `src/lib/breadcrumbs.ts`: an `about` parent so sub-pages get Home → About → page
-- `scripts/checks/updated-date.ts`: `games.json` maps to the three game pages; each
+- `scripts/checks/updated-date.ts`: `games.json` and `topLists.json` map to the three game pages; each
   `{fi,sv,en}-cv.ts` maps to the CV page of its locale
 - `llms.txt`: one new link, label `Ansioluettelo`, to `/fi/laurista/cv/`
 - Language fixes in the FI main page and `src/content/fi-cv.ts` (Data Model § Banned wording)
@@ -159,6 +159,13 @@ Feature: About pages
     Then the body renders, in order: a link back to the main about page, the existing game prose
       including the campaign-break note, the GameShelf from games.json, and the Steam profile link
 
+  Scenario: Top lists open the game page once they are filled
+    Given a game page that renders TopLists
+    When topLists.json holds five books or five games
+    Then a plate before the game plate renders each non-empty list as an ordered list, books first
+    And each game takes its title and comment from games.json
+    And no top list plate is rendered while both lists are empty
+
   Scenario: Sub-page frontmatter
     Given any CV or game page
     Then its frontmatter matches Data Model § Sub-page frontmatter
@@ -214,6 +221,7 @@ No new types except the photo group. Existing data moves with its component:
 |------|-------------|
 | `src/content/{fi,sv,en}-cv.ts` | CV page of that locale |
 | `src/content/games.json` | Three game pages |
+| `src/content/topLists.json` | FI game page; SV and EN once the FI copy is approved |
 | `src/content/aboutPhotos.ts` | Main page, five photos |
 | `personDescription` (`src/content/person.ts`) | JSON-LD and meta only |
 
@@ -390,4 +398,5 @@ link back to the main page is the first link in that plate.
 | 2026-12-30 | Implementation review: goldens cover the three main pages only; the job-duty rule yields to the approved copy; the main pages name both Pride occasions; the word budget test counts facts, headings and chip labels |
 | 2026-12-30 | Author decisions after review: position 2 states abolition of the passport register, as post 101 does; position 5 links its second half to post 65; playing position is linebacker in SV and EN |
 | 2026-12-31 | Game sub-page moved to a content-neutral address (`hylly`, `hylla`, `shelf`) so that books and board games can join it later without a redirect |
+| 2026-12-31 | Top five lists of books and games (`TopLists`, `topLists.json`), rendered on the FI game page once filled |
 | 2026-12-31 | Visual emphasis after an independent design review: hero button, button-style calls to action, two accent plates, columns on wide screens, dense photo grids, list text in body colour |

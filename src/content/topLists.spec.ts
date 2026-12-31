@@ -1,0 +1,45 @@
+import type { Game } from './games'
+
+import { describe, expect, it } from 'vitest'
+
+import { LANGS } from './nav'
+import { pickGames, TOP_LIST_LENGTH, topBooks, topGames } from './topLists'
+
+describe('top lists data', () => {
+    it.each(Object.entries({ topBooks, topGames }))('%s should be empty or complete', (_name, items) => {
+        expect([0, TOP_LIST_LENGTH]).toContain(items.length)
+    })
+
+    it.each(Object.entries({ topBooks, topGames }))('%s should have unique, fully translated items', (_name, items) => {
+        expect(new Set(items.map(({ title }) => title.fi)).size).toBe(items.length)
+        for (const { comment, title } of items) {
+            for (const lang of LANGS) {
+                expect(title[lang], `${title.fi} ${lang}`).toBeTruthy()
+                expect(comment[lang], `${title.fi} ${lang}`).toBeTruthy()
+            }
+        }
+    })
+
+    it('every book should name its author', () => {
+        expect(topBooks.every(({ byline }) => byline)).toBe(true)
+    })
+})
+
+describe('pickGames', () => {
+    const comment = { en: 'Fun.', fi: 'Hauska.', sv: 'Roligt.' }
+    const shelf: Game[] = [
+        { comment, rating: 5, title: 'Peli A' },
+        { comment, rating: 5, title: 'Peli B' },
+    ]
+
+    it('should keep the order of the picks and take the comment from the shelf', () => {
+        const picked = pickGames(['Peli B', 'Peli A'], shelf)
+
+        expect(picked.map(({ title }) => title.fi)).toEqual(['Peli B', 'Peli A'])
+        expect(picked[0].comment).toBe(comment)
+    })
+
+    it('should fail on a title that is not on the shelf', () => {
+        expect(() => pickGames(['Peli C'], shelf)).toThrow('"Peli C" is not a title in games.json')
+    })
+})

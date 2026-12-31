@@ -23,7 +23,18 @@ variant: 'split'
 import GameShelf from '../../../../components/GameShelf.astro'
 import Plate from '../../../../components/Plate.astro'
 import Prose from '../../../../components/Prose.astro'
+import TopLists from '../../../../components/TopLists.astro'
 import { games } from '../../../../content/games'
+import { topBooks, topGames } from '../../../../content/topLists'
+
+<TopLists
+    books={topBooks}
+    booksHeading="Kirjat"
+    games={topGames}
+    gamesHeading="Pelit"
+    heading="Mitkä ovat suosikkini?"
+    lang="fi"
+/>
 
 <Plate eyebrow="Pelit" ground="sand" heading="Mitä pelaan?">
     <Prose>

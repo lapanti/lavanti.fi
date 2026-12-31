@@ -14,6 +14,7 @@ import {
     PLEDGES_PATH,
     readUpdatedDate,
     today,
+    TOP_LISTS_PATH,
     unitOf,
     unitsOf,
     withoutUpdatedDate,
@@ -258,18 +259,18 @@ describe('findOffenders', () => {
         expect(staged([PLEDGES_PATH, ...PLEDGE_PAGES])).toEqual([])
     })
 
-    it('requires the game pages to bump when only the games file changed', () => {
-        write(GAMES_PATH, '[{"rating":4,"title":"Game"}]\n')
+    it.each([GAMES_PATH, TOP_LISTS_PATH])('requires the game pages to bump when only %s changed', (data) => {
+        write(data, '[{"rating":4,"title":"Game"}]\n')
         for (const gamePage of GAME_PAGES) write(gamePage, page('2026-01-01', 'Laurista'))
         commit('games seed')
 
-        write(GAMES_PATH, '[{"rating":5,"title":"Game"}]\n')
+        write(data, '[{"rating":5,"title":"Game"}]\n')
         git('add', '-A')
-        expect(staged([GAMES_PATH])).toEqual(GAME_PAGES.map((p) => ({ field: p, unit: p })))
+        expect(staged([data])).toEqual(GAME_PAGES.map((p) => ({ field: p, unit: p })))
 
         for (const gamePage of GAME_PAGES) write(gamePage, page('2026-09-11', 'Laurista'))
         git('add', '-A')
-        expect(staged([GAMES_PATH, ...GAME_PAGES])).toEqual([])
+        expect(staged([data, ...GAME_PAGES])).toEqual([])
     })
 
     it.each(Object.entries(CV_PAGES))(

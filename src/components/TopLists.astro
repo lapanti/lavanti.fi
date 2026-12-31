@@ -1,0 +1,88 @@
+---
+import type { Lang } from '../content/nav'
+import type { TopListItem } from '../content/topLists'
+
+import { typographics } from '../lib/styles'
+import Plate from './Plate.astro'
+
+interface Props {
+    /** Best first. An empty list is left out, and the whole plate with it when both are empty. */
+    books: TopListItem[]
+    booksHeading: string
+    /** Rendered last, so that the game plate that follows continues from it. */
+    games: TopListItem[]
+    gamesHeading: string
+    heading: string
+    lang: Lang
+}
+
+const { books, booksHeading, games, gamesHeading, heading, lang } = Astro.props
+
+const lists = [
+    { items: books, listHeading: booksHeading },
+    { items: games, listHeading: gamesHeading },
+].filter(({ items }) => items.length > 0)
+---
+
+<style
+    define:vars={{
+        headingFontFamily: typographics.text.fontFamily,
+        headingFontWeight: typographics.pillarAnswer.fontWeight,
+    }}
+>
+    h3 {
+        color: var(--colorsDeepForest);
+        font-family: var(--headingFontFamily);
+        font-size: 1.25rem;
+        font-weight: var(--headingFontWeight);
+        line-height: 1.3;
+        margin: 0;
+        padding-top: 2.5rem;
+    }
+
+    ol {
+        color: var(--colorsTextPrimary);
+        display: grid;
+        font-family: var(--textFontFamily);
+        font-size: 1.0625rem;
+        font-weight: var(--textFontWeight);
+        gap: 1.25rem;
+        line-height: 1.6;
+        list-style: decimal;
+        max-width: 672px;
+        padding-left: 1.75rem;
+        padding-top: 1.25rem;
+    }
+
+    li {
+        padding-left: 0.25rem;
+    }
+
+    li::marker,
+    .title {
+        font-weight: var(--headingFontWeight);
+    }
+</style>
+
+{
+    lists.length > 0 && (
+        <Plate eyebrow="Top 5" ground="offWhite" heading={heading}>
+            {lists.map(({ items, listHeading }) => (
+                <>
+                    <h3>{listHeading}</h3>
+                    <ol>
+                        {items.map(({ byline, comment, title }) => (
+                            <li>
+                                <p>
+                                    <span class="title">{title[lang]}</span>
+                                    {byline && ` – ${byline}`}
+                                </p>
+                                <p>{comment[lang]}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </>
+            ))}
+        </Plate>
+    )
+}
