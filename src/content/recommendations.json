@@ -264,5 +264,24 @@
         },
         "name": "Katariina Kari",
         "recommendation": "Työskentelin pari vuotta Laurin kanssa samassa tiimissä. Lauri on pidetty, määrätietoinen ja vastuullinen kolleega. Häneen voi luottaa: Lauri hoitaa oman tonttinsa. Laurin kaltaisia faktoissa pysyviä ihmisiä tarvitaan eduskuntaan. Laurilla on myös teknologiaosaajana erinomainen kyky hahmottaa tekoälyn tuomat haasteet ja mahdollisuudet sekä keinot saada Suomen talous nousuun luontoa vahingoittamatta."
+    },
+    {
+        "image": "Heikki-Sahi",
+        "locales": {
+            "en": {
+                "alt": "Portrait of Heikki Sahi",
+                "title": "Product Management Expert, Entrepreneur"
+            },
+            "fi": {
+                "alt": "Heikki Sahi, muotokuva",
+                "title": "Tuotejohtamisen asiantuntija, Yrittäjä"
+            },
+            "sv": {
+                "alt": "Heikki Sahi, porträtt",
+                "title": "Expert på produktledning, företagare"
+            }
+        },
+        "name": "Heikki Sahi",
+        "recommendation": "Laurilla on vahva ymmärrys sekä organisaatioiden johtamisesta ja kehittämisestä että teknologian mahdollisuuksista, ja hän osaa hyödyntää tätä ymmärrystä yhteiskunnallisessa päätöksenteossa. Tarvitsemme eduskuntaan juuri tällaista osaamista."
     }
 ]
