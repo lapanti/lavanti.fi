@@ -1,0 +1,72 @@
+[
+    {
+        "author": "David & Leigh Eddings",
+        "comment": {
+            "en": "I find myself returning to this book year after year. An incredibly fine and moving story, all within a single volume.",
+            "fi": "Huomaan palaavani tähän kirjaan vuodesta toiseen. Saatu yksiin kansiin uskomattoman hieno ja koskettava tarina.",
+            "sv": "Jag märker att jag återvänder till den här boken år efter år. En otroligt fin och gripande berättelse i ett enda band."
+        },
+        "rating": 5,
+        "title": {
+            "en": "The Redemption of Althalus",
+            "fi": "Althalus: Matka maailman ääriin",
+            "sv": "Tjuven Althalus"
+        }
+    },
+    {
+        "author": "Raymond E. Feist",
+        "comment": {
+            "en": "I reread the series at regular intervals. I cannot understand how it is not more popular in Finland.",
+            "fi": "Luen kirjasarjan tasaisin väliajoin uudestaan. En voi ymmärtää, miten tämä ei ole Suomessa suositumpi.",
+            "sv": "Jag läser om bokserien med jämna mellanrum. Jag kan inte förstå att den inte är mer populär i Finland."
+        },
+        "rating": 5,
+        "title": {
+            "en": "The Riftwar Cycle",
+            "fi": "The Riftwar Cycle",
+            "sv": "The Riftwar Cycle"
+        }
+    },
+    {
+        "author": "Osmo Soininvaara",
+        "comment": {
+            "en": "An incredibly good and incisive account of what politics should be.",
+            "fi": "Uskomattoman hyvä ja iskevä kuvaus siitä, mitä politiikan pitäisi olla.",
+            "sv": "En otroligt bra och träffsäker skildring av vad politik borde vara."
+        },
+        "rating": 5,
+        "title": {
+            "en": "2020-luvun yhteiskuntapolitiikka",
+            "fi": "2020-luvun yhteiskuntapolitiikka",
+            "sv": "2020-luvun yhteiskuntapolitiikka"
+        }
+    },
+    {
+        "author": "Jyrki J. J. Kasvi",
+        "comment": {
+            "en": "Qapla'! A cornerstone of every Green tech politician's reading list.",
+            "fi": "Qapla'! Jokaisen vihreän tekkipoliitikon lukemiston kulmakivi.",
+            "sv": "Qapla'! En hörnsten i varje grön teknikpolitikers bibliotek."
+        },
+        "rating": 5,
+        "title": {
+            "en": "Jyrki Kasvin kolme elämää",
+            "fi": "Jyrki Kasvin kolme elämää",
+            "sv": "Jyrki Kasvin kolme elämää"
+        }
+    },
+    {
+        "author": "Paulo Coelho",
+        "comment": {
+            "en": "I read it at just the right moment, on the hardest threshold of my teens, and it struck deep in my soul.",
+            "fi": "Luin juuri sopivasti teini-iän tiukimmassa kynnyksessä, ja osui syvälle sieluun.",
+            "sv": "Jag läste den precis i rätt tid, på tonårens svåraste tröskel, och den träffade djupt i själen."
+        },
+        "rating": 5,
+        "title": {
+            "en": "Warrior of the Light: A Manual",
+            "fi": "Valon soturin käsikirja",
+            "sv": "Manual do guerreiro da luz"
+        }
+    }
+]

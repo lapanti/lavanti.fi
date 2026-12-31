@@ -34,7 +34,7 @@ available to readers and machines without standing between a voter and the argum
   it is missing today)
 - `src/content/aboutPhotos.ts`: a selection of five photos in two groups (see Data Model)
 - `src/lib/breadcrumbs.ts`: an `about` parent so sub-pages get Home → About → page
-- `scripts/checks/updated-date.ts`: `games.json` and `topLists.json` map to the three game pages; each
+- `scripts/checks/updated-date.ts`: `books.json`, `games.json` and `topLists.json` map to the three game pages; each
   `{fi,sv,en}-cv.ts` maps to the CV page of its locale
 - `llms.txt`: one new link, label `Ansioluettelo`, to `/fi/laurista/cv/`
 - Language fixes in the FI main page and `src/content/fi-cv.ts` (Data Model § Banned wording)
@@ -163,6 +163,7 @@ Feature: About pages
     Given the game page in any locale
     When topLists.json holds five books or five games
     Then a plate before the game plate renders each non-empty list as an ordered list, books first
+    And a book takes its title, author and comment from books.json; its rating is stored but not rendered
     And a game takes its title and comment from games.json, or carries its own when it is not there
     And no top list plate is rendered while both lists are empty
 
@@ -220,6 +221,7 @@ No new types except the photo group. Existing data moves with its component:
 | Data | Rendered on |
 |------|-------------|
 | `src/content/{fi,sv,en}-cv.ts` | CV page of that locale |
+| `src/content/books.json` | Three game pages, the books picked in `topLists.json` |
 | `src/content/games.json` | Three game pages |
 | `src/content/topLists.json` | Three game pages |
 | `src/content/aboutPhotos.ts` | Main page, five photos |
@@ -399,4 +401,5 @@ link back to the main page is the first link in that plate.
 | 2026-12-30 | Author decisions after review: position 2 states abolition of the passport register, as post 101 does; position 5 links its second half to post 65; playing position is linebacker in SV and EN |
 | 2026-12-31 | Game sub-page moved to a content-neutral address (`hylly`, `hylla`, `shelf`) so that books and board games can join it later without a redirect |
 | 2026-12-31 | Top five lists of books and games (`TopLists`, `topLists.json`), rendered on the three game pages once filled; the pages are renamed from game shelf to shelf |
+| 2026-12-31 | Books get their own data file, `books.json`, with ratings, so that the full reading list can be added to it later |
 | 2026-12-31 | Visual emphasis after an independent design review: hero button, button-style calls to action, two accent plates, columns on wide screens, dense photo grids, list text in body colour |
