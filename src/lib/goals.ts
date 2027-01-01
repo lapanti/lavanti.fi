@@ -403,7 +403,16 @@ export interface FiscalSummary {
     unit: string
 }
 
-const stripTags = (html: string): string => html.replace(/<[^>]+>/g, '').trim()
+/** Text of a rendered cell. Repeats until stable, so a tag split by a removed one goes too. */
+const stripTags = (html: string): string => {
+    let text = html
+    let previous = ''
+    while (text !== previous) {
+        previous = text
+        text = text.replace(/<[^>]+>/g, '')
+    }
+    return text.trim()
+}
 
 const rowCells = (table: string): string[][] =>
     [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)].map((row) =>
