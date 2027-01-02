@@ -16,6 +16,19 @@ describe('<GoalBlock />', () => {
         expect(result.firstChild).toMatchSnapshot()
     })
 
+    it('should set the key figure under the summary when the goal has one', async () => {
+        const result = await renderAstroComponent(GoalBlock, {
+            props: { goal: { ...goal, keyFigure: '800 €', keyFigureLabel: 'A month' }, lang: 'fi' },
+        })
+        const figure = result.querySelector('.goal-summary + .goal-figure')
+
+        expect(figure).toHaveTextContent('800 €')
+        expect(figure).toHaveTextContent('A month')
+        expect(
+            (await renderAstroComponent(GoalBlock, { props: { goal, lang: 'fi' } })).querySelector('.goal-figure')
+        ).toBeNull()
+    })
+
     it('should put the anchor on the heading and keep the aliases as empty anchors', async () => {
         const result = await renderAstroComponent(GoalBlock, { props: { goal, lang: 'fi' } })
         const heading = getByRole(result, 'heading', { level: 2, name: goal.title })

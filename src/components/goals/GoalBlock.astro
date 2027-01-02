@@ -122,6 +122,29 @@ const isPage = level === 1
         padding-top: 0.75rem;
     }
 
+    /* The goal's one key figure: the number carries the weight, the label says what it counts. */
+    .goal-figure {
+        border-left: 3px solid var(--colorsForestGreen);
+        display: grid;
+        gap: 0.25rem;
+        margin: 1.25rem 0 0;
+        padding: 0.25rem 0 0.25rem 1rem;
+    }
+
+    .goal-figure strong {
+        color: var(--colorsForestGreen);
+        font-family: var(--titleFontFamily);
+        font-size: 2.25rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .goal-figure span {
+        color: var(--colorsTextSecondary);
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+    }
+
     .goal :global(.goal-label) {
         color: var(--colorsEyebrowNeutral);
         font-family: var(--eyebrowFontFamily);
@@ -238,6 +261,7 @@ const isPage = level === 1
         }
 
         .goal-fact,
+        .goal-figure,
         .goal li {
             break-inside: avoid;
         }
@@ -271,6 +295,14 @@ const isPage = level === 1
     </div>
     <p aria-live="polite" class="goal-copied" data-goal-link-status></p>
     <p class="goal-summary">{goal.summary}</p>
+    {
+        goal.keyFigure && (
+            <p class="goal-figure">
+                <strong>{goal.keyFigure}</strong>
+                {goal.keyFigureLabel && <span>{goal.keyFigureLabel}</span>}
+            </p>
+        )
+    }
     <Label class="goal-label">{t.why}</Label>
     <div class="goal-body" set:html={linkFootnotes(goal.html, goal.anchor, t.source)} />
     <Label class="goal-label">{t.commitments}</Label>

@@ -58,7 +58,7 @@ exports[`<GoalBlock /> > should render 1`] = `
   >
     Summary of goal-a.
   </p>
-   
+    
   <h3
     class="goal-label"
     data-astro-cid-24oczfkv="true"

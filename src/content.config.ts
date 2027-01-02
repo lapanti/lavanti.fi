@@ -167,6 +167,10 @@ const goals = defineCollection({
             commitments: z.array(z.object({ id: kebab, text: z.string().min(1) })).min(1),
             /** The hub shows the goal as a card ahead of its list; at most three goals (src/lib/goalsRules.ts). */
             featured: z.boolean().optional(),
+            /** One figure set large under the summary on the goal's page, already formatted. */
+            keyFigure: z.string().min(1).optional(),
+            /** What `keyFigure` counts; shown under it. */
+            keyFigureLabel: z.string().min(1).optional(),
             kind: z.literal('goal'),
             /** Waives the check's "a figure in the body" rule. */
             noFigure: z.boolean().optional(),
