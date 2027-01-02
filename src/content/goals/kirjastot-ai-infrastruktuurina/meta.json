@@ -13,6 +13,7 @@
   },
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): removed the third commitment (the extra money covers licences and staff, and the split between languages shows in the budget), the repeated price in the body and the pointer to the model-training goal.",
     "The 50 M€/year figure is the programme's own sizing (fiskaalinen-kehys S6); it is not in index.md and has no external source, so sources is empty and the body has no footnote.",
     "Training the Finnish and Swedish models is theme 1's goal (#suomenkieliset-tekoalymallit); this goal covers only library distribution and guidance. Check the two blocks do not both commit to the same measure.",
     "Sámi-language models are named in the commitment per source l. 170; the title and summary mention only Finnish and Swedish.",
