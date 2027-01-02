@@ -27,6 +27,7 @@
   "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): title and summary swap roles, so the title states what the reader gets. The proof line no longer names the Helsingin Sanomat opinion piece; it names the blog post of 29.7.2026 (post 65), which is also linked under related posts. The older flag on the proof line describes the earlier wording.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [93,77,65] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Source 1 (Korkia) is a consultancy article, not a primary source; the 50 000 MW / one-tenth figure comes from docs/ohjelma/tausta/tekoalytalous.md. Replace with Fingrid's own figure if one exists.",
     "Source 2: the background page links this Microsoft release for the campus description; that the 40 % figure is in the same release was not verified. Titles of both sources are inferred from the URLs.",
