@@ -35,6 +35,7 @@
   },
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): the price line keeps the cost and loses the funding clause, which the body already explains with a source. Open points: 2-3 bn euros over ten years is an own sizing without a source; 'matkalla eduskuntaan' holds only until the citizens' initiative is handed over, and its current state was not checked.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [82,88,105] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Review, encryption rule (brief + Lauri 10.12): the commitment on customer-held encryption keys and quantum-safe encryption of national systems was REMOVED from this goal, although the source lists both as digital-independence measures (l. 43) and the wiki names key custody as the Kanta fallback. They concern control of state systems, not message privacy. Decide: restore here, move to theme 2, or leave out. The goal now has two commitments.",
     "Review: the 'kaksi kolmasosaa' figure was removed from this body because the theme lede on the same page already carries it. It has no URL in the source or wiki; the wiki also holds a newer measured figure of 56 % (Aalto/ETLA GEOCLOUD, Nov 2026, doi 10.5281/zenodo.24380536).",
