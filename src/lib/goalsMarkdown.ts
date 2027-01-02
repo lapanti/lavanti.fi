@@ -52,20 +52,13 @@ export function goalMarkdown(goal: GoalsUnit<'goal'>, level: number, pageUrl: st
 
 /**
  * One theme with its goals. The theme's heading is at `level` and opens with the tier
- * label ("Pilari yksi: Talous toimivaksi"); the goals are one level below, or two when the
- * theme has groups, each of which then gets a heading of its own in between.
+ * label ("Pilari yksi: Talous toimivaksi"); the goals are one level below.
  */
 function themeMarkdown(theme: GoalsTheme, level: number, origin: string, site: GoalsSite): string {
     const t = goalsLabels[site.lang]
     const pageUrl = new URL(theme.path, origin).href
     const { linkLine, pillar, sloganLine, tier, title } = theme.theme
-    const goals =
-        theme.groups.length > 0
-            ? theme.groups.flatMap((group) => [
-                  heading(level + 1, group.title),
-                  ...group.goals.map((goal) => goalMarkdown(goal, level + 2, pageUrl, site)),
-              ])
-            : theme.goals.map((goal) => goalMarkdown(goal, level + 1, pageUrl, site))
+    const goals = theme.goals.map((goal) => goalMarkdown(goal, level + 1, pageUrl, site))
 
     return blocks([
         heading(level, `${t.tier(tier, pillar)}: ${title}`),

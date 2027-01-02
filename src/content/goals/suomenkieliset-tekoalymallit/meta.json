@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "digitaalinen-itsenaisyys",
   "order": 3,
-  "group": null,
   "ai": true,
   "noFigure": true,
   "anchor": "suomenkieliset-tekoalymallit",
@@ -12,7 +11,7 @@
   "sources": [],
   "relatedPosts": [],
   "fiscal": null,
-  "updatedDate": "2026-12-16",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "No sourced figure, so the unit breaks the 'at least one figure with a source' rule: the only number in the body is 'kolmella saamen kielellä'. Neither the source text nor the wiki gives a traceable euro or usage figure for the models themselves, so there are no footnotes. Supply one or accept the exception.",
     "No price line: the fiscal table has no row for training the models (row S6, 0,05 mrd EUR, covers the library law and distribution, which is theme 3). The background page's Nordic model family at 250-400 M EUR was left out as untraced to the wiki.",

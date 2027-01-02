@@ -2,13 +2,6 @@
 title: "Vapaus varmaksi"
 standLine: "Oikeutesi pysyisivät voimassa hallituksesta riippumatta, ja hakemuksesi hylkäisi vain ihminen."
 linkLine: "Itsenäisyys on arvotonta, jos meillä ei ole arvoja. Vapaus on yksi keskeisistä arvoistamme: se määrittää, mikä tässä maassa on puolustamisen arvoista."
-groups:
-  - id: "yksityisyys-ja-oikeusturva"
-    title: "Yksityisyys ja oikeusturva"
-  - id: "henkilokohtainen-vapaus"
-    title: "Henkilökohtainen vapaus"
-  - id: "demokratia"
-    title: "Demokratia"
 question: "Miten vapaus turvataan tekoälyn aikana?"
 answer: "Vapaus turvataan pitämällä perusoikeudet kaiken lainsäädännön lähtökohtana. Viestien salaus kuuluu perustuslakiin, eikä kaikkien viestejä saa skannata ilman rikosepäilyä. Viranomainen saa käyttää tekoälyä, mutta kielteisen päätöksen tekisi ihminen. Näkisit, mitä tietoja viranomaisella on sinusta ja kuka niitä on katsonut. Perustulo ja asuminen ovat henkilökohtaisen vapauden perustaa. Siksi ajan 260 euron perustuloa kuukaudessa ja haluan pääkaupunkiseudulle lisää kohtuuhintaisia vuokra-asuntoja. Aborttioikeus, vaalien suoja ja Ylen rahoitus eivät saa riippua hallituksen vaihtumisesta, eikä hoidon taso siitä, millä hyvinvointialueella asut."
 description: "Lauri Lavannin tavoitteet vapaudesta: viestien salaus, kielteiset viranomaispäätökset ihmiselle sekä perustulo ja asuminen henkilökohtaisen vapauden perustana."

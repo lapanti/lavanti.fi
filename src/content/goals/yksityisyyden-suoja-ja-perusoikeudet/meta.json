@@ -7,9 +7,8 @@
   "sources": [],
   "relatedPosts": [101, 54, 48],
   "fiscal": null,
-  "group": "yksityisyys-ja-oikeusturva",
   "ai": false,
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [101,54,48] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai false as prescribed (the body's scanning argument is about encryption, not AI); text unchanged.",

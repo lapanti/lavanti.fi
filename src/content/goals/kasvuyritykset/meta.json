@@ -1,7 +1,6 @@
 {
   "kind": "goal",
   "theme": "talous-toimivaksi",
-  "group": "kasvu-ja-tyo",
   "ai": false,
   "order": 1,
   "anchor": "kasvuyritykset",
@@ -24,7 +23,7 @@
     "mEur": -50,
     "note": "Osakeoptioiden verotuksen siirto myyntihetkeen, ajoitusvaikutus (fiskaalinen kehys, rivi S9, oma mitoitus). Muilla sitoumuksilla ei ole riviä taulukossa."
   },
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [92] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Source [1]: the HE's full title and date were not in the source text; the description of the 2027 reform (deferral only, unlisted companies only) was verified on 10.12.2026 from secondary sources (PwC, KPMG), not from the HE text itself (consistency-guide l. 295).",

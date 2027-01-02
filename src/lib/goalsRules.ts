@@ -112,26 +112,10 @@ const isHeading = (block: string): boolean => /^#{1,6} /.test(block)
 
 const commitmentsOf = (unit: RuleUnit): Array<{ id: string; text: string }> => list(unit.commitments)
 
-/** Ids of a theme's in-page groups, in order. */
-const groupIds = (unit: { [key: string]: unknown; groups?: unknown }): string[] =>
-    list<{ id?: unknown }>(unit.groups).map((group) => str(group && typeof group === 'object' ? group.id : ''))
-
-/**
- * A unit's aliases that are rendered as empty anchors. An alias that names one of the
- * theme's own groups is left out: the group heading carries that id, so a legacy link
- * to a theme that became a group lands on the group.
- */
-export const renderedAliases = (unit: { [key: string]: unknown; aliases?: unknown; groups?: unknown }): string[] => {
-    const groups = groupIds(unit)
-
-    return list<string>(unit.aliases).filter((alias) => !groups.includes(alias))
-}
-
-/** Every fragment id a unit puts on a page: its anchor, its aliases, its groups' ids and its commitments' ids. */
+/** Every fragment id a unit puts on a page: its anchor, its aliases and its commitments' ids. */
 export const fragmentIds = (unit: RuleUnit): string[] => [
     str(unit.anchor),
-    ...renderedAliases(unit),
-    ...groupIds(unit),
+    ...list<string>(unit.aliases),
     ...commitmentsOf(unit).map((commitment) => commitment.id),
 ]
 
@@ -143,7 +127,7 @@ const duplicates = (values: string[]): string[] => [
 
 const filled = (value: unknown): boolean => str(value).trim() !== ''
 
-/** A theme's tier, its pillar number, the line its tier takes and the shape of its groups. */
+/** A theme's tier, its pillar number and the line its tier takes. */
 function themeTierProblems(theme: RuleUnit): string[] {
     const found: string[] = []
     const tier = str(theme.tier)
@@ -159,11 +143,6 @@ function themeTierProblems(theme: RuleUnit): string[] {
     } else {
         if (!filled(theme.linkLine)) found.push(`tier "${tier}" needs a linkLine`)
         if (theme.sloganLine !== undefined) found.push('sloganLine is only for tier "goal"; this tier takes a linkLine')
-    }
-    if (theme.groups !== undefined && !Array.isArray(theme.groups)) found.push('groups must be a list')
-    for (const group of list<Record<string, unknown> | null>(theme.groups)) {
-        if (!group || typeof group !== 'object' || !filled(group.id) || !filled(group.title))
-            found.push('every group needs an "id" and a "title"')
     }
 
     return found.map((problem) => `${ref(theme)}: ${problem}`)
@@ -209,23 +188,8 @@ export function structureProblems(units: RuleUnit[], reservedSlugs: Record<strin
 
         for (const goal of mine.filter((unit) => unit.kind === 'goal')) {
             /* The theme is shared meta, so it is looked up across languages: it may just lack this translation. */
-            const owner =
-                themes.find((theme) => theme.theme === goal.theme) ??
-                units.find((unit) => unit.kind === 'theme' && unit.theme === goal.theme)
-            if (!owner) {
+            if (!units.some((unit) => unit.kind === 'theme' && unit.theme === goal.theme))
                 problems.push(`${ref(goal)}: theme "${str(goal.theme)}" matches no unit of kind "theme"`)
-                continue
-            }
-            const groups = groupIds(owner)
-            const group = goal.group ?? null
-            if (groups.length > 0 && !groups.includes(str(group)))
-                problems.push(
-                    `${ref(goal)}: group ${JSON.stringify(group)} is not a group of theme "${str(goal.theme)}" (${groups.join(', ')})`
-                )
-            if (groups.length === 0 && group !== null)
-                problems.push(
-                    `${ref(goal)}: group ${JSON.stringify(group)} is set, but theme "${str(goal.theme)}" has no groups`
-                )
         }
 
         const slugs = themes.map((theme) => str(theme.slug) || theme.unit)
@@ -237,7 +201,7 @@ export function structureProblems(units: RuleUnit[], reservedSlugs: Record<strin
         }
 
         for (const id of duplicates(mine.flatMap(fragmentIds)))
-            problems.push(`${lang}: fragment id "${id}" (anchor, alias, group id or commitment id) is used twice`)
+            problems.push(`${lang}: fragment id "${id}" (anchor, alias or commitment id) is used twice`)
 
         for (const scope of ['', ...themeIds]) {
             const siblings = mine.filter((unit) =>

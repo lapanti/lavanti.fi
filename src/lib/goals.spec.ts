@@ -2,7 +2,7 @@ import type { CollectionEntry } from 'astro:content'
 
 import { describe, expect, it } from 'vitest'
 
-import { goalsUnits, goalThemeUnit, goalUnit, groupedUnits, themeUnit } from '../../tests/goalsFixtures'
+import { goalsUnits, goalThemeUnit, goalUnit, themeUnit } from '../../tests/goalsFixtures'
 import {
     assertGoalsStructure,
     buildGoalsSite,
@@ -95,20 +95,6 @@ describe('buildGoalsSite', () => {
 
         expect(sv.themes.map((theme) => theme.id)).toEqual(['one'])
         expect(buildGoalsSite(withoutOneGoal, 'sv').themes).toEqual([])
-    })
-
-    it('leaves the groups empty and the goals in `order` for a theme without groups', () => {
-        expect(fi.themes[0].groups).toEqual([])
-    })
-
-    it('puts the goals of a grouped theme under its groups, in group order then `order`', () => {
-        const [theme] = buildGoalsSite(groupedUnits(), 'fi').themes
-
-        expect(theme.groups.map((group) => [group.id, group.title, group.goals.map((goal) => goal.unit)])).toEqual([
-            ['group-a', 'Group A', ['goal-y', 'goal-z']],
-            ['group-b', 'Group B', ['goal-x']],
-        ])
-        expect(theme.goals.map((goal) => goal.unit)).toEqual(['goal-y', 'goal-z', 'goal-x'])
     })
 
     it('reports the latest updatedDate of the language', () => {

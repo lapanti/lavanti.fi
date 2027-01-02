@@ -165,8 +165,6 @@ const goals = defineCollection({
             /** True for a goal about AI; the hub lists these across the themes. */
             ai: z.boolean().default(false),
             commitments: z.array(z.object({ id: kebab, text: z.string().min(1) })).min(1),
-            /** The group of its theme the goal is shown under; null when the theme has no groups. */
-            group: kebab.nullable().default(null),
             kind: z.literal('goal'),
             /** Waives the check's "a figure in the body" rule. */
             noFigure: z.boolean().optional(),
@@ -181,8 +179,6 @@ const goals = defineCollection({
             also: z.array(z.string().min(1)).max(5).default([]),
             answer: z.string().min(1),
             description: z.string().min(1),
-            /** In-page groups of the theme's goals, in order. A group's id is a fragment id. */
-            groups: z.array(z.object({ id: kebab, title: z.string().min(1) })).default([]),
             kind: z.literal('theme'),
             /** Tiers `foundation` and `pillar`: one sentence tying the theme to the rest. */
             linkLine: z.string().min(1).optional(),

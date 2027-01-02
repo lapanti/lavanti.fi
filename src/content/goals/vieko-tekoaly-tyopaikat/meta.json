@@ -1,7 +1,6 @@
 {
   "kind": "goal",
   "theme": "talous-toimivaksi",
-  "group": "kasvu-ja-tyo",
   "ai": true,
   "order": 4,
   "anchor": "vieko-tekoaly-tyopaikat",
@@ -23,7 +22,7 @@
     "mEur": 200,
     "note": "Ansiosidonnaisen keston sitominen työhistoriaan (fiskaalinen kehys, rivi R8: +0,2 mrd €, oma mitoitus). Henkilöstökoulutuksen verokannustimella ei ole omaa riviä."
   },
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [87,57,89] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Source [1] is Yle's news report of the LähiTapiola survey, not the survey itself; the source title is descriptive because the article headline was not in the source text. Replace with the primary survey if available.",

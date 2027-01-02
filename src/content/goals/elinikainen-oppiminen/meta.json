@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "sivistys-saumattomaksi",
   "order": 5,
-  "group": null,
   "ai": false,
   "anchor": "elinikainen-oppiminen",
   "aliases": [
@@ -36,7 +35,7 @@
     "mEur": -100,
     "note": "Fiskaalinen kehys rivi S5 'Aikuisen oikeus osaamisen päivittämiseen', −0,1 mrd €/v 2031; oma mitoitus, ei EVAn luku (EVA Analyysi 178 ei anna koulutustilille euromäärää). Sisältyy päätaulukon riviin 'Muut menolisäykset yhteensä'."
   },
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "Review round 2, 17.12.2026: sources 2 and 3 opened. EVA's page confirms the authors, the date and 'lyhyempiin osaamisen ajokortteihin ja täydentäviin ammattiopintoihin', and describes a course-specific 'omavastuu' that 'kerryttää tilin velkasaldoa'; it does not say how money accrues. Accrual by work years is only in Soininvaara's blog ('Esitämme, että yhteiskunnan antama raha tulee koulutustilin kautta tehtyjen työvuosien tahdissa'), so the body now attributes it to him ('Soininvaaran mukaan'), paraphrased, not quoted. New clause: 'malliin kuuluu myös opiskelijan omavastuu' (blog: 'Opiskelijalla on omavastuu opiskelukustannuksistaan'). DECISION NEEDED: does Lauri's adult account carry an own share? The commitment says only that money accrues for each work year. The 100 M€ is back on the right ('Mitoitan aikuisen oikeuteen'), because fiscal row S5 was sized for the right and EVA gives the account no sum; whether 100 M€ is also his sizing for the account is open. Commitment 'koulutustili' and the summary were reworded for plain Finnish.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [87,22] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",

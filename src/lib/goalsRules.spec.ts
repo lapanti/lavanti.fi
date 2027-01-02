@@ -6,7 +6,6 @@ import {
     footnoteMarkers,
     fragmentIds,
     plainText,
-    renderedAliases,
     type RuleUnit,
     structureProblems,
 } from './goalsRules'
@@ -98,20 +97,6 @@ describe('text helpers', () => {
     it('collects every fragment id of a unit', () => {
         expect(fragmentIds(goal())).toEqual(['goal-a', 'old-anchor', 'goal-a-1', 'goal-a-2'])
     })
-
-    it('counts a group id once when an alias of the theme names the same group', () => {
-        const grouped = linked({
-            aliases: ['old-theme', 'group-b'],
-            groups: [
-                { id: 'group-a', title: 'A' },
-                { id: 'group-b', title: 'B' },
-            ],
-        })
-
-        expect(renderedAliases(grouped)).toEqual(['old-theme'])
-        expect(fragmentIds(grouped)).toEqual(['theme-b', 'old-theme', 'group-a', 'group-b'])
-        expect(renderedAliases({})).toEqual([])
-    })
 })
 
 describe('structureProblems', () => {
@@ -149,7 +134,7 @@ describe('structureProblems', () => {
         expect(problems).toContain('fi: theme id "theme-a" is used by several themes')
         expect(problems).toContain('fi: order 1 is used twice among themes')
         expect(problems).toContain('fi: order 1 is used twice in theme "theme-a"')
-        expect(problems).toContain('fi: fragment id "goal-a" (anchor, alias, group id or commitment id) is used twice')
+        expect(problems).toContain('fi: fragment id "goal-a" (anchor, alias or commitment id) is used twice')
         expect(
             structureProblems([...valid, theme({ anchor: 'b', order: 2, slug: 'theme-a', theme: 'b', unit: 'b' })])
         ).toContain('fi: theme slug "theme-a" is used twice')
@@ -218,62 +203,6 @@ describe('structureProblems', () => {
             'fi: 2 themes of tier "goal" (theme-a/fi.md, c/fi.md)',
             'fi: pillar 1 is used by several themes',
         ])
-    })
-
-    it('checks the shape of the groups', () => {
-        expect(structureProblems([linked({ groups: 'kasvu' })])).toEqual(['theme-b/fi.md: groups must be a list'])
-        expect(structureProblems([linked({ groups: [{ id: 'a' }, null] })])).toEqual([
-            'theme-b/fi.md: every group needs an "id" and a "title"',
-            'theme-b/fi.md: every group needs an "id" and a "title"',
-        ])
-    })
-
-    it('puts every goal of a grouped theme in one of its groups, and no goal of another theme in any', () => {
-        const groups = [
-            { id: 'group-a', title: 'A' },
-            { id: 'group-b', title: 'B' },
-        ]
-        const grouped = linked({ groups })
-        const inB = (overrides: Partial<RuleUnit>) =>
-            goal({ aliases: [], commitments: [], theme: 'theme-b', ...overrides })
-
-        expect(
-            structureProblems([
-                grouped,
-                inB({ anchor: 'g1', group: 'group-b', order: 1, unit: 'g1' }),
-                inB({ anchor: 'g2', group: 'group-a', order: 2, unit: 'g2' }),
-            ])
-        ).toEqual([])
-        expect(
-            structureProblems([
-                grouped,
-                inB({ anchor: 'g1', order: 1, unit: 'g1' }),
-                inB({ anchor: 'g2', group: 'group-c', order: 2, unit: 'g2' }),
-            ])
-        ).toEqual([
-            'g1/fi.md: group null is not a group of theme "theme-b" (group-a, group-b)',
-            'g2/fi.md: group "group-c" is not a group of theme "theme-b" (group-a, group-b)',
-        ])
-        expect(structureProblems([theme(), goal({ group: 'group-a' })])).toEqual([
-            'goal-a/fi.md: group "group-a" is set, but theme "theme-a" has no groups',
-        ])
-    })
-
-    it('reads the groups of a goal’s theme from another language when its own lacks the theme', () => {
-        const groups = [{ id: 'group-a', title: 'A' }]
-        const problems = structureProblems([
-            linked({ groups }),
-            goal({ anchor: 'g', commitments: [], group: 'group-a', theme: 'theme-b', unit: 'g' }),
-            goal({ anchor: 'g', commitments: [], group: 'nope', lang: 'sv', theme: 'theme-b', unit: 'g' }),
-        ])
-
-        expect(problems).toEqual(['g/sv.md: group "nope" is not a group of theme "theme-b" (group-a)'])
-    })
-
-    it('rejects a group id that another unit already uses as a fragment id', () => {
-        const problems = structureProblems([linked({ groups: [{ id: 'goal-a', title: 'A' }] }), theme(), goal()])
-
-        expect(problems).toContain('fi: fragment id "goal-a" (anchor, alias, group id or commitment id) is used twice')
     })
 
     it('rejects a theme slug taken by a fixed page', () => {
@@ -434,7 +363,9 @@ describe('editorialProblems', () => {
         ])
 
         expect(problems).toContain('the-fiscal/fi.md: vague quantifier "nopeasti"; replace it with a figure')
-        expect(problems).toContain('the-fiscal/fi.md: hallintokieli phrase "on syytä huomata"; rewrite in plain Finnish')
+        expect(problems).toContain(
+            'the-fiscal/fi.md: hallintokieli phrase "on syytä huomata"; rewrite in plain Finnish'
+        )
         expect(problems).toContain('the-hub/en.md: vague quantifier "quickly"; replace it with a figure')
     })
 })

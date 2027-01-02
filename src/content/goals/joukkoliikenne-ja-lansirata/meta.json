@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "ilmasto-ja-luonto",
   "order": 4,
-  "group": null,
   "ai": false,
   "anchor": "joukkoliikenne-ja-lansirata",
   "aliases": [],
@@ -41,7 +40,7 @@
     "mEur": 300,
     "note": "Part of fiscal row R6 Aluetuet, maakuntalennot ja liikennehankkeet (+0,7 mrd): the 0,3 mrd cut to the reservation for new transport projects, own sizing. The rest of R6 is not in this goal."
   },
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "Review round 2, 17.12.2026: four sources added, with footnotes. (1) HSL price list 2026, a PDF on STT Info: 121,80 € for the ABCD 30-day season ticket was read from a search extract of its table (30 vrk: 73,90 / 110,40 / 121,80 / 148,70); the PDF itself would not open as text, and hsl.fi returns 403 to the fetcher. Open it once by hand. (2) HSL press release 27.10.2026, opened: 'Lippujen hintoihin tulee ensi vuodelle keskimäärin noin 1,8 prosentin korotus'. The body therefore no longer says 'HSL suunnittelee noin kolmen prosentin vuotuisia korotuksia' (that was the preliminary 2027–2029 plan in the wiki); it says HSL raises prices for 2027 by about 1,8 % on average. The 121,80 € price is the 2026 one and changes on 1.1.2027. (3) LVM background memo of 14.10.2026, checked against the local text copy: 'hintoihin Helsingin seudulla vaikuttaa keskeisesti HSL:ssä käytössä oleva infrakorvausjärjestelmä'; the body now says 'vaikuttaa keskeisesti' instead of 'on keskeinen syy'. (4) LVM memo Ratahankeyhtiöt, same check: 'Suomen valtion maksuosuus tästä on 905 miljoonaa euroa ilman rahoituskustannuksia'. The link lvm.fi/virkapuheenvuoro gives for that memo carries a file stamp of 9.11.2026 while the local copy is dated 14.10.2026: the linked file may be a later version. 'keinotekoisesti' in the title and opening is Lauri's own word; the LVM memo supports that infrakorvaus drives fares, not the word itself. The flag below on missing sources is superseded. The price line's 0,3 mrd € is still own sizing with no source.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [70,41] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Left out: 46 and 50 ('Äänestin Länsiradan puolesta'), which argue for the line while the goal makes it compete for a smaller reservation.",

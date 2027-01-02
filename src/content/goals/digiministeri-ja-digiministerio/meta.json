@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "digitaalinen-itsenaisyys",
   "order": 5,
-  "group": null,
   "ai": true,
   "anchor": "digiministeri-ja-digiministerio",
   "aliases": [
@@ -11,7 +10,7 @@
   "sources": [],
   "relatedPosts": [81],
   "fiscal": null,
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [81] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "No footnoted source: the source text and wiki give no URL for the German 2025 ministry or for the three-ministry split, so the figures (three ministries, 2025, 24 months) stand unlinked.",

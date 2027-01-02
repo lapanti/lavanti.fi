@@ -8,8 +8,7 @@
  *
  *   - structure (src/lib/goalsRules.ts structureProblems, which the build also enforces):
  *     Finnish first, one hub and one fiscal, unique theme ids, slugs, orders and
- *     fragment ids, every goal under an existing theme and, where the theme has groups,
- *     in one of them; a tier per theme (one foundation, one goal, pillars 1–3), with a
+ *     fragment ids, every goal under an existing theme; a tier per theme (one foundation, one goal, pillars 1–3), with a
  *     sloganLine for the goal tier and a linkLine for the others
  *   - lengths and wording (editorialProblems): description 120–160 characters, goal and
  *     theme word budgets, a question-form heading per theme, a figure per goal, footnotes

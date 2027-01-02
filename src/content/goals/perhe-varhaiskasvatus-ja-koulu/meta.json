@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "sivistys-saumattomaksi",
   "order": 1,
-  "group": null,
   "ai": false,
   "anchor": "perhe-varhaiskasvatus-ja-koulu",
   "aliases": [
@@ -50,7 +49,7 @@
     "mEur": 0,
     "note": "Fiskaalinen kehys rivi S11. Luku 0 pätee vain porrastettuun ensiaskeleeseen: STM 2026:21 taulukko 4 arvioi, että kotihoidon tuen korvaaminen kolmen kuukauden kiinteäkorvauksisella lisäjaksolla kummallekin vanhemmalle lisää perhevapaakustannuksia nettona 15–26 M€/v (tuen poisto −164 M€). Täydelle ansiosidonnaiselle 6+6+6-mallille ei ole tuoretta arviota; ainoa löytynyt on eduskunnan tietopalvelun vuoden 2016 luku 154–252 M€/v netto silloiseen järjestelmään verrattuna. Rivi S11 taustasivulla sanoo yhä '137 M€ siirtyy samansuuruisena'; se on päivitettävä."
   },
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "APPROVED (Finnish text) by Lauri 17.12.2026, verbatim: 'Kyllä. Nämä palat ovat hyviä. Mennään niillä.' Text is locked; change only on his request. Not covered: final source check (STM 2026:21 table 4) and publication.",
     "Review round 3, 17.12.2026: the price line no longer calls the STM estimate 'vastaava vaihto'. It says the report estimates a smaller change: a flat-rate extra period of a few months for each parent in place of kotihoidon tuki, net 15–26 M€ a year. 'muutaman kuukauden' is the wording of the publication page's abstract (opened in this round); the figure and 'three months' are STM 2026:21 table 4 as read by the research run. NOT RE-CONFIRMED: the report PDF could not be opened in this round, so table 4 still rests on the research run alone; open it before publication. The body says 'Haluan tehdä samansuuntaisen muutoksen' instead of 'Haluan saman vaihdon' (STM proposes a shorter extra period, not 6+6+6) and '6+6+6-mallissa kummankin vanhemman oma vapaa pitenisi kuuteen kuukauteen'; the commitment says 'ilman lisäkustannuksia' instead of 'kustannusneutraalisti'. JUDGEMENT CALLS left for Lauri, not applied: giving the 97 days in months as well (only if Kela states the conversion); the price line still opens 'Kustannusneutraali:' and then gives a net cost of 15–26 M€ for a smaller change, which is the open fiscal decision; 'ennen työllisyysvaikutuksia' could read 'kun työllisyyden kasvua ei lasketa mukaan'.",

@@ -1,8 +1,7 @@
 ---
 /**
  * The content of one theme: the line of its tier (slogan line or link line), lede, the
- * question with its answer, the goal blocks (under group headings when the theme has
- * groups) and the "Lisäksi" list. A theme page shows it under the page's own h1 with a jump
+ * question with its answer, the goal blocks and the "Lisäksi" list. A theme page shows it under the page's own h1 with a jump
  * list; the full-text page stacks all themes, each under its tier label and an h2 with the
  * theme's anchor.
  */
@@ -10,7 +9,6 @@ import type { Lang } from '../../content/nav'
 import type { GoalsTheme } from '../../lib/goals'
 
 import { goalsLabels } from '../../content/goals'
-import { renderedAliases } from '../../lib/goalsRules'
 import { typographics } from '../../lib/styles'
 import GoalBlock from './GoalBlock.astro'
 import GoalsAliases from './GoalsAliases.astro'
@@ -35,17 +33,9 @@ const isPage = mode === 'page'
 const level = isPage ? 2 : 3
 const Sub = `h${level}` as const
 const { also, answer, linkLine, pillar, question, sloganLine, tier, title } = theme.theme
-const aliases = renderedAliases(theme.theme)
-/* A theme with groups puts each group under a heading of the question's level and its goals one level down. */
-const grouped = theme.groups.length > 0
-const goalLevel = grouped ? ((level + 1) as 3 | 4) : level
+const { aliases } = theme.theme
 const jumpLink = (goal: { anchor: string; title: string }) => ({ href: `#${goal.anchor}`, label: goal.title })
-const jumpSections = grouped
-    ? theme.groups.map((group) => ({
-          heading: { href: `#${group.id}`, label: group.title },
-          items: group.goals.map(jumpLink),
-      }))
-    : [{ items: theme.goals.map(jumpLink) }]
+const jumpSections = [{ items: theme.goals.map(jumpLink) }]
 ---
 
 <style
@@ -86,10 +76,6 @@ const jumpSections = grouped
     .goals-theme :global(.goals-theme-question) {
         font-size: 1.625rem;
         padding-top: 2rem;
-    }
-
-    .goals-theme :global(.goals-theme-group) {
-        padding-top: 3rem;
     }
 
     .goals-theme-tier {
@@ -176,20 +162,7 @@ const jumpSections = grouped
     {isPage && <GoalsJumpList label={t.jumpList} sections={jumpSections} />}
     <Sub class="goals-theme-heading goals-theme-question">{question}</Sub>
     <p class="goals-theme-answer">{answer}</p>
-    {
-        grouped
-            ? theme.groups.map((group) => (
-                  <Fragment>
-                      <Sub class="goals-theme-heading goals-theme-question goals-theme-group" id={group.id}>
-                          {group.title}
-                      </Sub>
-                      {group.goals.map((goal) => (
-                          <GoalBlock fiscalHref={fiscalHref} goal={goal} lang={lang} level={goalLevel} />
-                      ))}
-                  </Fragment>
-              ))
-            : theme.goals.map((goal) => <GoalBlock fiscalHref={fiscalHref} goal={goal} lang={lang} level={goalLevel} />)
-    }
+    {theme.goals.map((goal) => <GoalBlock fiscalHref={fiscalHref} goal={goal} lang={lang} level={level} />)}
     {
         also.length > 0 && (
             <Fragment>

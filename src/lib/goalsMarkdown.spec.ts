@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { goalsUnits, groupedUnits } from '../../tests/goalsFixtures'
+import { goalsUnits } from '../../tests/goalsFixtures'
 import { buildGoalsSites } from './goals'
 import { goalMarkdown, goalsFileMarkdown, shiftMarkdownHeadings, themeFileMarkdown } from './goalsMarkdown'
 
@@ -76,22 +76,6 @@ describe('themeFileMarkdown', () => {
         expect(markdown).toContain('## Title of goal-a')
         expect(markdown.indexOf('## Title of goal-a')).toBeLessThan(markdown.indexOf('## Title of goal-b'))
         expect(markdown.endsWith('## Lisäksi\n\n- A minor measure.\n')).toBe(true)
-    })
-
-    it('puts a grouped theme’s goals under a heading per group, one level further down', () => {
-        const site = buildGoalsSites(groupedUnits()).fi
-        const grouped = themeFileMarkdown(site.themes[0], ORIGIN, site)
-        const order = [
-            '## Group A',
-            '### Title of goal-y',
-            '### Title of goal-z',
-            '## Group B',
-            '### Title of goal-x',
-        ].map((line) => grouped.indexOf(`\n${line}\n`))
-
-        expect(grouped.startsWith('# Pilari kaksi: Title of grouped\n')).toBe(true)
-        expect(order.every((index) => index > 0)).toBe(true)
-        expect(order).toEqual(order.toSorted((a, b) => a - b))
     })
 
     it('opens the goal theme with its slogan line', () => {

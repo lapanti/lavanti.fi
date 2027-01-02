@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "ilmasto-ja-luonto",
   "order": 1,
-  "group": null,
   "ai": false,
   "anchor": "paastoille-hinta",
   "aliases": [],
@@ -20,7 +19,7 @@
     "mEur": 800,
     "note": "Fiscal rows R10 Haittojen hinnoittelu (+0,5 mrd) and R13 Lentovero ja kaivosmineraaliveron korotus (+0,3 mrd), 2031 level."
   },
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [75] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Cautious default: flight tax is worded 'ajan selvitystä' (wiki: 'voisi selvittää'), but the fiscal table still counts it inside the 0,3 mrd row R13. Either commit to the tax or lower the row.",

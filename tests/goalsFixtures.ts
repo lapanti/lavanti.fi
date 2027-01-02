@@ -27,7 +27,6 @@ export const goalUnit = (unit: string, theme: string, order: number, lang: Lang 
         { id: `${unit}-first`, text: 'I will do the first thing.' },
         { id: `${unit}-second`, text: 'I will do the second thing.' },
     ],
-    group: null,
     html: '<p>Because of 42 percent.[^1]</p>',
     kind: 'goal',
     order,
@@ -40,13 +39,12 @@ export const goalUnit = (unit: string, theme: string, order: number, lang: Lang 
     theme,
 })
 
-/** A theme of tier `pillar`, pillar 1, without groups. */
+/** A theme of tier `pillar`, pillar 1. */
 export const themeUnit = (theme: string, order: number, lang: Lang = 'fi', slug?: string): GoalsUnit<'theme'> => ({
     ...base(theme, lang),
     also: ['A minor measure.'],
     answer: 'The direct answer.',
     description: `Description of ${theme}`,
-    groups: [],
     kind: 'theme',
     linkLine: 'Digitaalisesti itsenäinen Suomi tarvitsee tämän pilarin.',
     order,
@@ -100,24 +98,4 @@ export const goalsUnits = (): GoalsUnit[] => [
     themeUnit('one', 1, 'sv', 'ett'),
     goalUnit('goal-a', 'one', 1, 'sv'),
     goalUnit('goal-b', 'one', 2, 'sv'),
-]
-
-/**
- * One Finnish theme, pillar 2, with two groups: `goal-x` (order 1) sits in the second
- * group and `goal-y`, `goal-z` in the first, so page order differs from `order`. The
- * theme's alias `group-b` names its own second group.
- */
-export const groupedUnits = (): GoalsUnit[] => [
-    {
-        ...themeUnit('grouped', 1),
-        aliases: ['grouped-old', 'group-b'],
-        groups: [
-            { id: 'group-a', title: 'Group A' },
-            { id: 'group-b', title: 'Group B' },
-        ],
-        pillar: 2 as const,
-    },
-    { ...goalUnit('goal-x', 'grouped', 1), group: 'group-b' },
-    { ...goalUnit('goal-z', 'grouped', 3), group: 'group-a' },
-    { ...goalUnit('goal-y', 'grouped', 2), group: 'group-a' },
 ]

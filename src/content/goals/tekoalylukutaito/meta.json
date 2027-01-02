@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "sivistys-saumattomaksi",
   "order": 3,
-  "group": null,
   "ai": true,
   "noFigure": true,
   "anchor": "tekoalylukutaito",
@@ -21,7 +20,7 @@
   ],
   "relatedPosts": [94],
   "fiscal": null,
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "Review round 2, 17.12.2026: source 1 added and opened (ailiteracyframework.org, European Commission and OECD). The site names four domains: 'Engage with AI, Create with AI, Manage AI, and Shape AI'; the May 2025 draft called the fourth 'Designing AI'. The body keeps 'käyttäminen, luominen, hallinta, muokkaaminen', now calls them 'osa-aluetta' instead of 'taitoa' and names both publishers. The date '2026' is the site's footer year; the final PDF was not opened. Title is now 'Opettajat saavat täydennyskoulutusta tekoälyyn ja koulun digijärjestelmiin' (reviewer: one term, 'täydennyskoulutus', instead of 'lisäkoulutus'; 'moderneihin järjestelmiin' was vague); commitment and body both say 'koulun muihin järjestelmiin'. Lauri's own words were 'lisäkouluttamisena moderneihin järjestelmiin': confirm the title. 'Tekoäly on jo koulun arkea' is now worded as his observation ('nähdäkseni'), and 'Nyt taito riippuu' became 'Muuten taito riippuu', because neither has an external source. DECISION NEEDED still: 'työajalla' is a stand no wiki position makes.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [94] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",

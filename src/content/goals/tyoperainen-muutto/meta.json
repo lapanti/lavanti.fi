@@ -1,7 +1,6 @@
 {
   "kind": "goal",
   "theme": "talous-toimivaksi",
-  "group": "kasvu-ja-tyo",
   "ai": false,
   "order": 2,
   "anchor": "tyoperainen-muutto",
@@ -15,7 +14,7 @@
     "mEur": -80,
     "note": "Huippututkijaohjelma, oma mitoitus 50–100 M€ vuodessa (fiskaalinen kehys, rivi S2: −0,08 mrd €)."
   },
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "F5 17.12.2026: relatedPosts left empty as doubtful: candidates 28 and 29 are essays from 2024. Lauri's call.",
     "No primary source with a URL exists in the source text, background pages or wiki for this goal, so the body has no footnote; the 50 000 per year target is the document's own target (background links it to Akava's 'maahanmuuton yhteiskuntasopimus', no URL).",

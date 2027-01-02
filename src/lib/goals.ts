@@ -34,19 +34,9 @@ export type GoalsUnit<K extends GoalsKind = GoalsKind> = Extract<GoalsData, { ki
     related?: GoalsLink[]
 }
 
-/** One in-page group of a theme with its goals in order. */
-interface GoalsGroup {
-    goals: GoalsUnit<'goal'>[]
-    /** Fragment id of the group's heading. */
-    id: string
-    title: string
-}
-
 export interface GoalsTheme {
-    /** Every goal of the theme in page order: group by group when the theme has groups. */
+    /** The theme's goals by `order`. */
     goals: GoalsUnit<'goal'>[]
-    /** The theme's groups in order; empty when its goals sit directly under it. */
-    groups: GoalsGroup[]
     /** The theme's id, the same in every language. */
     id: string
     path: string
@@ -106,20 +96,13 @@ export function buildGoalsSite(units: GoalsUnit[], lang: Lang): GoalsSite {
         const goalIds = structure.filter((unit) => unit.kind === 'goal' && unit.theme === shared.theme)
         if (!theme || !goalIds.every((goal) => has(goal.unit))) return []
         const slug = theme.slug ?? theme.unit
-        const ordered = mine
-            .filter(isKind('goal'))
-            .filter((goal) => goal.theme === theme.theme)
-            .toSorted(byOrder)
-        /* structureProblems() has already made sure every goal names one of the theme's groups. */
-        const groups = theme.groups.map((group) => ({
-            ...group,
-            goals: ordered.filter((goal) => goal.group === group.id),
-        }))
 
         return [
             {
-                goals: groups.length > 0 ? groups.flatMap((group) => group.goals) : ordered,
-                groups,
+                goals: mine
+                    .filter(isKind('goal'))
+                    .filter((goal) => goal.theme === theme.theme)
+                    .toSorted(byOrder),
                 id: theme.theme,
                 path: goalsSubPath(lang, slug),
                 slug,

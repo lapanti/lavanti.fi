@@ -2,7 +2,6 @@
   "kind": "goal",
   "theme": "ilmasto-ja-luonto",
   "order": 2,
-  "group": null,
   "ai": false,
   "anchor": "puhdas-sahko",
   "aliases": [
@@ -26,7 +25,7 @@
   ],
   "relatedPosts": [93, 77, 65],
   "fiscal": null,
-  "updatedDate": "2026-12-17",
+  "updatedDate": "2027-01-02",
   "reviewFlags": [
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [93,77,65] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Source 1 (Korkia) is a consultancy article, not a primary source; the 50 000 MW / one-tenth figure comes from docs/ohjelma/tausta/tekoalytalous.md. Replace with Fingrid's own figure if one exists.",

@@ -1,7 +1,7 @@
 import { getAllByRole, getByRole, queryByRole } from '@testing-library/dom'
 import { describe, expect, it } from 'vitest'
 
-import { goalsUnits, groupedUnits } from '../../../tests/goalsFixtures'
+import { goalsUnits } from '../../../tests/goalsFixtures'
 import { renderAstroComponent } from '../../../tests/helpers'
 import { buildGoalsSites } from '../../lib/goals'
 import GoalsTheme from './GoalsTheme.astro'
@@ -15,16 +15,9 @@ const withoutScripts = (result: HTMLElement): HTMLElement => {
 
 describe('<GoalsTheme />', () => {
     const [theme, goalTheme] = buildGoalsSites(goalsUnits()).fi.themes
-    const [grouped] = buildGoalsSites(groupedUnits()).fi.themes
 
     it('should render', async () => {
         const result = await renderAstroComponent(GoalsTheme, { props: { lang: 'fi', mode: 'page', theme } })
-
-        expect(withoutScripts(result).firstChild).toMatchSnapshot()
-    })
-
-    it('should render a theme with groups', async () => {
-        const result = await renderAstroComponent(GoalsTheme, { props: { lang: 'fi', mode: 'page', theme: grouped } })
 
         expect(withoutScripts(result).firstChild).toMatchSnapshot()
     })
@@ -45,44 +38,6 @@ describe('<GoalsTheme />', () => {
         const nav = getByRole(result, 'navigation', { name: 'Tällä sivulla' })
 
         expect(getAllByRole(nav, 'link').map((link) => link.getAttribute('href'))).toEqual(['#goal-a', '#goal-b'])
-    })
-
-    it('should put the goals of a grouped theme under anchored group headings, one level down', async () => {
-        const result = await renderAstroComponent(GoalsTheme, { props: { lang: 'fi', mode: 'page', theme: grouped } })
-        const headings = getAllByRole(result, 'heading').filter((heading) =>
-            /^Group|^Title of goal/.test(heading.textContent)
-        )
-
-        expect(headings.map((heading) => `${heading.tagName} ${heading.textContent.trim()}`)).toEqual([
-            'H2 Group A',
-            'H3 Title of goal-y',
-            'H3 Title of goal-z',
-            'H2 Group B',
-            'H3 Title of goal-x',
-        ])
-        expect(getByRole(result, 'heading', { level: 2, name: 'Group A' })).toHaveAttribute('id', 'group-a')
-        expect(getByRole(result, 'heading', { level: 2, name: 'Group B' })).toHaveAttribute('id', 'group-b')
-        expect(getAllByRole(result, 'heading', { level: 4, name: 'Mitä teen eduskunnassa' })).toHaveLength(3)
-    })
-
-    it('should show the groups in the jump list of a grouped theme', async () => {
-        const result = await renderAstroComponent(GoalsTheme, { props: { lang: 'fi', mode: 'page', theme: grouped } })
-        const nav = getByRole(result, 'navigation', { name: 'Tällä sivulla' })
-
-        expect(getAllByRole(nav, 'link').map((link) => link.getAttribute('href'))).toEqual([
-            '#group-a',
-            '#goal-y',
-            '#goal-z',
-            '#group-b',
-            '#goal-x',
-        ])
-    })
-
-    it('should leave an alias that names one of the theme’s groups to the group heading', async () => {
-        const result = await renderAstroComponent(GoalsTheme, { props: { lang: 'fi', mode: 'page', theme: grouped } })
-
-        expect(result.querySelectorAll('#group-b')).toHaveLength(1)
-        expect(result.querySelector('span#grouped-old')).not.toBeNull()
     })
 
     it('should render the also list under its own heading', async () => {
@@ -122,16 +77,6 @@ describe('<GoalsTheme />', () => {
 
         expect(result.querySelector('.goals-theme-tier')).toHaveTextContent('Määränpää')
         expect(result.querySelector('.goals-theme-slogan')).toHaveTextContent('Omilla ehdoillamme tarkoittaa')
-    })
-
-    it('should nest a grouped theme one level further on the full-text page', async () => {
-        const result = await renderAstroComponent(GoalsTheme, {
-            props: { lang: 'fi', mode: 'section', theme: grouped },
-        })
-
-        expect(getByRole(result, 'heading', { level: 3, name: 'Group A' })).toHaveAttribute('id', 'group-a')
-        expect(getByRole(result, 'heading', { level: 4, name: 'Title of goal-y' })).toBeDefined()
-        expect(getAllByRole(result, 'heading', { level: 5, name: 'Mitä teen eduskunnassa' })).toHaveLength(3)
     })
 
     it('should keep the theme anchor and its aliases resolving in both modes', async () => {
