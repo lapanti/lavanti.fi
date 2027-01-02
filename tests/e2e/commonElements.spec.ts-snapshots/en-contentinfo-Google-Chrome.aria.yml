@@ -19,9 +19,6 @@
       - link "Campaign finance":
         - /url: /en/elections/campaign-finance/
     - listitem:
-      - link "Running from Kirkkonummi":
-        - /url: /en/elections/kirkkonummi/
-    - listitem:
       - link "Site source code":
         - /url: https://github.com/lapanti/lavanti.fi
   - heading "Languages" [level=2]

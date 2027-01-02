@@ -59,7 +59,7 @@
     - paragraph:
       - text: Olen
       - link "kirkkonummelainen":
-        - /url: /fi/eduskuntavaalit/kirkkonummi/
+        - /url: /fi/laurista/cv/#kirkkonummi
       - text: kunnanvaltuutettu, Vihreän valtuustoryhmän puheenjohtaja ja neljän lapsen isä. Politiikka on minulle yhteisten asioiden hoitamista kestävästi ja yli puoluerajojen — avoimuus, rehellisyys ja eri mielipiteiden kuuleminen ovat avainasemassa myös haastavissa kysymyksissä.
     - paragraph:
       - text: /Olen myös Digitaalinen itsenäisyys -kansalaisaloitteen alullepanija ja vetäjä\. Aloite keräsi heinäkuussa \d+ eduskuntakäsittelyyn vaaditut \d+ \d+ allekirjoitusta\. Se viedään eduskuntaan kevään \d+ vaalien jälkeen, jotta uusi eduskunta ehtii käsitellä sen kokonaan\. Lisää taustastani löydät/
@@ -135,6 +135,37 @@
       - listitem:
         - link "Passien biometristen tunnisteiden käyttöä ei pidä laajentaa":
           - /url: /fi/blog/48/passien-biometristen-tunnisteiden-kayttoa-ei-pida-laajentaa/
+    - text: Uusimaa
+    - heading "Mitä ajan Uudenmaan puolesta?" [level=2]
+    - paragraph:
+      - text: Arjen pitää toimia, asui missä päin Uuttamaata tahansa. Kunnat ja hyvinvointialueet järjestävät palveluita, mutta niiden säännöistä ja rahoituksesta päätetään suurelta osin eduskunnassa. Eduskunnassa haluan varmistaa, että hoitoon pääsee, työmatkaan ja kotiin on varaa ja lähiluonto otetaan huomioon. Itse asun Kirkkonummella, ja valtuustossa olen puolustanut varhaiskasvatusta.
+      - link "Lue, mitä olen tehnyt Kirkkonummella":
+        - /url: /fi/laurista/cv/#kirkkonummi
+      - text: .
+    - heading "Hoitoon pitää päästä Vantaalla, Järvenpäässä ja Inkoossa" [level=3]
+    - paragraph: "Jokaisen pitää päästä hoitoon, asui millä hyvinvointialueella tahansa. Päivystykselle, terapialle, vanhustenhoidolle ja vammaispalveluille pitää säätää kansallinen vähimmäistaso. Taso olisi sitova: jos hyvinvointialue alittaisi sen, se menettäisi osan valtion rahoituksesta. Kaksikielisillä hyvinvointialueilla päivystystä, vanhustenhoitoa ja terapiaa pitäisi saada myös ruotsiksi."
+    - paragraph:
+      - text: /Hoidon rahojen pitää mennä hoitoon\. Apotti-potilastietojärjestelmä maksoi vuosina \d+–\d+ yhteensä/
+      - link "noin miljardi euroa":
+        - /url: https://www.hel.fi/static/helsinki/julkaisut/Apotti-selvityksen-loppuraportti.pdf
+      - text: ", ja Vantaan ja Keravan hyvinvointialue on yksi sen omistajista. Hankintalakiin pitää kirjata, että julkisen järjestelmän tiedot on voitava siirtää toiselle toimittajalle. Silloin seuraavan järjestelmän hinnasta voisi neuvotella, koska toimittajan voisi vaihtaa."
+    - heading "Kohtuuhintainen työmatka koko HSL-alueella" [level=3]
+    - paragraph:
+      - text: Työmatkalipun pitää pysyä kohtuuhintaisena, matkustipa töihin Espoosta, Vantaalta, Keravalta tai Kirkkonummelta. Kun hintoja korotetaan prosentteina,
+      - link "kauimpana asuvan lippu kallistuu euroissa yleensä eniten":
+        - /url: /fi/blog/70/hsln-matkalippujen-hintojen-korottaminen-on-virhe/
+      - text: . HSL maksaa kunnille korvauksia esimerkiksi radoista ja asemista. Rahat tulevat lipputuloista ja kuntien maksuista. Liikenne- ja viestintäministeriön virkamiesten mukaan tämä järjestelmä
+      - link "vaikuttaa keskeisesti lippujen hintoihin":
+        - /url: https://www.hs.fi/politiikka/art-2000012332593.html
+      - text: . Valtion pitäisi vaatia sen purkamista, kun se seuraavan kerran sopii liikenteestä seudun kuntien kanssa.
+    - heading "Lisää koteja Länsimetron ja Rantaradan varteen" [level=3]
+    - paragraph: Asuntoja pitää rakentaa lisää sinne, missä juna ja metro kulkevat, esimerkiksi Länsimetron ja Rantaradan asemien lähelle. Silloin yhä useampi voisi asua Espoossa tai Kirkkonummella ja kulkea töihin ilman autoa. Riittävä tarjonta auttaa myös pitämään asumisen hinnan kohtuullisena. Valtio sopii asuntorakentamisesta seudun kuntien kanssa, ja näissä sopimuksissa asemien lähelle rakentamisen pitää olla etusijalla.
+    - heading "Luonto huomioon, kun Espoo, Kirkkonummi ja Vihti kasvavat" [level=3]
+    - paragraph:
+      - text: Kodin lähellä pitää olla luontoa myös silloin, kun Uusimaa kasvaa. Microsoft rakentaa
+      - link "datakeskuksia Espooseen, Kirkkonummelle ja Vihtiin":
+        - /url: /fi/blog/93/microsoft-datakeskus-kirkkonummi/
+      - text: . Investointi on tervetullut, kunhan luonto otetaan huomioon jo sijoituspaikkaa valittaessa. Uudet datakeskukset pitää rakentaa ensisijaisesti jo rakennetulle maalle. Ympäristövaikutukset on julkaistava lupavaiheessa, ja hankkeella on oltava suunnitelma hukkalämmön käytöstä. Samojen sääntöjen pitää koskea kaikkia suuria sähkönkäyttäjiä.
     - text: Äänestäminen
     - heading /Miten äänestän eduskuntavaaleissa \d+\?/ [level=2]
     - paragraph:
@@ -225,7 +256,9 @@
     - text: Q & A
     - heading "Usein kysyttyä eduskuntavaaleista" [level=2]
     - heading /Missä vaalipiirissä Lauri Lavanti on ehdolla eduskuntavaaleissa \d+\?/ [level=3]
-    - paragraph: Lauri Lavanti on Vihreiden ehdokas Uudenmaan vaalipiirissä. Uudenmaan vaalipiiriin kuuluvat Uudenmaan kunnat Helsinkiä lukuun ottamatta — esimerkiksi Kirkkonummi, Espoo ja Vantaa. Vain Uudenmaan vaalipiirissä äänioikeutetut voivat äänestää häntä.
+    - paragraph: Lauri Lavanti on Vihreiden ehdokas Uudenmaan vaalipiirissä. Häntä voivat äänestää kaikki vaalipiirin äänioikeutetut, esimerkiksi Espoossa, Vantaalla, Keravalla, Järvenpäässä, Hyvinkäällä, Porvoossa, Lohjalla, Kirkkonummella, Siuntiossa ja Inkoossa. Helsinki on oma vaalipiirinsä.
+    - heading /Kuka on kirkkonummelainen kansanedustajaehdokas vuoden \d+ eduskuntavaaleissa\?/ [level=3]
+    - paragraph: /Lauri Lavanti on kirkkonummelainen kansanedustajaehdokas ja yksi Kirkkonummen Vihreiden ehdokkaista vuoden \d+ eduskuntavaaleissa\. Hän on Kirkkonummen kunnanvaltuutettu ja Vihreän valtuustoryhmän puheenjohtaja\. Häntä voi äänestää koko Uudenmaan vaalipiirissä\./
     - heading /Milloin eduskuntavaalit \d+ järjestetään\?/ [level=3]
     - paragraph: /Vaalipäivä on sunnuntai \d+\. huhtikuuta \d+\. Ennakkoäänestys järjestetään kotimaassa 7\.–\d+\. huhtikuuta ja ulkomailla 7\.–\d+\. huhtikuuta \d+\./
     - heading /Mitkä ovat Lauri Lavannin vaaliteemat eduskuntavaaleissa \d+\?/ [level=3]

@@ -59,7 +59,7 @@
     - paragraph:
       - text: I am a municipal councillor in
       - link "Kirkkonummi":
-        - /url: /en/elections/kirkkonummi/
+        - /url: /en/about/cv/#kirkkonummi
       - text: ", chair of the Green council group, and a father of four. To me, politics means taking care of shared matters, sustainably and across party lines — openness, honesty, and listening to different views matter, especially on hard questions."
     - paragraph:
       - text: /I am also the initiator and driving force of the Digital Independence citizens’ initiative\. In July \d+ it gathered the \d+,\d+ signatures required for parliamentary consideration\. It will be submitted to parliament after the spring \d+ election, so that the new parliament has time to consider it in full\. You can find more about my background on the/
@@ -135,6 +135,37 @@
       - listitem:
         - link "The use of biometric identifiers in passports must not be expanded":
           - /url: /en/blog/48/the-use-of-biometric-identifiers-in-passports-must-not-be-expanded/
+    - text: Uusimaa
+    - heading "What are my goals for Uusimaa?" [level=2]
+    - paragraph:
+      - text: Everyday life has to work wherever you live in Uusimaa. Municipalities and wellbeing services counties organise services, but their rules and funding are largely decided in Parliament. In Parliament, I want to make sure that people can get care, can afford their commute and home, and that nearby nature is taken into account. I live in Kirkkonummi myself, and on the council I have defended early childhood education.
+      - link "Read what I have done in Kirkkonummi":
+        - /url: /en/about/cv/#kirkkonummi
+      - text: .
+    - heading "People must be able to get care in Vantaa, Järvenpää and Inkoo" [level=3]
+    - paragraph: "Everyone must be able to get care, whichever wellbeing services county they live in. A national minimum standard must be laid down in law for out-of-hours emergency care, therapy, elderly care and disability services. The standard would be binding: a wellbeing services county falling below it would lose part of its state funding. In bilingual wellbeing services counties, out-of-hours emergency care, elderly care and therapy should also be available in Swedish."
+    - paragraph:
+      - text: Money for care must go to care. The Apotti patient record system cost a total of
+      - link "about one billion euros":
+        - /url: https://www.hel.fi/static/helsinki/julkaisut/Apotti-selvityksen-loppuraportti.pdf
+      - text: /in \d+–\d+, and the Wellbeing Services County of Vantaa and Kerava is one of its owners\. The Procurement Act must require that the data in a public system can be transferred to another supplier\. The price of the next system could then be negotiated, because the supplier could be changed\./
+    - heading "A reasonably priced commute across the whole HSL area" [level=3]
+    - paragraph:
+      - text: A commuter ticket must remain reasonably priced, whether you travel to work from Espoo, Vantaa, Kerava or Kirkkonummi. When prices are raised by a percentage,
+      - link "the ticket of those living furthest away usually rises the most in euros":
+        - /url: /en/blog/70/raising-hsl-ticket-prices-is-a-mistake/
+      - text: . HSL (Helsinki Region Transport) pays municipalities compensation for things such as railway tracks and stations. The money comes from ticket revenue and municipal contributions. According to officials at the Ministry of Transport and Communications, this system
+      - link "has a major effect on ticket prices":
+        - /url: https://www.hs.fi/politiikka/art-2000012332593.html
+      - text: . The next time the state agrees on transport with the municipalities in the region, it should demand that this system be dismantled.
+    - heading "More homes along the West Metro and the Coastal Railway" [level=3]
+    - paragraph: More housing must be built where the trains and the metro run, for example near the stations of the West Metro and the Coastal Railway. More and more people could then live in Espoo or Kirkkonummi and travel to work without a car. Sufficient supply also helps to keep the price of housing reasonable. The state agrees on housing construction with the municipalities in the region, and in these agreements building near stations must be given priority.
+    - heading "Nature taken into account as Espoo, Kirkkonummi and Vihti grow" [level=3]
+    - paragraph:
+      - text: There must be nature close to home even as Uusimaa grows. Microsoft is building
+      - link "data centres in Espoo, Kirkkonummi and Vihti":
+        - /url: /en/blog/93/microsoft-data-centre-kirkkonummi/
+      - text: . The investment is welcome, as long as nature is taken into account from the site selection stage onwards. New data centres must be built primarily on land that has already been built on. Environmental impacts must be published at the permitting stage, and each project must have a plan for using its waste heat. The same rules must apply to all large electricity users.
     - text: Voting
     - heading /How do I vote in the \d+ parliamentary election\?/ [level=2]
     - paragraph:
@@ -225,7 +256,9 @@
     - text: Q & A
     - heading "Frequently asked questions about the election" [level=2]
     - heading /In which electoral district is Lauri Lavanti running in the \d+ parliamentary election\?/ [level=3]
-    - paragraph: Lauri Lavanti is the Greens' candidate in the Uusimaa electoral district. The district covers the municipalities of Uusimaa apart from Helsinki — for example Kirkkonummi, Espoo, and Vantaa. Only voters registered in the Uusimaa district can vote for him.
+    - paragraph: Lauri Lavanti is the Greens' candidate in the Uusimaa electoral district. All eligible voters in the district can vote for him, for example in Espoo, Vantaa, Kerava, Järvenpää, Hyvinkää, Porvoo, Lohja, Kirkkonummi, Siuntio and Inkoo. Helsinki is an electoral district of its own.
+    - heading /Who is the parliamentary candidate from Kirkkonummi in the \d+ elections\?/ [level=3]
+    - paragraph: /Lauri Lavanti is a parliamentary candidate from Kirkkonummi and one of the Kirkkonummi Greens' candidates in the \d+ parliamentary elections\. He is a Kirkkonummi municipal councillor and chair of the Green council group\. Voters throughout the Uusimaa electoral district can vote for him\./
     - heading /When is the \d+ Finnish parliamentary election held\?/ [level=3]
     - paragraph: /Election day is Sunday \d+ April \d+\. Advance voting takes place in Finland on 7–\d+ April and abroad on 7–\d+ April \d+\./
     - heading /What are Lauri Lavanti's themes in the \d+ parliamentary election\?/ [level=3]
