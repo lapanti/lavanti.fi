@@ -5,11 +5,13 @@ commitments:
   - id: "pisteytysmalli"
     text: "Ajan työperusteiseen maahanmuuttoon Kanadan mallin mukaista avointa pisteytysjärjestelmää, jossa oleskelulupa perustuu julkisiin kriteereihin: koulutukseen, kielitaitoon, työkokemukseen ja työtarjoukseen."
   - id: "tyonhakuviisumi"
-    text: "Ajan työnhakuviisumia, jolla Suomeen saa tulla etsimään töitä tai perustamaan yrityksen ilman valmista työpaikkaa ja joka muuttuu oleskeluluvaksi, kun työ löytyy."
+    text: "Ajan työnhakuviisumia, jolla Suomeen saa tulla etsimään töitä ilman valmista työpaikkaa ja joka muuttuu oleskeluluvaksi, kun työ löytyy."
   - id: "huippututkijaohjelma"
-    text: "Ajan ulkomaisille huippututkijoille ohjelmaa, jossa on määräaikainen verokevennys, perheen oleskeluluvat viikossa ja tutkijalle varattu laskentateho."
+    text: "Ajan ulkomaisille huippututkijoille ohjelmaa, jossa tutkija ja perhe saavat oleskeluluvat pikakaistalla ja tutkijalle on varattu laskentatehoa."
   - id: "nopeat-luvat"
     text: "Ajan EU:n sinisen kortin voimassaolon pidentämistä kahdesta neljään vuoteen ja Maahanmuuttoviraston kahden viikon pikakaistan kirjaamista lakiin."
 price: "Huippututkijaohjelma maksaa 50–100 miljoonaa euroa vuodessa."
 ---
-Suomi tarvitsee lisää tekijöitä, ja heidät saadaan tänne, kun muuttamisen ehdot ovat selvät ja päätös tulee ripeästi. Työikäisiä on yhä vähemmän suhteessa lapsiin ja eläkeläisiin, ja hoiva-alalla ja tutkimuksessa on jo pula tekijöistä. Nykyisin oleskelulupa edellyttää työnantajaa ennen maahan saapumista, mikä sulkee pois ne, jotka tulisivat etsimään työtä tai perustamaan yrityksen. Tavoitteeni on 50 000 uutta työperäistä muuttajaa vuodessa vuoteen 2030 mennessä. Se onnistuu vain, jos käsittelyajat pitävät ja asuntoja rakennetaan nopeammin kuin muuttajia tulee.
+Työikäisiä on yhä vähemmän suhteessa lapsiin ja eläkeläisiin, ja hoiva-alalla ja tutkimuksessa on jo pula tekijöistä. Nykyisin lupa työntekoon edellyttää työpaikkaa ennen muuttoa, ja työtä saa tulla etsimään vain se, joka on jo suorittanut Suomessa tutkinnon tai tehnyt täällä tutkimusta.
+
+Pisteytysmallia ja työnhakuviisumia ehdottivat Jussi Pyykkönen ja Osmo Soininvaara raportissaan Maahanmuuton yhteiskuntasopimus.[^1] Mallissa hakija näkee ehdot etukäteen, ja valtio voi painottaa osaamista, josta on pulaa. Työ- ja elinkeinoministeriön selvitys totesi kesäkuussa 2026, että pisteytystä voitaisiin hyödyntää Suomessa.[^2] Kahden viikon pikakaista on nyt Maahanmuuttoviraston palvelulupaus, ei laki.

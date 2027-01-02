@@ -8,7 +8,22 @@
     "huippututkijoiden-houkuttelu",
     "oleskelulupa-7-paivaa"
   ],
-  "sources": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Akava Works ja Keskuskauppakamari",
+      "title": "Maahanmuuton yhteiskuntasopimus (Jussi Pyykkönen ja Osmo Soininvaara)",
+      "url": "https://akavaworks.fi/julkaisut/maahanmuuton-yhteiskuntasopimus/",
+      "date": "2025-03-04"
+    },
+    {
+      "n": 2,
+      "publisher": "Työ- ja elinkeinoministeriö",
+      "title": "Selvitys: työperäisen maahanmuuton pisteytystä voidaan hyödyntää eri tarkoituksiin",
+      "url": "https://valtioneuvosto.fi/-/1410877/selvitys-tyoperaisen-maahanmuuton-pisteytysta-voidaan-hyodyntaa-eri-tarkoituksiin",
+      "date": "2026-06-22"
+    }
+  ],
   "relatedPosts": [],
   "fiscal": {
     "mEur": -80,
@@ -16,6 +31,9 @@
   },
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Rewrite 2.1.2027 (Lauri approved the text): the target of 50 000 work-based migrants a year is removed; the body no longer says that a permit always needs an employer (entrepreneur and startup permits exist); the researcher commitment drops the tax relief, which is already law (25 % tax at source for up to 84 months), and asks for the fast track instead of permits in a week; the job-seeker visa no longer covers starting a company. Older flags below describe the earlier text.",
+    "Source 1 was checked from the report's landing page, which names the points model and the job-seeker visa. The four criteria in the first commitment (education, language, work experience, job offer) were not re-read from the report PDF.",
+    "The 50-100 million euro price of the researcher programme has no source; it is the author's own sizing.",
     "F5 17.12.2026: relatedPosts left empty as doubtful: candidates 28 and 29 are essays from 2024. Lauri's call.",
     "No primary source with a URL exists in the source text, background pages or wiki for this goal, so the body has no footnote; the 50 000 per year target is the document's own target (background links it to Akava's 'maahanmuuton yhteiskuntasopimus', no URL).",
     "Top-researcher programme (tax relief, one-week family permits, compute per researcher, blue card to four years) has no hit in the wiki positions; only the points model is backed there.",
