@@ -237,11 +237,17 @@ const isPage = level === 1
         padding: 0 0 0 1.5rem;
     }
 
+    /* A 44 px tap target whose first line sits on the list marker's line: top-aligned, no padding above. */
     .goal-related a,
     .goal-sources a {
         display: inline-block;
         min-height: 2.75rem;
-        padding-block: 0.625rem;
+        vertical-align: top;
+    }
+
+    .goal-related li + li,
+    .goal-sources li + li {
+        margin-top: 0.25rem;
     }
 
     .goal-source-meta {
