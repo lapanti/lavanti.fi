@@ -1,5 +1,6 @@
 {
   "kind": "goal",
+  "featured": true,
   "theme": "sivistys-saumattomaksi",
   "order": 5,
   "ai": false,
