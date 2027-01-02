@@ -122,7 +122,7 @@ exports[`<GoalsTheme /> > should render 1`] = `
         data-astro-cid-24oczfkv=""
         data-copied="Linkki kopioitu"
         data-goal-link=""
-        href="#goal-a"
+        href="/fi/tavoitteet/goal-a/"
         style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
       >
         #
@@ -275,7 +275,7 @@ exports[`<GoalsTheme /> > should render 1`] = `
     </ol>
       
   </section>
-  <!-- Copy-link enhancement; the control is a plain anchor link without it. Bundled once per page. -->
+  <!-- Copy-link enhancement; the control is a plain link to the goal's page without it. Bundled once per page. -->
   <section
     aria-labelledby="goal-b"
     class="goal"
@@ -310,7 +310,7 @@ exports[`<GoalsTheme /> > should render 1`] = `
         data-astro-cid-24oczfkv=""
         data-copied="Linkki kopioitu"
         data-goal-link=""
-        href="#goal-b"
+        href="/fi/tavoitteet/goal-b/"
         style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
       >
         #
@@ -463,7 +463,7 @@ exports[`<GoalsTheme /> > should render 1`] = `
     </ol>
       
   </section>
-  <!-- Copy-link enhancement; the control is a plain anchor link without it. Bundled once per page. -->
+  <!-- Copy-link enhancement; the control is a plain link to the goal's page without it. Bundled once per page. -->
     
   <h2
     class="goals-theme-heading goals-theme-question"

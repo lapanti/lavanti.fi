@@ -35,7 +35,7 @@ exports[`<GoalBlock /> > should render 1`] = `
       data-astro-cid-24oczfkv=""
       data-copied="Linkki kopioitu"
       data-goal-link=""
-      href="#goal-a"
+      href="/fi/tavoitteet/goal-a/"
       style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
     >
       #

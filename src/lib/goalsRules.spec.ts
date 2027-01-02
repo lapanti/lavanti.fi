@@ -137,7 +137,16 @@ describe('structureProblems', () => {
         expect(problems).toContain('fi: fragment id "goal-a" (anchor, alias or commitment id) is used twice')
         expect(
             structureProblems([...valid, theme({ anchor: 'b', order: 2, slug: 'theme-a', theme: 'b', unit: 'b' })])
-        ).toContain('fi: theme slug "theme-a" is used twice')
+        ).toContain('fi: slug "theme-a" is used twice')
+        expect(
+            structureProblems([...valid, goal({ anchor: 'g2', commitments: [], order: 2, slug: 'goal-a', unit: 'g2' })])
+        ).toContain('fi: slug "goal-a" is used twice')
+        expect(structureProblems([theme(), goal({ slug: 'kaikki' })], { fi: ['kaikki', 'laskelma'] })).toEqual([
+            'goal-a/fi.md: slug "kaikki" is taken by a fixed goals page',
+        ])
+        expect(editorialProblems([goal({ slug: 'tavoite-2027' })])).toEqual([
+            'goal-a/fi.md: slug "tavoite-2027" carries a four-digit year',
+        ])
     })
 
     it('accepts a foundation, three pillars and a goal, and any smaller set of them', () => {

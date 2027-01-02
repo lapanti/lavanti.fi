@@ -2,10 +2,12 @@
 import type { Lang } from '../../../../content/nav'
 import type { GoalsPage } from '../../../../lib/goals'
 
+import GoalBlock from '../../../../components/goals/GoalBlock.astro'
 import GoalsAliases from '../../../../components/goals/GoalsAliases.astro'
 import GoalsBody from '../../../../components/goals/GoalsBody.astro'
 import GoalsDownloads from '../../../../components/goals/GoalsDownloads.astro'
 import GoalsFiscalSummary from '../../../../components/goals/GoalsFiscalSummary.astro'
+import GoalsLinkList from '../../../../components/goals/GoalsLinkList.astro'
 import GoalsSources from '../../../../components/goals/GoalsSources.astro'
 import GoalsTheme from '../../../../components/goals/GoalsTheme.astro'
 import GoalsThemeNav from '../../../../components/goals/GoalsThemeNav.astro'
@@ -18,6 +20,7 @@ import PageLayout from '../../../../layouts/PageLayout.astro'
 import { breadcrumbLabels } from '../../../../lib/breadcrumbs'
 import {
     getGoalsSites,
+    goalsGoalPage,
     goalsPageHead,
     goalsPagePath,
     goalsPages,
@@ -34,8 +37,8 @@ import {
 import { WEBPAGE } from '../../../../lib/jsonld'
 
 /*
- * The pages under the goals hub (.agents/specs/goals/spec.md): one per theme, the fiscal
- * page and the full-text page, which is also what the PDF is printed from. A language gets
+ * The pages under the goals hub (.agents/specs/goals/spec.md): one per goal, one per theme,
+ * the fiscal page and the full-text page, which is also what the PDF is printed from. A language gets
  * a page only when every unit the page needs exists in it.
  */
 export async function getStaticPaths() {
@@ -84,7 +87,15 @@ const tierLabel = theme && t.tier(theme.theme.tier, theme.theme.pillar)
 const pillarHome = theme?.theme.pillar &&
     tierLabel && { href: goalsPillarHomePath(lang, theme.theme.pillar), label: t.pillarHome(tierLabel) }
 
-const unit = page.kind === 'theme' ? theme?.theme : page.kind === 'fiscal' ? site.fiscal : site.hub
+const goalPage = page.kind === 'goal' ? goalsGoalPage(site, page.id) : undefined
+const unit =
+    page.kind === 'theme'
+        ? theme?.theme
+        : page.kind === 'fiscal'
+          ? site.fiscal
+          : page.kind === 'goal'
+            ? undefined
+            : site.hub
 const heading =
     page.kind === 'all'
         ? { eyebrow: section, intro: site.hub?.lede, pageTitle: `${title}: ${t.fullTextTitle}` }
@@ -95,6 +106,13 @@ const heading =
                 pageTitle: `${title} | ${section}`,
             }
           : { eyebrow: section, intro: undefined, pageTitle: `${title} | ${section}` }
+/* A goal's page has no banner: its first plate carries the h1, and the summary is the meta description. */
+const meta = goalPage
+    ? { description: goalPage.goal.summary, pageTitle: heading.pageTitle }
+    : unit && {
+          description: unit.description,
+          pageTitle: (page.kind !== 'all' && unit.pageTitle) || heading.pageTitle,
+      }
 ---
 
 <style is:global>
@@ -124,6 +142,30 @@ const heading =
         line-height: var(--textLineHeight);
         margin: 0;
         max-width: 672px;
+    }
+
+    .goals-goal {
+        max-width: 672px;
+    }
+
+    /* The goal's theme above its h1; the link is a 44 px tap target. */
+    .goals-goal-theme {
+        color: var(--colorsEyebrowNeutral);
+        font-family: var(--eyebrowFontFamily);
+        font-size: var(--eyebrowFontSize);
+        font-weight: var(--eyebrowFontWeight);
+        letter-spacing: var(--eyebrowLetterSpacing);
+        line-height: var(--eyebrowLineHeight);
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    .goals-goal-theme a {
+        align-items: center;
+        color: var(--colorsDarkGreen);
+        display: inline-flex;
+        min-height: 2.75rem;
+        text-underline-offset: 0.1875rem;
     }
 
     .goals-back {
@@ -236,25 +278,51 @@ const heading =
 </style>
 
 {
-    unit && (
+    meta && (
         <PageLayout
             alt={goalsHero.alt[lang]}
             breadcrumbName={page.kind === 'all' ? t.fullTextTitle : title}
             breadcrumbParent={hubHref ? 'goals' : 'home'}
-            description={unit.description}
+            description={meta.description}
             eyebrow={heading.eyebrow}
             heroImage={goalsHero.heroImage}
             intro={heading.intro}
             lang={lang}
             mobileHeroImage={goalsHero.mobileHeroImage}
-            pageTitle={(page.kind !== 'all' && unit.pageTitle) || heading.pageTitle}
+            pageTitle={meta.pageTitle}
             plated
             title={title}
             type={WEBPAGE}
-            updatedDate={site.updatedDate}
-            variant="split"
+            updatedDate={goalPage?.goal.updatedDate ?? site.updatedDate}
+            variant={goalPage ? 'bare' : 'split'}
             {...goalsPageHead(sites, lang, page)}
         >
+            {goalPage && (
+                <Fragment>
+                    <Plate ground="white" tight>
+                        <div class="goals-goal">
+                            <p class="goals-goal-theme">
+                                {goalPage.theme.href ? (
+                                    <a href={goalPage.theme.href}>{goalPage.theme.title}</a>
+                                ) : (
+                                    goalPage.theme.title
+                                )}
+                            </p>
+                            <GoalBlock fiscalHref={fiscalHref} goal={goalPage.goal} lang={lang} level={1} />
+                        </div>
+                    </Plate>
+                    {(goalPage.others.length > 0 || hubHref) && (
+                        <Plate ground="sand">
+                            <GoalsLinkList heading={t.sameTheme} level={2} links={goalPage.others} />
+                            {hubHref && (
+                                <p class="goals-back">
+                                    <a href={hubHref}>{section}</a>
+                                </p>
+                            )}
+                        </Plate>
+                    )}
+                </Fragment>
+            )}
             {page.kind === 'theme' && theme && (
                 <Fragment>
                     <GoalsTierBand

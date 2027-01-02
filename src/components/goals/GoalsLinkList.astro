@@ -1,8 +1,9 @@
 ---
 /**
  * A compact list of links to goals under a small heading (.agents/specs/goals/spec.md): the
- * hub's "Tekoäly tavoitteissani", and the goals of a pillar inside its block on the home and
- * election pages, where `lead` links the theme page itself. Each link is a 44 px tap target.
+ * hub's "Tekoäly tavoitteissani", the other goals of the theme on a goal page, and the goals
+ * of a pillar inside its block on the home and election pages, where `lead` links the theme
+ * page itself. Each link is a 44 px tap target.
  */
 import type { GoalsLink } from '../../lib/goals'
 
@@ -14,7 +15,7 @@ interface Props {
     ink?: string
     /** The theme page the goals belong to, shown above them. */
     lead?: GoalsLink
-    level?: 3 | 4
+    level?: 2 | 3 | 4
     links: GoalsLink[]
 }
 

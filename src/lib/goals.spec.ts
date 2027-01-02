@@ -9,6 +9,8 @@ import {
     buildGoalsSites,
     foldSections,
     goalsAiLinks,
+    goalsGoalPage,
+    goalsGoalPath,
     goalsAlternates,
     goalsBands,
     goalsLanguageLinks,
@@ -22,7 +24,7 @@ import {
     goalsThemeLinks,
     type GoalsUnit,
     linkFootnotes,
-    RESERVED_THEME_SLUGS,
+    RESERVED_GOALS_SLUGS,
     shiftHeadings,
     splitFiscalSummary,
     toGoalsUnit,
@@ -90,11 +92,11 @@ describe('buildGoalsSite', () => {
         expect(buildGoalsSite(goalsUnits(), 'en')).toMatchObject({ complete: false, themes: [] })
     })
 
-    it('keeps a theme only when its own file and all its goals are translated', () => {
+    it('keeps a theme whose own file is translated, with the goals that are', () => {
         const withoutOneGoal = goalsUnits().filter((unit) => !(unit.lang === 'sv' && unit.unit === 'goal-b'))
 
         expect(sv.themes.map((theme) => theme.id)).toEqual(['one'])
-        expect(buildGoalsSite(withoutOneGoal, 'sv').themes).toEqual([])
+        expect(buildGoalsSite(withoutOneGoal, 'sv').themes[0].goals.map((goal) => goal.unit)).toEqual(['goal-a'])
     })
 
     it('reports the latest updatedDate of the language', () => {
@@ -161,8 +163,15 @@ describe('pages and alternates', () => {
             { kind: 'fiscal' },
             { id: 'one', kind: 'theme' },
             { id: 'two', kind: 'theme' },
+            { id: 'goal-a', kind: 'goal' },
+            { id: 'goal-b', kind: 'goal' },
+            { id: 'goal-c', kind: 'goal' },
         ])
-        expect(goalsPages(sites.sv)).toEqual([{ id: 'one', kind: 'theme' }])
+        expect(goalsPages(sites.sv)).toEqual([
+            { id: 'one', kind: 'theme' },
+            { id: 'goal-a', kind: 'goal' },
+            { id: 'goal-b', kind: 'goal' },
+        ])
         expect(goalsPages(sites.en)).toEqual([])
     })
 
@@ -173,6 +182,23 @@ describe('pages and alternates', () => {
         expect(goalsPagePath(sites.sv, { kind: 'hub' })).toBeUndefined()
         expect(goalsPagePath(sites.sv, { kind: 'fiscal' })).toBeUndefined()
         expect(goalsPagePath(sites.sv, { id: 'two', kind: 'theme' })).toBeUndefined()
+        expect(goalsPagePath(sites.fi, { id: 'goal-c', kind: 'goal' })).toBe('/fi/tavoitteet/goal-c/')
+        expect(goalsPagePath(sites.sv, { id: 'goal-c', kind: 'goal' })).toBeUndefined()
+    })
+
+    it('takes the slug of a goal page from the frontmatter and falls back to the unit id', () => {
+        expect(goalsGoalPath(goalUnit('goal-a', 'one', 1))).toBe('/fi/tavoitteet/goal-a/')
+        expect(goalsGoalPath({ ...goalUnit('goal-a', 'one', 1, 'sv'), slug: 'mal-a' })).toBe('/sv/mal/mal-a/')
+    })
+
+    it('gives a goal page its theme and the other goals of that theme', () => {
+        expect(goalsGoalPage(sites.fi, 'goal-a')).toMatchObject({
+            goal: { unit: 'goal-a' },
+            others: [{ href: '/fi/tavoitteet/goal-b/', title: 'Title of goal-b' }],
+            theme: { href: '/fi/tavoitteet/yksi/', title: 'Title of one' },
+        })
+        expect(goalsGoalPage(sites.fi, 'goal-c')?.others).toEqual([])
+        expect(goalsGoalPage(sites.sv, 'goal-c')).toBeUndefined()
     })
 
     it('lists only the languages a page exists in as alternates', () => {
@@ -205,6 +231,8 @@ describe('pages and alternates', () => {
         expect(goalsPageTitle(sites.sv, { kind: 'hub' })).toBe('')
         expect(goalsPageTitle(sites.sv, { kind: 'fiscal' })).toBe('')
         expect(goalsPageTitle(sites.sv, { id: 'two', kind: 'theme' })).toBe('')
+        expect(goalsPageTitle(sites.fi, { id: 'goal-a', kind: 'goal' })).toBe('Title of goal-a')
+        expect(goalsPageTitle(sites.sv, { id: 'goal-c', kind: 'goal' })).toBe('')
     })
 
     it('emits OG cards and llms.txt links only once the section is indexable', () => {
@@ -212,21 +240,26 @@ describe('pages and alternates', () => {
         expect(goalsLlmsLinks(sites)).toEqual([])
 
         const cards = goalsOgCards(sites, true)
-        expect(cards).toHaveLength(6)
+        expect(cards).toHaveLength(11)
         expect(cards[0]).toEqual({
             emphasis: 'Teknologiaa omilla ehdoillamme',
             lang: 'fi',
             slug: 'fi/tavoitteet',
             title: 'Title of the-hub',
         })
-        expect(cards.at(-1)).toMatchObject({ lang: 'sv', slug: 'sv/mal/ett' })
+        expect(cards.at(-1)).toMatchObject({ lang: 'sv', slug: 'sv/mal/goal-b', title: 'Title of goal-b' })
 
         expect(goalsLlmsLinks(sites, true).map((link) => link.url)).toEqual([
             '/fi/tavoitteet/',
             '/fi/tavoitteet/yksi/',
             '/fi/tavoitteet/two/',
+            '/fi/tavoitteet/goal-a/',
+            '/fi/tavoitteet/goal-b/',
+            '/fi/tavoitteet/goal-c/',
             '/fi/tavoitteet/laskelma/',
             '/sv/mal/ett/',
+            '/sv/mal/goal-a/',
+            '/sv/mal/goal-b/',
         ])
     })
 })
@@ -239,7 +272,7 @@ describe('assertGoalsStructure', () => {
     it('throws with every problem listed', () => {
         const units = [
             ...goalsUnits(),
-            themeUnit('three', 3, 'fi', RESERVED_THEME_SLUGS.fi[0]),
+            themeUnit('three', 3, 'fi', RESERVED_GOALS_SLUGS.fi[0]),
             goalUnit('lost', 'none', 1),
         ]
 

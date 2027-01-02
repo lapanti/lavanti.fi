@@ -170,6 +170,8 @@ const goals = defineCollection({
             noFigure: z.boolean().optional(),
             price: z.string().optional(),
             proof: z.string().optional(),
+            /** Localised URL segment of the goal's page; defaults to the unit id. */
+            slug: kebab.optional(),
             summary: z.string().min(1),
             /** The owning theme's id. */
             theme: kebab,

@@ -14,10 +14,10 @@ describe('shiftMarkdownHeadings', () => {
 })
 
 describe('goalMarkdown', () => {
-    const markdown = goalMarkdown(sites.fi.themes[0].goals[0], 3, 'https://lavanti.fi/fi/tavoitteet/yksi/', sites.fi)
+    const markdown = goalMarkdown(sites.fi.themes[0].goals[0], 3, ORIGIN, sites.fi)
 
-    it('opens with the heading and the address of the goal’s anchor', () => {
-        expect(markdown.startsWith('### Title of goal-a\n\n<https://lavanti.fi/fi/tavoitteet/yksi/#goal-a>')).toBe(true)
+    it('opens with the heading and the address of the goal’s page', () => {
+        expect(markdown.startsWith('### Title of goal-a\n\n<https://lavanti.fi/fi/tavoitteet/goal-a/>')).toBe(true)
     })
 
     it('scopes footnotes to the goal and defines them from the sources', () => {
@@ -36,7 +36,7 @@ describe('goalMarkdown', () => {
     })
 
     it('leaves out the fiscal link, price and proof a goal or language does not have', () => {
-        const sv = goalMarkdown(sites.sv.themes[0].goals[0], 2, 'https://lavanti.fi/sv/mal/ett/', sites.sv)
+        const sv = goalMarkdown(sites.sv.themes[0].goals[0], 2, ORIGIN, sites.sv)
         const bare = goalMarkdown(
             { ...sites.fi.themes[0].goals[0], price: undefined, proof: undefined, sources: [] },
             2,
@@ -55,7 +55,7 @@ describe('goalMarkdown', () => {
         const related = goalMarkdown(
             { ...sites.fi.themes[0].goals[0], related: [{ href: '/fi/blog/3/kolmas/', title: 'Kolmas' }] },
             2,
-            'https://lavanti.fi/fi/tavoitteet/yksi/',
+            ORIGIN,
             sites.fi
         )
 

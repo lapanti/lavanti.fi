@@ -3,12 +3,13 @@
  * One goal as an anchored section (.agents/specs/goals/spec.md): the stand as the heading,
  * what changes for the reader, the reasons, the numbered commitments, the price, the track
  * record, the related blog posts and the sources. Every part a link can point at carries a stable id.
+ * At level 1 the block is the goal's own page: the section carries the anchor and the h1 none.
  */
 import type { Lang } from '../../content/nav'
 import type { GoalsUnit } from '../../lib/goals'
 
 import { goalsLabels } from '../../content/goals'
-import { goalSourceId, linkFootnotes } from '../../lib/goals'
+import { goalsGoalPath, goalSourceId, linkFootnotes } from '../../lib/goals'
 import { typographics } from '../../lib/styles'
 
 interface Props {
@@ -16,14 +17,15 @@ interface Props {
     fiscalHref?: string
     goal: GoalsUnit<'goal'>
     lang: Lang
-    /** Level of the goal's own heading: 2 on a theme page, 3 on the full-text page. */
-    level?: 2 | 3 | 4
+    /** Level of the goal's own heading: 1 on its own page, 2 on a theme page, 3 on the full-text page. */
+    level?: 1 | 2 | 3
 }
 
 const { fiscalHref, goal, lang, level = 2 } = Astro.props
 const t = goalsLabels[lang]
 const Title = `h${level}` as const
-const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
+const Label = `h${level + 1}` as 'h2' | 'h3' | 'h4'
+const isPage = level === 1
 ---
 
 <style define:vars={{ titleFontFamily: typographics.title.fontFamily }}>
@@ -36,6 +38,12 @@ const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
         line-height: var(--textLineHeight);
         margin-top: 2.5rem;
         padding-top: 1.5rem;
+    }
+
+    .goal--page {
+        border-top: 0;
+        margin-top: 0;
+        padding-top: 0;
     }
 
     .goal-alias {
@@ -68,7 +76,13 @@ const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
         padding-top: 0.5rem;
     }
 
-    /* The copy-link control: a plain link to the goal's anchor, at least 44 × 44 px. */
+    .goal--page :global(.goal-title) {
+        font-size: 1.75rem;
+        line-height: 1.2;
+        padding-top: 0;
+    }
+
+    /* The copy-link control: a plain link to the goal's own page, at least 44 × 44 px. */
     .goal-copy {
         align-items: center;
         color: var(--colorsDarkGreen);
@@ -210,6 +224,12 @@ const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
         text-underline-offset: 0.1875rem;
     }
 
+    @media (min-width: 769px) {
+        .goal--page :global(.goal-title) {
+            font-size: 2.25rem;
+        }
+    }
+
     @media print {
         .goal {
             border-top-width: 1px;
@@ -233,16 +253,20 @@ const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
     }
 </style>
 
-<section aria-labelledby={goal.anchor} class="goal">
+<section
+    aria-labelledby={isPage ? undefined : goal.anchor}
+    class:list={['goal', { 'goal--page': isPage }]}
+    id={isPage ? goal.anchor : undefined}
+>
     {goal.aliases.map((alias) => <span class="goal-alias" id={alias} />)}
     <div class="goal-head">
-        <Title class="goal-title" id={goal.anchor}>{goal.title}</Title>
+        <Title class="goal-title" id={isPage ? undefined : goal.anchor}>{goal.title}</Title>
         <a
             aria-label={t.copyLink(goal.title)}
             class="goal-copy"
             data-copied={t.copied}
             data-goal-link
-            href={`#${goal.anchor}`}>#</a
+            href={goalsGoalPath(goal)}>#</a
         >
     </div>
     <p aria-live="polite" class="goal-copied" data-goal-link-status></p>
@@ -302,5 +326,5 @@ const Label = `h${level + 1}` as 'h3' | 'h4' | 'h5'
     }
 </section>
 
-<!-- Copy-link enhancement; the control is a plain anchor link without it. Bundled once per page. -->
+<!-- Copy-link enhancement; the control is a plain link to the goal's page without it. Bundled once per page. -->
 <script src="./copyLink.client.ts"></script>

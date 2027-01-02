@@ -32,6 +32,16 @@ describe('<GoalBlock />', () => {
         expect(getByRole(result, 'heading', { level: 4, name: 'Miksi' })).toBeDefined()
     })
 
+    it('should render the heading as the h1 of the goal’s own page, with the anchor on the section', async () => {
+        const result = await renderAstroComponent(GoalBlock, { props: { goal, lang: 'fi', level: 1 } })
+        const heading = getByRole(result, 'heading', { level: 1, name: goal.title })
+
+        expect(heading).not.toHaveAttribute('id')
+        expect(result.querySelector('section.goal--page')).toHaveAttribute('id', 'goal-a')
+        expect(result.querySelector('section.goal')).not.toHaveAttribute('aria-labelledby')
+        expect(getByRole(result, 'heading', { level: 2, name: 'Miksi' })).toBeDefined()
+    })
+
     it('should give every commitment and source its own id', async () => {
         const result = await renderAstroComponent(GoalBlock, { props: { goal, lang: 'fi' } })
 
@@ -51,11 +61,11 @@ describe('<GoalBlock />', () => {
         expect(getByRole(result, 'link', { name: 'Lähde 1' })).toHaveAttribute('href', '#goal-a-source-1')
     })
 
-    it('should render the copy-link control as a plain link to the anchor', async () => {
+    it('should render the copy-link control as a plain link to the goal’s own page', async () => {
         const result = await renderAstroComponent(GoalBlock, { props: { goal, lang: 'fi' } })
         const link = getByRole(result, 'link', { name: `Kopioi linkki tavoitteeseen: ${goal.title}` })
 
-        expect(link).toHaveAttribute('href', '#goal-a')
+        expect(link).toHaveAttribute('href', '/fi/tavoitteet/goal-a/')
         expect(link).toHaveAttribute('data-copied', 'Linkki kopioitu')
     })
 

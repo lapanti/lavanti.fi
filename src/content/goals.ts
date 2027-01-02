@@ -51,6 +51,8 @@ interface GoalsLabels {
     proof: string
     /** "Lue lisää": the blog posts a goal names as further reading. */
     related: string
+    /** Heading of the other goals of the same theme on a goal page. */
+    sameTheme: string
     /** Accessible name of a footnote link: "Lähde 2". */
     source: string
     /** "Lähteet" */
@@ -106,6 +108,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         price: 'Cost',
         proof: 'Track record',
         related: 'Read more',
+        sameTheme: 'Other goals in this theme',
         source: 'Source',
         sources: 'Sources',
         table: 'Table',
@@ -138,6 +141,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         price: 'Hinta',
         proof: 'Näyttö',
         related: 'Lue lisää',
+        sameTheme: 'Muut tämän teeman tavoitteet',
         source: 'Lähde',
         sources: 'Lähteet',
         table: 'Taulukko',
@@ -170,6 +174,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         price: 'Pris',
         proof: 'Det här har jag gjort',
         related: 'Läs mer',
+        sameTheme: 'Andra mål i det här temat',
         source: 'Källa',
         sources: 'Källor',
         table: 'Tabell',
