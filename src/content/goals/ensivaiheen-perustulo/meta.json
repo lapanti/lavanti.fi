@@ -14,6 +14,7 @@
   "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): the price line no longer promises a separately published financing model; it states only the direction of the financing.",
     "Rewrite 2.1.2027 (Lauri approved the text): the goal is now an 800 € basic income for working-age adults and 1 130 € for pensioners, replacing the 260 € first step, the food VAT refund and the step towards the Greens' 600 € model. Moved from theme 'vapaus-varmaksi' to 'talous-toimivaksi', framed as what makes work and entrepreneurship possible.",
     "The 800 € and 1 130 € amounts and the claim that the basic income covers the price rise for a low-income person come from a rough model that has not been checked with the SISU microsimulation. No source is cited for them.",
     "The full guarantee pension is 1 013,39 €/month (kela.fi/takuuelake, page updated 1.1.2027), so 1 130 € is above it.",
