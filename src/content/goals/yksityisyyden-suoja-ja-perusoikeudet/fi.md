@@ -1,6 +1,8 @@
 ---
 title: "Poliisi ei saa lukea viestejäsi ilman rikosepäilyä"
 summary: "Eduskunta salli joulukuussa 2026 puuttumisen kotirauhaan ja viesteihin pelkän uhkan perusteella. Palauttaisin rikosepäilyn vaatimuksen ja kieltäisin kaikkien viestien seurannan."
+keyFigure: "Kirjesalaisuus"
+keyFigureLabel: "Sama raja viesteille kuin kirjeille: yksittäinen avataan rikostutkinnassa, kaikkia ei"
 commitments:
   - id: "rikosepaily-takaisin"
     text: "Ajan perustuslain 10 pykälän muuttamista takaisin niin, että poliisi saa puuttua kotirauhaan ja luottamukselliseen viestiin vain rikosepäilyn perusteella."
