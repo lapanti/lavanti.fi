@@ -1,6 +1,6 @@
 ---
 title: "26 miljardia euroa suomalaisiin kasvuyrityksiin"
-summary: "Työeläkeyhtiöt sijoittaisivat suomalaisiin kasvuyrityksiin 26 miljardia euroa vuoteen 2035 mennessä ja valtio kaksi miljardia vuodessa. Työntekijä maksaisi optioistaan veron vasta myydessään osakkeet."
+summary: "Työeläkeyhtiöt sijoittaisivat suomalaisiin kasvuyrityksiin 26 miljardia euroa vuoteen 2035 mennessä ja valtio kaksi miljardia vuodessa. Startupin työntekijä maksaisi optioistaan veron vasta myydessään osakkeet."
 keyFigure: "3,2 → 26 mrd €"
 keyFigureLabel: "Työeläkevaroja suomalaisissa kasvuyrityksissä: nyt ja tavoite vuodelle 2035"
 chartCaption: "Työeläkevarat ja niiden sijoitukset suomalaisiin kasvuyrityksiin"
@@ -26,4 +26,4 @@ commitments:
 price: "Optioiden verotuksen siirto myöhentää verotuloja noin 50 miljoonaa euroa vuodessa. Valtion kasvusijoitukset ovat sijoituksia, joista odotetaan tuottoa, ja ne rahoitettaisiin valtion nykyisestä pörssiomistuksesta."
 proof: "Esitin eläkeyhtiöiden sijoitusmahdollisuuksien vahvistamista ja rahastojen rahastoa Kauppalehdessä 21.10.2026 yhdessä Mari Holopaisen kanssa."
 ---
-Suomalainen kasvuyritys myydään liian usein ulkomaille juuri silloin, kun siitä alkaa tulla suuri. Syitä on kaksi. Ensimmäinen on optioiden verotus. Vuoden 2027 alusta veron maksun saa lykätä osakkeiden myyntivuoteen, mutta etu lasketaan yhä sen vuoden ansiotuloksi, jona optio käytetään, ja lykkäys koskee vain listaamattomia yhtiöitä.[^1] Toinen on pääoma. Työeläkevaroja on 285 miljardia euroa,[^2] mutta suomalaisissa kasvuyrityksissä niistä on 3,2 miljardia eli runsas prosentti.[^3] Kun seuraava rahoittaja löytyy ulkomailta, sinne siirtyvät myös päätösvalta, palkat ja verotettava tulos.
+Suomalainen startup myydään liian usein ulkomaille juuri silloin, kun siitä alkaa tulla suuri. Syitä on kaksi. Ensimmäinen on optioiden verotus. Vuoden 2027 alusta veron maksun saa lykätä osakkeiden myyntivuoteen, mutta etu lasketaan yhä sen vuoden ansiotuloksi, jona optio käytetään, ja lykkäys koskee vain listaamattomia yhtiöitä.[^1] Toinen on pääoma. Työeläkevaroja on 285 miljardia euroa,[^2] mutta suomalaisissa kasvuyrityksissä niistä on 3,2 miljardia eli runsas prosentti.[^3] Kun seuraava rahoittaja löytyy ulkomailta, sinne siirtyvät myös päätösvalta, palkat ja verotettava tulos.
