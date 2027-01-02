@@ -3,6 +3,14 @@ title: "Julkisen tietojärjestelmän toimittajan voi aina vaihtaa"
 summary: "Kunta tai valtio voisi vaihtaa toimittajaa ilman miljoonalaskua, ja verorahoilla tehty koodi olisi kaikkien käytössä."
 keyFigure: "32 vs. 9 milj. €"
 keyFigureLabel: "Helsingin kesken jäänyt oma järjestelmä ja neljän kaupungin avoin eVaka"
+chartCaption: "Kaksi julkista tietojärjestelmää ja niiden hinta"
+chart:
+  - label: "Helsingin Asti, jäi kesken"
+    value: "32 milj. €"
+    amount: 32
+  - label: "Neljän kaupungin avoin eVaka, käytössä"
+    value: "9 milj. €"
+    amount: 9
 commitments:
   - id: "siirrettavyys-hankintalakiin"
     text: "Ajan hankintalakiin vaatimuksen, että julkisen järjestelmän datan, työnkulkujen määrittelyt ja integraatiot voi siirtää toiselle toimittajalle."

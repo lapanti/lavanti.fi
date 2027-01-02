@@ -3,6 +3,17 @@ title: "26 miljardia euroa suomalaisiin kasvuyrityksiin"
 summary: "Työeläkeyhtiöt sijoittaisivat suomalaisiin kasvuyrityksiin 26 miljardia euroa vuoteen 2035 mennessä ja valtio kaksi miljardia vuodessa. Työntekijä maksaisi optioistaan veron vasta myydessään osakkeet."
 keyFigure: "3,2 → 26 mrd €"
 keyFigureLabel: "Työeläkevaroja suomalaisissa kasvuyrityksissä: nyt ja tavoite vuodelle 2035"
+chartCaption: "Työeläkevarat ja niiden sijoitukset suomalaisiin kasvuyrityksiin"
+chart:
+  - label: "Työeläkevarat yhteensä"
+    value: "285 mrd €"
+    amount: 285
+  - label: "Kasvuyrityksissä nyt"
+    value: "3,2 mrd €"
+    amount: 3.2
+  - label: "Tavoite vuodelle 2035"
+    value: "26 mrd €"
+    amount: 26
 commitments:
   - id: "optiot-myyntihetkeen"
     text: "Ajan työsuhdeoptioiden ja osakepalkkioiden verotuksen siirtämistä kokonaan myyntihetkeen, myös listayhtiöissä, ja haluan lain eduskuntaan vaalikauden ensimmäisenä vuonna."

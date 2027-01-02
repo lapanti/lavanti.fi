@@ -3,6 +3,14 @@ title: "Tehottomat yritys- ja verotuet puretaan vaalikauden aikana"
 summary: "Verorahojasi ei käytettäisi tukiin, jotka vääristävät kilpailua tai palkitsevat päästöistä."
 keyFigure: "1,6 mrd € / v"
 keyFigureLabel: "Perinteisiä yritystukia maksetaan kansallisella rahalla"
+chartCaption: "Tuet yrityksille vuodessa"
+chart:
+  - label: "Dieselin, polttoöljyn ja teollisuuden sähkön verotuet"
+    value: "1,8 mrd €"
+    amount: 1.8
+  - label: "Perinteiset yritystuet"
+    value: "1,6 mrd €"
+    amount: 1.6
 commitments:
   - id: "yritystuet"
     text: "Ajan kansallisten yritystukien alasajoa vaalikauden aikana, ensin tehottomimmista ja eniten markkinoita vääristävistä tuista."
