@@ -10,7 +10,6 @@ commitments:
     text: "Tavoitteeni on moninkertaistaa kaivosmineraalivero."
   - id: "lentovero"
     text: "Ajan selvitystä lentoverosta, joka porrastettaisiin matkan pituuden mukaan."
-price: "Laskelmassani haittojen hinnoittelu toisi 0,5 miljardia euroa ja lentovero ja kaivosmineraaliveron korotus yhteensä 0,3 miljardia euroa vuodessa vuoden 2031 tasolla."
 ---
 Päästöt vähenevät halvimmalla silloin, kun saastuttaminen maksaa. Ilmastonmuutos johtuu päästöistä, joista kukaan ei ole joutunut maksamaan, ja ilmainen saastuttaminen on markkinatalouden valuvika. Päästökauppa korjaa vian, ja yritys päättää itse, miten se päästönsä vähentää. Sääntöjä ei saa löysentää jälkikäteen, koska heikennys rankaisisi yrityksiä, jotka ovat jo investoineet puhtaaseen tuotantoon. Lakiin kirjatut välietapit kertovat yritykselle, että puhdas investointi kannattaa myös seuraavan hallituksen aikana.
 

@@ -15,12 +15,10 @@
     }
   ],
   "relatedPosts": [75],
-  "fiscal": {
-    "mEur": 800,
-    "note": "Fiscal rows R10 Haittojen hinnoittelu (+0,5 mrd) and R13 Lentovero ja kaivosmineraaliveron korotus (+0,3 mrd), 2031 level."
-  },
+  "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): the price line and the fiscal row are removed, because financing figures are left to a later change. Removed figures: pricing of harms 0,5 bn euros and the flight tax and the mining mineral tax rise 0,3 bn euros a year at the 2031 level. Open point: the commitment on taxing harms more does not say which harms.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [75] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Cautious default: flight tax is worded 'ajan selvitystä' (wiki: 'voisi selvittää'), but the fiscal table still counts it inside the 0,3 mrd row R13. Either commit to the tax or lower the row.",
     "The source sizes the flight tax 'Ruotsin mallin mukaan'; left out because the fiscal background notes Sweden abolished its flight tax on 1.7.2025.",
