@@ -165,6 +165,16 @@ Routes are localized and nested under the subscribe landing page: `/fi/uutiskirj
 
 ---
 
+## Goals content collection (Tavoitteeni)
+
+The campaign goals live at `src/content/goals/<unit-id>/{meta.json,fi.md,sv.md,en.md}`: plain Markdown, one unit per directory, `meta.json` naming its `kind` (`goal`, `theme`, `hub`, `fiscal`). `src/content/lib/goalsLoader.ts` wraps `glob()` and merges `meta.json` plus the path-derived `unit` and `lang` into each entry; `src/lib/goals.ts` builds one site model per language and decides which pages that language gets (a goal page needs the goal and its theme translated; hub, full text, Markdown and PDF need every unit). The build references no unit id and no fixed number of themes.
+
+Every theme has a `tier` in `meta.json`: `foundation`, `pillar` (with `pillar` 1–3) or `goal`. A theme has no page: it is a `title` and a `standLine` that head its goals on the hub and in the full text, and the tier ties it to a block of the home page. The home and election pages point into the section: a `Pillar` block with `goalsPillar` and the home page's `Synthesis` block list the goals of their theme, each linked to its page, once the language builds the hub.
+
+Routes use localized segments from `src/lib/goalsRoutes.ts`: hub `/fi/tavoitteet/` (`/sv/mal/`, `/en/goals/`), a page per goal under it (`slug` of the goal, else its unit id), plus `laskelma` (costing) and `kaikki` (full text), and raw Markdown at `/fi/tavoitteet.md`. `npm run goals:pdf` (`scripts/goals-pdf.ts`) prints the built full-text page to `dist/fi/tavoitteet.pdf` after the build. `GOALS_INDEXABLE` in `goalsRoutes.ts` is the one switch for noindex meta, the sitemap filter, the `_headers` rules, OG cards and llms.txt. Rules shared by the build and `npm run check:goals` are in `src/lib/goalsRules.ts`. Spec: `.agents/specs/goals/spec.md`.
+
+---
+
 ## Jev decision pipeline (author-run tooling)
 
 `scripts/jev/` talks to TypeSafe AI's Jev decision model, which returns typed decisions (choice, score, yes/no) with probabilities and cannot generate text. `client.ts` is a dependency-free `fetch` wrapper; `corpus.ts` turns every post and newsletter into one locale-invariant `Document` with a sha256 over `meta.json` and all three locale files; `eval.ts` (`npm run jev:eval`) scores Jev's tag and link-target decisions against the tags in `meta.json` and the internal links already in post bodies.

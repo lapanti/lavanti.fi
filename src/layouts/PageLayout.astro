@@ -47,6 +47,10 @@ interface Props {
      * picks the OG card portrait, but is neither preloaded nor shown.
      */
     heroSign?: boolean
+    /** Split variant only: the title is a full sentence, so the banner sets it smaller. */
+    longTitle?: boolean
+    /** Languages the page exists in, when fewer than all three; see Head.astro. */
+    hreflangLangs?: readonly Lang[]
     intro?: string
     lang?: Lang
     langAlternates?: Record<Lang, string>
@@ -92,6 +96,8 @@ const {
     gallery = false,
     heroImage,
     heroSign = false,
+    longTitle = false,
+    hreflangLangs,
     intro,
     lang,
     langAlternates,
@@ -138,6 +144,7 @@ const breadcrumbs: BreadcrumbItem[] | undefined =
     events={eventCalendar ? visibleCampaignEvents() : undefined}
     faq={faq}
     headerVariant={variant === 'split' ? 'hero' : 'solid'}
+    hreflangLangs={hreflangLangs}
     lang={lang}
     langAlternates={langAlternates}
     noindex={noindex}
@@ -169,6 +176,7 @@ const breadcrumbs: BreadcrumbItem[] | undefined =
                 heroSign={heroSign}
                 intro={intro}
                 lang={lang}
+                longTitle={longTitle}
                 mobileHeroImage={mobileHeroImage}
                 slot="banner"
                 tags={tags}

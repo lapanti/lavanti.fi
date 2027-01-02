@@ -1,0 +1,104 @@
+---
+/**
+ * A goal's one comparison as labelled bars, in the style of the campaign finance page.
+ * The bars are decoration: each is aria-hidden, and the label and the value next to it
+ * carry the same information as text. The largest row sets the scale.
+ */
+interface Props {
+    caption: string
+    /** `value` is the text shown, already formatted; `amount` only sets the bar's length. */
+    rows: Array<{ amount: number; label: string; value: string }>
+}
+
+const { caption, rows } = Astro.props
+const max = Math.max(...rows.map((row) => row.amount), 0)
+const width = (amount: number): string => (max > 0 ? `${Math.max((amount / max) * 100, 0.75).toFixed(2)}%` : '0%')
+---
+
+<style>
+    .goal-chart {
+        margin: 1.25rem 0 0;
+    }
+
+    .goal-chart figcaption {
+        color: var(--colorsForestGreen);
+        font-size: var(--textSmallFontSize);
+        font-weight: 700;
+        line-height: var(--textSmallLineHeight);
+        padding-bottom: 0.75rem;
+    }
+
+    .rows {
+        display: grid;
+        gap: 0.875rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .row {
+        align-items: baseline;
+        display: grid;
+        gap: 0.375rem 0.75rem;
+        grid-template-columns: 1fr auto;
+        margin: 0;
+    }
+
+    .label {
+        font-size: var(--textSmallFontSize);
+        line-height: 1.4;
+    }
+
+    .value {
+        color: var(--colorsForestGreen);
+        font-size: var(--textSmallFontSize);
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* Rounded bar ends are an allowed exception to the square system (design-system spec). */
+    .track {
+        background: var(--colorsForestGreen10);
+        border-radius: 2px;
+        display: block;
+        grid-column: 1 / -1;
+        height: 0.75rem;
+        overflow: hidden;
+    }
+
+    .fill {
+        background: var(--colorsDarkGreen);
+        border-radius: 2px;
+        display: block;
+        height: 100%;
+        width: var(--w);
+    }
+
+    @media print {
+        .goal-chart {
+            break-inside: avoid;
+        }
+
+        .fill,
+        .track {
+            print-color-adjust: exact;
+        }
+    }
+</style>
+
+<figure class="goal-chart">
+    <figcaption>{caption}</figcaption>
+    <ul class="rows">
+        {
+            rows.map((row) => (
+                <li class="row">
+                    <span class="label">{row.label}</span>
+                    <span class="value">{row.value}</span>
+                    <span aria-hidden="true" class="track">
+                        <span class="fill" style={`--w: ${width(row.amount)}`} />
+                    </span>
+                </li>
+            ))
+        }
+    </ul>
+</figure>

@@ -1,0 +1,116 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsGroupList /> > should render 1`] = `
+<div
+  class="goals-groups"
+  data-astro-cid-zwjnyuh5=""
+  style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+>
+   
+  <section
+    aria-labelledby="one"
+    class="goals-group"
+    data-astro-cid-zwjnyuh5=""
+    style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+  >
+      
+    <h2
+      data-astro-cid-zwjnyuh5=""
+      id="one"
+      style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+    >
+      Title of one
+    </h2>
+     
+    <p
+      data-astro-cid-zwjnyuh5=""
+      style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+    >
+      Stand of one.
+    </p>
+     
+    <ul
+      data-astro-cid-zwjnyuh5=""
+      style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+    >
+       
+      <li
+        data-astro-cid-zwjnyuh5=""
+        style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+      >
+         
+        <a
+          data-astro-cid-zwjnyuh5=""
+          href="/fi/tavoitteet/goal-a/"
+          style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+        >
+          Title of goal-a
+        </a>
+         
+      </li>
+      <li
+        data-astro-cid-zwjnyuh5=""
+        style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+      >
+         
+        <a
+          data-astro-cid-zwjnyuh5=""
+          href="/fi/tavoitteet/goal-b/"
+          style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+        >
+          Title of goal-b
+        </a>
+         
+      </li>
+       
+    </ul>
+     
+  </section>
+  <section
+    aria-labelledby="two"
+    class="goals-group"
+    data-astro-cid-zwjnyuh5=""
+    style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+  >
+      
+    <h2
+      data-astro-cid-zwjnyuh5=""
+      id="two"
+      style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+    >
+      Title of two
+    </h2>
+     
+    <p
+      data-astro-cid-zwjnyuh5=""
+      style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+    >
+      Stand of two.
+    </p>
+     
+    <ul
+      data-astro-cid-zwjnyuh5=""
+      style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+    >
+       
+      <li
+        data-astro-cid-zwjnyuh5=""
+        style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+      >
+         
+        <a
+          data-astro-cid-zwjnyuh5=""
+          href="/fi/tavoitteet/goal-c/"
+          style="--headingFontFamily: "Big Shoulders Display", "Haettenschweiler", "Arial Narrow", sans-serif;--headingFontWeight: 900;--headingLetterSpacing: -0.01em;--headingLineHeight: 1.02;"
+        >
+          Title of goal-c
+        </a>
+         
+      </li>
+       
+    </ul>
+     
+  </section>
+   
+</div>
+`;

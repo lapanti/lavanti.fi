@@ -1,0 +1,90 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsDownloads /> > should render 1`] = `
+<div
+  class="goals-downloads"
+  data-astro-cid-fxxwcxmp=""
+>
+   
+  <ul
+    data-astro-cid-fxxwcxmp=""
+  >
+     
+    <li
+      data-astro-cid-fxxwcxmp=""
+    >
+       
+      <a
+        class="btn"
+        data-astro-cid-fxxwcxmp=""
+        href="/fi/tavoitteet/kaikki/"
+      >
+         Lue kaikki tavoitteet yhdeltä sivulta 
+      </a>
+       
+    </li>
+     
+    <li
+      data-astro-cid-fxxwcxmp=""
+    >
+       
+      <a
+        class="btn"
+        data-astro-cid-fxxwcxmp=""
+        href="/fi/tavoitteet/laskelma/"
+      >
+         Katso laskelma 
+      </a>
+       
+    </li>
+     
+    <li
+      data-astro-cid-fxxwcxmp=""
+    >
+       
+      <a
+        class="btn"
+        data-astro-cid-fxxwcxmp=""
+        data-astro-prefetch="false"
+        href="/fi/tavoitteet.pdf"
+        type="application/pdf"
+      >
+        PDF
+      </a>
+       
+    </li>
+     
+    <li
+      data-astro-cid-fxxwcxmp=""
+    >
+       
+      <a
+        class="btn"
+        data-astro-cid-fxxwcxmp=""
+        data-astro-prefetch="false"
+        href="/fi/tavoitteet.md"
+        type="text/markdown"
+      >
+        Markdown (.md)
+      </a>
+       
+    </li>
+     
+  </ul>
+   
+  <p
+    class="goals-updated"
+    data-astro-cid-fxxwcxmp=""
+  >
+     Päivitetty 
+    <time
+      data-astro-cid-fxxwcxmp=""
+      datetime="2026-12-15"
+    >
+      15.12.2026
+    </time>
+     
+  </p>
+   
+</div>
+`;

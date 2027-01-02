@@ -18,6 +18,8 @@ interface Props {
     heroImage?: string
     /** Split variant only: the Adoptoi kyltti sign in place of the photo. */
     heroSign?: boolean
+    /** Split variant only: the title is a full sentence, so it is set smaller. */
+    longTitle?: boolean
     intro?: string
     lang?: Lang
     mobileHeroImage?: string
@@ -37,6 +39,7 @@ const {
     eyebrow,
     heroImage,
     heroSign,
+    longTitle,
     intro,
     lang,
     mobileHeroImage,
@@ -97,6 +100,7 @@ const {
             heroSign={heroSign}
             intro={intro}
             lang={lang}
+            longTitle={longTitle}
             mobileHeroImage={mobileHeroImage}
             title={title}
         />

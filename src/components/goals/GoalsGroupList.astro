@@ -1,0 +1,114 @@
+---
+/**
+ * Every goal of the hub under its theme (.agents/specs/goals/spec.md): one section per theme
+ * in order, with the theme's title as an h2 that carries the theme's anchor, its stand line
+ * and its goals as title links to their pages. Each link is a 44 px tap target.
+ */
+import type { GoalsTheme } from '../../lib/goals'
+
+import { goalsGoalPath } from '../../lib/goals'
+import { typographics } from '../../lib/styles'
+import GoalsAliases from './GoalsAliases.astro'
+
+interface Props {
+    themes: GoalsTheme[]
+}
+
+const { themes } = Astro.props
+---
+
+<style
+    define:vars={{
+        headingFontFamily: typographics.articleHeadline.fontFamily,
+        headingFontWeight: typographics.articleHeadline.fontWeight,
+        headingLetterSpacing: typographics.articleHeadline.letterSpacing,
+        headingLineHeight: typographics.articleHeadline.lineHeight,
+    }}
+>
+    .goals-group {
+        color: var(--colorsTextPrimary);
+        font-family: var(--textFontFamily);
+        font-size: var(--textFontSize);
+        font-weight: var(--textFontWeight);
+        line-height: var(--textLineHeight);
+        max-width: 672px;
+    }
+
+    .goals-groups {
+        display: grid;
+        gap: 3rem;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    h2 {
+        color: var(--colorsDarkGreen);
+        font-family: var(--headingFontFamily);
+        font-size: 1.625rem;
+        font-weight: var(--headingFontWeight);
+        hyphens: auto;
+        letter-spacing: var(--headingLetterSpacing);
+        line-height: var(--headingLineHeight);
+        margin: 0;
+        overflow-wrap: break-word;
+        /* Clears the sticky header when a link lands on the theme. */
+        scroll-margin-top: 6.5rem;
+        text-transform: uppercase;
+    }
+
+    p {
+        margin: 0;
+        padding-top: 0.5rem;
+    }
+
+    ul {
+        border-top: 3px solid var(--colorsForestGreen);
+        list-style: none;
+        margin: 1rem 0 0;
+        padding: 0;
+    }
+
+    li + li {
+        border-top: 1px solid var(--colorsSand);
+    }
+
+    a {
+        align-items: center;
+        color: var(--colorsDarkGreen);
+        display: flex;
+        font-weight: 700;
+        min-height: 2.75rem;
+        overflow-wrap: anywhere;
+        padding-block: 0.625rem;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.1875rem;
+    }
+
+    @media (min-width: 769px) {
+        h2 {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="goals-groups">
+    {
+        themes.map(({ goals, theme }) => (
+            <section aria-labelledby={theme.anchor} class="goals-group">
+                <GoalsAliases ids={theme.aliases} />
+                <h2 id={theme.anchor}>{theme.title}</h2>
+                <p>{theme.standLine}</p>
+                <ul>
+                    {goals.map((goal) => (
+                        <li>
+                            <a href={goalsGoalPath(goal)}>{goal.title}</a>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        ))
+    }
+</div>

@@ -10,6 +10,8 @@ import mdx from '@astrojs/mdx'
 import sitemap from '@astrojs/sitemap'
 
 import { tags } from './src/content/tags'
+import { goalsHeaders } from './src/lib/goalsIntegration'
+import { GOALS_INDEXABLE, isGoalsPath } from './src/lib/goalsRoutes'
 import { notFoundPages } from './src/lib/notFoundPagesIntegration'
 import { createSitemapAlternates } from './src/lib/sitemapAlternates'
 import { buildPageDateMap } from './src/lib/sitemapLastmod'
@@ -44,7 +46,9 @@ const inSitemap = (page) =>
     // Exclude the noindex recommendation form and its thank-you page
     !/^\/fi\/suosittele\/(kiitos\/)?$/.test(new URL(page).pathname) &&
     // Exclude the noindex sign adoption payment, thank-you and personal pages (the landing pages stay)
-    !/^\/(fi\/adoptoi|sv\/adoptera|en\/adopt)\/[^/]+\/$/.test(new URL(page).pathname)
+    !/^\/(fi\/adoptoi|sv\/adoptera|en\/adopt)\/[^/]+\/$/.test(new URL(page).pathname) &&
+    // Exclude the goals pages until GOALS_INDEXABLE flips (src/lib/goalsRoutes.ts)
+    (GOALS_INDEXABLE || !isGoalsPath(new URL(page).pathname))
 
 // https://astro.build/config
 export default defineConfig({
@@ -94,6 +98,8 @@ export default defineConfig({
         // as an `astro preview` fallback).
         redirectsFile(),
         notFoundPages(),
+        // Append the goals section's noindex rules to dist/_headers while it is unpublished.
+        goalsHeaders(),
         // Unlink posts that link a scheduled post, which is not in this build (src/lib/unpublishedLinks.ts).
         unpublishedLinks(join(__dirname, 'src', 'content', 'posts')),
     ],

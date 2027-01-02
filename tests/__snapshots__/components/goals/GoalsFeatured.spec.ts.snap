@@ -1,0 +1,68 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`<GoalsFeatured /> > should render 1`] = `
+<ul
+  class="goals-featured"
+  data-astro-cid-ssfzdx5n=""
+  style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+>
+   
+  <li
+    data-astro-cid-ssfzdx5n=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+  >
+     
+    <a
+      data-astro-cid-ssfzdx5n=""
+      href="/fi/tavoitteet/goal-a/"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+    >
+       
+      <h2
+        data-astro-cid-ssfzdx5n=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+      >
+        Title of goal-a
+      </h2>
+        
+      <p
+        data-astro-cid-ssfzdx5n=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+      >
+        Summary of goal-a.
+      </p>
+       
+    </a>
+     
+  </li>
+  <li
+    data-astro-cid-ssfzdx5n=""
+    style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+  >
+     
+    <a
+      data-astro-cid-ssfzdx5n=""
+      href="/fi/tavoitteet/kolmas/"
+      style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+    >
+       
+      <h2
+        data-astro-cid-ssfzdx5n=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+      >
+        Title of goal-c
+      </h2>
+        
+      <p
+        data-astro-cid-ssfzdx5n=""
+        style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
+      >
+        Summary of goal-c.
+      </p>
+       
+    </a>
+     
+  </li>
+   
+</ul>
+`;

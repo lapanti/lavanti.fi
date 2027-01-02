@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content'
 
+import { goalsLoader } from './content/lib/goalsLoader'
 import { localizedCollectionLoader } from './content/lib/postsLoader'
 import { LANGS } from './content/nav'
 import { embargoLiftDate, isCalendarDay } from './lib/publishing'
@@ -108,4 +109,123 @@ const newsletters = defineCollection({
         }),
 })
 
-export const collections = { newsletters, posts }
+/*
+ * Campaign goals (.agents/specs/goals/spec.md): one directory per unit with a shared
+ * meta.json and one Markdown file per language. `kind` picks the frontmatter shape.
+ * The schema checks structure only; lengths and wording are scripts/checks/goals.ts.
+ */
+const kebab = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lowercase kebab-case')
+
+const goalUnitBase = {
+    /** Legacy anchors that must keep resolving to this unit; rendered as empty anchors. */
+    aliases: z.array(kebab).default([]),
+    /** Stable fragment id of the unit, the same in every language. */
+    anchor: kebab,
+    fiscal: z
+        .object({ mEur: z.number(), note: z.string().default('') })
+        .nullable()
+        .default(null),
+    lang: z.enum(LANGS),
+    /** Position within the theme (goals) or among the themes. */
+    order: z.number().int(),
+    relatedPosts: z.array(z.number().int().positive()).default([]),
+    /** Notes for the author's review. Never rendered. */
+    reviewFlags: z.array(z.string()).default([]),
+    sources: z
+        .array(
+            z.object({
+                date: z.string().default(''),
+                n: z.number().int().positive(),
+                publisher: z.string(),
+                title: z.string().min(1),
+                url: z.url(),
+            })
+        )
+        .default([]),
+    title: z.string().min(1),
+    /** Directory name, filled in by the loader. */
+    unit: z.string(),
+    /** Optional; the hub shows the latest one across the units. */
+    updatedDate: isoDate.optional(),
+}
+
+const goalPageBase = {
+    ...goalUnitBase,
+    description: z.string().min(1),
+    /** Overrides the derived `<title>`. */
+    pageTitle: z.string().optional(),
+    theme: z.null().optional(),
+}
+
+const goals = defineCollection({
+    loader: goalsLoader({ base: './src/content/goals', name: 'goals-loader' }),
+    schema: z.discriminatedUnion('kind', [
+        z.object({
+            ...goalUnitBase,
+            /** True for a goal about AI. Not shown anywhere at the moment. */
+            ai: z.boolean().default(false),
+            /** One comparison as bars under the reasons; `amount` sets a bar's length, `value` is the text shown. */
+            chart: z
+                .array(
+                    z.object({ amount: z.number().nonnegative(), label: z.string().min(1), value: z.string().min(1) })
+                )
+                .min(2)
+                .max(4)
+                .optional(),
+            /** What `chart` compares; needed when `chart` is set. */
+            chartCaption: z.string().min(1).optional(),
+            commitments: z.array(z.object({ id: kebab, text: z.string().min(1) })).min(1),
+            /** The hub shows the goal as a card ahead of its list; at most three goals (src/lib/goalsRules.ts). */
+            featured: z.boolean().optional(),
+            /** One figure set large under the summary on the goal's page, already formatted. */
+            keyFigure: z.string().min(1).optional(),
+            /** What `keyFigure` counts; shown under it. */
+            keyFigureLabel: z.string().min(1).optional(),
+            kind: z.literal('goal'),
+            /** Waives the check's "a figure in the body" rule. */
+            noFigure: z.boolean().optional(),
+            price: z.string().optional(),
+            proof: z.string().optional(),
+            /** Localised URL segment of the goal's page; defaults to the unit id. */
+            slug: kebab.optional(),
+            summary: z.string().min(1),
+            /** The owning theme's id. */
+            theme: kebab,
+        }),
+        z.object({
+            ...goalUnitBase,
+            /** Alt text of the theme's banner photo; needed when `heroImage` is set. */
+            heroAlt: z.string().min(1).optional(),
+            /** Banner photo of the theme's goal pages; the goals section's own photo when left out. */
+            heroImage: z.string().min(1).optional(),
+            kind: z.literal('theme'),
+            /** Landscape crop of `heroImage` for narrow screens. */
+            mobileHeroImage: z.string().min(1).optional(),
+            /** Which of the three pillars a theme of tier `pillar` is; null for the other tiers. */
+            pillar: z
+                .union([z.literal(1), z.literal(2), z.literal(3)])
+                .nullable()
+                .default(null),
+            /** One sentence under the theme's title (`title` is a plain heading such as "Työ ja talous"). */
+            standLine: z.string().min(1),
+            /** The theme's own id, which its goals point at. */
+            theme: kebab,
+            /** Place in the campaign story: what the rest stands on, one of its pillars, or what they carry. */
+            tier: z.enum(['foundation', 'pillar', 'goal']),
+        }),
+        z.object({
+            ...goalPageBase,
+            emphasis: z.string().min(1),
+            /** The word the hero sets ahead of the emphasis when it differs from the short `title` used in links. */
+            heroTitle: z.string().min(1).optional(),
+            kind: z.literal('hub'),
+            /** One sentence under the title. */
+            lede: z.string().min(1),
+            /** A paragraph ahead of the body. */
+            storyShort: z.string().min(1).optional(),
+        }),
+        z.object({ ...goalPageBase, kind: z.literal('fiscal') }),
+    ]),
+})
+
+export const collections = { goals, newsletters, posts }
