@@ -177,8 +177,8 @@ export interface GoalsGoalPage {
     goal: GoalsUnit<'goal'>
     /** The other goals of the same theme, in order, each linked to its page. */
     others: GoalsLink[]
-    /** The goal's theme; `href` is its section on the hub, left out when this language has no hub. */
-    theme: { href?: string; title: string }
+    /** The goal's theme; `href` is its section on the hub, left out when this language has no hub. `hero` is its own banner photo, when it has one. */
+    theme: { hero?: { alt: string; heroImage: string; mobileHeroImage?: string }; href?: string; title: string }
 }
 
 /** The page of one goal in one language, or undefined when that language does not build it. */
@@ -191,7 +191,18 @@ export function goalsGoalPage(site: GoalsSite, unitId: string): GoalsGoalPage | 
         goal && {
             goal,
             others: theme.goals.filter((each) => each !== goal).map(goalLink),
-            theme: { href: goalsThemeHref(site, theme), title: theme.theme.title },
+            theme: {
+                hero:
+                    theme.theme.heroImage && theme.theme.heroAlt
+                        ? {
+                              alt: theme.theme.heroAlt,
+                              heroImage: theme.theme.heroImage,
+                              mobileHeroImage: theme.theme.mobileHeroImage,
+                          }
+                        : undefined,
+                href: goalsThemeHref(site, theme),
+                title: theme.theme.title,
+            },
         }
     )
 }

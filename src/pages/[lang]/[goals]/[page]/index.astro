@@ -238,16 +238,16 @@ const meta = goalPage
 {
     meta && (
         <PageLayout
-            alt={goalsHero.alt[lang]}
+            alt={goalPage?.theme.hero?.alt ?? goalsHero.alt[lang]}
             breadcrumbName={page.kind === 'all' ? t.fullTextTitle : title}
             breadcrumbParent={hubHref ? 'goals' : 'home'}
             description={meta.description}
             eyebrow={goalPage?.theme.title ?? section}
-            heroImage={goalsHero.heroImage}
+            heroImage={goalPage?.theme.hero?.heroImage ?? goalsHero.heroImage}
             intro={goalPage?.goal.summary ?? heading.intro}
             lang={lang}
             longTitle={Boolean(goalPage)}
-            mobileHeroImage={goalsHero.mobileHeroImage}
+            mobileHeroImage={goalPage?.theme.hero ? goalPage.theme.hero.mobileHeroImage : goalsHero.mobileHeroImage}
             pageTitle={meta.pageTitle}
             plated
             title={title}

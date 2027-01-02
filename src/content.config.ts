@@ -184,7 +184,13 @@ const goals = defineCollection({
         }),
         z.object({
             ...goalUnitBase,
+            /** Alt text of the theme's banner photo; needed when `heroImage` is set. */
+            heroAlt: z.string().min(1).optional(),
+            /** Banner photo of the theme's goal pages; the goals section's own photo when left out. */
+            heroImage: z.string().min(1).optional(),
             kind: z.literal('theme'),
+            /** Landscape crop of `heroImage` for narrow screens. */
+            mobileHeroImage: z.string().min(1).optional(),
             /** Which of the three pillars a theme of tier `pillar` is; null for the other tiers. */
             pillar: z
                 .union([z.literal(1), z.literal(2), z.literal(3)])
