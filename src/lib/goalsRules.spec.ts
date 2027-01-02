@@ -136,11 +136,8 @@ describe('structureProblems', () => {
         expect(problems).toContain('fi: order 1 is used twice in theme "theme-a"')
         expect(problems).toContain('fi: fragment id "goal-a" (anchor, alias or commitment id) is used twice')
         expect(
-            structureProblems([...valid, theme({ anchor: 'b', order: 2, slug: 'theme-a', theme: 'b', unit: 'b' })])
-        ).toContain('fi: slug "theme-a" is used twice')
-        expect(
             structureProblems([...valid, goal({ anchor: 'g2', commitments: [], order: 2, slug: 'goal-a', unit: 'g2' })])
-        ).toContain('fi: slug "goal-a" is used twice')
+        ).toContain('fi: goal slug "goal-a" is used twice')
         expect(structureProblems([theme(), goal({ slug: 'kaikki' })], { fi: ['kaikki', 'laskelma'] })).toEqual([
             'goal-a/fi.md: slug "kaikki" is taken by a fixed goals page',
         ])
@@ -222,12 +219,6 @@ describe('structureProblems', () => {
             'fi: 2 themes of tier "goal" (theme-a/fi.md, c/fi.md)',
             'fi: pillar 1 is used by several themes',
         ])
-    })
-
-    it('rejects a theme slug taken by a fixed page', () => {
-        expect(structureProblems([theme({ slug: 'laskelma' })], { fi: ['kaikki', 'laskelma'] })).toContain(
-            'theme-a/fi.md: slug "laskelma" is taken by a fixed goals page'
-        )
     })
 })
 
@@ -314,7 +305,6 @@ describe('editorialProblems', () => {
                 description: 'liian lyhyt',
                 question: 'Ei kysymys',
                 sloganLine: 'Jotain muuta.',
-                slug: 'teema-2027',
             }),
         ])
 
@@ -325,7 +315,6 @@ describe('editorialProblems', () => {
                 'theme-a/fi.md: answer is 10 words (expected 60–90)',
                 'theme-a/fi.md: question does not end with "?"',
                 'theme-a/fi.md: sloganLine does not start with "Omilla ehdoillamme tarkoittaa, että"',
-                'theme-a/fi.md: slug "teema-2027" carries a four-digit year',
                 'theme-a/fi.md: body has a heading; a theme body is the lede only',
             ])
         )

@@ -4,10 +4,10 @@ import { goalsGoalPath, type GoalsSite, type GoalsTheme, type GoalsUnit } from '
 import { goalsFiscalPath, goalsHubPath } from './goalsRoutes'
 
 /*
- * The goals as plain Markdown (.agents/specs/goals/spec.md): `/fi/tavoitteet.md` and one
- * file per theme, built from the same units as the pages so the two cannot drift. Meant
- * for readers who paste the text elsewhere and for AI assistants, so every goal carries
- * the address of its own page and its sources as footnote definitions.
+ * The goals as plain Markdown (.agents/specs/goals/spec.md): `/fi/tavoitteet.md`, built
+ * from the same units as the pages so the two cannot drift. Meant for readers who paste
+ * the text elsewhere and for AI assistants, so every goal carries the address of its own
+ * page and its sources as footnote definitions.
  */
 
 const heading = (level: number, text: string): string => `${'#'.repeat(level)} ${text}`
@@ -49,26 +49,13 @@ export function goalMarkdown(goal: GoalsUnit<'goal'>, level: number, origin: str
     ])
 }
 
-/**
- * One theme with its goals. The theme's heading is at `level` and opens with the tier
- * label ("Pilari yksi: Talous toimivaksi"); the goals are one level below.
- */
-function themeMarkdown(theme: GoalsTheme, level: number, origin: string, site: GoalsSite): string {
-    const t = goalsLabels[site.lang]
-    const { linkLine, pillar, sloganLine, tier, title } = theme.theme
-    const goals = theme.goals.map((goal) => goalMarkdown(goal, level + 1, origin, site))
-
-    return blocks([
-        heading(level, `${t.tier(tier, pillar)}: ${title}`),
-        `*${sloganLine ?? linkLine}*`,
-        theme.theme.body,
-        heading(level + 1, theme.theme.question),
-        theme.theme.answer,
-        ...goals,
-        theme.theme.also.length > 0 && heading(level + 1, t.also),
-        theme.theme.also.map((item) => `- ${item}`).join('\n'),
+/** One theme as an h2 with its stand line, then its goals in full, one level below. */
+const themeMarkdown = (theme: GoalsTheme, origin: string, site: GoalsSite): string =>
+    blocks([
+        heading(2, theme.theme.title),
+        `*${theme.theme.standLine}*`,
+        ...theme.goals.map((goal) => goalMarkdown(goal, 3, origin, site)),
     ])
-}
 
 const pageUnit = (unit: GoalsUnit<'fiscal'> | undefined): string | undefined =>
     unit &&
@@ -77,10 +64,6 @@ const pageUnit = (unit: GoalsUnit<'fiscal'> | undefined): string | undefined =>
         scopeFootnotes(shiftMarkdownHeadings(unit.body, 1), unit.anchor),
         unit.sources.map((source) => sourceLine(unit.anchor, source)).join('\n'),
     ])
-
-/** One theme as its own file, e.g. `/fi/tavoitteet/<slug>.md`. */
-export const themeFileMarkdown = (theme: GoalsTheme, origin: string, site: GoalsSite): string =>
-    `${themeMarkdown(theme, 1, origin, site)}\n`
 
 /** The whole text in the order of the full-text page. Undefined when the language is not complete. */
 export function goalsFileMarkdown(site: GoalsSite, origin: string): string | undefined {
@@ -99,7 +82,7 @@ export function goalsFileMarkdown(site: GoalsSite, origin: string): string | und
             .join(' · '),
         hub.storyShort,
         hub.body,
-        ...site.themes.map((theme) => themeMarkdown(theme, 2, origin, site)),
+        ...site.themes.map((theme) => themeMarkdown(theme, origin, site)),
         pageUnit(site.fiscal),
     ])}\n`
 }

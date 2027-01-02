@@ -23,7 +23,7 @@ export const GOALS_ALL_SEGMENTS: Record<Lang, string> = { en: 'full-text', fi: '
 /** Hub path with the site's trailing slash, e.g. `/fi/tavoitteet/`. */
 export const goalsHubPath = (lang: Lang): string => `/${lang}/${GOALS_SEGMENTS[lang]}/`
 
-/** A page under the hub (theme, fiscal or full text), e.g. `/fi/tavoitteet/laskelma/`. */
+/** A page under the hub (goal, fiscal or full text), e.g. `/fi/tavoitteet/laskelma/`. */
 export const goalsSubPath = (lang: Lang, segment: string): string => `${goalsHubPath(lang)}${segment}/`
 
 export const goalsFiscalPath = (lang: Lang): string => goalsSubPath(lang, GOALS_FISCAL_SEGMENTS[lang])
@@ -33,10 +33,6 @@ export const goalsAllPath = (lang: Lang): string => goalsSubPath(lang, GOALS_ALL
 /** Whole text as Markdown, e.g. `/fi/tavoitteet.md`. */
 export const goalsMarkdownPath = (lang: Lang): string => `/${lang}/${GOALS_SEGMENTS[lang]}.md`
 
-/** One theme as Markdown, e.g. `/fi/tavoitteet/digitaalinen-itsenaisyys.md`. */
-export const goalsThemeMarkdownPath = (lang: Lang, slug: string): string =>
-    `/${lang}/${GOALS_SEGMENTS[lang]}/${slug}.md`
-
 /** Whole text as PDF, written after the build by scripts/goals-pdf.ts, e.g. `/fi/tavoitteet.pdf`. */
 export const goalsPdfPath = (lang: Lang): string => `/${lang}/${GOALS_SEGMENTS[lang]}.pdf`
 
@@ -44,10 +40,6 @@ const PILLAR_ANCHORS: Record<Lang, string> = { en: 'pillar', fi: 'pilari', sv: '
 
 /** Fragment id of a pillar's block on the home and election pages, e.g. `pilari-2`. */
 export const goalsPillarAnchor = (lang: Lang, pillar: number): string => `${PILLAR_ANCHORS[lang]}-${pillar}`
-
-/** A pillar's block on the home page, where its theme page links back to: `/fi/#pilari-2`. */
-export const goalsPillarHomePath = (lang: Lang, pillar: number): string =>
-    `/${lang}/#${goalsPillarAnchor(lang, pillar)}`
 
 const GOALS_PATH = new RegExp(
     `^/(?:${Object.entries(GOALS_SEGMENTS)

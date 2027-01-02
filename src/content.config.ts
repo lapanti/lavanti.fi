@@ -195,8 +195,6 @@ const goals = defineCollection({
             question: z.string().min(1),
             /** Tier `goal` only. Which of the two lines a tier takes is a rule in src/lib/goalsRules.ts. */
             sloganLine: z.string().min(1).optional(),
-            /** Localised URL segment; defaults to the unit id. */
-            slug: kebab.optional(),
             standLine: z.string().min(1),
             /** The theme's own id, which its goals point at. */
             theme: kebab,

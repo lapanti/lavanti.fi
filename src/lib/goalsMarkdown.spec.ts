@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { goalsUnits } from '../../tests/goalsFixtures'
 import { buildGoalsSites } from './goals'
-import { goalMarkdown, goalsFileMarkdown, shiftMarkdownHeadings, themeFileMarkdown } from './goalsMarkdown'
+import { goalMarkdown, goalsFileMarkdown, shiftMarkdownHeadings } from './goalsMarkdown'
 
 const ORIGIN = 'https://lavanti.fi/'
 const sites = buildGoalsSites(goalsUnits())
@@ -63,34 +63,6 @@ describe('goalMarkdown', () => {
     })
 })
 
-describe('themeFileMarkdown', () => {
-    const markdown = themeFileMarkdown(sites.fi.themes[0], ORIGIN, sites.fi)
-
-    it('renders the theme as a document of its own', () => {
-        expect(
-            markdown.startsWith(
-                '# Pilari yksi: Title of one\n\n*Digitaalisesti itsenäinen Suomi tarvitsee tämän pilarin.*'
-            )
-        ).toBe(true)
-        expect(markdown).toContain('## What does this theme change?\n\nThe direct answer.')
-        expect(markdown).toContain('## Title of goal-a')
-        expect(markdown.indexOf('## Title of goal-a')).toBeLessThan(markdown.indexOf('## Title of goal-b'))
-        expect(markdown.endsWith('## Lisäksi\n\n- A minor measure.\n')).toBe(true)
-    })
-
-    it('opens the goal theme with its slogan line', () => {
-        expect(themeFileMarkdown(sites.fi.themes[1], ORIGIN, sites.fi)).toContain(
-            '# Määränpää: Title of two\n\n*Omilla ehdoillamme tarkoittaa, että päätämme itse.*'
-        )
-    })
-
-    it('leaves out the also list when the theme has none', () => {
-        const theme = { ...sites.fi.themes[0], theme: { ...sites.fi.themes[0].theme, also: [] } }
-
-        expect(themeFileMarkdown(theme, ORIGIN, sites.fi)).not.toContain('Lisäksi')
-    })
-})
-
 describe('goalsFileMarkdown', () => {
     const markdown = goalsFileMarkdown(sites.fi, ORIGIN)!
 
@@ -130,11 +102,17 @@ describe('goalsFileMarkdown', () => {
         expect(withSources).toContain('[^the-fiscal-1]: Ministry, A survey. https://example.com/survey')
     })
 
+    it('gives each theme its title and stand line, then its goals in full', () => {
+        expect(markdown).toContain('## Title of one\n\n*Stand of one.*\n\n### Title of goal-a\n')
+        expect(markdown).not.toContain('The direct answer.')
+    })
+
     it('follows the order of the full-text page and nests the headings', () => {
         const order = [
-            '## Pilari yksi: Title of one',
+            '## Title of one',
             '### Title of goal-a',
-            '## Määränpää: Title of two',
+            '### Title of goal-b',
+            '## Title of two',
             '## Title of the-fiscal',
             '### Section',
         ].map((line) => markdown.indexOf(`\n${line}\n`))

@@ -37,11 +37,6 @@ export type GoalsUnit<K extends GoalsKind = GoalsKind> = Extract<GoalsData, { ki
 export interface GoalsTheme {
     /** The theme's goals that exist in this language, by `order`. */
     goals: GoalsUnit<'goal'>[]
-    /** The theme's id, the same in every language. */
-    id: string
-    path: string
-    /** URL segment in this language. */
-    slug: string
     theme: GoalsUnit<'theme'>
 }
 
@@ -62,7 +57,7 @@ export interface GoalsSite {
 }
 
 /** A goals page, identified the same way in every language. */
-export type GoalsPage = { id: string; kind: 'goal' | 'theme' } | { kind: 'all' | 'fiscal' | 'hub' }
+export type GoalsPage = { id: string; kind: 'goal' } | { kind: 'all' | 'fiscal' | 'hub' }
 
 export const toGoalsUnit = (entry: CollectionEntry<'goals'>): GoalsUnit => ({
     ...entry.data,
@@ -93,7 +88,6 @@ export function buildGoalsSite(units: GoalsUnit[], lang: Lang): GoalsSite {
     const themes = themeUnits.flatMap((shared): GoalsTheme[] => {
         const theme = mine.filter(isKind('theme')).find((unit) => unit.unit === shared.unit)
         if (!theme) return []
-        const slug = theme.slug ?? theme.unit
 
         return [
             {
@@ -101,9 +95,6 @@ export function buildGoalsSite(units: GoalsUnit[], lang: Lang): GoalsSite {
                     .filter(isKind('goal'))
                     .filter((goal) => goal.theme === theme.theme)
                     .toSorted(byOrder),
-                id: theme.theme,
-                path: goalsSubPath(lang, slug),
-                slug,
                 theme,
             },
         ]
@@ -146,7 +137,6 @@ export function goalsPagePath(site: GoalsSite, page: GoalsPage): string | undefi
 
         return goal && goalsGoalPath(goal)
     }
-    if (page.kind === 'theme') return site.themes.find((theme) => theme.id === page.id)?.path
     if (page.kind === 'fiscal') return site.fiscal ? goalsFiscalPath(site.lang) : undefined
     if (!site.complete) return undefined
 
@@ -210,7 +200,6 @@ export function goalsGoalPage(site: GoalsSite, unitId: string): GoalsGoalPage | 
 export const goalsPages = (site: GoalsSite): GoalsPage[] => [
     ...(site.complete ? ([{ kind: 'hub' }, { kind: 'all' }] as const) : []),
     ...(site.fiscal ? ([{ kind: 'fiscal' }] as const) : []),
-    ...site.themes.map((theme) => ({ id: theme.id, kind: 'theme' as const })),
     ...goalsOfSite(site).map((goal) => ({ id: goal.unit, kind: 'goal' as const })),
 ]
 
@@ -264,7 +253,6 @@ export function goalsPageHead(
 /** Title of a page as its h1 shows it; the hub and the full-text page add the slogan or a suffix themselves. */
 export function goalsPageTitle(site: GoalsSite, page: GoalsPage): string {
     if (page.kind === 'goal') return goalOf(site, page.id)?.title ?? ''
-    if (page.kind === 'theme') return site.themes.find((theme) => theme.id === page.id)?.theme.title ?? ''
     if (page.kind === 'fiscal') return site.fiscal?.title ?? ''
 
     return site.hub?.title ?? ''
@@ -301,7 +289,7 @@ export interface GoalsLlmsLink {
 }
 
 /**
- * The goals pages as llms.txt entries: the hub, each theme, each goal and the fiscal page.
+ * The goals pages as llms.txt entries: the hub, each goal's page and the fiscal page.
  * The full-text page repeats them and is left out. Empty while the section is noindex.
  */
 export const goalsLlmsLinks = (sites: GoalsSites, indexable: boolean = GOALS_INDEXABLE): GoalsLlmsLink[] =>
@@ -316,7 +304,6 @@ export const goalsLlmsLinks = (sites: GoalsSites, indexable: boolean = GOALS_IND
 
               return [
                   ...link({ kind: 'hub' }, site.hub?.description),
-                  ...site.themes.flatMap((theme) => link({ id: theme.id, kind: 'theme' }, theme.theme.description)),
                   ...goalsOfSite(site).flatMap((goal) => link({ id: goal.unit, kind: 'goal' }, goal.summary)),
                   ...link({ kind: 'fiscal' }, site.fiscal?.description),
               ]

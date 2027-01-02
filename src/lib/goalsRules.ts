@@ -129,7 +129,7 @@ const duplicates = (values: string[]): string[] => [
 
 const filled = (value: unknown): boolean => str(value).trim() !== ''
 
-/** URL segment of a unit's page: its `slug`, else the unit id. */
+/** URL segment of a goal's page: its `slug`, else the unit id. */
 const slugOf = (unit: RuleUnit): string => str(unit.slug) || unit.unit
 
 /** A theme's tier, its pillar number and the line its tier takes. */
@@ -155,7 +155,7 @@ function themeTierProblems(theme: RuleUnit): string[] {
 
 /**
  * Problems that leave the build without a coherent set of pages. `reservedSlugs` holds,
- * per language, the segments a page slug may not take (the fiscal and full-text pages).
+ * per language, the segments a goal slug may not take (the fiscal and full-text pages).
  */
 export function structureProblems(units: RuleUnit[], reservedSlugs: Record<string, string[]> = {}): string[] {
     const problems: string[] = []
@@ -203,12 +203,11 @@ export function structureProblems(units: RuleUnit[], reservedSlugs: Record<strin
                 `${lang}: ${featured.length} goals are featured (max ${GOALS_FEATURED_MAX}: ${featured.map(ref).join(', ')})`
             )
 
-        /* Themes and goals share one path level under the hub. */
-        const pages = mine.filter((unit) => unit.kind === 'theme' || unit.kind === 'goal')
-        for (const slug of duplicates(pages.map(slugOf))) problems.push(`${lang}: slug "${slug}" is used twice`)
-        for (const page of pages) {
-            if ((reservedSlugs[lang] ?? []).includes(slugOf(page)))
-                problems.push(`${ref(page)}: slug "${slugOf(page)}" is taken by a fixed goals page`)
+        const goals = mine.filter((unit) => unit.kind === 'goal')
+        for (const slug of duplicates(goals.map(slugOf))) problems.push(`${lang}: goal slug "${slug}" is used twice`)
+        for (const goal of goals) {
+            if ((reservedSlugs[lang] ?? []).includes(slugOf(goal)))
+                problems.push(`${ref(goal)}: slug "${slugOf(goal)}" is taken by a fixed goals page`)
         }
 
         for (const id of duplicates(mine.flatMap(fragmentIds)))
@@ -304,8 +303,6 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
                 ...also,
             ].join(' ')
         )
-        const slug = str(unit.slug)
-
         found.push(
             range('unit', total, THEME_WORDS, 'words'),
             range('answer', countWords(str(unit.answer)), THEME_ANSWER_WORDS, 'words')
@@ -320,8 +317,6 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
             for (const word of FOUNDATION_LINK_LINE_FI.filter((each) => linkLine.includes(each)))
                 found.push(`linkLine of the foundation mentions "${word}"; it states the precondition only`)
         }
-        /* scripts/checks/seo.sh: a year in a slug dates the URL. */
-        if (/\d{4}/.test(slug)) found.push(`slug "${slug}" carries a four-digit year`)
         if (/^#{1,6} /m.test(body)) found.push('body has a heading; a theme body is the lede only')
     }
 

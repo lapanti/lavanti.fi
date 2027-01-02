@@ -22,7 +22,7 @@ export const goalFileRef = (filePath: string): { lang: Lang; unit: string } => (
 export function goalsLoader({ base, name }: { base: string; name: string }): Loader {
     const inner = glob({
         base,
-        /* The default id is the frontmatter `slug`, which a theme may set and two languages may share. */
+        /* The default id is the frontmatter `slug`, which a goal may set and two languages may share. */
         generateId: ({ entry }) => entry.replace(/\.md$/, ''),
         pattern: '*/{fi,sv,en}.md',
     })

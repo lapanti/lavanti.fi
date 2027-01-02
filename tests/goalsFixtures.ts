@@ -40,7 +40,7 @@ export const goalUnit = (unit: string, theme: string, order: number, lang: Lang 
 })
 
 /** A theme of tier `pillar`, pillar 1. */
-export const themeUnit = (theme: string, order: number, lang: Lang = 'fi', slug?: string): GoalsUnit<'theme'> => ({
+export const themeUnit = (theme: string, order: number, lang: Lang = 'fi'): GoalsUnit<'theme'> => ({
     ...base(theme, lang),
     also: ['A minor measure.'],
     answer: 'The direct answer.',
@@ -50,7 +50,6 @@ export const themeUnit = (theme: string, order: number, lang: Lang = 'fi', slug?
     order,
     pillar: 1,
     question: 'What does this theme change?',
-    slug,
     standLine: `Stand of ${theme}.`,
     theme,
     tier: 'pillar',
@@ -91,11 +90,11 @@ export const goalsUnits = (): GoalsUnit[] => [
     hubUnit(),
     fiscalUnit(),
     goalThemeUnit('two', 2),
-    themeUnit('one', 1, 'fi', 'yksi'),
+    themeUnit('one', 1),
     { ...goalUnit('goal-b', 'one', 2), ai: true },
     goalUnit('goal-a', 'one', 1),
     { ...goalUnit('goal-c', 'two', 1), ai: true, updatedDate: '2026-12-10' },
-    themeUnit('one', 1, 'sv', 'ett'),
+    themeUnit('one', 1, 'sv'),
     goalUnit('goal-a', 'one', 1, 'sv'),
     goalUnit('goal-b', 'one', 2, 'sv'),
 ]

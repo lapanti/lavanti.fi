@@ -9,10 +9,6 @@ import GoalsDownloads from '../../../../components/goals/GoalsDownloads.astro'
 import GoalsFiscalSummary from '../../../../components/goals/GoalsFiscalSummary.astro'
 import GoalsLinkList from '../../../../components/goals/GoalsLinkList.astro'
 import GoalsSources from '../../../../components/goals/GoalsSources.astro'
-import GoalsTheme from '../../../../components/goals/GoalsTheme.astro'
-import GoalsThemeNav from '../../../../components/goals/GoalsThemeNav.astro'
-import GoalsTierBand from '../../../../components/goals/GoalsTierBand.astro'
-import { goalsTone } from '../../../../components/goals/tones'
 import Plate from '../../../../components/Plate.astro'
 import { goalsHero, goalsLabels } from '../../../../content/goals'
 import { LANGS } from '../../../../content/nav'
@@ -27,19 +23,13 @@ import {
     goalsPageTitle,
     splitFiscalSummary,
 } from '../../../../lib/goals'
-import {
-    GOALS_SEGMENTS,
-    goalsMarkdownPath,
-    goalsPdfPath,
-    goalsPillarHomePath,
-    goalsThemeMarkdownPath,
-} from '../../../../lib/goalsRoutes'
+import { GOALS_SEGMENTS, goalsMarkdownPath, goalsPdfPath } from '../../../../lib/goalsRoutes'
 import { WEBPAGE } from '../../../../lib/jsonld'
 
 /*
- * The pages under the goals hub (.agents/specs/goals/spec.md): one per goal, one per theme,
- * the fiscal page and the full-text page, which is also what the PDF is printed from. A language gets
- * a page only when every unit the page needs exists in it.
+ * The pages under the goals hub (.agents/specs/goals/spec.md): one per goal, the fiscal page
+ * and the full-text page, which is also what the PDF is printed from. A language gets a page
+ * only when every unit the page needs exists in it.
  */
 export async function getStaticPaths() {
     const sites = await getGoalsSites()
@@ -74,44 +64,18 @@ const fiscalHref = goalsPagePath(site, { kind: 'fiscal' })
 const fiscalSummary = page.kind === 'fiscal' && site.fiscal ? splitFiscalSummary(site.fiscal.html) : undefined
 const title = goalsPageTitle(site, page)
 
-const themeIndex = page.kind === 'theme' ? site.themes.findIndex((theme) => theme.id === page.id) : -1
-const theme = site.themes[themeIndex]
-const neighbour = (index: number) => {
-    const other = site.themes[index]
-
-    return other && { href: other.path, title: other.theme.title }
-}
-
-const tierLabel = theme && t.tier(theme.theme.tier, theme.theme.pillar)
-/* A pillar's page links back to the pillar's block on the home page, whose tone its band carries. */
-const pillarHome = theme?.theme.pillar &&
-    tierLabel && { href: goalsPillarHomePath(lang, theme.theme.pillar), label: t.pillarHome(tierLabel) }
-
 const goalPage = page.kind === 'goal' ? goalsGoalPage(site, page.id) : undefined
-const unit =
-    page.kind === 'theme'
-        ? theme?.theme
-        : page.kind === 'fiscal'
-          ? site.fiscal
-          : page.kind === 'goal'
-            ? undefined
-            : site.hub
+const unit = page.kind === 'fiscal' ? site.fiscal : page.kind === 'all' ? site.hub : undefined
 const heading =
     page.kind === 'all'
-        ? { eyebrow: section, intro: site.hub?.lede, pageTitle: `${title}: ${t.fullTextTitle}` }
-        : page.kind === 'theme' && theme
-          ? {
-                eyebrow: tierLabel,
-                intro: theme.theme.sloganLine ?? theme.theme.linkLine,
-                pageTitle: `${title} | ${section}`,
-            }
-          : { eyebrow: section, intro: undefined, pageTitle: `${title} | ${section}` }
+        ? { intro: site.hub?.lede, pageTitle: `${title}: ${t.fullTextTitle}` }
+        : { intro: undefined, pageTitle: `${title} | ${section}` }
 /* A goal's page has no banner: its first plate carries the h1, and the summary is the meta description. */
 const meta = goalPage
     ? { description: goalPage.goal.summary, pageTitle: heading.pageTitle }
     : unit && {
           description: unit.description,
-          pageTitle: (page.kind !== 'all' && unit.pageTitle) || heading.pageTitle,
+          pageTitle: (page.kind === 'fiscal' && unit.pageTitle) || heading.pageTitle,
       }
 ---
 
@@ -132,6 +96,19 @@ const meta = goalPage
 
     .goals-all > :first-child .goals-all-heading {
         margin-top: 0;
+    }
+
+    .goals-all-theme {
+        max-width: 672px;
+    }
+
+    .goals-all-stand {
+        color: var(--colorsDarkGreen);
+        font-family: var(--textFontFamily);
+        font-size: 1.1875rem;
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0;
     }
 
     .goals-all-story {
@@ -181,10 +158,6 @@ const meta = goalPage
         font-weight: 700;
         padding-block: 0.625rem;
         text-underline-offset: 0.1875rem;
-    }
-
-    .goals-back a + a {
-        margin-left: 1.5rem;
     }
 
     @media (min-width: 769px) {
@@ -248,6 +221,11 @@ const meta = goalPage
             max-width: none !important;
         }
 
+        .goals-all-theme {
+            break-before: page;
+            max-width: none;
+        }
+
         .goals-all-heading {
             break-after: avoid;
             font-size: 1.5rem;
@@ -284,7 +262,7 @@ const meta = goalPage
             breadcrumbName={page.kind === 'all' ? t.fullTextTitle : title}
             breadcrumbParent={hubHref ? 'goals' : 'home'}
             description={meta.description}
-            eyebrow={heading.eyebrow}
+            eyebrow={section}
             heroImage={goalsHero.heroImage}
             intro={heading.intro}
             lang={lang}
@@ -323,31 +301,6 @@ const meta = goalPage
                     )}
                 </Fragment>
             )}
-            {page.kind === 'theme' && theme && (
-                <Fragment>
-                    <GoalsTierBand
-                        home={pillarHome || undefined}
-                        stand={theme.theme.standLine}
-                        tone={goalsTone(theme.theme.tier, theme.theme.pillar)}
-                    />
-                    <Plate ground="white">
-                        <GoalsTheme fiscalHref={fiscalHref} lang={lang} mode="page" theme={theme} />
-                    </Plate>
-                    <Plate ground="sand">
-                        <GoalsThemeNav
-                            lang={lang}
-                            next={neighbour(themeIndex + 1)}
-                            previous={neighbour(themeIndex - 1)}
-                        />
-                        <p class="goals-back">
-                            {hubHref && <a href={hubHref}>{section}</a>}
-                            <a data-astro-prefetch="false" href={goalsThemeMarkdownPath(lang, theme.slug)}>
-                                {t.downloadMarkdown}
-                            </a>
-                        </p>
-                    </Plate>
-                </Fragment>
-            )}
             {page.kind === 'fiscal' && site.fiscal && (
                 <Plate ground="white">
                     <GoalsAliases ids={[site.fiscal.anchor, ...site.fiscal.aliases]} />
@@ -383,12 +336,21 @@ const meta = goalPage
                         <div class="goals-all">
                             {site.hub?.storyShort && <p class="goals-all-story">{site.hub.storyShort}</p>}
                             {site.themes.map((each) => (
-                                <GoalsTheme
-                                    fiscalHref={site.fiscal && `#${site.fiscal.anchor}`}
-                                    lang={lang}
-                                    mode="section"
-                                    theme={each}
-                                />
+                                <section class="goals-all-theme">
+                                    <GoalsAliases ids={each.theme.aliases} />
+                                    <h2 class="goals-all-heading" id={each.theme.anchor}>
+                                        {each.theme.title}
+                                    </h2>
+                                    <p class="goals-all-stand">{each.theme.standLine}</p>
+                                    {each.goals.map((goal) => (
+                                        <GoalBlock
+                                            fiscalHref={site.fiscal && `#${site.fiscal.anchor}`}
+                                            goal={goal}
+                                            lang={lang}
+                                            level={3}
+                                        />
+                                    ))}
+                                </section>
                             ))}
                             {site.fiscal && (
                                 <section>

@@ -147,16 +147,20 @@ describe('checkGoals', () => {
             dir,
             'a-theme',
             { anchor: 'a-theme', kind: 'theme', order: 1, theme: 'a-theme' },
-            {
-                'fi.md': '---\ntitle: Teema\nslug: kaikki\n---\nLyhyt.',
-            }
+            { 'fi.md': '---\ntitle: Teema\n---\n' }
+        )
+        writeUnit(
+            dir,
+            'a-goal',
+            { anchor: 'a-goal', kind: 'goal', order: 1, theme: 'a-theme' },
+            { 'fi.md': '---\ntitle: Tavoite\nsummary: Lyhyesti.\nslug: kaikki\n---\nLyhyt.' }
         )
 
         const problems = checkGoals(dir)
 
         expect(problems).toContain('a-theme/fi.md: "standLine" is missing or empty')
-        expect(problems).toContain('a-theme/fi.md: slug "kaikki" is taken by a fixed goals page')
-        expect(problems.some((problem) => problem.includes('description length'))).toBe(true)
+        expect(problems).toContain('a-goal/fi.md: slug "kaikki" is taken by a fixed goals page')
+        expect(problems.some((problem) => problem.startsWith('a-goal/fi.md: body is 1 words'))).toBe(true)
     })
 })
 

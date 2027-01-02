@@ -10,12 +10,7 @@ import type { Lang } from './nav'
 export type GoalsTier = 'foundation' | 'goal' | 'pillar'
 export type GoalsPillar = 1 | 2 | 3
 
-/** Ground and ink of a pillar, the same tone as its block on the home page (frontPage/Pillar.astro). */
-export const goalsPillarTones: Record<GoalsPillar, 'aqua' | 'oat' | 'peach'> = { 1: 'oat', 2: 'peach', 3: 'aqua' }
-
 interface GoalsLabels {
-    /** "Lisäksi": the theme's minor measures. */
-    also: string
     /** "Mitä teen eduskunnassa": the numbered commitments. */
     commitments: string
     /** Announced to screen readers after the copy-link control copied the address. */
@@ -33,14 +28,8 @@ interface GoalsLabels {
     fullTextTitle: string
     /** Heading of the goals list in the home page's block of the goal theme. */
     goalThemeGoals: string
-    /** Accessible name of the jump list on a theme page. */
-    jumpList: string
-    next: string
     /** Heading of the goals list in a pillar block of the home and election pages; Finnish names the pillar. */
     pillarGoals: (pillar: GoalsPillar) => string
-    /** Link from a pillar's theme page back to the pillar on the home page: "Pilari yksi etusivulla". */
-    pillarHome: (tier: string) => string
-    previous: string
     /** "Hinta" */
     price: string
     /** "Näyttö": what the candidate has already done. */
@@ -55,20 +44,10 @@ interface GoalsLabels {
     sources: string
     /** Accessible name of a wide table's scroll container. */
     table: string
-    /** Accessible name of the previous/next links. */
-    themeNav: string
-    /** Tier label of a theme: the eyebrow of its page and its full-text section. */
-    tier: (tier: GoalsTier, pillar: GoalsPillar | null) => string
     updated: string
     /** "Miksi" */
     why: string
 }
-
-/** `pillars`: the bare word, then the three numbered pillars, worded as the home page's Pillar eyebrows. */
-const tierLabel =
-    (foundation: string, pillars: [string, string, string, string], goal: string): GoalsLabels['tier'] =>
-    (tier, pillar) =>
-        tier === 'pillar' ? pillars[pillar ?? 0] : tier === 'goal' ? goal : foundation
 
 /** The Finnish pillar lists are headed by the pillar's subject: economy, education, freedom. */
 const PILLAR_GOALS_FI: Record<GoalsPillar, string> = {
@@ -79,7 +58,6 @@ const PILLAR_GOALS_FI: Record<GoalsPillar, string> = {
 
 export const goalsLabels: Record<Lang, GoalsLabels> = {
     en: {
-        also: 'Also',
         commitments: 'What I will do in Parliament',
         copied: 'Link copied',
         copyLink: (title) => `Copy link to the goal: ${title}`,
@@ -90,11 +68,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         fullText: 'Read all goals on one page',
         fullTextTitle: 'full text',
         goalThemeGoals: 'My goals in this theme',
-        jumpList: 'On this page',
-        next: 'Next',
         pillarGoals: () => 'My goals in this pillar',
-        pillarHome: (tier) => `${tier} on the front page`,
-        previous: 'Previous',
         price: 'Cost',
         proof: 'Track record',
         related: 'Read more',
@@ -102,13 +76,10 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         source: 'Source',
         sources: 'Sources',
         table: 'Table',
-        themeNav: 'Other themes',
-        tier: tierLabel('Foundation', ['Pillar', 'Pillar one', 'Pillar two', 'Pillar three'], 'The goal'),
         updated: 'Updated',
         why: 'Why',
     },
     fi: {
-        also: 'Lisäksi',
         commitments: 'Mitä teen eduskunnassa',
         copied: 'Linkki kopioitu',
         copyLink: (title) => `Kopioi linkki tavoitteeseen: ${title}`,
@@ -119,11 +90,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         fullText: 'Lue kaikki tavoitteet yhdeltä sivulta',
         fullTextTitle: 'koko teksti',
         goalThemeGoals: 'Tavoitteeni tässä teemassa',
-        jumpList: 'Tällä sivulla',
-        next: 'Seuraava',
         pillarGoals: (pillar) => PILLAR_GOALS_FI[pillar],
-        pillarHome: (tier) => `${tier} etusivulla`,
-        previous: 'Edellinen',
         price: 'Hinta',
         proof: 'Näyttö',
         related: 'Lue lisää',
@@ -131,13 +98,10 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         source: 'Lähde',
         sources: 'Lähteet',
         table: 'Taulukko',
-        themeNav: 'Muut teemat',
-        tier: tierLabel('Perusta', ['Pilari', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme'], 'Määränpää'),
         updated: 'Päivitetty',
         why: 'Miksi',
     },
     sv: {
-        also: 'Dessutom',
         commitments: 'Det här gör jag i riksdagen',
         copied: 'Länken kopierad',
         copyLink: (title) => `Kopiera länk till målet: ${title}`,
@@ -148,11 +112,7 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         fullText: 'Läs alla mål på en sida',
         fullTextTitle: 'hela texten',
         goalThemeGoals: 'Mina mål i det här temat',
-        jumpList: 'På den här sidan',
-        next: 'Nästa',
         pillarGoals: () => 'Mina mål i den här pelaren',
-        pillarHome: (tier) => `${tier} på startsidan`,
-        previous: 'Föregående',
         price: 'Pris',
         proof: 'Det här har jag gjort',
         related: 'Läs mer',
@@ -160,14 +120,12 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         source: 'Källa',
         sources: 'Källor',
         table: 'Tabell',
-        themeNav: 'Andra teman',
-        tier: tierLabel('Grunden', ['Pelare', 'Pelare ett', 'Pelare två', 'Pelare tre'], 'Målet'),
         updated: 'Uppdaterad',
         why: 'Varför',
     },
 }
 
-/** Hero of every goals page; the same photo as the election pages, whose section this is. */
+/** Hero of the goals pages that have a banner; the same photo as the election pages, whose section this is. */
 export const goalsHero: { alt: Record<Lang, string>; heroImage: string; mobileHeroImage: string } = {
     alt: {
         en: 'Lauri Lavanti stands on a lawn in front of apartment buildings with his hands in his pockets, wearing a navy blazer and a floral shirt.',

@@ -2,7 +2,7 @@ import type { CollectionEntry } from 'astro:content'
 
 import { describe, expect, it } from 'vitest'
 
-import { goalsUnits, goalUnit, themeUnit } from '../../tests/goalsFixtures'
+import { goalsUnits, goalUnit } from '../../tests/goalsFixtures'
 import {
     assertGoalsStructure,
     buildGoalsSite,
@@ -76,13 +76,8 @@ describe('buildGoalsSite', () => {
     const sv = buildGoalsSite(goalsUnits(), 'sv')
 
     it('orders themes and their goals by `order`, whatever the file order', () => {
-        expect(fi.themes.map((theme) => theme.id)).toEqual(['one', 'two'])
+        expect(fi.themes.map(({ theme }) => theme.unit)).toEqual(['one', 'two'])
         expect(fi.themes[0].goals.map((goal) => goal.unit)).toEqual(['goal-a', 'goal-b'])
-    })
-
-    it('takes the theme slug from the frontmatter and falls back to the unit id', () => {
-        expect(fi.themes.map((theme) => theme.path)).toEqual(['/fi/tavoitteet/yksi/', '/fi/tavoitteet/two/'])
-        expect(sv.themes[0].path).toBe('/sv/mal/ett/')
     })
 
     it('is complete only when every unit exists in the language', () => {
@@ -94,7 +89,7 @@ describe('buildGoalsSite', () => {
     it('keeps a theme whose own file is translated, with the goals that are', () => {
         const withoutOneGoal = goalsUnits().filter((unit) => !(unit.lang === 'sv' && unit.unit === 'goal-b'))
 
-        expect(sv.themes.map((theme) => theme.id)).toEqual(['one'])
+        expect(sv.themes.map(({ theme }) => theme.unit)).toEqual(['one'])
         expect(buildGoalsSite(withoutOneGoal, 'sv').themes[0].goals.map((goal) => goal.unit)).toEqual(['goal-a'])
     })
 
@@ -148,14 +143,11 @@ describe('pages and alternates', () => {
             { kind: 'hub' },
             { kind: 'all' },
             { kind: 'fiscal' },
-            { id: 'one', kind: 'theme' },
-            { id: 'two', kind: 'theme' },
             { id: 'goal-a', kind: 'goal' },
             { id: 'goal-b', kind: 'goal' },
             { id: 'goal-c', kind: 'goal' },
         ])
         expect(goalsPages(sites.sv)).toEqual([
-            { id: 'one', kind: 'theme' },
             { id: 'goal-a', kind: 'goal' },
             { id: 'goal-b', kind: 'goal' },
         ])
@@ -168,7 +160,6 @@ describe('pages and alternates', () => {
         expect(goalsPagePath(sites.fi, { kind: 'fiscal' })).toBe('/fi/tavoitteet/laskelma/')
         expect(goalsPagePath(sites.sv, { kind: 'hub' })).toBeUndefined()
         expect(goalsPagePath(sites.sv, { kind: 'fiscal' })).toBeUndefined()
-        expect(goalsPagePath(sites.sv, { id: 'two', kind: 'theme' })).toBeUndefined()
         expect(goalsPagePath(sites.fi, { id: 'goal-c', kind: 'goal' })).toBe('/fi/tavoitteet/goal-c/')
         expect(goalsPagePath(sites.sv, { id: 'goal-c', kind: 'goal' })).toBeUndefined()
     })
@@ -190,9 +181,9 @@ describe('pages and alternates', () => {
     })
 
     it('lists only the languages a page exists in as alternates', () => {
-        expect(goalsAlternates(sites, { id: 'one', kind: 'theme' })).toEqual({
-            fi: '/fi/tavoitteet/yksi/',
-            sv: '/sv/mal/ett/',
+        expect(goalsAlternates(sites, { id: 'goal-a', kind: 'goal' })).toEqual({
+            fi: '/fi/tavoitteet/goal-a/',
+            sv: '/sv/mal/goal-a/',
         })
         expect(goalsAlternates(sites, { kind: 'hub' })).toEqual({ fi: '/fi/tavoitteet/' })
     })
@@ -202,23 +193,21 @@ describe('pages and alternates', () => {
     })
 
     it('builds the layout props of a page', () => {
-        expect(goalsPageHead(sites, 'sv', { id: 'one', kind: 'theme' })).toEqual({
+        expect(goalsPageHead(sites, 'sv', { id: 'goal-a', kind: 'goal' })).toEqual({
             hreflangLangs: ['fi', 'sv'],
-            langAlternates: { en: '/en/', fi: '/fi/tavoitteet/yksi/', sv: '/sv/mal/ett/' },
+            langAlternates: { en: '/en/', fi: '/fi/tavoitteet/goal-a/', sv: '/sv/mal/goal-a/' },
             noindex: true,
-            slug: 'sv/mal/ett',
+            slug: 'sv/mal/goal-a',
         })
         expect(goalsPageHead(sites, 'fi', { kind: 'hub' }, true).noindex).toBe(false)
         expect(() => goalsPageHead(sites, 'sv', { kind: 'hub' })).toThrow('no hub page in sv')
     })
 
     it('titles each page kind', () => {
-        expect(goalsPageTitle(sites.fi, { id: 'one', kind: 'theme' })).toBe('Title of one')
         expect(goalsPageTitle(sites.fi, { kind: 'fiscal' })).toBe('Title of the-fiscal')
         expect(goalsPageTitle(sites.fi, { kind: 'all' })).toBe('Title of the-hub')
         expect(goalsPageTitle(sites.sv, { kind: 'hub' })).toBe('')
         expect(goalsPageTitle(sites.sv, { kind: 'fiscal' })).toBe('')
-        expect(goalsPageTitle(sites.sv, { id: 'two', kind: 'theme' })).toBe('')
         expect(goalsPageTitle(sites.fi, { id: 'goal-a', kind: 'goal' })).toBe('Title of goal-a')
         expect(goalsPageTitle(sites.sv, { id: 'goal-c', kind: 'goal' })).toBe('')
     })
@@ -228,7 +217,7 @@ describe('pages and alternates', () => {
         expect(goalsLlmsLinks(sites)).toEqual([])
 
         const cards = goalsOgCards(sites, true)
-        expect(cards).toHaveLength(11)
+        expect(cards).toHaveLength(8)
         expect(cards[0]).toEqual({
             emphasis: 'Teknologiaa omilla ehdoillamme',
             lang: 'fi',
@@ -239,13 +228,10 @@ describe('pages and alternates', () => {
 
         expect(goalsLlmsLinks(sites, true).map((link) => link.url)).toEqual([
             '/fi/tavoitteet/',
-            '/fi/tavoitteet/yksi/',
-            '/fi/tavoitteet/two/',
             '/fi/tavoitteet/goal-a/',
             '/fi/tavoitteet/goal-b/',
             '/fi/tavoitteet/goal-c/',
             '/fi/tavoitteet/laskelma/',
-            '/sv/mal/ett/',
             '/sv/mal/goal-a/',
             '/sv/mal/goal-b/',
         ])
@@ -260,7 +246,7 @@ describe('assertGoalsStructure', () => {
     it('throws with every problem listed', () => {
         const units = [
             ...goalsUnits(),
-            themeUnit('three', 3, 'fi', RESERVED_GOALS_SLUGS.fi[0]),
+            { ...goalUnit('taken', 'one', 3), slug: RESERVED_GOALS_SLUGS.fi[0] },
             goalUnit('lost', 'none', 1),
         ]
 
