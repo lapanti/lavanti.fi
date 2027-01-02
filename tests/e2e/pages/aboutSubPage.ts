@@ -60,8 +60,8 @@ export class AboutSubPage extends AnyPage {
         expect(trail[2]).toBe(`https://lavanti.fi${aboutSubPages[this.kind][this.lang]}`)
 
         if (this.kind === 'cv') {
-            // The opening plate and the three CV sections; the footer has headings of its own.
-            await expect(this.page.locator('main h2')).toHaveCount(4)
+            // The opening plate, the Kirkkonummi plate and the three CV sections; the footer has headings of its own.
+            await expect(this.page.locator('main h2')).toHaveCount(5)
         } else {
             await expect(this.page.locator('main a[href^="https://steamcommunity.com/"]')).toHaveCount(1)
         }
