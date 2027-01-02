@@ -127,36 +127,6 @@ export interface GoalsLink {
     title: string
 }
 
-const goalLink = (theme: GoalsTheme, goal: GoalsUnit<'goal'>): GoalsLink => ({
-    href: `${theme.path}#${goal.anchor}`,
-    title: goal.title,
-})
-
-/** A theme page and its goals as links, for a block elsewhere on the site that points at them. */
-export interface GoalsThemeLinks extends GoalsLink {
-    goals: GoalsLink[]
-}
-
-/**
- * The theme of a tier (for `pillar`, of that pillar number) as links to its page and its
- * goals. Undefined when this language does not build the theme's page.
- */
-export function goalsThemeLinks(
-    site: GoalsSite,
-    tier: GoalsTier,
-    pillar: GoalsPillar | null = null
-): GoalsThemeLinks | undefined {
-    const theme = site.themes.find((each) => each.theme.tier === tier && each.theme.pillar === pillar)
-
-    return (
-        theme && {
-            goals: theme.goals.map((goal) => goalLink(theme, goal)),
-            href: theme.path,
-            title: theme.theme.title,
-        }
-    )
-}
-
 /** A goal's own page, e.g. `/fi/tavoitteet/<slug>/`: the goal file's `slug`, else its unit id. */
 export const goalsGoalPath = (goal: GoalsUnit<'goal'>): string => goalsSubPath(goal.lang, goal.slug ?? goal.unit)
 
@@ -187,6 +157,31 @@ export function goalsPagePath(site: GoalsSite, page: GoalsPage): string | undefi
 export const goalsThemeHref = (site: GoalsSite, theme: GoalsTheme): string | undefined =>
     site.complete ? `${goalsHubPath(site.lang)}#${theme.theme.anchor}` : undefined
 
+const goalLink = (goal: GoalsUnit<'goal'>): GoalsLink => ({ href: goalsGoalPath(goal), title: goal.title })
+
+/** A theme's goals as links to their pages, for a block elsewhere on the site that points at them. */
+export interface GoalsThemeLinks {
+    goals: GoalsLink[]
+    /** The theme's section on the hub. */
+    href: string
+}
+
+/**
+ * The theme of a tier (for `pillar`, of that pillar number) as links to its goals' pages
+ * and to its section on the hub. Undefined unless this language builds the hub, and with
+ * it every goal page of the theme.
+ */
+export function goalsThemeLinks(
+    site: GoalsSite,
+    tier: GoalsTier,
+    pillar: GoalsPillar | null = null
+): GoalsThemeLinks | undefined {
+    const theme = site.themes.find((each) => each.theme.tier === tier && each.theme.pillar === pillar)
+    const href = theme && goalsThemeHref(site, theme)
+
+    return theme && href ? { goals: theme.goals.map(goalLink), href } : undefined
+}
+
 /** What a goal's own page shows around the goal block. */
 export interface GoalsGoalPage {
     goal: GoalsUnit<'goal'>
@@ -205,9 +200,7 @@ export function goalsGoalPage(site: GoalsSite, unitId: string): GoalsGoalPage | 
         theme &&
         goal && {
             goal,
-            others: theme.goals
-                .filter((each) => each !== goal)
-                .map((each) => ({ href: goalsGoalPath(each), title: each.title })),
+            others: theme.goals.filter((each) => each !== goal).map(goalLink),
             theme: { href: goalsThemeHref(site, theme), title: theme.theme.title },
         }
     )

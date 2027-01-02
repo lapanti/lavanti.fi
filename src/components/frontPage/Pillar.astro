@@ -29,8 +29,8 @@ interface BaseProps {
 interface TagProps extends BaseProps {
     /**
      * Which pillar of the goals section this block is (.agents/specs/goals/spec.md). The
-     * block then carries the pillar's anchor, which the pillar's theme page links back to,
-     * and lists that theme's goals once this language has the theme's page.
+     * block then carries the pillar's anchor and lists the goals of the pillar's theme, each
+     * linked to its page, once this language builds the hub.
      */
     goalsPillar?: GoalsPillar
     lang: Lang
@@ -238,8 +238,8 @@ const toneColors = {
                 pillar && pillarGoals && (
                     <GoalsLinkList
                         heading={goalsLabels[pillar.lang].pillarGoals(pillar.n)}
+                        href={pillarGoals.href}
                         ink={toneColors.ink}
-                        lead={pillarGoals}
                         links={pillarGoals.goals}
                     />
                 )

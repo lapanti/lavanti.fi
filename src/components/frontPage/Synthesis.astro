@@ -109,8 +109,8 @@ const goals = lang && goalsThemeLinks((await getGoalsSites())[lang], 'goal')
                     <div class="synth-goals">
                         <GoalsLinkList
                             heading={goalsLabels[lang].goalThemeGoals}
+                            href={goals.href}
                             ink={colors.blueInk}
-                            lead={goals}
                             links={goals.goals}
                         />
                     </div>

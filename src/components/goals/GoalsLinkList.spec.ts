@@ -6,45 +6,44 @@ import GoalsLinkList from './GoalsLinkList.astro'
 
 describe('<GoalsLinkList />', () => {
     const links = [
-        { href: '/fi/tavoitteet/yksi/#goal-a', title: 'First goal' },
-        { href: '/fi/tavoitteet/kaksi/#goal-b', title: 'Second goal' },
+        { href: '/fi/tavoitteet/goal-a/', title: 'First goal' },
+        { href: '/fi/tavoitteet/goal-b/', title: 'Second goal' },
     ]
-    const lead = { href: '/fi/tavoitteet/yksi/', title: 'Theme one' }
+    const href = '/fi/tavoitteet/#one'
 
     it('should render', async () => {
         const result = await renderAstroComponent(GoalsLinkList, {
-            props: { heading: 'Tavoitteeni taloudelle', lead, links },
+            props: { heading: 'Tavoitteeni taloudelle', href, links },
         })
 
         expect(result.firstChild).toMatchSnapshot()
     })
 
-    it('should render the heading and one link per goal to its anchor', async () => {
+    it('should render the heading and one link per goal to its page', async () => {
         const result = await renderAstroComponent(GoalsLinkList, {
-            props: { heading: 'Tekoäly tavoitteissani', links },
+            props: { heading: 'Muut tämän teeman tavoitteet', links },
         })
         const list = getByRole(result, 'list')
 
-        expect(getByRole(result, 'heading', { level: 3, name: 'Tekoäly tavoitteissani' })).toBeDefined()
+        expect(getByRole(result, 'heading', { level: 3, name: 'Muut tämän teeman tavoitteet' })).toBeDefined()
         expect(getAllByRole(list, 'link').map((link) => link.getAttribute('href'))).toEqual(
             links.map((link) => link.href)
         )
         expect(getAllByRole(result, 'link')).toHaveLength(2)
     })
 
-    it('should link the theme page ahead of the goals and take the heading level asked for', async () => {
+    it('should link the heading to the theme’s section on the hub and take the heading level asked for', async () => {
         const result = await renderAstroComponent(GoalsLinkList, {
-            props: { heading: 'Tavoitteeni taloudelle', lead, level: 4, links },
+            props: { heading: 'Tavoitteeni taloudelle', href, level: 4, links },
         })
+        const heading = getByRole(result, 'heading', { level: 4, name: 'Tavoitteeni taloudelle' })
 
-        expect(getByRole(result, 'heading', { level: 4, name: 'Tavoitteeni taloudelle' })).toBeDefined()
-        expect(getAllByRole(result, 'link')[0]).toHaveAttribute('href', lead.href)
-        expect(getByRole(result, 'link', { name: 'Theme one' })).toBeDefined()
+        expect(getByRole(heading, 'link', { name: 'Tavoitteeni taloudelle' })).toHaveAttribute('href', href)
     })
 
     it('should render nothing without links', async () => {
         const result = await renderAstroComponent(GoalsLinkList, {
-            props: { heading: 'Tekoäly tavoitteissani', links: [] },
+            props: { heading: 'Muut tämän teeman tavoitteet', links: [] },
         })
 
         expect(queryByRole(result, 'heading')).toBeNull()

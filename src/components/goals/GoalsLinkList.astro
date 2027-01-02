@@ -1,9 +1,9 @@
 ---
 /**
  * A compact list of links to goals under a small heading (.agents/specs/goals/spec.md): the
- * hub's "Tekoäly tavoitteissani", the other goals of the theme on a goal page, and the goals
- * of a pillar inside its block on the home and election pages, where `lead` links the theme
- * page itself. Each link is a 44 px tap target.
+ * other goals of the theme on a goal page, and the goals of a pillar inside its block on the
+ * home and election pages, where the heading links to the theme's section on the hub. Each
+ * link is a 44 px tap target.
  */
 import type { GoalsLink } from '../../lib/goals'
 
@@ -11,15 +11,15 @@ import { colors } from '../../lib/styles'
 
 interface Props {
     heading: string
+    /** Where the heading leads: the theme's section on the hub. */
+    href?: string
     /** Text colour, for a list on a toned ground. */
     ink?: string
-    /** The theme page the goals belong to, shown above them. */
-    lead?: GoalsLink
     level?: 2 | 3 | 4
     links: GoalsLink[]
 }
 
-const { heading, ink = colors.forestGreen, lead, level = 3, links } = Astro.props
+const { heading, href, ink = colors.forestGreen, level = 3, links } = Astro.props
 const Heading = `h${level}` as const
 ---
 
@@ -43,16 +43,6 @@ const Heading = `h${level}` as const
         line-height: var(--eyebrowLineHeight);
         margin: 0;
         text-transform: uppercase;
-    }
-
-    /* Spelled out in full: the host block (frontPage/Synthesis.astro) styles every paragraph inside it. */
-    .goals-links-lead {
-        font-family: inherit;
-        font-size: inherit;
-        font-weight: 700;
-        line-height: inherit;
-        margin: 0;
-        padding: 0;
     }
 
     ul {
@@ -101,12 +91,7 @@ const Heading = `h${level}` as const
 {
     links.length > 0 && (
         <div class="goals-links">
-            <Heading class="goals-links-heading">{heading}</Heading>
-            {lead && (
-                <p class="goals-links-lead">
-                    <a href={lead.href}>{lead.title}</a>
-                </p>
-            )}
+            <Heading class="goals-links-heading">{href ? <a href={href}>{heading}</a> : heading}</Heading>
             <ul>
                 {links.map((link) => (
                     <li>

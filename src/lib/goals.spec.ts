@@ -121,22 +121,21 @@ describe('tiers', () => {
         expect(goalsThemeHref(sites.sv, sites.sv.themes[0])).toBeUndefined()
     })
 
-    it('finds the theme of a pillar or of the goal tier with its goals as links', () => {
+    it('links the goals of a pillar or of the goal tier to their pages, and the theme to the hub', () => {
         expect(goalsThemeLinks(sites.fi, 'pillar', 1)).toEqual({
             goals: [
-                { href: '/fi/tavoitteet/yksi/#goal-a', title: 'Title of goal-a' },
-                { href: '/fi/tavoitteet/yksi/#goal-b', title: 'Title of goal-b' },
+                { href: '/fi/tavoitteet/goal-a/', title: 'Title of goal-a' },
+                { href: '/fi/tavoitteet/goal-b/', title: 'Title of goal-b' },
             ],
-            href: '/fi/tavoitteet/yksi/',
-            title: 'Title of one',
+            href: '/fi/tavoitteet/#one',
         })
-        expect(goalsThemeLinks(sites.fi, 'goal')).toMatchObject({ href: '/fi/tavoitteet/two/' })
+        expect(goalsThemeLinks(sites.fi, 'goal')).toMatchObject({ href: '/fi/tavoitteet/#two' })
     })
 
-    it('finds no theme for a pillar or a language that has no such page', () => {
+    it('finds no theme for a pillar that has none or a language that does not build the hub', () => {
         expect(goalsThemeLinks(sites.fi, 'pillar', 2)).toBeUndefined()
         expect(goalsThemeLinks(sites.fi, 'foundation')).toBeUndefined()
-        expect(goalsThemeLinks(sites.sv, 'goal')).toBeUndefined()
+        expect(goalsThemeLinks(sites.sv, 'pillar', 1)).toBeUndefined()
         expect(goalsThemeLinks(sites.en, 'pillar', 1)).toBeUndefined()
     })
 })
