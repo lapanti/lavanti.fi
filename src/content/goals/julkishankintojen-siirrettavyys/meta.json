@@ -8,19 +8,35 @@
   "sources": [
     {
       "n": 1,
+      "publisher": "Vierityspalkki",
+      "title": "Helsingin kaupunki kokeilee kuinka hyvä ohjelmistofirma se on - ja lopputulos on kamalaa katsottavaa",
+      "url": "https://vierityspalkki.fi/2024/05/02/helsingin-kaupunki-kokeilee-kuinka-hyva-ohjelmistofirma-se-on-ja-lopputulos-on-kamalaa-katsottavaa/",
+      "date": "2024-05-02"
+    },
+    {
+      "n": 2,
+      "publisher": "Espoon kaupunki",
+      "title": "Neljä kaupunkia kehitti yhteisen varhaiskasvatuksen tietojärjestelmän – nyt myös muut kunnat voivat ottaa sen käyttöönsä",
+      "url": "https://www.sttinfo.fi/tiedote/70018983/nelja-kaupunkia-kehitti-yhteisen-varhaiskasvatuksen-tietojarjestelman-nyt-myos-muut-kunnat-voivat-ottaa-sen-kayttoonsa",
+      "date": "2023-09-12"
+    },
+    {
+      "n": 3,
       "publisher": "Kuntaliitto",
       "title": "Digitalisaatiokartoitus 2024: ICT-menot ja resurssit kunnissa",
       "url": "https://www.kuntaliitto.fi/julkaisut/digitalisaatiokartoitus-2024/4-ict-menot-ja-resurssit-kunnissa",
       "date": "2024"
     }
   ],
-  "relatedPosts": [80, 76, 85],
-  "fiscal": {
-    "mEur": 200,
-    "note": "Public ICT frame cut enabled by portability and modular procurement, +0,2 mrd EUR at the 2031 level (fiscal table row R14). Positive = strengthens public finances."
-  },
+  "relatedPosts": [
+    80,
+    76,
+    85
+  ],
+  "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): the price line and the fiscal row are removed (a 0,2 bn euro cut in public ICT spending at the 2031 level is a financing figure). Sources added: the eVaka 9 M euro figure is from the City of Espoo release of 12.9.2023 (read). The Asti 32 M euro figure (2019-2023) is cited from a trade blog that quotes a Tivi story based on an information request; the city's own news item returns 403 and the decision page gives no total, so this is a secondary source. Still unverified: that eVaka is in use in more than ten municipalities (the 2026 developer release gives only a population of 1,2 million).",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [80,76,85] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Asti 32 M EUR and eVaka 9 M EUR are from the source text and wiki (STT Info / Espoo, vierityspalkki.fi) but no URL is recorded there, so they carry no footnote. Add primary URLs before publication.",
     "Kuntaliitto 561 M EUR (2023) comes from the fiscal background page row R14, not from the main text.",
