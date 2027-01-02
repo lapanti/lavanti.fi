@@ -5,9 +5,9 @@ pageTitle: 'Riksdagsvalet 2027 i Nylands valkrets'
 title: 'Kandidat'
 emphasis: 'i riksdagsvalet'
 intro: 'Lauri Lavanti är De Grönas riksdagskandidat i Nylands valkrets i riksdagsvalet 2027, kommunfullmäktigeledamot i Kyrkslätt, ledande programutvecklare och diplomingenjör från Aalto-universitetet. Hans mål är ett digitalt självständigt Finland där ekonomi, bildning och frihet fungerar tillsammans i AI-tidevarvet. Valdagen är söndagen den 18.4.2027 och förhandsröstningen i Finland pågår 7–13.4.2027.'
-description: 'Jag är De Grönas kandidat i Nylands valkrets. Här berättar jag vad jag driver i riksdagen, hur röstningen går till och var du kan träffa mig under kampanjen.'
+description: 'Jag är De Grönas kandidat i Nylands valkrets. Läs vad jag driver för Esbo, Vanda, Kyrkslätt och hela Nyland och hur du kan rösta på mig.'
 slug: 'sv/riksdagsvalet'
-updatedDate: '2026-12-28'
+updatedDate: '2027-01-02'
 type: 'WebPage'
 heroImage: Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-hero-pysty-v4
 mobileHeroImage: Lauri-Lavanti-kerrostalopihalla-kadet-taskuissa-hero-vaaka-v3
@@ -23,7 +23,9 @@ langAlternates:
     sv: '/sv/riksdagsvalet/'
 faq:
     - q: 'I vilken valkrets kandiderar Lauri Lavanti i riksdagsvalet 2027?'
-      a: 'Lauri Lavanti är De Grönas kandidat i Nylands valkrets. Till Nylands valkrets hör kommunerna i Nyland med undantag av Helsingfors — till exempel Kyrkslätt, Esbo och Vanda. Endast röstberättigade i Nylands valkrets kan rösta på honom.'
+      a: 'Lauri Lavanti är De Grönas kandidat i Nylands valkrets. Alla röstberättigade i valkretsen kan rösta på honom, till exempel i Esbo, Vanda, Kervo, Träskända, Hyvinge, Borgå, Lojo, Kyrkslätt, Sjundeå och Ingå. Helsingfors är en egen valkrets.'
+    - q: 'Vem är riksdagskandidat från Kyrkslätt i riksdagsvalet 2027?'
+      a: 'Lauri Lavanti är riksdagskandidat från Kyrkslätt och en av De Gröna i Kyrkslätts kandidater i riksdagsvalet 2027. Han är kommunfullmäktigeledamot i Kyrkslätt och ordförande för De Grönas fullmäktigegrupp. Man kan rösta på honom i hela Nylands valkrets.'
     - q: 'När hålls riksdagsvalet 2027?'
       a: 'Valdagen är söndagen den 18 april 2027. Förhandsröstningen ordnas i Finland 7–13 april och utomlands 7–10 april 2027.'
     - q: 'Vilka är Lauri Lavantis valteman i riksdagsvalet 2027?'
@@ -50,6 +52,7 @@ import FactsList from '../../../components/FactsList.astro'
 import Faq from '../../../components/Faq.astro'
 import NewsletterPlate from '../../../components/frontPage/NewsletterPlate.astro'
 import Pillar from '../../../components/frontPage/Pillar.astro'
+import H3 from '../../../components/H3.astro'
 import NewsletterSubscribe from '../../../components/NewsletterSubscribe.astro'
 import Plate from '../../../components/Plate.astro'
 import PledgesTeaser from '../../../components/pledges/PledgesTeaser.astro'
@@ -76,7 +79,7 @@ import { visibleCampaignEvents } from '../../../lib/visibleEvents'
     <Eyebrow>Varför</Eyebrow>
     <Prose>
         <p>Finland måste trygga sin digitala självständighet i AI-tidsåldern — därför kandiderar jag. Till riksdagen för jag med mig över tio års praktisk erfarenhet av att bygga säkra mjukvaror och banktjänster samt en diplomingenjörsutbildning från Aalto-universitetet. Jag berättade mer om kandidaturen i dess <a href="/sv/blog/67/min-kandidatur-i-riksdagsvalet/">offentliggörande</a>.</p>
-        <p>Jag är kommunfullmäktigeledamot i <a href="/sv/riksdagsvalet/kyrkslatt/">Kyrkslätt</a>, ordförande för De Grönas fullmäktigegrupp och far till fyra barn. För mig handlar politik om att sköta gemensamma angelägenheter hållbart och över partigränserna — öppenhet, ärlighet och att lyssna på olika åsikter är avgörande också i svåra frågor.</p>
+        <p>Jag är kommunfullmäktigeledamot i <a href="/sv/om-lauri/cv/#kyrkslatt">Kyrkslätt</a>, ordförande för De Grönas fullmäktigegrupp och far till fyra barn. För mig handlar politik om att sköta gemensamma angelägenheter hållbart och över partigränserna — öppenhet, ärlighet och att lyssna på olika åsikter är avgörande också i svåra frågor.</p>
         <p>Jag är också initiativtagare och drivande kraft bakom medborgarinitiativet Digital självständighet. Initiativet samlade i juli 2026 in de 50 000 underskrifter som krävs för riksdagsbehandling. Det lämnas till riksdagen efter valet våren 2027, så att den nya riksdagen hinner behandla det i sin helhet. Mer om min bakgrund hittar du på sidan <a href="/sv/om-lauri/">Om Lauri</a> och bland <a href="/sv/rekommendationer/">rekommendationerna</a>.</p>
         <ImageWithCaption
             alt="Lauri Lavanti ler framför en reklamtavla vid gatan med logotypen för medborgarinitiativet Digital självständighet."
@@ -136,6 +139,21 @@ import { visibleCampaignEvents } from '../../../lib/visibleEvents'
     <p class="answer" slot="answer">Friheten tryggas genom att de grundläggande rättigheterna är utgångspunkten för all lagstiftning. AI gör massövervakning tekniskt enkel och billig — just därför måste integritetsskyddet försvaras särskilt noggrant.</p>
     <p class="detail" slot="detail">Utan ett starkt integritetsskydd kan demokratin inte fungera. Jag har byggt programvara i reglerade branscher och vet att integriteten inte skyddar sig själv: den skyddas av lagar och människor som förstår tekniken.</p>
 </Pillar>
+
+<Plate eyebrow="Nyland" ground="sand" heading="Vad driver jag för Nyland?" id="nyland">
+    <Prose>
+        <p>Vardagen ska fungera var du än bor i Nyland. Kommunerna och välfärdsområdena ordnar tjänsterna, men reglerna för dem och finansieringen beslutas till stor del i riksdagen. I riksdagen vill jag se till att man får vård, att man har råd med arbetsresan och hemmet och att närnaturen beaktas. Själv bor jag i Kyrkslätt, och i fullmäktige har jag försvarat småbarnspedagogiken. <a href="/sv/om-lauri/cv/#kyrkslatt">Läs vad jag har gjort i Kyrkslätt</a>.</p>
+        <H3>Man ska få vård i Vanda, Träskända och Ingå</H3>
+        <p>Alla ska få vård, oavsett i vilket välfärdsområde de bor. För jouren, terapin, äldreomsorgen och funktionshinderservicen ska en nationell miniminivå fastställas i lag. Nivån skulle vara bindande: om ett välfärdsområde underskred den, skulle det förlora en del av statens finansiering. I de tvåspråkiga välfärdsområdena borde man få jour, äldreomsorg och terapi också på svenska.</p>
+        <p>Pengarna för vården ska gå till vård. Patientdatasystemet Apotti kostade sammanlagt <a href="https://www.hel.fi/static/helsinki/julkaisut/Apotti-selvityksen-loppuraportti.pdf">omkring en miljard euro</a> 2016–2025, och Vanda och Kervo välfärdsområde är en av dess ägare. I upphandlingslagen ska det skrivas in att uppgifterna i ett offentligt system måste kunna flyttas till en annan leverantör. Då skulle man kunna förhandla om priset på nästa system, eftersom leverantören kunde bytas.</p>
+        <H3>En arbetsresa till rimligt pris i hela HRT-området</H3>
+        <p>Arbetsresebiljetten ska förbli rimligt prissatt, oavsett om man reser till jobbet från Esbo, Vanda, Kervo eller Kyrkslätt. När priserna höjs procentuellt <a href="/sv/blog/70/hrts-biljettpriser-hojning-ar-ett-misstag/">stiger biljettpriset i euro i regel mest för den som bor längst bort</a>. HRT betalar ersättningar till kommunerna för till exempel banor och stationer. Pengarna kommer från biljettintäkterna och kommunernas andelar. Enligt tjänstemän vid kommunikationsministeriet <a href="https://www.hs.fi/politiikka/art-2000012332593.html">har det här systemet en central inverkan på biljettpriserna</a>. Nästa gång staten kommer överens om trafiken med kommunerna i regionen borde den kräva att systemet avvecklas.</p>
+        <H3>Fler hem längs Västmetron och Kustbanan</H3>
+        <p>Det ska byggas fler bostäder där tåget och metron går, till exempel nära stationerna längs Västmetron och Kustbanan. Då skulle allt fler kunna bo i Esbo eller Kyrkslätt och resa till jobbet utan bil. Ett tillräckligt utbud hjälper också till att hålla boendekostnaderna rimliga. Staten kommer överens om bostadsbyggandet med kommunerna i regionen, och i de avtalen ska byggande nära stationerna prioriteras.</p>
+        <H3>Hänsyn till naturen när Esbo, Kyrkslätt och Vichtis växer</H3>
+        <p>Det ska finnas natur nära hemmet också när Nyland växer. Microsoft bygger <a href="/sv/blog/93/microsoft-datacenter-kyrkslatt/">datacenter i Esbo, Kyrkslätt och Vichtis</a>. Investeringen är välkommen, förutsatt att naturen beaktas redan när platsen väljs. Nya datacenter ska i första hand byggas på redan bebyggd mark. Miljökonsekvenserna ska offentliggöras i tillståndsskedet, och varje projekt ska ha en plan för hur spillvärmen används. Samma regler ska gälla alla stora elanvändare.</p>
+    </Prose>
+</Plate>
 
 <Plate eyebrow="Att rösta" ground="offWhite" heading="Hur röstar jag i riksdagsvalet 2027?">
     <Prose>
