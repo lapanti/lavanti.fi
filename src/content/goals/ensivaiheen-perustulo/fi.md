@@ -2,6 +2,8 @@
 title: "800 euron perustulo, jota työ tai yrittäminen ei vie"
 slug: "perustulo"
 summary: "Saisit 800 euroa kuukaudessa verottomana ilman hakemuksia. Keikkatyö, osa-aikatyö tai oman yrityksen perustaminen ei pienentäisi sitä."
+keyFigure: "800 € / kk"
+keyFigureLabel: "Verottomana ja ilman hakemuksia jokaiselle työikäiselle"
 commitments:
   - id: "perustulo-800"
     text: "Ajan jokaiselle työikäiselle 800 euron verotonta perustuloa kuukaudessa."

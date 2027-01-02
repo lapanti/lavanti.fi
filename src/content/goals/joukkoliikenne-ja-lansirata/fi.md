@@ -2,6 +2,8 @@
 title: "Kodit rakennetaan asemien lähelle, ja työmatkalippu pysyy kohtuuhintaisena"
 slug: "asuminen-ja-joukkoliikenne"
 summary: "Yhä useampi voi asua junan tai metron varrella ja maksaa matkastaan reilun hinnan."
+keyFigure: "124,10 € / kk"
+keyFigureLabel: "Aikuisen ABCD-kausilippu HSL-alueella vuonna 2027"
 commitments:
   - id: "maan-verotus"
     text: "Ajan kiinteistöveron painopisteen siirtämistä rakennuksista maahan, jotta maan pitäminen vajaakäytöllä aseman vieressä kallistuu ja rakentaminen halpenee. Kun metsää tai peltoa muutetaan rakennusmaaksi, muutoksesta peritään maksu."

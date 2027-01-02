@@ -1,6 +1,8 @@
 ---
 title: "Kasvuyritys voi kasvaa suureksi Suomesta käsin"
 summary: "Kasvuyrityksen työntekijä maksaa optioistaan veron vasta myydessään osakkeet, ja yritys löytää seuraavan rahoittajansa kotimaasta."
+keyFigure: "3,2 → 26 mrd €"
+keyFigureLabel: "Työeläkevaroja suomalaisissa kasvuyrityksissä: nyt ja tavoite vuodelle 2035"
 commitments:
   - id: "optiot-myyntihetkeen"
     text: "Ajan työsuhdeoptioiden ja osakepalkkioiden verotuksen siirtämistä kokonaan myyntihetkeen, myös listayhtiöissä, ja haluan lain eduskuntaan vaalikauden ensimmäisenä vuonna."
