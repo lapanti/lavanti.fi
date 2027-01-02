@@ -19,19 +19,13 @@
       "title": "Verokartoitus (Valtiovarainministeriön julkaisuja 2026:48), s. 294–297",
       "url": "https://julkaisut.valtioneuvosto.fi/server/api/core/bitstreams/a989e9ef-d6f7-494c-b684-85741551f55a/content",
       "date": "2026"
-    },
-    {
-      "n": 3,
-      "publisher": "VATT",
-      "title": "Tutkimus: Kotitalousvähennys ei lisää työllisyyttä tai kitke harmaata taloutta",
-      "url": "https://vatt.fi/-/tutkimus-kotitalousvahennys-ei-lisaa-tyollisyytta-tai-kitke-harmaata-taloutta",
-      "date": "2021"
     }
   ],
   "relatedPosts": [84],
   "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): the commitment to limit the household tax deduction to energy renovations is removed with its body sentence and source (the VATT and Labore study on the deduction). It can return with the financing change.",
     "Change 2.1.2027 (Lauri): the price line and the fiscal row are removed, because financing figures are left to a later change. Removed figures: subsidies and tax subsidies 3,6 bn euros a year (business subsidies 1,6; tax subsidies 1,8; peat 0,1; household deduction 0,1) and farm subsidies and relief services 0,7. The figures in the body state the present size of the subsidies and stay.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [84] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Reviewer: the price line no longer states 4,3 bn, which was a sum the source never gives. It now uses the source's own 3,6 bn (business subsidies, tax expenditures, peat, household deduction; l. 140) and 0,7 bn for farm support (R5). meta.fiscal.mEur stays 4300 as the sum of those table rows for the build: check that it is not shown as a quoted figure.",
