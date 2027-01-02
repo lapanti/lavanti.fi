@@ -81,8 +81,8 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
-    "@commitlint/cli": "21.3.0",
-    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/cli": "21.4.0",
+    "@commitlint/config-conventional": "21.4.0",
     "@eslint/js": "10.0.1",
     "@iconify-json/fa7-brands": "1.2.4",
     "@iconify-json/fa7-solid": "1.2.5",
