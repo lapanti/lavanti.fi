@@ -35,8 +35,8 @@ One unit per directory: `src/content/goals/<unit-id>/{meta.json, fi.md, sv.md, e
 | Site model per language, alternates, head props, OG and llms.txt entries, HTML helpers | `src/lib/goals.ts` |
 | Markdown files | `src/lib/goalsMarkdown.ts` |
 | `_headers` noindex rules (Astro integration) | `src/lib/goalsIntegration.ts` |
-| Labels FI/SV/EN (tier labels included), pillar tones, hero image | `src/content/goals.ts` |
-| Components | `src/components/goals/` (`GoalBlock`, `GoalsBody`, `GoalsFeatured`, `GoalsGroupList`, `GoalsLinkList`, `GoalsDownloads`, `GoalsAliases`, `GoalsSources`, `GoalsFiscalSummary`; `tones.ts`, `printFolds.client.ts`) |
+| Labels FI/SV/EN, hero image | `src/content/goals.ts` |
+| Components | `src/components/goals/` (`GoalBlock`, `GoalsBody`, `GoalsFeatured`, `GoalsGroupList`, `GoalsLinkList`, `GoalsDownloads`, `GoalsAliases`, `GoalsSources`, `GoalsFiscalSummary`; `copyLink.client.ts`, `printFolds.client.ts`) |
 | Pillar and goal blocks of the home and election pages | `src/components/frontPage/Pillar.astro` (`goalsPillar`), `Synthesis.astro` (`lang`) |
 | Routes | `src/pages/[lang]/[goals]/index.astro`, `[goals]/[page]/index.astro`, `[goals].md.ts`, `[goals]/[page].md.ts` |
 | PDF | `scripts/goals-pdf.ts` (`npm run goals:pdf`, after the build) |
