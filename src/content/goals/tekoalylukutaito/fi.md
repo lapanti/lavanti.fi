@@ -11,6 +11,6 @@ commitments:
   - id: "lisaraha"
     text: "Tavoitteeni on, että opettajien täydennyskoulutus rahoitetaan lisärahalla eikä koulun nykyisestä budjetista."
 ---
-Tekoäly on nähdäkseni jo koulun arkea, ja lapset käyttävät sitä joka tapauksessa. Siksi sen käyttö pitää opettaa koulussa hallitusti ja ikätason mukaan. Muuten taito riippuu siitä, saako lapsi neuvoa kotoa ja onko oma opettaja ehtinyt perehtyä aiheeseen. Opettajan pitää saada koulutusta tekoälyyn ja koulun muihin järjestelmiin, eikä perehtyminen saa jäädä opettajan oman innostuksen varaan. Yksittäisen opettajan ei myöskään kuulu ratkaista, miten tekoälyn käyttöä arvioidaan, mitä oppilaan tiedoille tapahtuu ja mitä on osattava ilman konetta.
+Tekoäly on nähdäkseni jo koulun arkea, ja lapset käyttävät sitä joka tapauksessa. Siksi sen käyttö pitää opettaa koulussa hallitusti ja ikätason mukaan. Muuten taito riippuu siitä, saako lapsi neuvoa kotoa ja onko oma opettaja ehtinyt perehtyä aiheeseen. Yksittäisen opettajan ei kuulu ratkaista, miten tekoälyn käyttöä arvioidaan, mitä oppilaan tiedoille tapahtuu ja mitä on osattava ilman konetta.
 
 Opetuksen rungoksi sopii OECD:n ja Euroopan komission kehys, jossa on neljä osa-aluetta: tekoälyn käyttäminen, sillä luominen, sen hallinta ja sen muokkaaminen.[^1] Omassa työssäni tekoäly kirjoittaa jo suurimman osan koodista, ja tarkistan silti jokaisen muutoksen. Samaa arviointia pitää opettaa koulussa.
