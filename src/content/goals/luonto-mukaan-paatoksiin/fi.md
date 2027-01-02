@@ -1,17 +1,17 @@
 ---
-title: "Luonnon arvo lasketaan mukaan lakeihin ja budjettiin"
-summary: "Luonnon hyödyt ja haitat näkyvät laeissa ja budjetissa, ja vanhat metsät ja vesistöt saavat suojan."
+title: "Luonnon arvo otetaan huomioon laeissa ja budjetissa"
+summary: "Kun laista tai budjetista päätetään, sen vaikutus luontoon lasketaan euroina. Vanhat metsät ja vesistöt suojellaan."
 commitments:
   - id: "luontovaikutusten-arviointi"
-    text: "Ajan sitä, että lakiesitysten ja talousarvion luontovaikutuksista lasketaan kustannukset ja hyödyt vaalikautta pidemmälle."
+    text: "Ajan sitä, että jokaisen lakiesityksen ja talousarvion vaikutukset luontoon lasketaan kustannuksina ja hyötyinä myös vaalikautta pidemmältä ajalta."
   - id: "suojelu-30-lakiin"
-    text: "Ajan Suomen sitoumuksen suojella 30 prosenttia maa- ja vesialueista lakiin välietappeineen ja lisää rahaa METSO- ja Helmi-ohjelmiin."
+    text: "Ajan lakiin Suomen sitoumusta suojella 30 prosenttia maa- ja vesialueista ja sille välitavoitteita. METSO- ja Helmi-ohjelmat saisivat lisää rahaa."
   - id: "vanhat-metsat-ja-ennallistaminen"
-    text: "Ajan sitä, että Suomen jäljellä olevat vanhat metsät suojellaan ja että EU:n ennallistamisasetus pannaan toimeen täysimääräisenä."
+    text: "Ajan jäljellä olevien vanhojen metsien suojelua ja EU:n ennallistamisasetuksen täyttä toimeenpanoa."
   - id: "ojitukset"
-    text: "Ajan metsien uudisojitusten kieltoa, kunnostusojitusten luvanvaraisuutta ja ojitustuen ohjaamista vesiensuojeluun ja ennallistamiseen."
-price: "Lisärahoitus olisi 0,2 miljardia euroa vuodessa, ja se rahoitettaisiin purkamalla dieselin, työkoneiden polttoöljyn ja turpeen verotukia."
+    text: "Ajan uusien metsäojien kaivamisen kieltoa ja vanhojen ojien kunnostukselle lupaa. Ojitustuki ohjattaisiin vesiensuojeluun ja ennallistamiseen."
+price: "Lisärahoitus olisi 0,2 miljardia euroa vuodessa."
 ---
-Luonnon tila on talouskysymys, ja siksi se ratkaistaan yhdessä talous- ja ilmastopolitiikan kanssa. Suomen Luontopaneelin kokoamien arvioiden mukaan uhanalaisten metsälajien määrän pieneneminen kymmenellä prosentilla tuottaisi yhteiskunnalle noin 1,2 miljardin euron hyödyn vuodessa ja Itämeren hyvä tila Suomen aluevesillä vuoteen 2040 mennessä 0,6–0,7 miljardin euron hyödyn[^1]. Luvut kertovat, paljonko suomalaiset olisivat valmiita maksamaan luonnon tilan parantamisesta.
+Luonnon tila on myös talouskysymys. Suomen Luontopaneelin kokoamien arvioiden mukaan yhteiskunta hyötyisi noin 1,2 miljardia euroa vuodessa, jos uhanalaisia metsälajeja olisi kymmenen prosenttia vähemmän. Itämeren hyvä tila Suomen aluevesillä vuoteen 2040 mennessä olisi 0,6–0,7 miljardin euron arvoinen[^1]. Luvut kertovat, paljonko suomalaiset olisivat valmiita maksamaan luonnon tilan parantamisesta.
 
-Luontopaneelin mukaan muutaman vuoden tarkastelu aliarvioi luontotoimet, koska kustannus syntyy heti ja hyöty kertyy vähitellen. Julkinen raha ei saa palkita luonnon heikentämistä.
+Luontopaneelin mukaan muutaman vuoden tarkastelu aliarvioi luontotoimet, koska kustannus syntyy heti ja hyöty kertyy vähitellen. Siksi vaikutukset pitää laskea pidemmältä ajalta.
