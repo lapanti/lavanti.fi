@@ -209,12 +209,11 @@ const goals = defineCollection({
             /** The word the hero sets ahead of the emphasis when it differs from the short `title` used in links. */
             heroTitle: z.string().min(1).optional(),
             kind: z.literal('hub'),
-            /** The campaign story in two sentences, shown under the title. */
+            /** One sentence under the title. */
             lede: z.string().min(1),
-            storyShort: z.string().min(1),
+            /** A paragraph ahead of the body. */
+            storyShort: z.string().min(1).optional(),
         }),
-        z.object({ ...goalPageBase, kind: z.literal('story') }),
-        z.object({ ...goalPageBase, kind: z.literal('closing') }),
         z.object({ ...goalPageBase, kind: z.literal('fiscal') }),
     ]),
 })

@@ -1,7 +1,6 @@
 ---
 import type { Lang } from '../../../content/nav'
 
-import GoalsAliases from '../../../components/goals/GoalsAliases.astro'
 import GoalsBody from '../../../components/goals/GoalsBody.astro'
 import GoalsDownloads from '../../../components/goals/GoalsDownloads.astro'
 import GoalsLinkList from '../../../components/goals/GoalsLinkList.astro'
@@ -32,7 +31,6 @@ const sites = await getGoalsSites()
 const site = sites[lang]
 const hub = site.hub!
 const t = goalsLabels[lang]
-const { closing, story } = site
 ---
 
 <PageLayout
@@ -60,22 +58,6 @@ const { closing, story } = site
         <GoalsThemeCards lang={lang} themes={site.themes} />
         <GoalsLinkList heading={t.aiGoals} links={goalsAiLinks(site)} />
     </Plate>
-    {
-        story && (
-            <Plate ground="white" heading={story.title} id={story.anchor}>
-                <GoalsAliases ids={story.aliases} />
-                <GoalsBody html={story.html} shift={1} tableLabel={t.table} />
-            </Plate>
-        )
-    }
-    {
-        closing && (
-            <Plate ground="sand" heading={closing.title} id={closing.anchor}>
-                <GoalsAliases ids={closing.aliases} />
-                <GoalsBody html={closing.html} shift={1} tableLabel={t.table} />
-            </Plate>
-        )
-    }
     <Plate ground="offWhite" heading={t.downloads}>
         <GoalsDownloads
             fiscalHref={goalsPagePath(site, { kind: 'fiscal' })}

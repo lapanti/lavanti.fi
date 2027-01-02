@@ -81,8 +81,8 @@ describe('readUnits', () => {
         const dir = join(root, 'read')
         writeUnit(
             dir,
-            'a-story',
-            { anchor: 'a', kind: 'story' },
+            'a-page',
+            { anchor: 'a', kind: 'fiscal' },
             { 'fi.md': '---\ntitle: T\n---\nBody.', 'sv.md': 'x' }
         )
         writeUnit(dir, 'broken', '{', {})
@@ -90,11 +90,11 @@ describe('readUnits', () => {
 
         const { problems, units } = readUnits(dir)
 
-        expect(units).toEqual([{ anchor: 'a', body: 'Body.', kind: 'story', lang: 'fi', title: 'T', unit: 'a-story' }])
+        expect(units).toEqual([{ anchor: 'a', body: 'Body.', kind: 'fiscal', lang: 'fi', title: 'T', unit: 'a-page' }])
         expect(problems).toHaveLength(3)
-        expect(problems[0]).toBe('a-story/sv.md: no frontmatter block')
+        expect(problems[0]).toBe('a-page/sv.md: no frontmatter block')
         expect(problems[1]).toMatch(/^broken\/meta\.json: /)
-        expect(problems[2]).toBe('odd/meta.json: kind "poem" is not one of goal, theme, hub, story, closing, fiscal')
+        expect(problems[2]).toBe('odd/meta.json: kind "poem" is not one of goal, theme, hub, fiscal')
     })
 })
 
@@ -105,7 +105,6 @@ describe('missingFields', () => {
         expect(missingFields([{ ...unit, description: ' ' }])).toEqual([
             'the-hub/fi.md: "description" is missing or empty',
             'the-hub/fi.md: "lede" is missing or empty',
-            'the-hub/fi.md: "storyShort" is missing or empty',
             'the-hub/fi.md: "emphasis" is missing or empty',
         ])
         expect(missingFields([{ ...unit, kind: 'unknown' }])).toEqual([])
@@ -119,17 +118,17 @@ describe('overflowProblems', () => {
         expect(
             overflowProblems([
                 { ...unit, emphasis: 'Teknologiaa omilla ehdoillamme', kind: 'hub', title: 'Tavoitteeni' },
-                { ...unit, kind: 'story', title: 'Tarina' },
+                { ...unit, kind: 'fiscal', title: 'Laskelma' },
                 { ...unit, kind: 'goal', title: 'Digitaalisenitsenäisyydenedistämisohjelma' },
             ])
         ).toEqual([])
     })
 
-    it('flags a hero or plate heading with a word too long to fit', () => {
+    it('flags a hero heading with a word too long to fit', () => {
         const long = 'Digitaalisenitsenäisyydenedistämisohjelmakokonaisuus'
         const problems = overflowProblems([
             { ...unit, kind: 'theme', title: long },
-            { ...unit, kind: 'closing', title: long },
+            { ...unit, kind: 'fiscal', title: long },
         ])
 
         expect(problems.length).toBeGreaterThanOrEqual(2)

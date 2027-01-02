@@ -115,7 +115,7 @@ describe('text helpers', () => {
 })
 
 describe('structureProblems', () => {
-    const valid = [theme(), goal(), page('hub'), page('story'), page('closing'), page('fiscal')]
+    const valid = [theme(), goal(), page('hub'), page('fiscal')]
 
     it('accepts a coherent collection', () => {
         expect(structureProblems(valid, { fi: ['kaikki', 'laskelma'] })).toEqual([])
@@ -285,7 +285,7 @@ describe('structureProblems', () => {
 
 describe('editorialProblems', () => {
     it('accepts units that follow the format', () => {
-        expect(editorialProblems([goal(), theme(), page('story')])).toEqual([])
+        expect(editorialProblems([goal(), theme(), page('fiscal')])).toEqual([])
         expect(
             editorialProblems([page('hub', { emphasis: 'Teknologiaa omilla ehdoillamme', storyShort: words(10) })])
         ).toEqual([])
@@ -413,16 +413,15 @@ describe('editorialProblems', () => {
 
     it('checks the page units', () => {
         const problems = editorialProblems([
-            page('story', { body: `# Pääotsikko\n\n${words(141)}` }),
-            page('closing', { body: `### Liian syvä\n\n## Otsikko\n\nTeksti.` }),
-            page('hub', { emphasis: 'Teknologiaa omilla ehdoillaan' }),
+            page('fiscal', { body: `# Pääotsikko\n\n${words(141)}` }),
+            page('hub', { body: `### Liian syvä\n\n## Otsikko\n\nTeksti.`, emphasis: 'Teknologiaa omilla ehdoillaan' }),
         ])
 
         expect(problems).toEqual(
             expect.arrayContaining([
-                'the-story/fi.md: body has an H1; headings start at ##',
-                'the-story/fi.md: a paragraph is 141 words (max 140)',
-                'the-closing/fi.md: body has an H3 before its first H2',
+                'the-fiscal/fi.md: body has an H1; headings start at ##',
+                'the-fiscal/fi.md: a paragraph is 141 words (max 140)',
+                'the-hub/fi.md: body has an H3 before its first H2',
                 'the-hub/fi.md: emphasis must be exactly "Teknologiaa omilla ehdoillamme"',
             ])
         )
@@ -430,12 +429,12 @@ describe('editorialProblems', () => {
 
     it('flags vague quantifiers and hallintokieli', () => {
         const problems = editorialProblems([
-            page('story', { body: 'Tämä hoituu nopeasti. On syytä huomata, että asia on tärkeä.' }),
-            page('closing', { body: 'This will happen quickly.', lang: 'en' }),
+            page('fiscal', { body: 'Tämä hoituu nopeasti. On syytä huomata, että asia on tärkeä.' }),
+            page('hub', { body: 'This will happen quickly.', lang: 'en' }),
         ])
 
-        expect(problems).toContain('the-story/fi.md: vague quantifier "nopeasti"; replace it with a figure')
-        expect(problems).toContain('the-story/fi.md: hallintokieli phrase "on syytä huomata"; rewrite in plain Finnish')
-        expect(problems).toContain('the-closing/en.md: vague quantifier "quickly"; replace it with a figure')
+        expect(problems).toContain('the-fiscal/fi.md: vague quantifier "nopeasti"; replace it with a figure')
+        expect(problems).toContain('the-fiscal/fi.md: hallintokieli phrase "on syytä huomata"; rewrite in plain Finnish')
+        expect(problems).toContain('the-hub/en.md: vague quantifier "quickly"; replace it with a figure')
     })
 })

@@ -19,7 +19,7 @@ export interface RuleUnit {
     unit: string
 }
 
-const SINGLETON_KINDS = ['hub', 'story', 'closing', 'fiscal']
+const SINGLETON_KINDS = ['hub', 'fiscal']
 const PAGE_KINDS = [...SINGLETON_KINDS, 'theme']
 
 /**

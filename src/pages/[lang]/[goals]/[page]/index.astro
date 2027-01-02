@@ -313,16 +313,7 @@ const heading =
                 <Fragment>
                     <Plate ground="white">
                         <div class="goals-all">
-                            {site.hub && <p class="goals-all-story">{site.hub.storyShort}</p>}
-                            {site.story && (
-                                <section>
-                                    <GoalsAliases ids={site.story.aliases} />
-                                    <h2 class="goals-all-heading" id={site.story.anchor}>
-                                        {site.story.title}
-                                    </h2>
-                                    <GoalsBody html={site.story.html} shift={1} tableLabel={t.table} />
-                                </section>
-                            )}
+                            {site.hub?.storyShort && <p class="goals-all-story">{site.hub.storyShort}</p>}
                             {site.themes.map((each) => (
                                 <GoalsTheme
                                     fiscalHref={site.fiscal && `#${site.fiscal.anchor}`}
@@ -350,15 +341,6 @@ const heading =
                                         level={3}
                                         sources={site.fiscal.sources}
                                     />
-                                </section>
-                            )}
-                            {site.closing && (
-                                <section>
-                                    <GoalsAliases ids={site.closing.aliases} />
-                                    <h2 class="goals-all-heading" id={site.closing.anchor}>
-                                        {site.closing.title}
-                                    </h2>
-                                    <GoalsBody html={site.closing.html} shift={1} tableLabel={t.table} />
                                 </section>
                             )}
                         </div>

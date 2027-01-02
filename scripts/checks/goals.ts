@@ -7,7 +7,7 @@
  * never see them; this script applies the same rules to them, plus the unit format:
  *
  *   - structure (src/lib/goalsRules.ts structureProblems, which the build also enforces):
- *     Finnish first, one hub/story/closing/fiscal, unique theme ids, slugs, orders and
+ *     Finnish first, one hub and one fiscal, unique theme ids, slugs, orders and
  *     fragment ids, every goal under an existing theme and, where the theme has groups,
  *     in one of them; a tier per theme (one foundation, one goal, pillars 1–3), with a
  *     sloganLine for the goal tier and a linkLine for the others
@@ -29,11 +29,11 @@ import { fileURLToPath } from 'node:url'
 /* eslint-disable import-x/extensions -- node --experimental-strip-types needs explicit extensions */
 import { GOALS_ALL_SEGMENTS, GOALS_FISCAL_SEGMENTS } from '../../src/lib/goalsRoutes.ts'
 import { editorialProblems, type RuleUnit, structureProblems } from '../../src/lib/goalsRules.ts'
-import { findOverflows, HERO_GEOMETRIES, PLATE_HEADING_GEOMETRIES } from '../check-overflow.mjs'
+import { findOverflows, HERO_GEOMETRIES } from '../check-overflow.mjs'
 /* eslint-enable import-x/extensions */
 
 const LANGS = ['fi', 'sv', 'en']
-const KINDS = ['goal', 'theme', 'hub', 'story', 'closing', 'fiscal']
+const KINDS = ['goal', 'theme', 'hub', 'fiscal']
 const KEY = /^([A-Za-z][\w-]*):(?:\s+(.*))?$/
 
 /** A YAML scalar of the kind the unit format uses: quoted or bare, on one line. */
@@ -142,11 +142,9 @@ export function readUnits(root: string): { problems: string[]; units: RuleUnit[]
 }
 
 const REQUIRED: Record<string, string[]> = {
-    closing: ['title', 'description'],
     fiscal: ['title', 'description'],
     goal: ['title', 'summary'],
-    hub: ['title', 'description', 'lede', 'storyShort', 'emphasis'],
-    story: ['title', 'description'],
+    hub: ['title', 'description', 'lede', 'emphasis'],
     /* `sloganLine` or `linkLine`, depending on the tier: structureProblems(). */
     theme: ['title', 'standLine', 'question', 'answer', 'description'],
 }
@@ -161,24 +159,20 @@ export const missingFields = (units: RuleUnit[]): string[] =>
 
 /**
  * Display headings that would run off a phone screen: the hero H1 (hub title and slogan,
- * theme and fiscal titles) and the hub's plate headings (story and closing titles).
- * Same glyph metrics and geometries as check-overflow.mjs uses for the MDX pages.
+ * theme and fiscal titles). Same glyph metrics and geometries as check-overflow.mjs uses
+ * for the MDX pages.
  */
 export function overflowProblems(units: RuleUnit[]): string[] {
-    const checks = units.flatMap((unit) => {
-        const text = (key: string): string => (typeof unit[key] === 'string' ? unit[key] : '')
-        const hero = ['hub', 'theme', 'fiscal'].includes(unit.kind)
-            ? [
-                  { field: 'title', geometries: HERO_GEOMETRIES, value: text('title') },
-                  { field: 'emphasis', geometries: HERO_GEOMETRIES, value: text('emphasis') },
-              ]
-            : []
-        const plate = ['story', 'closing'].includes(unit.kind)
-            ? [{ field: 'title', geometries: PLATE_HEADING_GEOMETRIES, value: text('title') }]
-            : []
-
-        return [...hero, ...plate].map((check) => ({ ...check, unit }))
-    })
+    const checks = units
+        .filter((unit) => ['hub', 'theme', 'fiscal'].includes(unit.kind))
+        .flatMap((unit) =>
+            ['title', 'emphasis'].map((field) => ({
+                field,
+                geometries: HERO_GEOMETRIES,
+                unit,
+                value: typeof unit[field] === 'string' ? unit[field] : '',
+            }))
+        )
 
     return checks.flatMap(({ field, geometries, unit, value }) =>
         findOverflows(value, geometries).map(

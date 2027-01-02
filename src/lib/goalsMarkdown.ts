@@ -79,7 +79,7 @@ function themeMarkdown(theme: GoalsTheme, level: number, origin: string, site: G
     ])
 }
 
-const pageUnit = (unit: GoalsUnit<'closing' | 'fiscal' | 'story'> | undefined): string | undefined =>
+const pageUnit = (unit: GoalsUnit<'fiscal'> | undefined): string | undefined =>
     unit &&
     blocks([
         heading(2, unit.title),
@@ -108,9 +108,7 @@ export function goalsFileMarkdown(site: GoalsSite, origin: string): string | und
             .join(' · '),
         hub.storyShort,
         hub.body,
-        pageUnit(site.story),
         ...site.themes.map((theme) => themeMarkdown(theme, 2, origin, site)),
         pageUnit(site.fiscal),
-        pageUnit(site.closing),
     ])}\n`
 }

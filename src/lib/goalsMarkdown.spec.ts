@@ -148,13 +148,11 @@ describe('goalsFileMarkdown', () => {
 
     it('follows the order of the full-text page and nests the headings', () => {
         const order = [
-            '## Title of the-story',
-            '### Section',
             '## Pilari yksi: Title of one',
             '### Title of goal-a',
             '## Määränpää: Title of two',
             '## Title of the-fiscal',
-            '## Title of the-closing',
+            '### Section',
         ].map((line) => markdown.indexOf(`\n${line}\n`))
 
         expect(order.every((index) => index > 0)).toBe(true)

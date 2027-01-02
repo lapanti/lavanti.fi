@@ -57,7 +57,6 @@ export interface GoalsTheme {
 
 /** Everything the goals pages of one language are built from. */
 export interface GoalsSite {
-    closing?: GoalsUnit<'closing'>
     /**
      * Every unit of the collection exists in this language, a hub and a theme among them.
      * The hub, the full-text page, the whole-text Markdown file and the PDF are built only then.
@@ -66,7 +65,6 @@ export interface GoalsSite {
     fiscal?: GoalsUnit<'fiscal'>
     hub?: GoalsUnit<'hub'>
     lang: Lang
-    story?: GoalsUnit<'story'>
     /** Themes whose own file and every goal exist in this language, in order. */
     themes: GoalsTheme[]
     /** Latest `updatedDate` among this language's units. */
@@ -130,16 +128,14 @@ export function buildGoalsSite(units: GoalsUnit[], lang: Lang): GoalsSite {
         ]
     })
 
-    const [closing, fiscal, hub, story] = [one('closing'), one('fiscal'), one('hub'), one('story')]
+    const [fiscal, hub] = [one('fiscal'), one('hub')]
     const dates = mine.flatMap((unit) => (unit.updatedDate ? [unit.updatedDate] : []))
 
     return {
-        closing,
         complete: Boolean(hub) && themes.length > 0 && structure.every((unit) => has(unit.unit)),
         fiscal,
         hub,
         lang,
-        story,
         themes,
         updatedDate: dates.toSorted().at(-1),
     }

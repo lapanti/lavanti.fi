@@ -1,7 +1,7 @@
 import type { Lang } from '../src/content/nav'
 import type { GoalsUnit } from '../src/lib/goals'
 
-/* Units of a small goals collection for the specs: two themes, three goals and the four page units. */
+/* Units of a small goals collection for the specs: two themes, three goals, the hub and the costing page. */
 
 const base = (unit: string, lang: Lang) => ({
     aliases: [] as string[],
@@ -67,14 +67,13 @@ export const goalThemeUnit = (theme: string, order: number, lang: Lang = 'fi'): 
     tier: 'goal',
 })
 
-const pageUnit = <K extends 'closing' | 'fiscal' | 'story'>(kind: K, lang: Lang = 'fi'): GoalsUnit<K> =>
-    ({
-        ...base(`the-${kind}`, lang),
-        body: `Intro of ${kind}.\n\n## Section\n\nMore.`,
-        description: `Description of ${kind}`,
-        html: `<p>Intro of ${kind}.</p><h2>Section</h2><p>More.</p>`,
-        kind,
-    }) as GoalsUnit<K>
+const fiscalUnit = (lang: Lang = 'fi'): GoalsUnit<'fiscal'> => ({
+    ...base('the-fiscal', lang),
+    body: 'Intro of fiscal.\n\n## Section\n\nMore.',
+    description: 'Description of fiscal',
+    html: '<p>Intro of fiscal.</p><h2>Section</h2><p>More.</p>',
+    kind: 'fiscal',
+})
 
 const hubUnit = (lang: Lang = 'fi'): GoalsUnit<'hub'> => ({
     ...base('the-hub', lang),
@@ -92,9 +91,7 @@ const hubUnit = (lang: Lang = 'fi'): GoalsUnit<'hub'> => ({
  */
 export const goalsUnits = (): GoalsUnit[] => [
     hubUnit(),
-    pageUnit('story'),
-    pageUnit('closing'),
-    pageUnit('fiscal'),
+    fiscalUnit(),
     goalThemeUnit('two', 2),
     themeUnit('one', 1, 'fi', 'yksi'),
     { ...goalUnit('goal-b', 'one', 2), ai: true },

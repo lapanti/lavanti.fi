@@ -56,15 +56,15 @@ describe('toGoalsUnit', () => {
     it('flattens an entry into its data, Markdown source and rendered HTML', () => {
         const entry = {
             body: 'Text.',
-            data: { kind: 'story', title: 'T' },
+            data: { kind: 'fiscal', title: 'T' },
             rendered: { html: '<p>Text.</p>' },
         } as unknown as CollectionEntry<'goals'>
 
-        expect(toGoalsUnit(entry)).toMatchObject({ body: 'Text.', html: '<p>Text.</p>', kind: 'story', title: 'T' })
+        expect(toGoalsUnit(entry)).toMatchObject({ body: 'Text.', html: '<p>Text.</p>', kind: 'fiscal', title: 'T' })
     })
 
     it('falls back to empty strings for an entry without a body', () => {
-        const entry = { data: { kind: 'story' } } as unknown as CollectionEntry<'goals'>
+        const entry = { data: { kind: 'fiscal' } } as unknown as CollectionEntry<'goals'>
 
         expect(toGoalsUnit(entry)).toMatchObject({ body: '', html: '' })
     })
