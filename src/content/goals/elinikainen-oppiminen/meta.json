@@ -11,20 +11,13 @@
   "sources": [
     {
       "n": 1,
-      "publisher": "Valtioneuvosto",
-      "title": "Jatkuvaan oppimiseen avautuu uusia mahdollisuuksia, mutta uudistusta on jatkettava",
-      "url": "https://valtioneuvosto.fi/-/1410845/jatkuvaan-oppimiseen-avautuu-uusia-mahdollisuuksia-mutta-uudistusta-on-jatkettava-",
-      "date": "2023-03-01"
-    },
-    {
-      "n": 2,
       "publisher": "Elinkeinoelämän valtuuskunta EVA",
       "title": "Koulutuksen uusi valuutta: Koulutustili rahoittaisi oppimista läpi työuran (EVA Analyysi N:o 178, Jussi Pyykkönen ja Osmo Soininvaara)",
       "url": "https://www.eva.fi/blog/2026/11/17/koulutuksen-uusi-valuutta/",
       "date": "2026-11-17"
     },
     {
-      "n": 3,
+      "n": 2,
       "publisher": "Osmo Soininvaara",
       "title": "Koulutuksen uusi valuutta",
       "url": "https://www.soininvaara.fi/2026/11/20/koulutuksen-uusi-valuutta/",
@@ -38,6 +31,7 @@
   },
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Rewrite 2.1.2027 (Lauri approved the text): title and opening name AI as the reason; body cut to two paragraphs. Removed: the 2023 statement that the continuous-learning reform must continue (and its source), the repeated price, and the pointer to the training tax incentive. Older flags below describe the earlier text.",
     "Review round 2, 17.12.2026: sources 2 and 3 opened. EVA's page confirms the authors, the date and 'lyhyempiin osaamisen ajokortteihin ja täydentäviin ammattiopintoihin', and describes a course-specific 'omavastuu' that 'kerryttää tilin velkasaldoa'; it does not say how money accrues. Accrual by work years is only in Soininvaara's blog ('Esitämme, että yhteiskunnan antama raha tulee koulutustilin kautta tehtyjen työvuosien tahdissa'), so the body now attributes it to him ('Soininvaaran mukaan'), paraphrased, not quoted. New clause: 'malliin kuuluu myös opiskelijan omavastuu' (blog: 'Opiskelijalla on omavastuu opiskelukustannuksistaan'). DECISION NEEDED: does Lauri's adult account carry an own share? The commitment says only that money accrues for each work year. The 100 M€ is back on the right ('Mitoitan aikuisen oikeuteen'), because fiscal row S5 was sized for the right and EVA gives the account no sum; whether 100 M€ is also his sizing for the account is open. Commitment 'koulutustili' and the summary were reworded for plain Finnish.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [87,22] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "F4 17.12.2026 (Lauri: take as the practical tool the koulutustili that Soininvaara and Pyykkönen proposed for education at large, but do not mix it with studying for a first degree): new commitment 'koulutustili', adults only, with the limit written into the commitment and the body. Title, price and the other three commitments are unchanged; the summary now opens with the account.",
