@@ -24,7 +24,7 @@ exports[`<GoalsFeatured /> > should render 1`] = `
       >
         Title of goal-a
       </h2>
-       
+        
       <p
         data-astro-cid-ssfzdx5n=""
         style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"
@@ -52,7 +52,7 @@ exports[`<GoalsFeatured /> > should render 1`] = `
       >
         Title of goal-c
       </h2>
-       
+        
       <p
         data-astro-cid-ssfzdx5n=""
         style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;--titleFontSize: 1.1875rem;--titleFontWeight: 600;--titleLineHeight: 1.3;"

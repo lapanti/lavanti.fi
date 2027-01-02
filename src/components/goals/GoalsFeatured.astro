@@ -1,8 +1,8 @@
 ---
 /**
- * The hub's featured goals as cards (.agents/specs/goals/spec.md): the goal's title and its
- * summary, the whole card one link to the goal's page. One column on a phone, a row from
- * 1200 px up. Renders nothing when no goal is featured.
+ * The hub's featured goals as cards (.agents/specs/goals/spec.md): the goal's title, its key
+ * figure when it has one and its summary, the whole card one link to the goal's page. One
+ * column on a phone, a row from 1200 px up. Renders nothing when no goal is featured.
  */
 import type { GoalsUnit } from '../../lib/goals'
 
@@ -72,6 +72,26 @@ const { goals } = Astro.props
         padding-top: 0.625rem;
     }
 
+    .figure {
+        display: grid;
+        gap: 0.125rem;
+        padding-top: 0.75rem;
+    }
+
+    .figure strong {
+        color: var(--colorsForestGreen);
+        font-family: var(--titleFontFamily);
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    .figure span {
+        color: var(--colorsTextSecondary);
+        font-size: var(--textSmallFontSize);
+        line-height: var(--textSmallLineHeight);
+    }
+
     @media (min-width: 1200px) {
         .goals-featured {
             grid-auto-columns: minmax(0, 1fr);
@@ -87,6 +107,12 @@ const { goals } = Astro.props
                 <li>
                     <a href={goalsGoalPath(goal)}>
                         <h2>{goal.title}</h2>
+                        {goal.keyFigure && (
+                            <p class="figure">
+                                <strong>{goal.keyFigure}</strong>
+                                {goal.keyFigureLabel && <span>{goal.keyFigureLabel}</span>}
+                            </p>
+                        )}
                         <p>{goal.summary}</p>
                     </a>
                 </li>
