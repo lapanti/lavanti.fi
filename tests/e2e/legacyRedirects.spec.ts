@@ -85,3 +85,19 @@ test.describe('/[lang]/topics/ redirects', () => {
         })
     }
 })
+
+// Local candidate page merged into the election page
+const localCandidateRedirects: Array<[string, string]> = [
+    ['/en/elections/kirkkonummi/', '/en/elections/'],
+    ['/fi/eduskuntavaalit/kirkkonummi/', '/fi/eduskuntavaalit/'],
+    ['/sv/riksdagsvalet/kyrkslatt/', '/sv/riksdagsvalet/'],
+]
+
+test.describe('Local candidate page redirects', () => {
+    for (const [from, to] of localCandidateRedirects) {
+        test(`redirects ${from} → ${to}`, async ({ page }) => {
+            await page.goto(from)
+            await test.expect(page).toHaveURL(to)
+        })
+    }
+})
