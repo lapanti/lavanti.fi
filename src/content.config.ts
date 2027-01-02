@@ -180,21 +180,13 @@ const goals = defineCollection({
         }),
         z.object({
             ...goalUnitBase,
-            also: z.array(z.string().min(1)).max(5).default([]),
-            answer: z.string().min(1),
-            description: z.string().min(1),
             kind: z.literal('theme'),
-            /** Tiers `foundation` and `pillar`: one sentence tying the theme to the rest. */
-            linkLine: z.string().min(1).optional(),
-            pageTitle: z.string().optional(),
             /** Which of the three pillars a theme of tier `pillar` is; null for the other tiers. */
             pillar: z
                 .union([z.literal(1), z.literal(2), z.literal(3)])
                 .nullable()
                 .default(null),
-            question: z.string().min(1),
-            /** Tier `goal` only. Which of the two lines a tier takes is a rule in src/lib/goalsRules.ts. */
-            sloganLine: z.string().min(1).optional(),
+            /** One sentence under the theme's title (`title` is a plain heading such as "Työ ja talous"). */
             standLine: z.string().min(1),
             /** The theme's own id, which its goals point at. */
             theme: kebab,

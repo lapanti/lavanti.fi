@@ -7,13 +7,12 @@
  * never see them; this script applies the same rules to them, plus the unit format:
  *
  *   - structure (src/lib/goalsRules.ts structureProblems, which the build also enforces):
- *     Finnish first, one hub and one fiscal, unique theme ids, slugs, orders and
- *     fragment ids, every goal under an existing theme; a tier per theme (one foundation, one goal, pillars 1–3), with a
- *     sloganLine for the goal tier and a linkLine for the others
- *   - lengths and wording (editorialProblems): description 120–160 characters, goal and
- *     theme word budgets, a question-form heading per theme, a figure per goal, footnotes
- *     matching meta.json sources, no H1 in a body, no year in a slug, no vague quantifier,
- *     no hallintokieli
+ *     Finnish first, one hub and one fiscal, unique theme ids, goal slugs, orders and
+ *     fragment ids, every goal under an existing theme, at most three featured goals, and
+ *     a tier per theme (one foundation, one goal, pillars 1–3)
+ *   - lengths and wording (editorialProblems): description 120–160 characters, the goal
+ *     word budgets, a figure per goal, footnotes matching meta.json sources, no body in a
+ *     theme, no H1 in a body, no year in a slug, no vague quantifier, no hallintokieli
  *   - display headings that would overflow a phone screen (check-overflow.mjs metrics)
  *   - every post id in a unit's `relatedPosts` has a Finnish post under src/content/posts
  *
@@ -144,8 +143,7 @@ const REQUIRED: Record<string, string[]> = {
     fiscal: ['title', 'description'],
     goal: ['title', 'summary'],
     hub: ['title', 'description', 'lede', 'emphasis'],
-    /* `sloganLine` or `linkLine`, depending on the tier: structureProblems(). */
-    theme: ['title', 'standLine', 'question', 'answer', 'description'],
+    theme: ['title', 'standLine'],
 }
 
 /** Frontmatter keys a unit of its kind cannot do without; the build's schema rejects the same. */
@@ -157,13 +155,13 @@ export const missingFields = (units: RuleUnit[]): string[] =>
     )
 
 /**
- * Display headings that would run off a phone screen: the hero H1 (hub title and slogan,
- * theme and fiscal titles). Same glyph metrics and geometries as check-overflow.mjs uses
- * for the MDX pages.
+ * Display headings that would run off a phone screen: the hero H1 of the hub (title and
+ * slogan) and of the costing page. A theme's and a goal's title wrap in running headings.
+ * Same glyph metrics and geometries as check-overflow.mjs uses for the MDX pages.
  */
 export function overflowProblems(units: RuleUnit[]): string[] {
     const checks = units
-        .filter((unit) => ['hub', 'theme', 'fiscal'].includes(unit.kind))
+        .filter((unit) => ['hub', 'fiscal'].includes(unit.kind))
         .flatMap((unit) =>
             ['title', 'emphasis'].map((field) => ({
                 field,

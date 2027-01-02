@@ -129,9 +129,11 @@ describe('overflowProblems', () => {
         const problems = overflowProblems([
             { ...unit, kind: 'theme', title: long },
             { ...unit, kind: 'fiscal', title: long },
+            { ...unit, kind: 'hub', title: long },
         ])
 
         expect(problems.length).toBeGreaterThanOrEqual(2)
+        expect(overflowProblems([{ ...unit, kind: 'theme', title: long }])).toEqual([])
         expect(problems[0]).toMatch(/^x\/fi\.md: title: segment ".+" estimated \d+px > \d+px .*add a soft hyphen/)
     })
 })

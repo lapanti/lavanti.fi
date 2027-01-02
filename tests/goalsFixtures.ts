@@ -42,25 +42,20 @@ export const goalUnit = (unit: string, theme: string, order: number, lang: Lang 
 /** A theme of tier `pillar`, pillar 1. */
 export const themeUnit = (theme: string, order: number, lang: Lang = 'fi'): GoalsUnit<'theme'> => ({
     ...base(theme, lang),
-    also: ['A minor measure.'],
-    answer: 'The direct answer.',
-    description: `Description of ${theme}`,
+    body: '',
+    html: '',
     kind: 'theme',
-    linkLine: 'Digitaalisesti itsenäinen Suomi tarvitsee tämän pilarin.',
     order,
     pillar: 1,
-    question: 'What does this theme change?',
     standLine: `Stand of ${theme}.`,
     theme,
     tier: 'pillar',
 })
 
-/** The theme of tier `goal`, which takes the slogan line instead of a link line. */
-export const goalThemeUnit = (theme: string, order: number, lang: Lang = 'fi'): GoalsUnit<'theme'> => ({
+/** The theme of tier `goal`. */
+const goalThemeUnit = (theme: string, order: number, lang: Lang = 'fi'): GoalsUnit<'theme'> => ({
     ...themeUnit(theme, order, lang),
-    linkLine: undefined,
     pillar: null,
-    sloganLine: 'Omilla ehdoillamme tarkoittaa, että päätämme itse.',
     tier: 'goal',
 })
 

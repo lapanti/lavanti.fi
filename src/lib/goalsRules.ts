@@ -19,8 +19,8 @@ export interface RuleUnit {
     unit: string
 }
 
+/** The page units: one of each, with a description and a body of their own. */
 const SINGLETON_KINDS = ['hub', 'fiscal']
-const PAGE_KINDS = [...SINGLETON_KINDS, 'theme']
 
 /**
  * A theme's place in the campaign story: what the rest stands on, one of the pillars, or
@@ -41,8 +41,6 @@ const GOAL_BODY_WORDS: [number, number] = [60, 120]
 const GOAL_COMMITMENTS: [number, number] = [2, 4]
 const GOAL_PARAGRAPH_WORDS_MAX = 120
 const GOAL_RELATED_POSTS_MAX = 3
-const THEME_WORDS: [number, number] = [120, 200]
-const THEME_ANSWER_WORDS: [number, number] = [60, 90]
 const PAGE_PARAGRAPH_WORDS_MAX = 140
 
 /** The slogan in its locked form, per language (src/content/slogan.ts: prefix + restingWord). */
@@ -51,15 +49,6 @@ const GOALS_EMPHASIS: Record<string, string> = {
     fi: 'Teknologiaa omilla ehdoillamme',
     sv: 'Teknik på våra egna villkor',
 }
-
-/** Opening of a Finnish theme's `sloganLine`. */
-const SLOGAN_LINE_FI = 'Omilla ehdoillamme tarkoittaa, että '
-
-/**
- * What a Finnish foundation theme's `linkLine` leaves out: the foundation is the
- * precondition of the campaign story, not an argument for a part of it.
- */
-const FOUNDATION_LINK_LINE_FI = ['tekoäly', 'digitaali', 'omilla ehdoilla']
 
 /** Stock bureaucratic Finnish, the same list as scripts/checks/style-fi.sh. */
 const JARGON_FI = [
@@ -127,12 +116,10 @@ const duplicates = (values: string[]): string[] => [
     ...new Set(values.filter((value, index) => values.indexOf(value) !== index)),
 ]
 
-const filled = (value: unknown): boolean => str(value).trim() !== ''
-
 /** URL segment of a goal's page: its `slug`, else the unit id. */
 const slugOf = (unit: RuleUnit): string => str(unit.slug) || unit.unit
 
-/** A theme's tier, its pillar number and the line its tier takes. */
+/** A theme's tier and its pillar number. */
 function themeTierProblems(theme: RuleUnit): string[] {
     const found: string[] = []
     const tier = str(theme.tier)
@@ -143,12 +130,6 @@ function themeTierProblems(theme: RuleUnit): string[] {
         found.push(`tier "pillar" needs "pillar" to be one of ${PILLARS.join(', ')}`)
     if (!isPillar && theme.pillar !== null && theme.pillar !== undefined)
         found.push(`"pillar" must be null for tier "${tier}"`)
-    if (tier === 'goal') {
-        if (!filled(theme.sloganLine)) found.push('tier "goal" needs a sloganLine')
-    } else {
-        if (!filled(theme.linkLine)) found.push(`tier "${tier}" needs a linkLine`)
-        if (theme.sloganLine !== undefined) found.push('sloganLine is only for tier "goal"; this tier takes a linkLine')
-    }
 
     return found.map((problem) => `${ref(theme)}: ${problem}`)
 }
@@ -251,7 +232,7 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
     const title = str(unit.title)
     const paragraphs = blocks(body).filter((block) => !isTable(block) && !isHeading(block))
 
-    if (PAGE_KINDS.includes(kind)) {
+    if (SINGLETON_KINDS.includes(kind)) {
         const length = [...str(unit.description)].length
         if (length < DESCRIPTION_MIN || length > DESCRIPTION_MAX)
             found.push(`description length ${length} (expected ${DESCRIPTION_MIN}–${DESCRIPTION_MAX})`)
@@ -289,36 +270,8 @@ function unitEditorialProblems(unit: RuleUnit): string[] {
         if (/\d{4}/.test(slugOf(unit))) found.push(`slug "${slugOf(unit)}" carries a four-digit year`)
     }
 
-    if (kind === 'theme') {
-        const also = list<string>(unit.also)
-        const total = countWords(
-            [
-                title,
-                str(unit.standLine),
-                str(unit.sloganLine),
-                str(unit.linkLine),
-                str(unit.question),
-                str(unit.answer),
-                body,
-                ...also,
-            ].join(' ')
-        )
-        found.push(
-            range('unit', total, THEME_WORDS, 'words'),
-            range('answer', countWords(str(unit.answer)), THEME_ANSWER_WORDS, 'words')
-        )
-        /* The one question-form heading of the page, the rule scripts/checks/aeo.sh applies to MDX. */
-        if (!str(unit.question).trim().endsWith('?')) found.push('question does not end with "?"')
-        /* Which tier takes which line is structureProblems(); here only the wording of the line that is there. */
-        if (lang === 'fi' && filled(unit.sloganLine) && !str(unit.sloganLine).startsWith(SLOGAN_LINE_FI))
-            found.push(`sloganLine does not start with "${SLOGAN_LINE_FI.trim()}"`)
-        if (lang === 'fi' && unit.tier === 'foundation') {
-            const linkLine = str(unit.linkLine).toLowerCase()
-            for (const word of FOUNDATION_LINK_LINE_FI.filter((each) => linkLine.includes(each)))
-                found.push(`linkLine of the foundation mentions "${word}"; it states the precondition only`)
-        }
-        if (/^#{1,6} /m.test(body)) found.push('body has a heading; a theme body is the lede only')
-    }
+    if (kind === 'theme' && body.trim() !== '')
+        found.push('a theme has no body; its text is the title and the stand line')
 
     if (SINGLETON_KINDS.includes(kind)) {
         /* scripts/checks/seo.sh: the layout renders the only H1. */

@@ -33,17 +33,13 @@ const goal = (overrides: Partial<RuleUnit> = {}): RuleUnit => ({
     ...overrides,
 })
 
+/** A theme of tier `goal`. */
 const theme = (overrides: Partial<RuleUnit> = {}): RuleUnit => ({
-    also: [words(8)],
     anchor: 'theme-a',
-    answer: words(70),
-    body: words(30),
-    description: 'x'.repeat(140),
+    body: '',
     kind: 'theme',
     lang: 'fi',
     order: 1,
-    question: 'Mitä tämä muuttaa?',
-    sloganLine: `Omilla ehdoillamme tarkoittaa, että ${words(5)}.`,
     standLine: words(10),
     theme: 'theme-a',
     tier: 'goal',
@@ -52,14 +48,12 @@ const theme = (overrides: Partial<RuleUnit> = {}): RuleUnit => ({
     ...overrides,
 })
 
-/** A theme of tier `pillar` or `foundation`: a link line in place of the slogan line. */
+/** A theme of tier `pillar`, pillar 1. */
 const linked = (overrides: Partial<RuleUnit> = {}): RuleUnit =>
     theme({
         anchor: 'theme-b',
-        linkLine: `Digitaalisesti itsenäinen Suomi tarvitsee ${words(4)}.`,
         order: 2,
         pillar: 1,
-        sloganLine: undefined,
         theme: 'theme-b',
         tier: 'pillar',
         unit: 'theme-b',
@@ -160,7 +154,6 @@ describe('structureProblems', () => {
         const five = [
             linked({
                 anchor: 'f',
-                linkLine: words(8),
                 order: 1,
                 pillar: null,
                 theme: 'f',
@@ -188,23 +181,6 @@ describe('structureProblems', () => {
         expect(structureProblems([theme({ pillar: 2 })])).toEqual([
             'theme-a/fi.md: "pillar" must be null for tier "goal"',
         ])
-    })
-
-    it('gives the goal tier the slogan line and the other tiers the link line', () => {
-        expect(structureProblems([theme({ sloganLine: ' ' })])).toEqual([
-            'theme-a/fi.md: tier "goal" needs a sloganLine',
-        ])
-        expect(
-            structureProblems([linked({ linkLine: undefined, sloganLine: 'Omilla ehdoillamme tarkoittaa, että x.' })])
-        ).toEqual([
-            'theme-b/fi.md: tier "pillar" needs a linkLine',
-            'theme-b/fi.md: sloganLine is only for tier "goal"; this tier takes a linkLine',
-        ])
-        expect(
-            structureProblems([linked({ linkLine: '', pillar: null, tier: 'foundation' })]).map((problem) =>
-                problem.replace(/^.*: /, '')
-            )
-        ).toEqual(['tier "foundation" needs a linkLine'])
     })
 
     it('allows one foundation, one goal and each pillar number once', () => {
@@ -297,55 +273,14 @@ describe('editorialProblems', () => {
         expect(problems).toContain('goal-a/fi.md: source number 1 is used twice')
     })
 
-    it('checks a theme', () => {
-        const problems = editorialProblems([
-            theme({
-                answer: words(10),
-                body: `## Otsikko\n\n${words(30)}`,
-                description: 'liian lyhyt',
-                question: 'Ei kysymys',
-                sloganLine: 'Jotain muuta.',
-            }),
+    it('allows a theme a title and a stand line, and no body', () => {
+        expect(editorialProblems([theme(), linked()])).toEqual([])
+        expect(editorialProblems([theme({ body: 'Johdanto.\n' })])).toEqual([
+            'theme-a/fi.md: a theme has no body; its text is the title and the stand line',
         ])
-
-        expect(problems).toEqual(
-            expect.arrayContaining([
-                'theme-a/fi.md: description length 11 (expected 120–160)',
-                'theme-a/fi.md: unit is 64 words (expected 120–200)',
-                'theme-a/fi.md: answer is 10 words (expected 60–90)',
-                'theme-a/fi.md: question does not end with "?"',
-                'theme-a/fi.md: sloganLine does not start with "Omilla ehdoillamme tarkoittaa, että"',
-                'theme-a/fi.md: body has a heading; a theme body is the lede only',
-            ])
-        )
-    })
-
-    it('does not require the Finnish slogan opening in other languages', () => {
-        const problems = editorialProblems([
-            theme({ lang: 'sv', sloganLine: 'På våra egna villkor betyder att vi väljer.' }),
+        expect(editorialProblems([theme({ standLine: 'Tämä hoituu nopeasti.' })])).toEqual([
+            'theme-a/fi.md: vague quantifier "nopeasti"; replace it with a figure',
         ])
-
-        expect(problems.filter((problem) => problem.includes('sloganLine'))).toEqual([])
-    })
-
-    it('counts the link line in a theme’s length and leaves its wording free', () => {
-        expect(editorialProblems([linked()])).toEqual([])
-        expect(editorialProblems([linked({ linkLine: words(79) })])).toEqual([
-            'theme-b/fi.md: unit is 201 words (expected 120–200)',
-        ])
-    })
-
-    it('keeps AI, the slogan and digital independence out of the Finnish foundation’s link line', () => {
-        const foundation = (linkLine: string, lang = 'fi') =>
-            editorialProblems([linked({ lang, linkLine, pillar: null, tier: 'foundation' })])
-
-        expect(foundation('Elinkelpoinen planeetta on kaiken muun edellytys.')).toEqual([])
-        expect(foundation('Tekoälyn aikakaudella digitaalinen itsenäisyys toteutuu omilla ehdoillamme.')).toEqual([
-            'theme-b/fi.md: linkLine of the foundation mentions "tekoäly"; it states the precondition only',
-            'theme-b/fi.md: linkLine of the foundation mentions "digitaali"; it states the precondition only',
-            'theme-b/fi.md: linkLine of the foundation mentions "omilla ehdoilla"; it states the precondition only',
-        ])
-        expect(foundation('Tekoäly ja digitaalinen itsenäisyys.', 'sv')).toEqual([])
     })
 
     it('checks the page units', () => {
