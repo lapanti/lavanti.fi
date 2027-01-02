@@ -4,6 +4,8 @@
   "tier": "pillar",
   "pillar": 2,
   "order": 2,
+  "heroImage": "Lauri-Lavanti-dipolissa-lasijulkisivun-edessa-hero-pysty",
+  "mobileHeroImage": "Lauri-Lavanti-dipolissa-lasijulkisivun-edessa-hero-vaaka",
   "anchor": "sivistys-saumattomaksi",
   "aliases": [],
   "sources": [],

@@ -4,6 +4,8 @@
   "tier": "foundation",
   "pillar": null,
   "order": 4,
+  "heroImage": "Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-pysty-v4",
+  "mobileHeroImage": "Lauri-Lavanti-kerrostalopihalla-lahikuva-hero-vaaka-v3",
   "anchor": "ilmasto-ja-luonto",
   "aliases": [
     "energia-ja-ilmasto-ulkoisvaikutukset-hinnoitellaan"

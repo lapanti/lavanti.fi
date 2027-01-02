@@ -4,6 +4,8 @@
   "tier": "pillar",
   "pillar": 1,
   "order": 1,
+  "heroImage": "Lauri-Lavanti-tyoskentelee-portailla-hero-pysty-v4",
+  "mobileHeroImage": "Lauri-Lavanti-tyoskentelee-portailla-hero-vaaka-v3",
   "anchor": "talous-toimivaksi",
   "aliases": [
     "julkinen-talous",
