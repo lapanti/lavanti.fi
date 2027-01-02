@@ -87,7 +87,7 @@ exports[`<GoalBlock /> > should render 1`] = `
       </sup>
     </p>
   </div>
-   
+    
   <h3
     class="goal-label"
     data-astro-cid-24oczfkv="true"

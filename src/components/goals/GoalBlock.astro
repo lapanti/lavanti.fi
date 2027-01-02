@@ -12,6 +12,7 @@ import type { GoalsUnit } from '../../lib/goals'
 import { goalsLabels } from '../../content/goals'
 import { goalsGoalPath, goalSourceId, linkFootnotes } from '../../lib/goals'
 import { typographics } from '../../lib/styles'
+import GoalChart from './GoalChart.astro'
 
 interface Props {
     /** The fiscal page, linked from the price line; left out when this language has none. */
@@ -330,6 +331,7 @@ const isPage = level === 1
     }
     <Label class="goal-label">{t.why}</Label>
     <div class="goal-body" set:html={linkFootnotes(goal.html, goal.anchor, t.source)} />
+    {goal.chart && goal.chartCaption && <GoalChart caption={goal.chartCaption} rows={goal.chart} />}
     <Label class="goal-label">{t.commitments}</Label>
     <ol class="goal-commitments">
         {goal.commitments.map((commitment) => <li id={commitment.id}>{commitment.text}</li>)}

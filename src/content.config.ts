@@ -164,6 +164,16 @@ const goals = defineCollection({
             ...goalUnitBase,
             /** True for a goal about AI. Not shown anywhere at the moment. */
             ai: z.boolean().default(false),
+            /** One comparison as bars under the reasons; `amount` sets a bar's length, `value` is the text shown. */
+            chart: z
+                .array(
+                    z.object({ amount: z.number().nonnegative(), label: z.string().min(1), value: z.string().min(1) })
+                )
+                .min(2)
+                .max(4)
+                .optional(),
+            /** What `chart` compares; needed when `chart` is set. */
+            chartCaption: z.string().min(1).optional(),
             commitments: z.array(z.object({ id: kebab, text: z.string().min(1) })).min(1),
             /** The hub shows the goal as a card ahead of its list; at most three goals (src/lib/goalsRules.ts). */
             featured: z.boolean().optional(),
