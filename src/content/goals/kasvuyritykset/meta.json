@@ -3,6 +3,7 @@
   "theme": "talous-toimivaksi",
   "ai": false,
   "order": 1,
+  "featured": true,
   "anchor": "kasvuyritykset",
   "aliases": [
     "elakeyhtiot-venture-mandaatti",

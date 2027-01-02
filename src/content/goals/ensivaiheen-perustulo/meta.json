@@ -1,10 +1,9 @@
 {
   "kind": "goal",
-  "featured": true,
   "theme": "talous-toimivaksi",
   "ai": false,
   "noFigure": true,
-  "order": 5,
+  "order": 2,
   "anchor": "ensivaiheen-perustulo",
   "aliases": [
     "alv-palautus"

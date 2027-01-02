@@ -2,7 +2,7 @@
   "kind": "goal",
   "theme": "talous-toimivaksi",
   "ai": false,
-  "order": 2,
+  "order": 5,
   "anchor": "tyoperainen-muutto",
   "aliases": [
     "huippututkijoiden-houkuttelu",
