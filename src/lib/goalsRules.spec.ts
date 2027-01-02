@@ -220,7 +220,7 @@ describe('editorialProblems', () => {
             expect.arrayContaining([
                 'goal-a/fi.md: title length 81 (max 80)',
                 'goal-a/fi.md: summary is 26 words (max 25)',
-                'goal-a/fi.md: body is 131 words (expected 60–120)',
+                'goal-a/fi.md: body is 131 words (expected 40–120)',
                 'goal-a/fi.md: commitments is 1 items (expected 2–4)',
                 'goal-a/fi.md: body has no figure; add a sourced one or set "noFigure": true in meta.json',
                 'goal-a/fi.md: body has a heading; a goal body is prose only',
@@ -250,9 +250,12 @@ describe('editorialProblems', () => {
     })
 
     it('checks the total length of a goal', () => {
-        expect(editorialProblems([goal({ body: `Luku 42.[^1] ${words(60)}`, summary: 'Lyhyt.' })])).toContain(
-            'goal-a/fi.md: unit is 115 words (expected 150–220)'
-        )
+        expect(editorialProblems([goal({ body: `Luku 42.[^1] ${words(40)}`, summary: 'Lyhyt.' })])).toEqual([
+            'goal-a/fi.md: unit is 95 words (expected 110–220)',
+        ])
+        expect(editorialProblems([goal({ body: `Luku 42.[^1] ${words(37)}` })])).toEqual([
+            'goal-a/fi.md: body is 39 words (expected 40–120)',
+        ])
     })
 
     it('matches the footnotes of a page unit against its sources', () => {
