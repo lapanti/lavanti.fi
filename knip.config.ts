@@ -12,6 +12,7 @@ const config: KnipConfig = {
         'scripts/checks/mdx-file.mjs',
         'tests/test-bash-checks.mjs',
         'scripts/gh-pr.mjs',
+        'scripts/pr-merge.mjs',
     ],
     ignoreBinaries: ['magick', 'scripts/mdx-validate.sh', 'thunderbird'],
     ignoreDependencies: ['@iconify-json/fa7-brands', '@iconify-json/fa7-solid'],
