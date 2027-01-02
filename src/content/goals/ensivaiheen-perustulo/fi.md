@@ -1,15 +1,16 @@
 ---
-title: "Perustulo aloitetaan 260 eurosta kuukaudessa"
-summary: "Lyhytkin työkeikka kannattaisi nykyistä paremmin, ja jokainen saisi ruoan, ravintoloiden ja majoituksen veron korotuksen takaisin noin 30 eurona kuukaudessa."
+title: "800 euron perustulo, jota työ tai yrittäminen ei vie"
+slug: "perustulo"
+summary: "Saisit 800 euroa kuukaudessa verottomana ilman hakemuksia. Keikkatyö, osa-aikatyö tai oman yrityksen perustaminen ei pienentäisi sitä."
 commitments:
-  - id: "perustulo-260"
-    text: "Ajan jokaiselle täysi-ikäiselle 260 euron verotonta perustuloa kuukaudessa; se vähennettäisiin päivärahoista, eivätkä eläkkeensaajat saisi sitä."
-  - id: "ruokaperustulo"
-    text: "Ajan ruoan, ravintoloiden ja majoituksen arvonlisäveron siirtämistä yleiseen kantaan niin, että koko tuotto maksetaan jokaiselle tasan perustulona, noin 30 euroa kuukaudessa."
-  - id: "ehdoton-kytkos"
-    text: "Sitoudun siihen, ettei näitä veroja koroteta ilman palautusta: molemmat tulisivat voimaan samana päivänä."
-  - id: "loppumalli"
-    text: "Tavoitteeni on, että 260 eurosta edetään myöhemmin Vihreiden 600 euron perustuloon."
-price: "260 euron perustulo maksaisi julkiselle taloudelle noin 0,8 miljardia euroa vuodessa. Arvonlisäveron korotuksen tuotto palautettaisiin kokonaan, joten se osa ei muuta julkista taloutta."
+  - id: "perustulo-800"
+    text: "Ajan jokaiselle työikäiselle 800 euron verotonta perustuloa kuukaudessa."
+  - id: "korvaa-vahimmaisetuudet"
+    text: "Perustulo korvaisi yleistuen, opintorahan, kotihoidon tuen, toimeentulotuen perusosan sekä päivärahojen perus- ja vähimmäisosat. Asumisen tuet säilyisivät."
+  - id: "elakelaisen-perustulo"
+    text: "Eläkeläisen perustulo olisi 1 130 euroa kuukaudessa, eli enemmän kuin nykyinen takuueläke. Se korvaisi kansaneläkkeen ja takuueläkkeen."
+price: "Perustulo rahoitettaisiin siirtämällä verotusta työstä kulutukseen. Rahoitusmallin julkaisen erikseen."
 ---
-Perustulo on henkilökohtaisen vapauden perustaa, ja se on suorin keino varmistaa, että työn vastaanottaminen kannattaa aina. Eduskunnan tietopalvelun laskelman mukaan 260 euron perustulo kasvattaisi pienituloisimman kymmenyksen tuloja noin 8 prosenttia, ja pienituloisia olisi 55 000 vähemmän[^1]. Se rahoitettaisiin muuttamalla ansiotulojen perusvähennystä ja työtulovähennystä. Ruoan alennettu arvonlisävero taas tukee eniten sitä, joka ostaa eniten: Tilastokeskuksen kulutustutkimuksen (2022) mukaan suurituloisin viidennes saa siitä noin 37 euroa ja pienituloisin noin 21 euroa kuukaudessa. Kun tuotto maksettaisiin kaikille tasan, sama raha jakautuisi tasaisemmin. Maksu kulkisi Kelan nykyisiä järjestelmiä pitkin.
+Nykyinen sosiaaliturva rankaisee yrittämisestä. Jos työtön ottaa keikan tai perustaa yrityksen, tuki voi katketa selvityksen ajaksi, ja pienestä tulosta jää käteen vähän. Siksi moni jättää kokeilematta. Perustulo poistaisi tämän riskin: se tulisi tilille joka kuukausi, eikä sitä menettäisi tekemällä työtä. Jokainen ansaittu euro lisäisi tuloja.
+
+Perustulon voi toteuttaa myös negatiivisena tuloverona, jolloin verottaja maksaa sen automaattisesti ja vähentää sen verosta niiltä, joille veroa kertyy enemmän. Samalla verotuksen painopiste siirtyisi työstä kulutukseen: hinnat nousisivat, ja palkasta jäisi enemmän käteen. Perustulo on mitoitettu niin, että se kattaa hintojen nousun pienituloiselle.
