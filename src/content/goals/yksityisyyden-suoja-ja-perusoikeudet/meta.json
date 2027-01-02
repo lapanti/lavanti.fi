@@ -4,12 +4,29 @@
   "order": 1,
   "anchor": "yksityisyyden-suoja-ja-perusoikeudet",
   "aliases": [],
-  "sources": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Eduskunta",
+      "title": "Eduskunnan vastaus EV 270/2026 vp (HE 50/2026 vp)",
+      "url": "https://www.eduskunta.fi/pdf/EV+270/2026",
+      "date": "2026-12-15"
+    },
+    {
+      "n": 2,
+      "publisher": "Yle News",
+      "title": "Parliament paves way for expanded intelligence powers",
+      "url": "https://yle.fi/a/74-20262474",
+      "date": "2026-12-15"
+    }
+  ],
   "relatedPosts": [101, 54, 48],
   "fiscal": null,
   "ai": false,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Rewrite 2.1.2027 (Lauri approved the text): the lead is now restoring the crime-suspicion requirement in section 10 of the Constitution, amended on 15.12.2026; encryption and the passport register stay as commitments, and Chat Control is merged into the ban on general, untargeted surveillance. The European Parliament vote dates left the body. Older flags below describe the earlier text.",
+    "The vote figures 172-21 come from news reports (source 2); the parliamentary reply (source 1) carries the date but no figures. The Yle article's date is assumed to be the day of the vote; check it.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [101,54,48] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Restructure 16.12.2026: placed in group 'yksityisyys-ja-oikeusturva', ai false as prescribed (the body's scanning argument is about encryption, not AI); text unchanged.",
     "No primary source URL for the body's two dates: European Parliament rejected the extension of the interim scanning rule on 26.3.2026 and adopted it in a new vote on 9.7.2026 (in force until 2028). Both come from wiki/positions/chat-control-hylkays-oli-oikein (l. 39 and 97) only, and that note carries no URL. Add a European Parliament link or drop the sentence. The wiki adds that the July vote passed although more members voted against than for (314 to 276, absolute majority of 361 needed to reject); not used.",
