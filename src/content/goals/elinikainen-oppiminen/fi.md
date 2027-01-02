@@ -1,6 +1,8 @@
 ---
 title: "Kun tekoäly muuttaa työsi, saat kouluttautua uudelleen"
 summary: "Saisit koulutustilin, jolla voisit opiskella uutta kesken työuran, ilman että tulosi romahtavat."
+keyFigure: "Koulutustili"
+keyFigureLabel: "Karttuu työvuosista, ja käytät sen, kun työsi muuttuu"
 commitments:
   - id: "oikeus-paivittaa-osaaminen"
     text: "Ajan lakiin aikuiselle oikeutta päivittää osaamisensa useammin kuin kerran työuran aikana niin, etteivät tulot romahda opiskelun ajaksi."
