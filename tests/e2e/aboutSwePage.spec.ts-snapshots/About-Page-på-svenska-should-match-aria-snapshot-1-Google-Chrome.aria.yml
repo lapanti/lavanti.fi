@@ -4,6 +4,8 @@
     - text: ""
     - emphasis: Lavanti
   - paragraph: /Jag bygger mjukvara på en bank och fattar beslut i kommunfullmäktige i Kyrkslätt\. Jag är De Grönas kandidat i Nylands valkrets i riksdagsvalet \d+\. Min syn på teknologi är grundad i praktisk erfarenhet och kompetens\./
+  - link "Kom med":
+    - /url: "#med"
   - article:
     - text: Vem
     - heading "Lauri i korthet" [level=2]
@@ -103,7 +105,7 @@
     - paragraph:
       - text: Jag har bott i
       - link "Kyrkslätt":
-        - /url: /sv/riksdagsvalet/kyrkslatt/
+        - /url: /sv/om-lauri/cv/#kyrkslatt
       - text: sedan tre års ålder och gick grundskolan, gymnasiet och yrkesskolan i min hemkommun. Som ordförande för ungdomsforumet var jag med och öppnade Kyrkslätts första lagliga graffitivägg.
     - list:
       - listitem:

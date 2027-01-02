@@ -19,9 +19,6 @@
       - link "Valfinansiering":
         - /url: /sv/riksdagsvalet/valfinansiering/
     - listitem:
-      - link "Kandidat från Kyrkslätt":
-        - /url: /sv/riksdagsvalet/kyrkslatt/
-    - listitem:
       - link "Webbplatsens källkod":
         - /url: https://github.com/lapanti/lavanti.fi
   - heading "Språk" [level=2]

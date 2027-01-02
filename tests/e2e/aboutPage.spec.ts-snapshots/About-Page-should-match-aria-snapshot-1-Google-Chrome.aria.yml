@@ -4,6 +4,8 @@
     - text: ""
     - emphasis: Lavanti
   - paragraph: /Rakennan ohjelmistoja pankissa ja teen päätöksiä Kirkkonummen kunnanvaltuustossa\. Olen Vihreiden ehdokas Uudenmaan vaalipiirissä eduskuntavaaleissa \d+\. Näkemykseni teknologiasta perustuu käytännön kokemukseen ja osaamiseen\./
+  - link "Tule mukaan":
+    - /url: "#mukaan"
   - article:
     - text: Kuka
     - heading "Lauri lyhyesti" [level=2]
@@ -103,7 +105,7 @@
     - paragraph:
       - text: Olen asunut
       - link "Kirkkonummella":
-        - /url: /fi/eduskuntavaalit/kirkkonummi/
+        - /url: /fi/laurista/cv/#kirkkonummi
       - text: kolmevuotiaasta asti ja käynyt peruskoulun, lukion ja ammattikoulun kotikunnassani. Nuorisofoorumin puheenjohtajana olin avaamassa Kirkkonummen ensimmäistä laillista graffitiseinää.
     - list:
       - listitem:

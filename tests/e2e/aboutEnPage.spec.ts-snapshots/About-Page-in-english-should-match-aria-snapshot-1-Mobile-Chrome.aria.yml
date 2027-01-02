@@ -4,6 +4,8 @@
     - text: ""
     - emphasis: Lavanti
   - paragraph: /I build software at a bank and make decisions on the Kirkkonummi municipal council\. I am the Greens' candidate in the Uusimaa electoral district in the \d+ parliamentary elections\. My view of technology is grounded in practical experience and expertise\./
+  - link "Get involved":
+    - /url: "#join"
   - article:
     - text: Who
     - heading "Lauri in TL;DR-format" [level=2]
@@ -103,7 +105,7 @@
     - paragraph:
       - text: I have lived in
       - link "Kirkkonummi":
-        - /url: /en/elections/kirkkonummi/
+        - /url: /en/about/cv/#kirkkonummi
       - text: since I was three and went to comprehensive, upper secondary and vocational school here. As chair of the youth forum, I helped open Kirkkonummi’s first legal graffiti wall.
     - list:
       - listitem:

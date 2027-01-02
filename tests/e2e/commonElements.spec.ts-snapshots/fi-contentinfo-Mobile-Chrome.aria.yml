@@ -19,9 +19,6 @@
       - link "Vaalirahoitus":
         - /url: /fi/eduskuntavaalit/vaalirahoitus/
     - listitem:
-      - link "Ehdolla Kirkkonummelta":
-        - /url: /fi/eduskuntavaalit/kirkkonummi/
-    - listitem:
       - link "Sivuston lähdekoodi":
         - /url: https://github.com/lapanti/lavanti.fi
   - heading "Kielet" [level=2]
