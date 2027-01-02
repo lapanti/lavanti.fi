@@ -3,13 +3,13 @@ title: "Kun tekoäly muuttaa työsi, saat kouluttautua uudelleen"
 summary: "Saisit koulutustilin, jolla voisit opiskella uutta kesken työuran, ilman että tulosi romahtavat."
 commitments:
   - id: "oikeus-paivittaa-osaaminen"
-    text: "Ajan lakiin aikuiselle oikeutta päivittää osaamisensa useammin kuin kerran työuran aikana."
+    text: "Ajan lakiin aikuiselle oikeutta päivittää osaamisensa useammin kuin kerran työuran aikana niin, etteivät tulot romahda opiskelun ajaksi."
   - id: "koulutustili"
     text: "Ajan työikäisille koulutustiliä, jolle kertyy jokaisesta työvuodesta rahaa opintoja varten. Ensimmäisen tutkinnon rahoitukseen en sillä koske."
-  - id: "tulot-opiskelun-aikana"
-    text: "Tavoitteeni on, että oikeutta voi käyttää, ilman että tulot romahtavat opiskelun ajaksi."
   - id: "opintopolut"
     text: "Ajan ammatillisen koulutuksen ja korkeakoulujen välille osista koottavia opintopolkuja, joilla alan vaihtaminen ei vie vuosia."
+  - id: "koulutuksen-verokannustin"
+    text: "Ajan henkilöstökoulutukselle verokannustinta, jota pienikin yritys pystyy käyttämään."
 price: "Noin 100 miljoonaa euroa vuodessa. Luku on oma mitoitukseni."
 ---
 Tekoäly muuttaa työtehtäviä niin, ettei yksi tutkinto kanna koko työuraa. Nykyinen järjestelmä on silti rakennettu sen varaan, että jokainen opiskelee yhden tutkinnon. Siksi aikuinen tarvitsee oikeuden ja välineen päivittää osaamistaan.
