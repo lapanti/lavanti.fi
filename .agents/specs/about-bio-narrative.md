@@ -38,12 +38,11 @@ available to readers and machines without standing between a voter and the argum
   `{fi,sv,en}-cv.ts` maps to the CV page of its locale
 - `llms.txt`: one new link, label `Ansioluettelo`, to `/fi/laurista/cv/`
 - Language fixes in the FI main page and `src/content/fi-cv.ts` (Data Model § Banned wording)
-- Kirkkonummi pages (fi/sv/en): state when the Pride flag flies (twice a year)
 - Same-change updates to the specs this one overrides: [CV](./cv/spec.md) (Usage),
   [About photo strips](./pages/about-photo-timeline.md), [llms.txt](./seo/llms-txt.md)
 - Unit tests for the contract; aria-snapshot and screenshot baselines for the three main pages.
   The sub-pages have E2E render, accessibility and overflow tests but no goldens: the game shelf
-  changes with every entry. The Kirkkonummi pages have no E2E spec of their own
+  changes with every entry
 
 - Visual emphasis on the main pages, from an independent design review:
   - the hero carries a button that jumps to the call-to-action section
