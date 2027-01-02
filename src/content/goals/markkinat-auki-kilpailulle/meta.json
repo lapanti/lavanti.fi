@@ -7,11 +7,28 @@
   "aliases": [
     "saatio-omisteiset-yhtiot"
   ],
-  "sources": [],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Kilpailu- ja kuluttajavirasto",
+      "title": "Apteekkimarkkinoiden kehittäminen (KKV:n selvityksiä 5/2020)",
+      "url": "https://www.kkv.fi/uploads/sites/2/2021/11/2020-kkv-selvityksia-5-2020-apteekkimarkkinoiden-kehittaminen.pdf",
+      "date": "2020-11-11"
+    },
+    {
+      "n": 2,
+      "publisher": "Valtion taloudellinen tutkimuskeskus VATT",
+      "title": "Apteekkien määrä- ja sijaintisääntelyn poistaminen hyödyttäisi kuluttajia",
+      "url": "https://vatt.fi/-/apteekkien-maara-ja-sijaintisaantelyn-poistaminen-hyodyttaisi-kuluttajia",
+      "date": "2025-01-31"
+    }
+  ],
   "relatedPosts": [75, 62],
   "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): the pharmacy commitment is narrowed to the number and location rules, with ownership rules and price competition left for later, and gains a sentence on securing services in sparsely populated areas. The body no longer says VATT recommended opening the sector (its study reports effects, it does not recommend) or that medicine prices cannot compete (self-care medicines have had a maximum price since 1.1.2026).",
+    "Source 1: the report PDF could not be read by the tools; its content was taken from the authority's English press release of the study. Read the PDF before publication.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [75,62] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm. Neither post covers pharmacies or rail; they carry the principle.",
     "No primary source with a URL in the source text, background or wiki: the KKV and VATT recommendations on pharmacies are named without a link, so the body has no footnote. Add the KKV/VATT reports before publication.",
     "Thin wiki backing: pharmacies, rail competition, one-in-one-out and competitive neutrality have a single mention in the wiki (sosiaaliliberalismi-poliittinen-identiteetti, derived from the draft itself).",
