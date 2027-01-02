@@ -1,6 +1,6 @@
 ---
-title: "Kasvuyritys voi kasvaa suureksi Suomesta käsin"
-summary: "Kasvuyrityksen työntekijä maksaa optioistaan veron vasta myydessään osakkeet, ja yritys löytää seuraavan rahoittajansa kotimaasta."
+title: "26 miljardia euroa suomalaisiin kasvuyrityksiin"
+summary: "Työeläkeyhtiöt sijoittaisivat suomalaisiin kasvuyrityksiin 26 miljardia euroa vuoteen 2035 mennessä ja valtio kaksi miljardia vuodessa. Työntekijä maksaisi optioistaan veron vasta myydessään osakkeet."
 keyFigure: "3,2 → 26 mrd €"
 keyFigureLabel: "Työeläkevaroja suomalaisissa kasvuyrityksissä: nyt ja tavoite vuodelle 2035"
 commitments:
