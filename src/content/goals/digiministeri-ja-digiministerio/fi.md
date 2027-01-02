@@ -7,6 +7,6 @@ commitments:
   - id: "teknologiavaliokunta"
     text: "Ajan eduskuntaan pysyvää teknologiavaliokuntaa, joka arvioi lakiesitysten tekniset vaikutukset."
   - id: "arviointielin-ja-kynnykset"
-    text: "Ajan suurimpia tekoälymalleja arvioivaa kansallista elintä, jonka kynnysarvot kirjataan lakiin niin, että niiden muuttaminen vaatii eduskunnan päätöksen ja 24 kuukauden siirtymäajan pienille ja keskisuurille yrityksille."
+    text: "Ajan kansallista elintä, joka arvioi suurimmat tekoälymallit. Valvonnan kynnysarvot kirjataan lakiin, ja kun niitä muutetaan, pienet ja keskisuuret yritykset saavat 24 kuukauden siirtymäajan."
 ---
 Kukaan ei tällä hetkellä vastaa tekoälystä kokonaisuutena. Tekoälyasiat ovat hajallaan kolmessa ministeriössä: liikenne- ja viestintäministeriössä, työ- ja elinkeinoministeriössä ja valtiovarainministeriössä. Hajautunut vastuu näkyy hankinnoissa, aikatauluissa ja siinä, että samat virheet toistuvat hallinnonalalta toiselle. Digi- ja teknologiaministeri, lyhyemmin digiministeri, kokoaisi vastuun yhteen. Saksa kokosi vuonna 2025 tekoälyn, kvanttiteknologian ja avaruusteknologian yhden ministeriön alle. Yritys, joka selvittää, kuuluuko sen tuote valvonnan piiriin, saisi vastauksen yhdeltä viranomaiselta. Kunta, joka ostaa tekoälyä hyödyntävän järjestelmän, saisi valmiit vaatimusmallit, eikä jokaisen kunnan tarvitsisi tehdä samaa selvitystä itse. Kun valvonnan kynnykset kirjoitetaan lakiin numeroina, pieni suomalainen yritys tietää etukäteen jäävänsä niiden ulkopuolelle.
