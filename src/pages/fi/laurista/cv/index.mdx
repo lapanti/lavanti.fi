@@ -9,7 +9,7 @@ langAlternates:
     en: '/en/about/cv/'
     fi: '/fi/laurista/cv/'
     sv: '/sv/om-lauri/cv/'
-updatedDate: '2026-12-30'
+updatedDate: '2027-01-02'
 type: 'WebPage'
 breadcrumbParent: 'about'
 breadcrumbName: 'Ansioluettelo'
@@ -21,14 +21,29 @@ variant: 'split'
 ---
 
 import CurriculumVitae from '../../../../components/CurriculumVitae.astro'
+import LI from '../../../../components/LI.astro'
 import Plate from '../../../../components/Plate.astro'
 import Prose from '../../../../components/Prose.astro'
+import UL from '../../../../components/UL.astro'
 import { degrees, degreesTitle, fiduciaries, fiduciariesTitle, jobExperiences, jobExperiencesTitle } from '../../../../content/fi-cv'
 
 <Plate eyebrow="Kokemus" ground="sand" heading="Mistä kokemukseni on peräisin?">
     <Prose>
         <p><a href="/fi/laurista/">Takaisin sivulle Laurista</a></p>
         <p>Tälle sivulle olen koonnut luottamustoimeni, työkokemukseni ja koulutukseni.</p>
+    </Prose>
+</Plate>
+
+<Plate eyebrow="Kirkkonummi" ground="offWhite" heading="Mitä olen tehnyt Kirkkonummella?" id="kirkkonummi">
+    <Prose wide>
+        <UL columns={2}>
+            <LI><strong>Talousarviot.</strong> Olen johtanut Vihreiden talousarviotyötä Kirkkonummella vuodesta 2025. Puolustimme varhaiskasvatusta, ja siksi <a href="/fi/blog/103/kirkkonummen-talousarvio-vihreiden-ryhmapuheenvuoro/">ryhmämme ei kannattanut vuoden 2027 talousarviota</a>: siinä leikataan varhaiskasvatuksesta arviolta 700 000 euroa ilman lapsivaikutusten arviointia. Talousarvioneuvotteluissa esitimme myös 500 000 euroa vuodessa kävelyn ja pyöräilyn edistämiseen, jotta esimerkiksi koulureitit saataisiin turvallisiksi.</LI>
+            <LI><strong>Länsirata.</strong> Halusin Pohjois-Kirkkonummelle lähijuna-aseman, joten äänestin 8.12.2025 <a href="/fi/blog/46/aanestin-lansiradan-puolesta/">Länsiradan puolesta</a>. Valtuusto hylkäsi osakassopimuksen äänin 36–15, ja jätin päätökseen eriävän mielipiteen. Veikkolan asema jäi pois radan suunnitelmista helmikuussa 2026.</LI>
+            <LI><strong>Digitaalinen huoltovarmuus.</strong> Valtuustoryhmämme jätti 11.5.2026 <a href="/fi/blog/59/valtuustoaloite-kirkkonummen-digitaalisen-huoltovarmuuden-vahvistaminen/">aloitteen</a>, jonka mukaan kunta selvittäisi riippuvuutensa Euroopan ulkopuolisista tietojärjestelmistä.</LI>
+            <LI><strong>HSL:n lippujen hinnat.</strong> Vastustamme lippujen hintojen korottamista, koska HSL:n talous pitää korjata uudistamalla rahoitusmallia. Kun HSL antoi kunnille vaihtoehdoiksi noin 3,1 tai noin 6 prosentin korotuksen, esitimme kuntakehityksen lautakunnassa 20.8.2026 niistä pienempää. Esitys hävisi äänin 5–4.</LI>
+            <LI><strong>Metsien hoito.</strong> Halusimme, että <a href="/fi/blog/78/metsien-hakkuut-ilman-asukkaiden-kuulemista/">asukkaat pääsevät vaikuttamaan lähimetsiensä hakkuisiin</a>. Siksi esitimme kuntakehityksen lautakunnassa 10.9.2026, että metsien hoidon toimenpideohjelma palautetaan valmisteluun. Esitys ei mennyt läpi.</LI>
+        </UL>
+        <p>Kaikki kirjoitukseni kunnan asioista löytyvät <a href="/fi/kategoria/kirkkonummi/">Kirkkonummi-kategoriasta</a>.</p>
     </Prose>
 </Plate>
 

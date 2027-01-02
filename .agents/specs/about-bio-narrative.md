@@ -153,6 +153,8 @@ Feature: About pages
     Given the CV page in any locale
     Then fiduciaries, work experience and education render in that order from the locale's cv data file
     And the first link in the body leads back to the main about page
+    And a plate before the CV, anchored #kirkkonummi (SV #kyrkslatt), lists what Lauri has done in
+      Kirkkonummi municipal politics
 
   Scenario: Game page renders the game shelf
     Given the game page in any locale
@@ -197,15 +199,9 @@ Feature: About pages
     Then no string or pattern in Data Model § Banned wording matches, case-insensitively,
       in the file named in its "Where" column
 
-  Scenario: Pride flagging occasions are stated on the Kirkkonummi pages
-    Given the Kirkkonummi page in any locale
-    Then the Pride bullet names both occasions in Data Model § Pride flagging
-    And the FI and SV bullet headings no longer say "vuosittainen" or "Årlig"
-
   Scenario: Dates are bumped
     Given the change set
-    Then updatedDate is the implementation date on the three main pages, the six new sub-pages
-      and the three Kirkkonummi pages
+    Then updatedDate is the implementation date on the three main pages and the six new sub-pages
 
   Scenario: Build and tests pass
     When npm run build, npm run check, npm run lint, npm run test and npm run test:e2e are executed
@@ -272,7 +268,7 @@ the number of electoral districts.
 ### Pride flagging
 
 The flag flies twice a year: during Helsinki Pride week, and in September during the week of the
-rainbow service of the Kirkkonummi parishes. The main about pages and the Kirkkonummi pages use
+rainbow service of the Kirkkonummi parishes. The main about pages use
 this wording. The initiative's own title ("vuosittainen Pride-liputus") may stay where it is
 quoted as a title.
 
@@ -406,3 +402,4 @@ body on the game page.
 | 2026-12-31 | Books get their own data file, `books.json`, with ratings, so that the full reading list can be added to it later |
 | 2026-12-31 | The game pages get a hero intro, and their link back to the main about page moves to the end |
 | 2026-12-31 | Visual emphasis after an independent design review: hero button, button-style calls to action, two accent plates, columns on wide screens, dense photo grids, list text in body colour |
+| 2027-01-02 | The Kirkkonummi pages are merged into the elections page and redirect there; the CV page gains a plate on municipal work in Kirkkonummi, kept off the main page by the word budget |
