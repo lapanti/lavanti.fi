@@ -1,7 +1,6 @@
-import { type GoalsSite, goalsGoalPath, type GoalsTheme, type GoalsUnit } from './goals'
-
 import { goalsLabels } from '../content/goals'
 import { formatDate } from './campaignFinance'
+import { goalsGoalPath, type GoalsSite, type GoalsTheme, type GoalsUnit } from './goals'
 import { goalsFiscalPath, goalsHubPath } from './goalsRoutes'
 
 /*
