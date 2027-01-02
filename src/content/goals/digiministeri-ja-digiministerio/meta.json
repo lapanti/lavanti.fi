@@ -7,12 +7,22 @@
   "aliases": [
     "kuka-vastaa-tekoalysta"
   ],
-  "sources": [],
-  "relatedPosts": [81],
+  "sources": [
+    {
+      "n": 1,
+      "publisher": "Bundesministerium für Digitales und Staatsmodernisierung",
+      "title": "Das Ministerium",
+      "url": "https://bmds.bund.de/ministerium",
+      "date": "2025"
+    }
+  ],
+  "relatedPosts": [
+    81
+  ],
   "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
-    "Change 2.1.2027 (Lauri): the third commitment is split into two sentences; 'requires a decision by Parliament' is dropped because a threshold written into law can only be changed by Parliament anyway. Check 2.1.2027 of the German example: quantum technology, space and AI research sit with the research, technology and space ministry, while digital policy and AI use in government sit with a separate digital ministry formed on 6.5.2025, so 'under one ministry' is not accurate for AI. Correction pending Lauri's approval. The claim about three Finnish ministries has no source.",
+    "Change 2.1.2027 (Lauri): the third commitment is split into two sentences; 'requires a decision by Parliament' is dropped because a threshold written into law can only be changed by Parliament anyway. Check 2.1.2027 of the German example: quantum technology, space and AI research sit with the research, technology and space ministry, while digital policy and AI use in government sit with a separate digital ministry formed on 6.5.2025, so 'under one ministry' is not accurate for AI. Corrected 2.1.2027 (Lauri): the sentence now says Germany founded its own digital ministry in 2025; the ministry's own page was read (founded May 2025, steers federal IT, promotes the use of AI). The page shows no publication date, so the source carries the founding year. The claim about three Finnish ministries has no source.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [81] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "No footnoted source: the source text and wiki give no URL for the German 2025 ministry or for the three-ministry split, so the figures (three ministries, 2025, 24 months) stand unlinked.",
     "Wiki drift: the wiki builds the ministry by splitting LVM (transport to the Ministry of the Environment, number of ministries unchanged, no new money). The source text omits the split and says only 'ilman uutta hallintokerrosta'. Cautious default: source wording kept, split left out. Decide whether to state it.",
