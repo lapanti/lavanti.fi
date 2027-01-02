@@ -29,12 +29,10 @@
     }
   ],
   "relatedPosts": [84],
-  "fiscal": {
-    "mEur": 4300,
-    "note": "R3 yritystuet +1,6, R4 verotuet +1,8, R16 turve +0,1, R18 kotitalousvähennys +0,1 (lähdetekstissä yhteensä 3,6 mrd €) sekä R5 maataloustuet ja lomitus +0,7."
-  },
+  "fiscal": null,
   "updatedDate": "2027-01-02",
   "reviewFlags": [
+    "Change 2.1.2027 (Lauri): the price line and the fiscal row are removed, because financing figures are left to a later change. Removed figures: subsidies and tax subsidies 3,6 bn euros a year (business subsidies 1,6; tax subsidies 1,8; peat 0,1; household deduction 0,1) and farm subsidies and relief services 0,7. The figures in the body state the present size of the subsidies and stay.",
     "F5 17.12.2026 (Lauri: should the goals link to related blog posts, except old texts defending the home-care allowance): relatedPosts [84] render under 'Lue lisää'. Mapping from the research of 17.12.2026; confirm.",
     "Reviewer: the price line no longer states 4,3 bn, which was a sum the source never gives. It now uses the source's own 3,6 bn (business subsidies, tax expenditures, peat, household deduction; l. 140) and 0,7 bn for farm support (R5). meta.fiscal.mEur stays 4300 as the sum of those table rows for the build: check that it is not shown as a quoted figure.",
     "New anchor: the source has no anchor for this measure. Merges source l. 140 with the subsidy half of l. 259 (peat tax expenditure) in the climate section.",
