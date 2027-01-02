@@ -3,20 +3,21 @@ import type { Lang } from '../../../content/nav'
 
 import GoalsBody from '../../../components/goals/GoalsBody.astro'
 import GoalsDownloads from '../../../components/goals/GoalsDownloads.astro'
-import GoalsLinkList from '../../../components/goals/GoalsLinkList.astro'
-import GoalsThemeCards from '../../../components/goals/GoalsThemeCards.astro'
+import GoalsFeatured from '../../../components/goals/GoalsFeatured.astro'
+import GoalsGroupList from '../../../components/goals/GoalsGroupList.astro'
 import Plate from '../../../components/Plate.astro'
 import { goalsHero, goalsLabels } from '../../../content/goals'
 import { LANGS } from '../../../content/nav'
 import PageLayout from '../../../layouts/PageLayout.astro'
 import { breadcrumbLabels } from '../../../lib/breadcrumbs'
-import { getGoalsSites, goalsAiLinks, goalsPageHead, goalsPagePath } from '../../../lib/goals'
+import { getGoalsSites, goalsFeatured, goalsPageHead, goalsPagePath } from '../../../lib/goals'
 import { GOALS_SEGMENTS, goalsMarkdownPath, goalsPdfPath } from '../../../lib/goalsRoutes'
 import { WEBPAGE } from '../../../lib/jsonld'
 
 /*
  * The goals hub, /fi/tavoitteet/ (/sv/mal/, /en/goals/): .agents/specs/goals/spec.md.
- * Built only for a language in which every unit of the collection exists.
+ * One sentence, at most three featured goals, then every goal as a title link under its
+ * theme. Built only for a language in which every unit of the collection exists.
  */
 export async function getStaticPaths() {
     const sites = await getGoalsSites()
@@ -31,6 +32,7 @@ const sites = await getGoalsSites()
 const site = sites[lang]
 const hub = site.hub!
 const t = goalsLabels[lang]
+const featured = goalsFeatured(site)
 ---
 
 <PageLayout
@@ -51,12 +53,22 @@ const t = goalsLabels[lang]
     variant="split"
     {...goalsPageHead(sites, lang, { kind: 'hub' })}
 >
-    <Plate ground="sand">
-        <GoalsBody html={hub.html} lead={hub.storyShort} tableLabel={t.table} />
-    </Plate>
-    <Plate eyebrow={t.themes} ground="offWhite" heading={t.themesHeading}>
-        <GoalsThemeCards lang={lang} themes={site.themes} />
-        <GoalsLinkList heading={t.aiGoals} links={goalsAiLinks(site)} />
+    {
+        (hub.html || hub.storyShort) && (
+            <Plate ground="sand">
+                <GoalsBody html={hub.html} lead={hub.storyShort} tableLabel={t.table} />
+            </Plate>
+        )
+    }
+    {
+        featured.length > 0 && (
+            <Plate ground="offWhite">
+                <GoalsFeatured goals={featured} />
+            </Plate>
+        )
+    }
+    <Plate ground="white">
+        <GoalsGroupList themes={site.themes} />
     </Plate>
     <Plate ground="offWhite" heading={t.downloads}>
         <GoalsDownloads

@@ -122,22 +122,6 @@ export function buildGoalsSite(units: GoalsUnit[], lang: Lang): GoalsSite {
     }
 }
 
-/** Themes of one tier that follow each other: one band of cards on the hub. */
-export interface GoalsBand {
-    themes: GoalsTheme[]
-    tier: GoalsTier
-}
-
-/** The themes in order, cut into bands wherever the tier changes: foundation, pillars, goal. */
-export const goalsBands = (themes: GoalsTheme[]): GoalsBand[] =>
-    themes.reduce<GoalsBand[]>((bands, theme) => {
-        const last = bands.at(-1)
-        if (last?.tier === theme.theme.tier) last.themes.push(theme)
-        else bands.push({ themes: [theme], tier: theme.theme.tier })
-
-        return bands
-    }, [])
-
 export interface GoalsLink {
     href: string
     title: string
@@ -147,10 +131,6 @@ const goalLink = (theme: GoalsTheme, goal: GoalsUnit<'goal'>): GoalsLink => ({
     href: `${theme.path}#${goal.anchor}`,
     title: goal.title,
 })
-
-/** Every goal marked `ai`, in page order, each linked to its anchor on its theme page. */
-export const goalsAiLinks = (site: GoalsSite): GoalsLink[] =>
-    site.themes.flatMap((theme) => theme.goals.filter((goal) => goal.ai).map((goal) => goalLink(theme, goal)))
 
 /** A theme page and its goals as links, for a block elsewhere on the site that points at them. */
 export interface GoalsThemeLinks extends GoalsLink {
@@ -183,6 +163,9 @@ export const goalsGoalPath = (goal: GoalsUnit<'goal'>): string => goalsSubPath(g
 /** Every goal that has a page in this language, theme by theme. */
 export const goalsOfSite = (site: GoalsSite): GoalsUnit<'goal'>[] => site.themes.flatMap((theme) => theme.goals)
 
+/** The goals the hub shows as cards ahead of its list, in page order. */
+export const goalsFeatured = (site: GoalsSite): GoalsUnit<'goal'>[] => goalsOfSite(site).filter((goal) => goal.featured)
+
 const goalOf = (site: GoalsSite, unitId: string): GoalsUnit<'goal'> | undefined =>
     goalsOfSite(site).find((goal) => goal.unit === unitId)
 
@@ -200,12 +183,16 @@ export function goalsPagePath(site: GoalsSite, page: GoalsPage): string | undefi
     return page.kind === 'hub' ? goalsHubPath(site.lang) : goalsAllPath(site.lang)
 }
 
+/** A theme's section on the hub, `<hub>#<anchor>`; undefined when this language does not build the hub. */
+export const goalsThemeHref = (site: GoalsSite, theme: GoalsTheme): string | undefined =>
+    site.complete ? `${goalsHubPath(site.lang)}#${theme.theme.anchor}` : undefined
+
 /** What a goal's own page shows around the goal block. */
 export interface GoalsGoalPage {
     goal: GoalsUnit<'goal'>
     /** The other goals of the same theme, in order, each linked to its page. */
     others: GoalsLink[]
-    /** The goal's theme; `href` is left out when this language does not build the page it points at. */
+    /** The goal's theme; `href` is its section on the hub, left out when this language has no hub. */
     theme: { href?: string; title: string }
 }
 
@@ -221,7 +208,7 @@ export function goalsGoalPage(site: GoalsSite, unitId: string): GoalsGoalPage | 
             others: theme.goals
                 .filter((each) => each !== goal)
                 .map((each) => ({ href: goalsGoalPath(each), title: each.title })),
-            theme: { href: theme.path, title: theme.theme.title },
+            theme: { href: goalsThemeHref(site, theme), title: theme.theme.title },
         }
     )
 }

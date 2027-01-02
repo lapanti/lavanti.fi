@@ -149,6 +149,16 @@ describe('structureProblems', () => {
         ])
     })
 
+    it('allows at most three featured goals', () => {
+        const featured = (n: number): RuleUnit =>
+            goal({ aliases: [], anchor: `g${n}`, commitments: [], featured: true, order: n, unit: `g${n}` })
+
+        expect(structureProblems([theme(), featured(1), featured(2), featured(3)])).toEqual([])
+        expect(structureProblems([theme(), featured(1), featured(2), featured(3), featured(4)])).toEqual([
+            'fi: 4 goals are featured (max 3: g1/fi.md, g2/fi.md, g3/fi.md, g4/fi.md)',
+        ])
+    })
+
     it('accepts a foundation, three pillars and a goal, and any smaller set of them', () => {
         const five = [
             linked({

@@ -162,9 +162,11 @@ const goals = defineCollection({
     schema: z.discriminatedUnion('kind', [
         z.object({
             ...goalUnitBase,
-            /** True for a goal about AI; the hub lists these across the themes. */
+            /** True for a goal about AI. Not shown anywhere at the moment. */
             ai: z.boolean().default(false),
             commitments: z.array(z.object({ id: kebab, text: z.string().min(1) })).min(1),
+            /** The hub shows the goal as a card ahead of its list; at most three goals (src/lib/goalsRules.ts). */
+            featured: z.boolean().optional(),
             kind: z.literal('goal'),
             /** Waives the check's "a figure in the body" rule. */
             noFigure: z.boolean().optional(),

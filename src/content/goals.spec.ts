@@ -58,14 +58,6 @@ describe('goalsLabels', () => {
         expect(new Set(headings('sv'))).toEqual(new Set(['Mina mål i den här pelaren']))
         expect(new Set(headings('en'))).toEqual(new Set(['My goals in this pillar']))
     })
-
-    it('names the list of AI goals', () => {
-        expect(LANGS.map((lang) => goalsLabels[lang].aiGoals)).toEqual([
-            'Tekoäly tavoitteissani',
-            'AI i mina mål',
-            'AI in my goals',
-        ])
-    })
 })
 
 describe('goalsPillarTones', () => {

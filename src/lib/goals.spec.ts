@@ -2,15 +2,14 @@ import type { CollectionEntry } from 'astro:content'
 
 import { describe, expect, it } from 'vitest'
 
-import { goalsUnits, goalThemeUnit, goalUnit, themeUnit } from '../../tests/goalsFixtures'
+import { goalsUnits, goalUnit, themeUnit } from '../../tests/goalsFixtures'
 import {
     assertGoalsStructure,
     buildGoalsSite,
     buildGoalsSites,
     foldSections,
-    goalsAiLinks,
     goalsAlternates,
-    goalsBands,
+    goalsFeatured,
     goalsGoalPage,
     goalsGoalPath,
     goalsLanguageLinks,
@@ -21,8 +20,8 @@ import {
     goalsPagePath,
     goalsPages,
     goalsPageTitle,
+    goalsThemeHref,
     goalsThemeLinks,
-    type GoalsUnit,
     linkFootnotes,
     RESERVED_GOALS_SLUGS,
     shiftHeadings,
@@ -108,29 +107,18 @@ describe('buildGoalsSite', () => {
 describe('tiers', () => {
     const sites = buildGoalsSites(goalsUnits())
 
-    it('cuts the themes into bands wherever the tier changes, whatever their number', () => {
-        const themes = [
-            { ...themeUnit('ground', 1), linkLine: 'Kaikki muu edellyttää tätä.', pillar: null, tier: 'foundation' },
-            themeUnit('first', 2),
-            { ...themeUnit('second', 3), pillar: 2 },
-            goalThemeUnit('aim', 4),
-        ] as GoalsUnit[]
-        const bands = goalsBands(buildGoalsSite(themes, 'fi').themes)
+    it('picks the featured goals in page order', () => {
+        const units = goalsUnits().map((unit) =>
+            unit.unit === 'goal-c' || unit.unit === 'goal-a' ? { ...unit, featured: true } : unit
+        )
 
-        expect(bands.map((band) => [band.tier, band.themes.map((theme) => theme.id)])).toEqual([
-            ['foundation', ['ground']],
-            ['pillar', ['first', 'second']],
-            ['goal', ['aim']],
-        ])
-        expect(goalsBands([])).toEqual([])
+        expect(goalsFeatured(buildGoalsSites(units).fi).map((goal) => goal.unit)).toEqual(['goal-a', 'goal-c'])
+        expect(goalsFeatured(sites.fi)).toEqual([])
     })
 
-    it('links every AI goal to its anchor on its theme page, in page order', () => {
-        expect(goalsAiLinks(sites.fi)).toEqual([
-            { href: '/fi/tavoitteet/yksi/#goal-b', title: 'Title of goal-b' },
-            { href: '/fi/tavoitteet/two/#goal-c', title: 'Title of goal-c' },
-        ])
-        expect(goalsAiLinks(sites.en)).toEqual([])
+    it('links a theme to its section on the hub where the hub is built', () => {
+        expect(goalsThemeHref(sites.fi, sites.fi.themes[1])).toBe('/fi/tavoitteet/#two')
+        expect(goalsThemeHref(sites.sv, sites.sv.themes[0])).toBeUndefined()
     })
 
     it('finds the theme of a pillar or of the goal tier with its goals as links', () => {
@@ -195,9 +183,10 @@ describe('pages and alternates', () => {
         expect(goalsGoalPage(sites.fi, 'goal-a')).toMatchObject({
             goal: { unit: 'goal-a' },
             others: [{ href: '/fi/tavoitteet/goal-b/', title: 'Title of goal-b' }],
-            theme: { href: '/fi/tavoitteet/yksi/', title: 'Title of one' },
+            theme: { href: '/fi/tavoitteet/#one', title: 'Title of one' },
         })
         expect(goalsGoalPage(sites.fi, 'goal-c')?.others).toEqual([])
+        expect(goalsGoalPage(sites.sv, 'goal-a')?.theme).toEqual({ href: undefined, title: 'Title of one' })
         expect(goalsGoalPage(sites.sv, 'goal-c')).toBeUndefined()
     })
 

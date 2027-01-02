@@ -14,8 +14,6 @@ export type GoalsPillar = 1 | 2 | 3
 export const goalsPillarTones: Record<GoalsPillar, 'aqua' | 'oat' | 'peach'> = { 1: 'oat', 2: 'peach', 3: 'aqua' }
 
 interface GoalsLabels {
-    /** Heading of the hub's list of goals about AI, across the themes. */
-    aiGoals: string
     /** "Lisäksi": the theme's minor measures. */
     also: string
     /** "Mitä teen eduskunnassa": the numbered commitments. */
@@ -29,8 +27,6 @@ interface GoalsLabels {
     downloads: string
     /** Link from a goal's price line and from the hub to the fiscal page. */
     fiscalLink: string
-    /** Lead-in to a theme's first goal on its hub card. */
-    firstGoal: string
     /** Link to the full-text page. */
     fullText: string
     /** Title suffix of the full-text page: "<hub title>: koko teksti". */
@@ -61,11 +57,7 @@ interface GoalsLabels {
     table: string
     /** Accessible name of the previous/next links. */
     themeNav: string
-    /** Eyebrow of the hub's theme cards. */
-    themes: string
-    /** Heading of the hub's theme cards: the three bands they are grouped in. */
-    themesHeading: string
-    /** Tier label of a theme: the eyebrow of its page, its hub card and its full-text section. */
+    /** Tier label of a theme: the eyebrow of its page and its full-text section. */
     tier: (tier: GoalsTier, pillar: GoalsPillar | null) => string
     updated: string
     /** "Miksi" */
@@ -87,7 +79,6 @@ const PILLAR_GOALS_FI: Record<GoalsPillar, string> = {
 
 export const goalsLabels: Record<Lang, GoalsLabels> = {
     en: {
-        aiGoals: 'AI in my goals',
         also: 'Also',
         commitments: 'What I will do in Parliament',
         copied: 'Link copied',
@@ -95,7 +86,6 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         downloadMarkdown: 'Markdown (.md)',
         downloadPdf: 'PDF',
         downloads: 'Download all goals',
-        firstGoal: 'First goal:',
         fiscalLink: 'See the costing',
         fullText: 'Read all goals on one page',
         fullTextTitle: 'full text',
@@ -113,14 +103,11 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         sources: 'Sources',
         table: 'Table',
         themeNav: 'Other themes',
-        themes: 'Themes',
-        themesHeading: 'Foundation, pillars and goal',
         tier: tierLabel('Foundation', ['Pillar', 'Pillar one', 'Pillar two', 'Pillar three'], 'The goal'),
         updated: 'Updated',
         why: 'Why',
     },
     fi: {
-        aiGoals: 'Tekoäly tavoitteissani',
         also: 'Lisäksi',
         commitments: 'Mitä teen eduskunnassa',
         copied: 'Linkki kopioitu',
@@ -128,7 +115,6 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         downloadMarkdown: 'Markdown (.md)',
         downloadPdf: 'PDF',
         downloads: 'Lataa kaikki tavoitteet',
-        firstGoal: 'Ensimmäinen tavoite:',
         fiscalLink: 'Katso laskelma',
         fullText: 'Lue kaikki tavoitteet yhdeltä sivulta',
         fullTextTitle: 'koko teksti',
@@ -146,14 +132,11 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         sources: 'Lähteet',
         table: 'Taulukko',
         themeNav: 'Muut teemat',
-        themes: 'Teemat',
-        themesHeading: 'Perusta, pilarit ja määränpää',
         tier: tierLabel('Perusta', ['Pilari', 'Pilari yksi', 'Pilari kaksi', 'Pilari kolme'], 'Määränpää'),
         updated: 'Päivitetty',
         why: 'Miksi',
     },
     sv: {
-        aiGoals: 'AI i mina mål',
         also: 'Dessutom',
         commitments: 'Det här gör jag i riksdagen',
         copied: 'Länken kopierad',
@@ -161,7 +144,6 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         downloadMarkdown: 'Markdown (.md)',
         downloadPdf: 'PDF',
         downloads: 'Ladda ner alla mål',
-        firstGoal: 'Första målet:',
         fiscalLink: 'Se kalkylen',
         fullText: 'Läs alla mål på en sida',
         fullTextTitle: 'hela texten',
@@ -179,8 +161,6 @@ export const goalsLabels: Record<Lang, GoalsLabels> = {
         sources: 'Källor',
         table: 'Tabell',
         themeNav: 'Andra teman',
-        themes: 'Teman',
-        themesHeading: 'Grunden, pelarna och målet',
         tier: tierLabel('Grunden', ['Pelare', 'Pelare ett', 'Pelare två', 'Pelare tre'], 'Målet'),
         updated: 'Uppdaterad',
         why: 'Varför',

@@ -29,6 +29,8 @@ const PAGE_KINDS = [...SINGLETON_KINDS, 'theme']
 const TIERS = ['foundation', 'pillar', 'goal']
 const SINGLE_TIERS = ['foundation', 'goal']
 const PILLARS = [1, 2, 3]
+/** The hub shows the featured goals as cards ahead of its list. */
+const GOALS_FEATURED_MAX = 3
 
 const DESCRIPTION_MIN = 120
 const DESCRIPTION_MAX = 160
@@ -194,6 +196,12 @@ export function structureProblems(units: RuleUnit[], reservedSlugs: Record<strin
             if (!units.some((unit) => unit.kind === 'theme' && unit.theme === goal.theme))
                 problems.push(`${ref(goal)}: theme "${str(goal.theme)}" matches no unit of kind "theme"`)
         }
+
+        const featured = mine.filter((unit) => unit.kind === 'goal' && unit.featured === true)
+        if (featured.length > GOALS_FEATURED_MAX)
+            problems.push(
+                `${lang}: ${featured.length} goals are featured (max ${GOALS_FEATURED_MAX}: ${featured.map(ref).join(', ')})`
+            )
 
         /* Themes and goals share one path level under the hub. */
         const pages = mine.filter((unit) => unit.kind === 'theme' || unit.kind === 'goal')
