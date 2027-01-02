@@ -4,6 +4,7 @@
  * what changes for the reader, the reasons, the numbered commitments, the price, the track
  * record, the related blog posts and the sources. Every part a link can point at carries a stable id.
  * At level 1 the block is the goal's own page: the section carries the anchor and the h1 none.
+ * With `headless` the page's banner is the heading, and the block leaves out title and summary.
  */
 import type { Lang } from '../../content/nav'
 import type { GoalsUnit } from '../../lib/goals'
@@ -17,11 +18,13 @@ interface Props {
     fiscalHref?: string
     goal: GoalsUnit<'goal'>
     lang: Lang
+    /** The page's banner already carries the title and the summary, so the block starts at the key figure. */
+    headless?: boolean
     /** Level of the goal's own heading: 1 on its own page, 3 under its theme on the full-text page. */
     level?: 1 | 2 | 3
 }
 
-const { fiscalHref, goal, lang, level = 2 } = Astro.props
+const { fiscalHref, goal, headless = false, lang, level = 2 } = Astro.props
 const t = goalsLabels[lang]
 const Title = `h${level}` as const
 const Label = `h${level + 1}` as 'h2' | 'h3' | 'h4'
@@ -143,6 +146,12 @@ const isPage = level === 1
         color: var(--colorsTextSecondary);
         font-size: var(--textSmallFontSize);
         line-height: var(--textSmallLineHeight);
+    }
+
+    /* Headless: nothing sits above the figure or the first label, so neither needs its top gap. */
+    .goal--headless > :first-child {
+        margin-top: 0;
+        padding-top: 0;
     }
 
     .goal :global(.goal-label) {
@@ -279,22 +288,32 @@ const isPage = level === 1
 
 <section
     aria-labelledby={isPage ? undefined : goal.anchor}
-    class:list={['goal', { 'goal--page': isPage }]}
+    class:list={['goal', { 'goal--headless': headless, 'goal--page': isPage }]}
     id={isPage ? goal.anchor : undefined}
 >
     {goal.aliases.map((alias) => <span class="goal-alias" id={alias} />)}
-    <div class="goal-head">
-        <Title class="goal-title" id={isPage ? undefined : goal.anchor}>{goal.title}</Title>
-        <a
-            aria-label={t.copyLink(goal.title)}
-            class="goal-copy"
-            data-copied={t.copied}
-            data-goal-link
-            href={goalsGoalPath(goal)}>#</a
-        >
-    </div>
-    <p aria-live="polite" class="goal-copied" data-goal-link-status></p>
-    <p class="goal-summary">{goal.summary}</p>
+    {
+        !headless && (
+            <Fragment>
+                <div class="goal-head">
+                    <Title class="goal-title" id={isPage ? undefined : goal.anchor}>
+                        {goal.title}
+                    </Title>
+                    <a
+                        aria-label={t.copyLink(goal.title)}
+                        class="goal-copy"
+                        data-copied={t.copied}
+                        data-goal-link
+                        href={goalsGoalPath(goal)}
+                    >
+                        #
+                    </a>
+                </div>
+                <p aria-live="polite" class="goal-copied" data-goal-link-status />
+                <p class="goal-summary">{goal.summary}</p>
+            </Fragment>
+        )
+    }
     {
         goal.keyFigure && (
             <p class="goal-figure">

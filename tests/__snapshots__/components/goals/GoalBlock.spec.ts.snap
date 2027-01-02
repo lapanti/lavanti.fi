@@ -14,7 +14,7 @@ exports[`<GoalBlock /> > should render 1`] = `
     id="goal-a-old"
     style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
   />
-   
+    
   <div
     class="goal-head"
     data-astro-cid-24oczfkv=""
@@ -38,7 +38,9 @@ exports[`<GoalBlock /> > should render 1`] = `
       href="/fi/tavoitteet/goal-a/"
       style="--titleFontFamily: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;"
     >
-      #
+      
+#
+
     </a>
      
   </div>
@@ -58,7 +60,7 @@ exports[`<GoalBlock /> > should render 1`] = `
   >
     Summary of goal-a.
   </p>
-    
+     
   <h3
     class="goal-label"
     data-astro-cid-24oczfkv="true"

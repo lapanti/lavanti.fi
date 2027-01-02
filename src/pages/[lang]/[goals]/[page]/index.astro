@@ -70,7 +70,7 @@ const heading =
     page.kind === 'all'
         ? { intro: site.hub?.lede, pageTitle: `${title}: ${t.fullTextTitle}` }
         : { intro: undefined, pageTitle: `${title} | ${section}` }
-/* A goal's page has no banner: its first plate carries the h1, and the summary is the meta description. */
+/* A goal's page sets its title, theme and summary in the banner; the summary is also the meta description. */
 const meta = goalPage
     ? { description: goalPage.goal.summary, pageTitle: heading.pageTitle }
     : unit && {
@@ -123,26 +123,6 @@ const meta = goalPage
 
     .goals-goal {
         max-width: 672px;
-    }
-
-    /* The goal's theme above its h1; the link is a 44 px tap target. */
-    .goals-goal-theme {
-        color: var(--colorsEyebrowNeutral);
-        font-family: var(--eyebrowFontFamily);
-        font-size: var(--eyebrowFontSize);
-        font-weight: var(--eyebrowFontWeight);
-        letter-spacing: var(--eyebrowLetterSpacing);
-        line-height: var(--eyebrowLineHeight);
-        margin: 0;
-        text-transform: uppercase;
-    }
-
-    .goals-goal-theme a {
-        align-items: center;
-        color: var(--colorsDarkGreen);
-        display: inline-flex;
-        min-height: 2.75rem;
-        text-underline-offset: 0.1875rem;
     }
 
     .goals-back {
@@ -262,31 +242,25 @@ const meta = goalPage
             breadcrumbName={page.kind === 'all' ? t.fullTextTitle : title}
             breadcrumbParent={hubHref ? 'goals' : 'home'}
             description={meta.description}
-            eyebrow={section}
+            eyebrow={goalPage?.theme.title ?? section}
             heroImage={goalsHero.heroImage}
-            intro={heading.intro}
+            intro={goalPage?.goal.summary ?? heading.intro}
             lang={lang}
+            longTitle={Boolean(goalPage)}
             mobileHeroImage={goalsHero.mobileHeroImage}
             pageTitle={meta.pageTitle}
             plated
             title={title}
             type={WEBPAGE}
             updatedDate={goalPage?.goal.updatedDate ?? site.updatedDate}
-            variant={goalPage ? 'bare' : 'split'}
+            variant="split"
             {...goalsPageHead(sites, lang, page)}
         >
             {goalPage && (
                 <Fragment>
                     <Plate ground="white" tight>
                         <div class="goals-goal">
-                            <p class="goals-goal-theme">
-                                {goalPage.theme.href ? (
-                                    <a href={goalPage.theme.href}>{goalPage.theme.title}</a>
-                                ) : (
-                                    goalPage.theme.title
-                                )}
-                            </p>
-                            <GoalBlock fiscalHref={fiscalHref} goal={goalPage.goal} lang={lang} level={1} />
+                            <GoalBlock fiscalHref={fiscalHref} goal={goalPage.goal} headless lang={lang} level={1} />
                         </div>
                     </Plate>
                     {(goalPage.others.length > 0 || hubHref) && (

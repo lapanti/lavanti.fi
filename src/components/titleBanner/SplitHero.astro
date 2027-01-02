@@ -16,12 +16,26 @@ interface Props {
     heroSign?: boolean
     intro?: string
     lang?: Lang
+    /** The title is a full sentence, not a short headline: set it smaller so it does not fill the screen. */
+    longTitle?: boolean
     mobileHeroImage?: string
     title: string
 }
 
-const { alt, ctaHref, ctaLabel, emphasis, eyebrow, heroImage, heroSign, intro, lang, mobileHeroImage, title } =
-    Astro.props
+const {
+    alt,
+    ctaHref,
+    ctaLabel,
+    emphasis,
+    eyebrow,
+    heroImage,
+    heroSign,
+    intro,
+    lang,
+    longTitle,
+    mobileHeroImage,
+    title,
+} = Astro.props
 ---
 
 <style
@@ -88,6 +102,11 @@ const { alt, ctaHref, ctaLabel, emphasis, eyebrow, heroImage, heroSign, intro, l
         text-transform: uppercase;
     }
 
+    h1.hero-title--long {
+        font-size: 2rem;
+        line-height: 1.05;
+    }
+
     h1 em {
         color: var(--colorsBrightGreen);
         font-style: normal;
@@ -139,6 +158,10 @@ const { alt, ctaHref, ctaLabel, emphasis, eyebrow, heroImage, heroSign, intro, l
         h1 {
             font-size: 4.5rem;
         }
+
+        h1.hero-title--long {
+            font-size: 2.5rem;
+        }
     }
 
     @media (min-width: 1000px) {
@@ -157,6 +180,10 @@ const { alt, ctaHref, ctaLabel, emphasis, eyebrow, heroImage, heroSign, intro, l
         h1 {
             font-size: 5.5rem;
         }
+
+        h1.hero-title--long {
+            font-size: 3rem;
+        }
     }
 
     @media (min-width: 1200px) {
@@ -174,6 +201,10 @@ const { alt, ctaHref, ctaLabel, emphasis, eyebrow, heroImage, heroSign, intro, l
 
         h1 {
             font-size: 7.5rem;
+        }
+
+        h1.hero-title--long {
+            font-size: 3.5rem;
         }
 
         .hero-foot {
@@ -198,7 +229,7 @@ const { alt, ctaHref, ctaLabel, emphasis, eyebrow, heroImage, heroSign, intro, l
     }
     <div class="hero-right">
         {eyebrow && <div class="hero-kicker">{eyebrow}</div>}
-        <h1>
+        <h1 class:list={{ 'hero-title--long': longTitle }}>
             {title}
             {emphasis && <em>{emphasis}</em>}
         </h1>

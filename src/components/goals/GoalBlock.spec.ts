@@ -29,6 +29,15 @@ describe('<GoalBlock />', () => {
         ).toBeNull()
     })
 
+    it('should leave the title and the summary to the banner when headless', async () => {
+        const result = await renderAstroComponent(GoalBlock, { props: { goal, headless: true, lang: 'fi', level: 1 } })
+
+        expect(result.querySelector('h1')).toBeNull()
+        expect(result.querySelector('.goal-summary')).toBeNull()
+        expect(getByRole(result, 'heading', { level: 2, name: 'Miksi' })).toBeDefined()
+        expect(result.querySelector('section.goal--headless')).toHaveAttribute('id', 'goal-a')
+    })
+
     it('should put the anchor on the heading and keep the aliases as empty anchors', async () => {
         const result = await renderAstroComponent(GoalBlock, { props: { goal, lang: 'fi' } })
         const heading = getByRole(result, 'heading', { level: 2, name: goal.title })
