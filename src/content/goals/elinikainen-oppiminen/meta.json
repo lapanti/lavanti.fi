@@ -2,7 +2,7 @@
   "kind": "goal",
   "featured": true,
   "theme": "sivistys-saumattomaksi",
-  "order": 5,
+  "order": 1,
   "ai": false,
   "anchor": "elinikainen-oppiminen",
   "aliases": [

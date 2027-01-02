@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "vapaus-varmaksi",
-  "order": 6,
+  "order": 2,
   "anchor": "aborttioikeus-perustuslakiin",
   "aliases": ["yhdenvertaisuus"],
   "sources": [

@@ -2,7 +2,7 @@
   "kind": "goal",
   "noFigure": true,
   "theme": "sivistys-saumattomaksi",
-  "order": 4,
+  "order": 5,
   "ai": true,
   "anchor": "kirjastot-ai-infrastruktuurina",
   "aliases": [],

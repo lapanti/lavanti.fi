@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "vapaus-varmaksi",
-  "order": 2,
+  "order": 5,
   "anchor": "virkavastuu-pysyy-ihmisella",
   "aliases": ["tekoaly-ja-demokratia"],
   "sources": [

@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "vapaus-varmaksi",
-  "order": 5,
+  "order": 3,
   "anchor": "yhdenvertaisuus-ja-palvelujen-vahimmaistaso",
   "aliases": ["sote"],
   "sources": [

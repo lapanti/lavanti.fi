@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "ilmasto-ja-luonto",
-  "order": 4,
+  "order": 3,
   "ai": false,
   "anchor": "joukkoliikenne-ja-lansirata",
   "aliases": [],

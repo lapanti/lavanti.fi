@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "sivistys-saumattomaksi",
-  "order": 3,
+  "order": 4,
   "ai": true,
   "noFigure": true,
   "anchor": "tekoalylukutaito",

@@ -1,7 +1,7 @@
 {
   "kind": "goal",
   "theme": "vapaus-varmaksi",
-  "order": 3,
+  "order": 4,
   "anchor": "omat-tiedot-nakyvissa",
   "aliases": ["gdpr-yksilonoikeudet-julkishallinnossa"],
   "sources": [
