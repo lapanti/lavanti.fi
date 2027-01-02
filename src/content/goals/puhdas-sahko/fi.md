@@ -1,6 +1,8 @@
 ---
 title: "Sähkö pysyy kohtuuhintaisena, kun tuotanto ja verkko kasvavat kulutuksen tahtiin"
 summary: "Päästöttömän sähkön hankkeet saisivat luvat nopeammin ja verkkoliittymän määräajassa, ja suuret käyttäjät kilpailisivat niukasta kapasiteetista hinnalla."
+keyFigure: "24 kk"
+keyFigureLabel: "Enimmäisaika kantaverkkoliittymän käsittelylle"
 commitments:
   - id: "energialuvat"
     text: "Ajan sitä, että pienydinvoimalan luvan käsittelylle säädetään sitova enimmäisaika kuten uusiutuvalle energialle, ja että tuuli- ja aurinkovoimahankkeiden kaavoitus ja luvat käsitellään yhtä aikaa samassa aikataulussa."

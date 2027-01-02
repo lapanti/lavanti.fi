@@ -1,6 +1,8 @@
 ---
 title: "Ylen rahoitus suojataan hallituksen vaihdoksilta"
 summary: "Ylen uutistyö ei riippuisi siitä, kuka on hallituksessa, koska rahoitusta voisi muuttaa vain laajalla enemmistöllä."
+keyFigure: "2/3"
+keyFigureLabel: "Enemmistö, joka rahoituksen muuttamiseen tarvittaisiin"
 commitments:
   - id: "ylen-rahoitus"
     text: "Ajan Yleisradion rahoituksen suojan kirjaamista perustuslakiin, jolloin sen muuttaminen vaatii kahden kolmasosan enemmistön."

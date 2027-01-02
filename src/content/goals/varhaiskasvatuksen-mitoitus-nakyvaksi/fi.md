@@ -1,6 +1,8 @@
 ---
 title: "Näet, toteutuuko lapsesi päiväkodissa lain vaatima mitoitus"
 summary: "Näkisit kerran kuussa, toteutuiko lapsesi päiväkodissa lain vaatima mitoitus. Kunta ei voisi leikata varhaiskasvatuksesta julkaisematta ensin arviota vaikutuksista lapsiin."
+keyFigure: "7 lasta"
+keyFigureLabel: "Enintään yhtä työntekijää kohti, kun lapset ovat täyttäneet kolme vuotta"
 commitments:
   - id: "toteutunut-mitoitus-julki"
     text: "Ajan varhaiskasvatuslakiin velvoitetta, että jokainen kunnallinen ja yksityinen päiväkoti laskee päivittäin läsnäolotiedoista, montako lasta yhtä työntekijää kohti todella oli, ja julkaisee luvut kerran kuussa."

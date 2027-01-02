@@ -1,6 +1,8 @@
 ---
 title: "Tekoäly saa nopeuttaa päätöksiä, mutta kielteisen päätöksen tekee ihminen"
 summary: "Saisit myönteisen päätöksen automaattisesti ja ilman jonoa. Jos hakemuksesi hylättäisiin tai etuuttasi leikattaisiin, päätöksen tekisi aina ihminen."
+keyFigure: "10 vuotta"
+keyFigureLabel: "Automaattisen päätöksen tarkastusloki säilytetään"
 commitments:
   - id: "myonteinen-automaattisesti"
     text: "Kannatan automaation ja tekoälyn käyttöä viranomaisten päätöksenteossa: myönteisen päätöksen voi tehdä kone."

@@ -1,6 +1,8 @@
 ---
 title: "Luonnon arvo otetaan huomioon laeissa ja budjetissa"
 summary: "Kun laista tai budjetista päätetään, sen vaikutus luontoon lasketaan euroina. Vanhat metsät ja vesistöt suojellaan."
+keyFigure: "1,2 mrd € / v"
+keyFigureLabel: "Yhteiskunnan hyöty, jos uhanalaisia metsälajeja olisi kymmenen prosenttia vähemmän"
 commitments:
   - id: "luontovaikutusten-arviointi"
     text: "Ajan sitä, että jokaisen lakiesityksen ja talousarvion vaikutukset luontoon lasketaan kustannuksina ja hyötyinä myös vaalikautta pidemmältä ajalta."

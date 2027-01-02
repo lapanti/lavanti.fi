@@ -1,6 +1,8 @@
 ---
 title: "Kummallekin vanhemmalle kuusi kuukautta omaa vanhempainvapaata"
 summary: "Kumpikin vanhempi saisi kuusi kuukautta omaa vanhempainvapaata, ja kuusi kuukautta olisi vanhempien jaettavissa."
+keyFigure: "6 + 6 + 6 kk"
+keyFigureLabel: "Kummallekin vanhemmalle kuusi kuukautta omaa vapaata ja kuusi jaettavaksi"
 commitments:
   - id: "perhevapaat-6-6-6"
     text: "Ajan vanhempainvapaan 6+6+6-mallia: kummallekin vanhemmalle kuusi kuukautta omaa vapaata ja kuusi kuukautta vanhempien jaettavaksi."

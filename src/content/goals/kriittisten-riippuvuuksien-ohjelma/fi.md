@@ -1,6 +1,8 @@
 ---
 title: "Kriittisille digipalveluille rakennetaan vaihtoehto etukäteen"
 summary: "Kanta ja Suomi.fi toimisivat, vaikka toimittaja, hinta tai poliittinen tilanne muuttuisi."
+keyFigure: "77 %"
+keyFigureLabel: "Kyselyn vastaajista haluaa vähentää riippuvuutta Yhdysvalloista"
 commitments:
   - id: "tiekartta-vaihtoehdoille"
     text: "Ajan kriittisille julkisille järjestelmille tiekarttaa, jossa suomalainen tai eurooppalainen vaihtoehto tuodaan nykyisen rinnalle ja testataan etukäteen."

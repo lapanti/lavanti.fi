@@ -1,6 +1,8 @@
 ---
 title: "Näet itse heti, mitä viranomaisilla on sinusta ja kuka sitä on katsonut"
 summary: "Näkisit Suomi.fi-palvelusta milloin tahansa ja ilman odotusta, mitä viranomaisten rekistereissä on sinusta ja kuka tietojasi on katsonut."
+keyFigure: "2 kk → heti"
+keyFigureLabel: "Lokitiedot sote-tiedoistasi: lain vastausaika nyt ja tavoite"
 commitments:
   - id: "suomi-fi-nakyma-ja-paasyloki"
     text: "Ajan Suomi.fi-palveluun näkymää, josta näet keskeisten viranomaisrekisterien tietosi ja niiden pääsylokin itse, ilman pyyntöä ja odotusta."

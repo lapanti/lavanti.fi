@@ -1,6 +1,8 @@
 ---
 title: "Aborttioikeus kirjataan perustuslakiin"
 summary: "Yhden eduskunnan enemmistö ei voisi perua oikeutta aborttiin, ja sukupuolen vahvistaminen etenisi ennakoitavasti ja tutkittuun tietoon perustuen."
+keyFigure: "2/3"
+keyFigureLabel: "Enemmistö, jonka perustuslain muuttaminen vaatii eduskunnassa"
 commitments:
   - id: "abortti-perustuslakiin"
     text: "Ajan aborttioikeuden kirjaamista perustuslakiin."

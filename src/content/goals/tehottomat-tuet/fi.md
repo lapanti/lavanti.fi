@@ -1,6 +1,8 @@
 ---
 title: "Tehottomat yritys- ja verotuet puretaan vaalikauden aikana"
 summary: "Verorahojasi ei käytettäisi tukiin, jotka vääristävät kilpailua tai palkitsevat päästöistä."
+keyFigure: "1,6 mrd € / v"
+keyFigureLabel: "Perinteisiä yritystukia maksetaan kansallisella rahalla"
 commitments:
   - id: "yritystuet"
     text: "Ajan kansallisten yritystukien alasajoa vaalikauden aikana, ensin tehottomimmista ja eniten markkinoita vääristävistä tuista."

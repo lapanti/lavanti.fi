@@ -1,6 +1,8 @@
 ---
 title: "Osaaja tietää etukäteen, millä ehdoilla Suomeen pääsee töihin"
 summary: "Työhön muuttava näkee ehdot etukäteen ja saa päätöksen ripeästi, ja työnantaja löytää tekijän, jota Suomesta ei löydy."
+keyFigure: "2 viikkoa"
+keyFigureLabel: "Pikakaistan käsittelyaika, joka on nyt lupaus eikä laki"
 commitments:
   - id: "pisteytysmalli"
     text: "Ajan työperusteiseen maahanmuuttoon Kanadan mallin mukaista avointa pisteytysjärjestelmää, jossa oleskelulupa perustuu julkisiin kriteereihin: koulutukseen, kielitaitoon, työkokemukseen ja työtarjoukseen."

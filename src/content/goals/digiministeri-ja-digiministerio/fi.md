@@ -1,6 +1,8 @@
 ---
 title: "Digitalisaatiolle ja tekoälylle tulee oma ministeri ja ministeriö"
 summary: "Yritys ja kunta saisivat vastauksen yhdeltä viranomaiselta yhdessä aikataulussa."
+keyFigure: "3 → 1"
+keyFigureLabel: "Ministeriöitä, joille tekoäly kuuluu: nyt ja tavoite"
 commitments:
   - id: "digi-ja-teknologiaministerio"
     text: "Ajan digi- ja teknologiaministeriötä, joka kokoaa digitalisaation, tekoälyn, kvanttiteknologian ja avaruusteknologian yhteen salkkuun ilman uutta hallintokerrosta."
