@@ -40,7 +40,7 @@ export const goalUnit = (unit: string, theme: string, order: number, lang: Lang 
 })
 
 /** A theme of tier `pillar`, pillar 1. */
-export const themeUnit = (theme: string, order: number, lang: Lang = 'fi'): GoalsUnit<'theme'> => ({
+const themeUnit = (theme: string, order: number, lang: Lang = 'fi'): GoalsUnit<'theme'> => ({
     ...base(theme, lang),
     body: '',
     html: '',

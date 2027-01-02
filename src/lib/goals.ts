@@ -122,7 +122,7 @@ export interface GoalsLink {
 export const goalsGoalPath = (goal: GoalsUnit<'goal'>): string => goalsSubPath(goal.lang, goal.slug ?? goal.unit)
 
 /** Every goal that has a page in this language, theme by theme. */
-export const goalsOfSite = (site: GoalsSite): GoalsUnit<'goal'>[] => site.themes.flatMap((theme) => theme.goals)
+const goalsOfSite = (site: GoalsSite): GoalsUnit<'goal'>[] => site.themes.flatMap((theme) => theme.goals)
 
 /** The goals the hub shows as cards ahead of its list, in page order. */
 export const goalsFeatured = (site: GoalsSite): GoalsUnit<'goal'>[] => goalsOfSite(site).filter((goal) => goal.featured)
