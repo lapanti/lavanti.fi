@@ -3,13 +3,11 @@ title: "Vaalit suojataan informaatiovaikuttamiselta"
 summary: "Voisit tarkistaa, onko viranomaisen nimissä kulkeva video aito, ja ehdokas saisi tietoturvansa tarkastettua ennen vaaleja."
 commitments:
   - id: "vaalien-suoja"
-    text: "Ajan sitä, että Kyberturvallisuuskeskus tarjoaa ehdokkaille ja puolueille maksuttoman tietoturvatarkastuksen ja häiriöilmoituskanavan ennen eduskuntavaaleja."
-  - id: "alustojen-vaaliriskit"
-    text: "Ajan sitä, että suuria alustoja velvoittavaa EU:n digipalvelusäädöstä valvotaan tiukemmin."
+    text: "Ajan sitä, että Kyberturvallisuuskeskus tarjoaa ehdokkaille ja puolueille maksuttoman tietoturvatarkastuksen ja häiriöilmoituskanavan ennen jokaisia vaaleja."
   - id: "alkuperamerkinta"
     text: "Ajan sitä, että viranomaiset allekirjoittavat julkaisemansa kuvat, äänitteet ja videot sähköisesti, jotta aidon viranomaisviestin voi tarkistaa ja erottaa väärennöksestä."
   - id: "merkintojen-valvonta"
-    text: "Ajan sitä, että Liikenne- ja viestintävirasto saa resurssit valvoa tekoälysisällön merkintöjä jo ennen eduskuntavaaleja."
+    text: "Ajan sitä, että Liikenne- ja viestintävirasto saa resurssit valvoa sekä tekoälysisällön merkintöjä että alustojen velvoitteita, ja että Suomi vaatii EU:n komissiolta seuraamuksia, kun suuri alusta ei torju vaalivaikuttamista."
 ---
 Demokratia tarvitsee vaalit, joihin voi luottaa. Sisäministeriön kansallisen riskiarvion 2026 mukaan Venäjä on keskeisin informaatiovaikuttaja, ja EU-maissa on havaittu vaalipäivän lähelle ajoitettuja operaatioita, joissa ehdokkaan sähköpostiin murtaudutaan ja saatu tieto julkaistaan kohdennetusti[^1]. Samaan aikaan tekoälyn tekemää kuvaa, ääntä ja videota on yhä vaikeampi erottaa aidosta. Siksi ehdokkaiden tietoturva tarvitsee suojaa jo ennen vaaleja.
 
