@@ -27,11 +27,8 @@ export const WEBSITE_ID = 'https://lavanti.fi/#website'
  */
 export const CANDIDATE_PAGE_SLUGS: ReadonlySet<string> = new Set([
     'en/elections',
-    'en/elections/kirkkonummi',
     'fi/eduskuntavaalit',
-    'fi/eduskuntavaalit/kirkkonummi',
     'sv/riksdagsvalet',
-    'sv/riksdagsvalet/kyrkslatt',
 ])
 
 export type JsonLdType = (typeof JSON_LD_TYPES)[number]

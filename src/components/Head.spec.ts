@@ -532,18 +532,14 @@ describe('<Head />', () => {
         expect(jsonLdBlocks(result)[0].author).toMatchObject({ '@id': PERSON_ID, '@type': 'Person', name: personName })
     })
 
-    it.each([
-        'fi/eduskuntavaalit',
-        'fi/eduskuntavaalit/kirkkonummi',
-        'sv/riksdagsvalet',
-        'sv/riksdagsvalet/kyrkslatt',
-        'en/elections',
-        'en/elections/kirkkonummi',
-    ])('should mark candidate page %s as about the Person', async (slug) => {
-        const result = await renderAstroComponent(Head, { props: { slug, title: 'Vaalit', type: 'WebPage' } })
+    it.each(['fi/eduskuntavaalit', 'sv/riksdagsvalet', 'en/elections'])(
+        'should mark candidate page %s as about the Person',
+        async (slug) => {
+            const result = await renderAstroComponent(Head, { props: { slug, title: 'Vaalit', type: 'WebPage' } })
 
-        expect(jsonLdBlocks(result)[0].about).toEqual({ '@id': PERSON_ID })
-    })
+            expect(jsonLdBlocks(result)[0].about).toEqual({ '@id': PERSON_ID })
+        }
+    )
 
     it('should not mark other pages as about the Person', async () => {
         const result = await renderAstroComponent(Head, {

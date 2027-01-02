@@ -123,6 +123,8 @@ export const redirects: Record<string, string> = {
     '/en/category/valtuustoaloite/': '/en/category/council-motion/',
     '/en/category/varhaiskasvatus/': '/en/category/early-childhood-education/',
     '/en/category/yksityisyydensuoja/': '/en/category/privacy/',
+    // Local candidate page merged into the election page (January 2027)
+    '/en/elections/kirkkonummi/': '/en/elections/',
     // Issue #1288 — topics merged into blog
     '/en/topics/': '/en/blog/',
     '/fi/about/': '/fi/laurista/',
@@ -155,6 +157,7 @@ export const redirects: Record<string, string> = {
     '/fi/category/varhaiskasvatus/': '/fi/kategoria/varhaiskasvatus/',
     '/fi/category/yksityisyydensuoja/': '/fi/kategoria/yksityisyydensuoja/',
     '/fi/contact/': '/fi/yhteystiedot/',
+    '/fi/eduskuntavaalit/kirkkonummi/': '/fi/eduskuntavaalit/',
     '/fi/newsletter/': '/fi/uutiskirje/',
     '/fi/privacy-policy/': '/fi/tietosuoja/',
     '/fi/recommendations/': '/fi/suositukset/',
@@ -240,6 +243,7 @@ export const redirects: Record<string, string> = {
     '/sv/newsletter/': '/sv/nyhetsbrev/',
     '/sv/privacy-policy/': '/sv/dataskydd/',
     '/sv/recommendations/': '/sv/rekommendationer/',
+    '/sv/riksdagsvalet/kyrkslatt/': '/sv/riksdagsvalet/',
     // Issue #1288 — topics merged into blog
     '/sv/topics/': '/sv/blog/',
 }

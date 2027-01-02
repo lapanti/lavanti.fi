@@ -12,9 +12,8 @@ const PILLAR_LINKS = [
     { label: 'Etusivu', url: '/fi/' },
     { label: 'Eduskuntavaalit 2027', url: '/fi/eduskuntavaalit/' },
     { label: 'Vaalirahoitus', url: '/fi/eduskuntavaalit/vaalirahoitus/' },
-    { label: 'Kirkkonummelainen kansanedustajaehdokas', url: '/fi/eduskuntavaalit/kirkkonummi/' },
-    { label: 'Riksdagskandidaten från Kyrkslätt i Nyland', url: '/sv/riksdagsvalet/kyrkslatt/' },
-    { label: 'Parliamentary candidate from Kirkkonummi', url: '/en/elections/kirkkonummi/' },
+    { label: 'Riksdagsvalet 2027', url: '/sv/riksdagsvalet/' },
+    { label: 'The 2027 parliamentary election', url: '/en/elections/' },
     { label: 'Teknologiaa omilla ehdoillamme', url: '/fi/blog/105/teknologiaa-omilla-ehdoillamme/' },
     {
         label: 'Olen tekno-optimisti, mutta kukoistaminen ei tapahdu itsestään',
