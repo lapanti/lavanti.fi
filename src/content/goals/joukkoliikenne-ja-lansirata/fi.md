@@ -1,16 +1,16 @@
 ---
-title: "HSL:n rahoitus korjataan, ettei se nosta joukkoliikenteen hintaa keinotekoisesti"
-summary: "Kauimpana asuva ei maksa suurinta korotusta, ja uusista radoista päätetään tiedon perusteella."
+title: "Kodit rakennetaan asemien lähelle, ja työmatkalippu pysyy kohtuuhintaisena"
+slug: "asuminen-ja-joukkoliikenne"
+summary: "Yhä useampi voi asua junan tai metron varrella ja maksaa matkastaan reilun hinnan."
 commitments:
+  - id: "maan-verotus"
+    text: "Ajan kiinteistöveron painopisteen siirtämistä rakennuksista maahan, jotta maan pitäminen vajaakäytöllä aseman vieressä kallistuu ja rakentaminen halpenee. Kun metsää tai peltoa muutetaan rakennusmaaksi, muutoksesta peritään maksu."
   - id: "infrakorvauksen-purku"
-    text: "Ajan seuraavaan Helsingin seudun MAL-sopimukseen ehtoa, että infrakorvausjärjestelmä puretaan sopimuskauden aikana."
-  - id: "lipun-alv-tuki"
-    text: "Kun arvonlisäveroa yhtenäistetään, ajan joukkoliikenteen alennetun verokannan korvaamista samansuuruisella suoralla tuella, jotta lipun hinta ei nouse."
+    text: "Ajan HSL:n infrakorvausten purkamista, kun valtio seuraavan kerran sopii liikenteestä ja asumisesta Helsingin seudun kuntien kanssa."
   - id: "investointiohjelma"
-    text: "Ajan lakia, joka tekee Väyläviraston investointiohjelmasta talousarvion valmistelun pohjan, ja mallia, jossa uuden hankkeen hyötyjä maksaa osuutensa maan arvonnousun mukaan."
-price: "Uusien liikennehankkeiden varaus supistuisi 0,3 miljardia euroa vuodessa, joten Länsirata kilpailisi varauksesta muiden hankkeiden kanssa."
+    text: "Ajan lakia, jonka mukaan liikennehankkeista päätetään Väyläviraston investointiohjelman pohjalta, ja mallia, jossa se, jonka maan arvo nousee uuden radan ansiosta, maksaa osan radasta."
 proof: "Kirjoitin HSL:n lipunhintojen korotuksia vastaan Kirkkonummen Sanomiin syyskuussa 2026 kahden lautakuntakollegan kanssa."
 ---
-Toimiva joukkoliikenne on olennainen osa ilmaston ja ympäristön suojelua. HSL:n nykyinen rahoitusmalli nostaa joukkoliikenteen hintaa keinotekoisesti, mikä luo kunnille kustannuspaineen leikata liikennettä. Siksi lipunhintojen korotus ei korjaa HSL:n taloutta. Kirkkonummelta Helsinkiin kulkeva tarvitsee ABCD-lipun, jonka 30 päivän kausilippu maksaa 121,80 euroa.[^1] Sama korotusprosentti on hänelle euroina suurempi kuin lähempänä asuvalle, ja HSL korottaa hintoja vuodelle 2027 keskimäärin noin 1,8 prosenttia.[^2] Liikenne- ja viestintäministeriön virkamiesten mukaan infrakorvaus, jossa HSL-kunnat korvaavat suurten kaupunkien raidehankkeita, vaikuttaa keskeisesti seudun lipunhintoihin.[^3]
+Hinta ohjaa paremmin kuin määräys. Kun maata verotetaan enemmän ja rakennuksia vähemmän, arvokkain maa eli asemien ympäristö kannattaa rakentaa ensin. Silloin yhä useampi voi asua Espoossa, Vantaalla, Keravalla tai Järvenpäässä ja kulkea töihin ilman autoa. Sama ohjaa datakeskuksia: kun metsän muuttaminen rakennusmaaksi maksaa, rakentaminen hakeutuu jo rakennetulle maalle.
 
-Maksutonta joukkoliikennettä en esitä, koska hinta ohjaa käyttöä. Länsiradan valtion osuus, 905 miljoonaa euroa, on vielä sitomatta[^4], ja rata etenisi, jos investointiohjelma asettaa sen etusijalle.
+HSL:n lippujen hintaa nostavat infrakorvaukset, joilla HSL maksaa kunnille radoista ja asemista. Liikenne- ja viestintäministeriön virkamiesten mukaan ne vaikuttavat keskeisesti seudun lipunhintoihin.[^2] Keravalta tai Kirkkonummelta Helsinkiin kulkevan 30 päivän lippu maksaa 124,10 euroa.[^1] Maksutonta joukkoliikennettä en esitä, koska hinta ohjaa käyttöä.
