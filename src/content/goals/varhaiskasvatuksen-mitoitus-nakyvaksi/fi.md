@@ -15,4 +15,4 @@ Kolme vuotta täyttäneitä, koko päivän hoidossa olevia lapsia saa päiväkod
 
 Laki ei vaadi ketään laskemaan tai julkaisemaan, toteutuiko suhdeluku. Varda-tietovarantoon ei kirjata päivittäisiä läsnäolotietoja,[^4] eikä mitoitus ole ollut valtakunnallisen valvontaohjelman painopiste vuoden 2022 jälkeen.[^5][^6] Sivistysvaliokunnan mukaan epäkohtiin voidaan puuttua muun muassa seuraamalla mitoituksen toteutumista nykyistä järjestelmällisemmin.[^7]
 
-Lapsen etu on lain mukaan ensisijainen, kun varhaiskasvatuksesta päätetään,[^2] ja apulaisoikeusasiamiehen mukaan lapsen oikeuksien sopimus edellyttää arvioimaan etukäteen, miten päätös vaikuttaa lapsiin.[^8] Uutta olisi selvä säännös: arvio tehtäisiin kirjallisesti ennen päätöstä ja julkaistaisiin. Kun Kirkkonummen valtuusto hyväksyi talousarvion 16.11.2026, pöytäkirjassa ei ollut tällaista arviota.[^9]
+Lapsen etu on lain mukaan ensisijainen, kun varhaiskasvatuksesta päätetään,[^2] ja apulaisoikeusasiamiehen mukaan lapsen oikeuksien sopimus edellyttää arvioimaan etukäteen, miten päätös vaikuttaa lapsiin.[^8] Uutta olisi selvä säännös: arvio tehtäisiin kirjallisesti ennen päätöstä ja julkaistaisiin.
